@@ -36,7 +36,7 @@ h3{font-size:12px;color:var(--mu);text-transform:uppercase;letter-spacing:.5px;m
 .spot.ok{border-color:var(--g);color:var(--g);text-decoration:line-through;opacity:.8}
 </style></head><body><div id="app"></div><nav id="nv"></nav><div id="ov" onclick="if(event.target===this)cm()"><div id="mb"></div></div><div id="ts"></div><script>
 /* ПУТЬ ДИСЦИПЛИНЫ: автономная сборка (GitHub Pages / iOS PWA), схема данных v4, миграция v1/v2/v3, IndexedDB-зеркало, метрики направлений, журнал достижений, аттестации 0–7, прогнозы и сверка Экранного времени. */
-let TS=0;const APP_VER='the-way-of-dicsipline_v0.0.5';
+let TS=0;const APP_VER='the-way-of-dicsipline_v0.0.6';
 const LK='pult_v3',OLD_KEYS=['pult_v2','pult_v1','pult','put_discipliny_v2'],MAX_BK_BYTES=65536,LS_LIMIT_BYTES=5242880;
 const BX=[0,1,2,3],EX=[0,1.5,3,5],TH=[0,15,45,100,200,350,600],LB=['—','Мин','Сред','Макс'],CL=['—','15м','30м','60м'];
 const REL_IDS=['namaz','quran','religion'];
@@ -306,14 +306,22 @@ function packBackup(state){
 
 function unpackBackup(raw){
   let t=String(raw||'').trim();
-  if(t.startsWith('DPV2:')||t.startsWith('RPG1:'))t=decodeURIComponent(escape(atob(t.slice(5))));
+  if(!t)throw new Error('Неверный формат бэкапа');
+  if(t.startsWith('DPV2:')||t.startsWith('RPG1:'))t=decodeURIComponent(escape(atob(t.slice(5).trim())));
   if(t.startsWith('DPV4:')){
-    const p=JSON.parse(t.slice(5));
-    const dict=p.d||[];
+    const p=JSON.parse(t.slice(5).trim());
+    if(!p||typeof p!=='object'||Array.isArray(p))throw new Error('Неверный формат бэкапа');
+    if(p.v!==4&&(!p.days||typeof p.days!=='object'))throw new Error('Неверный формат бэкапа');
+    const dict=Array.isArray(p.d)?p.d:[];
     const days={};
     for(const k in(p.days||{})){
-      const row=p.days[k],r={};
-      for(const ti in row[0])r[dict[+ti]]=row[0][ti];
+      const row=p.days[k];
+      if(!Array.isArray(row))throw new Error('Неверный формат бэкапа');
+      const r={};
+      for(const ti in(row[0]||{})){
+        const key=dict[+ti];
+        if(key!==undefined)r[key]=row[0][ti];
+      }
       days[k]={
         r,
         nb:JSON.parse(dict[row[1]]||'[]'),
@@ -329,7 +337,11 @@ function unpackBackup(raw){
     }
     return norm(Object.assign({},p,{days}));
   }
-  return norm(JSON.parse(t));
+  const p=JSON.parse(t);
+  if(!p||typeof p!=='object'||Array.isArray(p))throw new Error('Неверный формат бэкапа');
+  const hasKnownKey=['days','sk','buys','purchases','version','screen','settings'].some(k=>Object.prototype.hasOwnProperty.call(p,k));
+  if(!hasKnownKey)throw new Error('Неверный формат бэкапа');
+  return norm(p);
 }
 
 /* Зеркалирование в IndexedDB для защиты от очистки памяти iOS Safari */
@@ -1373,6 +1385,27 @@ function stt(){
     ];
     const pStats=calcPredStats(S.preds);
     T('25. Журнал прогнозов: подсчёт закрытых и процент точности',()=>pStats.closed===3&&pStats.open===1&&pStats.accuracy===66.7);
+
+    /* 26. Восстановление из строки DPV4: сохранение дней, монет, настроек и защита от пустой/битой строки */
+    S=mk();
+    const d26=ad(t,-2);
+    S.days[d26]=Object.assign(mkd(0),{r:{namaz:3,quran:3,english:3,religion:3,workout:3,turkish:2},n:'Заметка 26'});
+    S.buys.push({i:'dr',k:'🥤',t:'Напиток',c:5,d:d26,u:d26,category:'small',real:false,mins:0,kind:''});
+    S.settings.coinsForReligion=false;
+    S.settings.realCap=4;
+    S.settings.strict=true;
+    S.settings.allowanceTarget=72;
+    const expectedCoins26=G().coins;
+    const dpv4Str26=packBackup(S);
+    S=mk();
+    const restored26=unpackBackup(dpv4Str26);
+    S=restored26;
+    const restoreFieldsOk=restored26.days[d26]&&restored26.days[d26].n==='Заметка 26'&&restored26.days[d26].r.turkish===2&&G().coins===expectedCoins26&&restored26.settings.coinsForReligion===false&&restored26.settings.realCap===4&&restored26.settings.strict===true&&restored26.settings.allowanceTarget===72;
+    let rejectsBadOk=true;
+    ['','   ','DPV4:','DPV4:{broken','DPV4:{}','{}','null'].forEach(bad=>{
+      try{unpackBackup(bad);rejectsBadOk=false}catch(e){}
+    });
+    T('26. Восстановление из DPV4: (дни, монеты, настройки) и защита от пустой/битой строки',()=>restoreFieldsOk&&rejectsBadOk);
   }finally{S=keep;sw=keepSw;sel=keepSel;TS=0}
   const ok=R.filter(r=>r[1]).length;
   om(`<b>Самопроверка: ${ok}/${R.length}</b><div style="margin-top:8px">${R.map(r=>`<div style="padding:3px 0">${r[1]?'✅':'❌'} ${esc(r[0])}</div>`).join('')}</div><button class="bt n" style="width:100%;margin-top:10px" onclick="cm()">Закрыть</button>`);
@@ -1400,7 +1433,7 @@ function vS(){
   const stInfo=storageStats();
   let h='<h3>Направления</h3>'+S.sk.map((x,i)=>x.t==='c'?'':`<div class="cd row"><span>${x.t==='b'?'🧱':'➕'} ${esc(x.n)}</span><button class="bt ${x.on?'g':'n'}" onclick="tg(${i})">${x.on?'Активно':'Архив'}</button></div>`).join('');
   h+=`<div class="cd"><input id="nn" class="in" placeholder="Новое направление, например Испанский"><div class="row" style="gap:6px;margin-top:8px"><button class="bt n" style="flex:1" onclick="addSk('e')">В допы</button><button class="bt n" style="flex:1" onclick="addSk('b')">В базу</button></div><div class="mu" style="margin-top:4px">Архив не стирает XP и историю. Новая база действует со следующего дня.</div></div>`;
-  h+=scrCard()+setCard()+`<h3>Данные и резервные копии</h3><div class="cd"><div class="mu">Память устройства: ${stInfo.kb} КБ / 5120 КБ (${stInfo.pct}%)</div><div class="mu" style="margin:4px 0 8px;${stInfo.bkWarn?'color:var(--r);font-weight:600':''}">${stInfo.bkText}</div><div class="row" style="gap:6px"><button class="bt" style="flex:1" onclick="dl()">⬇️ Сохранить бэкап</button><label class="bt n" style="flex:1;text-align:center">📂 Загрузить<input type="file" accept=".json,.txt" hidden onchange="ul(event)"></label></div></div><button class="bt n" style="width:100%;margin-bottom:8px" onclick="stt()">🧪 Самопроверка</button><button class="bt r" style="width:100%" onclick="rz()">Сбросить всё</button><div class="cd" style="margin-top:14px;text-align:center"><button class="bt" style="width:100%" onclick="forceAppUpdate()">Обновить версию</button><div class="mu" style="margin-top:8px;font-size:12px">Загружает свежий index.html без потери данных. При смене иконки/манифеста на iPhone ярлык PWA может потребовать пересоздания.</div><div class="mu" style="margin-top:8px">${APP_VER}</div></div>`;
+  h+=scrCard()+setCard()+`<h3>Данные и резервные копии</h3><div class="cd"><div class="mu">Память устройства: ${stInfo.kb} КБ / 5120 КБ (${stInfo.pct}%)</div><div class="mu" style="margin:4px 0 8px;${stInfo.bkWarn?'color:var(--r);font-weight:600':''}">${stInfo.bkText}</div><div class="row" style="gap:6px"><button class="bt" style="flex:1" onclick="dl()">⬇️ Сохранить бэкап</button><button class="bt n" style="flex:1" onclick="openRestoreModal()">📥 Восстановить</button></div></div><button class="bt n" style="width:100%;margin-bottom:8px" onclick="stt()">🧪 Самопроверка</button><button class="bt r" style="width:100%" onclick="rz()">Сбросить всё</button><div class="cd" style="margin-top:14px;text-align:center"><button class="bt" style="width:100%" onclick="forceAppUpdate()">Обновить версию</button><div class="mu" style="margin-top:8px;font-size:12px">Загружает свежий index.html без потери данных. При смене иконки/манифеста на iPhone ярлык PWA может потребовать пересоздания.</div><div class="mu" style="margin-top:8px">${APP_VER}</div></div>`;
   return h;
 }
 
@@ -1621,49 +1654,63 @@ function delAtt(attId,skId){
 function cp(i){const x=S.sk.find(s=>s.id===i),t='Прими у меня строгий экзамен по теме «'+x.n+'»: 7 разноплановых вопросов без подсказок, не завышай оценку. В конце напиши «Оценка: N/7» и перечисли слабые места.';
 navigator.clipboard?navigator.clipboard.writeText(t).then(()=>toast('Билет скопирован'),()=>toast('Не удалось скопировать')):toast('Буфер недоступен')}
 
-async function dl(){
-  const j=packBackup(S);
+function dl(){
+  const code=packBackup(S);
+  om(`<b>⬇️ Сохранить бэкап</b>
+  <p class="mu" style="margin:6px 0">Скопируй код резервной копии и сохрани его в «Заметки» — это самый надёжный способ на iPhone.</p>
+  <textarea id="bk_code" class="in" rows="5" readonly style="font-size:12px;font-family:monospace;word-break:break-all" onclick="this.focus();this.select();if(this.setSelectionRange)this.setSelectionRange(0,this.value.length)">${esc(code)}</textarea>
+  <button class="bt g" style="width:100%;margin-top:8px" onclick="copyBkCode()">📋 Скопировать код</button>
+  <button class="bt n" style="width:100%;margin-top:6px" onclick="shareBkFile()">📤 Отправить файлом</button>
+  <button class="bt n" style="width:100%;margin-top:6px" onclick="cm()">Закрыть</button>`);
+}
+
+async function copyBkCode(){
+  const ta=$('#bk_code');
+  const code=ta?ta.value:packBackup(S);
+  let copied=false;
+  try{
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      await navigator.clipboard.writeText(code);
+      copied=true;
+    }
+  }catch(e){copied=false}
+  if(!copied&&ta){
+    try{
+      ta.focus();
+      ta.select();
+      if(ta.setSelectionRange)ta.setSelectionRange(0,ta.value.length);
+      copied=document.execCommand('copy');
+    }catch(e){copied=false}
+  }
+  if(copied){
+    S.bk=Date.now();
+    save();
+    rd();
+    toast('Код скопирован — вставь его в Заметки');
+  }else{
+    if(ta){ta.focus();ta.select();if(ta.setSelectionRange)ta.setSelectionRange(0,ta.value.length)}
+    toast('Выдели код в поле выше и нажми «Скопировать»');
+  }
+}
+
+async function shareBkFile(){
+  const ta=$('#bk_code');
+  const j=ta?ta.value:packBackup(S);
   const fname='put-discipliny-'+ds()+'.txt';
-  let shared=false;
+  let done=false;
   try{
     if(typeof File!=='undefined'&&navigator.share&&navigator.canShare){
       const file=new File([j],fname,{type:'text/plain'});
       if(navigator.canShare({files:[file]})){
         await navigator.share({files:[file],title:'Бэкап Путь Дисциплины'});
-        shared=true;
+        done=true;
       }
     }
-  }catch(e){shared=false}
-  if(shared){
-    S.bk=Date.now();
-    save();
-    rd();
-    toast('Файл бэкапа отправлен');
-    return;
+  }catch(e){
+    if(e&&e.name==='AbortError')return;
+    done=false;
   }
-  let copied=false;
-  try{
-    if(navigator.clipboard&&navigator.clipboard.writeText){
-      await navigator.clipboard.writeText(j);
-      copied=true;
-    }
-  }catch(e){}
-  if(!copied){
-    try{
-      const ta=document.createElement('textarea');
-      ta.value=j;
-      ta.style.position='fixed';
-      ta.style.opacity='0';
-      document.body.appendChild(ta);
-      ta.focus();
-      ta.select();
-      copied=document.execCommand('copy');
-      ta.remove();
-    }catch(e){}
-  }
-  const isIOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
-  let downloaded=false;
-  if(!isIOS){
+  if(!done){
     try{
       const a=document.createElement('a');
       const url=URL.createObjectURL(new Blob([j],{type:'text/plain;charset=utf-8'}));
@@ -1673,31 +1720,71 @@ async function dl(){
       a.click();
       a.remove();
       setTimeout(()=>URL.revokeObjectURL(url),1000);
-      downloaded=true;
-    }catch(e){}
+      done=true;
+    }catch(e){done=false}
   }
-  if(copied||downloaded){
+  if(done){
     S.bk=Date.now();
     save();
     rd();
-    toast(copied?'Код бэкапа скопирован в буфер — сохрани его в Заметки':'Файл бэкапа скачан');
+    toast('Файл бэкапа отправлен: '+fname);
   }else{
-    toast('Не удалось экспортировать бэкап');
+    toast('Не удалось отправить файл — воспользуйся копированием кода');
+  }
+}
+
+function openRestoreModal(){
+  om(`<b>📥 Восстановить данные</b>
+  <p class="mu" style="margin:6px 0">Способ 1: вставь код бэкапа из Заметок.</p>
+  <textarea id="rst_code" class="in" rows="4" placeholder="Вставь код бэкапа (DPV4:...) из Заметок"></textarea>
+  <button class="bt g" style="width:100%;margin-top:8px" onclick="checkRestoreCode()">Проверить код</button>
+  <div style="border-top:1px solid var(--ln);margin:12px 0;padding-top:10px">
+    <p class="mu" style="margin-bottom:6px">Способ 2: выбери файл бэкапа с устройства.</p>
+    <label class="bt n" style="display:block;width:100%;text-align:center">📂 Выбрать файл<input type="file" hidden onchange="ul(event)"></label>
+  </div>
+  <button class="bt n" style="width:100%;margin-top:4px" onclick="cm()">Закрыть</button>`);
+}
+
+function confirmRestore(parsed){
+  pend=parsed;
+  om(`<b>Подтвердить восстановление?</b><p class="mu" style="margin:8px 0">Дней в бэкапе: ${Object.keys(pend.days).length}. Текущие данные (${Object.keys(S.days).length} дн.) будут заменены; копия предыдущих останется на устройстве.</p><div class="row" style="gap:8px"><button class="bt n" style="flex:1" onclick="cm()">Отмена</button><button class="bt g" style="flex:1" onclick="ap()">Восстановить</button></div>`);
+}
+
+function checkRestoreCode(){
+  const raw=$('#rst_code')?$('#rst_code').value:'';
+  try{
+    const parsed=unpackBackup(raw);
+    confirmRestore(parsed);
+  }catch(e){
+    toast('Неверный формат бэкапа');
   }
 }
 
 function ul(e){
-  const f=e.target.files[0];if(!f)return;
+  const f=e&&e.target&&e.target.files?e.target.files[0]:null;
+  if(e&&e.target)e.target.value='';
+  if(!f)return;
   const r=new FileReader();
   r.onload=()=>{
     try{
-      pend=unpackBackup(r.result);
-      om(`<b>Восстановить из файла?</b><p class="mu" style="margin:8px 0">Дней в файле: ${Object.keys(pend.days).length}. Текущие данные (${Object.keys(S.days).length} дн.) будут заменены; копия предыдущих останется на устройстве.</p><div class="row" style="gap:8px"><button class="bt n" style="flex:1" onclick="cm()">Отмена</button><button class="bt g" style="flex:1" onclick="ap()">Восстановить</button></div>`);
-    }catch(x){toast('Не удалось прочитать файл')}
+      const parsed=unpackBackup(r.result);
+      confirmRestore(parsed);
+    }catch(x){toast('Неверный формат бэкапа')}
   };
+  r.onerror=()=>toast('Неверный формат бэкапа');
   r.readAsText(f);
 }
-function ap(){try{localStorage.setItem(LK+'_prev',JSON.stringify(S))}catch(e){}S=pend;save();cm();rd();toast('Данные восстановлены')}
+
+function ap(){
+  if(!pend)return;
+  try{localStorage.setItem(LK+'_prev',JSON.stringify(S))}catch(e){}
+  S=pend;
+  pend=null;
+  save();
+  cm();
+  rd();
+  toast('Данные восстановлены');
+}
 function rz(){om(`<b>Сбросить весь прогресс?</b><p class="mu" style="margin:8px 0">Сначала сохрани файл. Это действие стирает историю, XP и награды.</p><div class="row" style="gap:8px"><button class="bt n" style="flex:1" onclick="cm()">Отмена</button><button class="bt r" style="flex:1" onclick="S=mk();save();cm();rd()">Стереть</button></div>`)}
 
 function getRawLocal(){
