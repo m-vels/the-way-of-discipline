@@ -1741,15 +1741,15 @@ function stt(){
     const revealedAfter=earlyUnlocked&&htmlUnlocked.includes('База закрыта до 09:00');
 
     S=mk();
-    const w1=ad(mon(t),-7),w2=mon(t);
+    const w27a=ad(mon(t),-7),w27b=mon(t);
     for(let i=0;i<5;i++){
-      S.days[ad(w1,i)]=Object.assign(mkd(1),{rest:1});
+      S.days[ad(w27a,i)]=Object.assign(mkd(1),{rest:1});
     }
     ev();
     const wpItem1=AC().find(x=>x.id==='wp');
     const rep1Ok=S.ach.wp&&S.ach.wp.s===1&&S.ach.wp.count===1&&achItemPoints(wpItem1,S.ach.wp)===10;
     for(let i=0;i<5;i++){
-      S.days[ad(w2,i)]=Object.assign(mkd(1),{rest:1});
+      S.days[ad(w27b,i)]=Object.assign(mkd(1),{rest:1});
     }
     ev();
     const wpItem2=AC().find(x=>x.id==='wp');
