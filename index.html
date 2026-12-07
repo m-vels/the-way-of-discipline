@@ -1185,6 +1185,25 @@ function setCard(){
   </div>`;
 }
 function tgSet(k){S.settings[k]=!S.settings[k];save();rd()}
+async function forceAppUpdate(){
+  try{
+    const u=new URL(window.location.href);
+    u.searchParams.set('_cb',String(Date.now()));
+    const res=await fetch(u.toString(),{cache:'no-store'});
+    if(!res.ok){
+      toast('Не удалось проверить обновление (ошибка сервера: '+res.status+')');
+      return;
+    }
+    await res.text();
+    const target=new URL(window.location.href);
+    target.searchParams.delete('_cb');
+    target.searchParams.set('v',String(Date.now()));
+    window.location.replace(target.toString());
+  }catch(e){
+    toast('Не удалось проверить обновление: нет сети или ошибка соединения');
+  }
+}
+
 function sv(k,n){
   if(k==='realCap')S.settings.realCap=Math.max(0,S.settings.realCap+n);
   if(k==='allowanceTarget'){
@@ -1381,7 +1400,7 @@ function vS(){
   const stInfo=storageStats();
   let h='<h3>Направления</h3>'+S.sk.map((x,i)=>x.t==='c'?'':`<div class="cd row"><span>${x.t==='b'?'🧱':'➕'} ${esc(x.n)}</span><button class="bt ${x.on?'g':'n'}" onclick="tg(${i})">${x.on?'Активно':'Архив'}</button></div>`).join('');
   h+=`<div class="cd"><input id="nn" class="in" placeholder="Новое направление, например Испанский"><div class="row" style="gap:6px;margin-top:8px"><button class="bt n" style="flex:1" onclick="addSk('e')">В допы</button><button class="bt n" style="flex:1" onclick="addSk('b')">В базу</button></div><div class="mu" style="margin-top:4px">Архив не стирает XP и историю. Новая база действует со следующего дня.</div></div>`;
-  h+=scrCard()+setCard()+`<h3>Данные и резервные копии</h3><div class="cd"><div class="mu">Память устройства: ${stInfo.kb} КБ / 5120 КБ (${stInfo.pct}%)</div><div class="mu" style="margin:4px 0 8px;${stInfo.bkWarn?'color:var(--r);font-weight:600':''}">${stInfo.bkText}</div><div class="row" style="gap:6px"><button class="bt" style="flex:1" onclick="dl()">⬇️ Сохранить бэкап</button><label class="bt n" style="flex:1;text-align:center">📂 Загрузить<input type="file" accept=".json,.txt" hidden onchange="ul(event)"></label></div></div><button class="bt n" style="width:100%;margin-bottom:8px" onclick="stt()">🧪 Самопроверка</button><button class="bt r" style="width:100%" onclick="rz()">Сбросить всё</button><div class="mu" style="text-align:center;margin-top:14px">${APP_VER}</div>`;
+  h+=scrCard()+setCard()+`<h3>Данные и резервные копии</h3><div class="cd"><div class="mu">Память устройства: ${stInfo.kb} КБ / 5120 КБ (${stInfo.pct}%)</div><div class="mu" style="margin:4px 0 8px;${stInfo.bkWarn?'color:var(--r);font-weight:600':''}">${stInfo.bkText}</div><div class="row" style="gap:6px"><button class="bt" style="flex:1" onclick="dl()">⬇️ Сохранить бэкап</button><label class="bt n" style="flex:1;text-align:center">📂 Загрузить<input type="file" accept=".json,.txt" hidden onchange="ul(event)"></label></div></div><button class="bt n" style="width:100%;margin-bottom:8px" onclick="stt()">🧪 Самопроверка</button><button class="bt r" style="width:100%" onclick="rz()">Сбросить всё</button><div class="cd" style="margin-top:14px;text-align:center"><button class="bt" style="width:100%" onclick="forceAppUpdate()">Обновить версию</button><div class="mu" style="margin-top:8px;font-size:12px">Загружает свежий index.html без потери данных. При смене иконки/манифеста на iPhone ярлык PWA может потребовать пересоздания.</div><div class="mu" style="margin-top:8px">${APP_VER}</div></div>`;
   return h;
 }
 
