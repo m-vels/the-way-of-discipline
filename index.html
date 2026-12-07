@@ -36,7 +36,7 @@ h3{font-size:12px;color:var(--mu);text-transform:uppercase;letter-spacing:.5px;m
 .spot.ok{border-color:var(--g);color:var(--g);text-decoration:line-through;opacity:.8}
 </style></head><body><div id="app"></div><nav id="nv"></nav><div id="ov" onclick="if(event.target===this)cm()"><div id="mb"></div></div><div id="ts"></div><script>
 /* ПУТЬ ДИСЦИПЛИНЫ: автономная сборка (GitHub Pages / iOS PWA), схема данных v4, миграция v1/v2/v3, IndexedDB-зеркало, метрики направлений, журнал достижений, аттестации 0–7, прогнозы, сверка Экранного времени и движок ачивок Этапа 3.1. */
-let TS=0;const APP_VER='the-way-of-dicsipline_v0.0.7';
+let TS=0;const APP_VER='the-way-of-dicsipline_v0.0.8';
 const LK='pult_v3',OLD_KEYS=['pult_v2','pult_v1','pult','put_discipliny_v2'],MAX_BK_BYTES=65536,LS_LIMIT_BYTES=5242880;
 const BX=[0,1,2,3],EX=[0,1.5,3,5],TH=[0,15,45,100,200,350,600],LB=['—','Мин','Сред','Макс'],CL=['—','15м','30м','60м'];
 const REL_IDS=['namaz','quran','religion'];
@@ -1327,6 +1327,166 @@ function AC(){
     {id:'sec_year',n:'Круг замкнулся',cat:'secret',tag:'[авто]',st:[365],ti:[4],u:'дней',v:spanDays,rep:false,secret:true,hint:'Полный оборот вокруг солнца',desc:'Прошло 365 дней с самой первой записи в дневнике'}
   );
 
+  /* Г. Профильные линейки по направлениям и экранному времени */
+  const met=calcMetrics(t),ps=calcPredStats(S.preds);
+  const validAtts=(S.att||[]).filter(a=>!a.isRetake&&attEffectiveGrade(a)!==null);
+  const attCnt=(sk,kd,minG,fn)=>validAtts.filter(a=>a.skId===sk&&a.kind===kd&&attEffectiveGrade(a)>=minG&&(!fn||fn(a))).length;
+  const logCnt=(sk,tp)=>(S.logs||[]).filter(x=>x.skId===sk&&x.type===tp).length;
+  const logSum=(sk,tp)=>(S.logs||[]).filter(x=>x.skId===sk&&x.type===tp).reduce((a,x)=>a+Math.max(1,+x.count||1),0);
+
+  const mPush={},mFocus={};let focus3hDays=0;
+  ks.forEach(k=>{
+    const dm=(S.days[k]&&S.days[k].m)||{},ym=k.slice(0,7);
+    if(dm.workout&&dm.workout.pushups)mPush[ym]=(mPush[ym]||0)+Math.max(0,+dm.workout.pushups||0);
+    if(dm.custom&&dm.custom.focusMin){
+      const fm=Math.max(0,+dm.custom.focusMin||0);
+      mFocus[ym]=(mFocus[ym]||0)+fm;
+      if(fm>=180)focus3hDays++;
+    }
+  });
+  const pushMonths1001=Object.values(mPush).filter(v=>v>=1001).length;
+  const monkTrigs=[];let monkTier=0;
+  Object.keys(mFocus).sort().forEach(ym=>{
+    const v=mFocus[ym];
+    if(v>=1200){const tr=v>=3600?3:v>=2400?2:1;monkTrigs.push(tr);if(tr>monkTier)monkTier=tr}
+  });
+
+  const weekSpan=(m0,m1)=>{const a=[];for(let m=m0;m<=m1;m=ad(m,7))a.push(m);return a};
+  const strictWeekRun=(wks,pred)=>{let cur=0,best=0,prev='';wks.forEach(w=>{if(pred(w)){cur=(prev&&w===ad(prev,7))?cur+1:1;if(cur>best)best=cur;prev=w}else{cur=0;prev=''}});return best};
+  const allDayWks=ks.length?weekSpan(mon(ks[0]),mon(t)):[];
+  const geoKeys=Object.keys(S.geoSummaries||{}).sort();
+  const geoWks=geoKeys.length?weekSpan(mon(geoKeys[0]),mon(t)):[];
+  const geoChronRun=strictWeekRun(geoWks,w=>(S.geoSummaries[w]||'').trim().length>=300);
+  const deBurgerRun=strictWeekRun(allDayWks,m=>[0,1,2,3,4,5,6].filter(i=>S.days[ad(m,i)]&&S.days[ad(m,i)].r&&S.days[ad(m,i)].r.german>0).length>=5);
+  let woCur=0,woBest=0;const woTrigs=[];
+  allDayWks.forEach(m=>{
+    if([0,1,2,3,4,5,6].filter(i=>S.days[ad(m,i)]&&S.days[ad(m,i)].r&&S.days[ad(m,i)].r.workout>0).length>=5){
+      woCur++;if(woCur>woBest)woBest=woCur;woTrigs.push(woCur>=12?3:woCur>=4?2:1);
+    }else woCur=0;
+  });
+  const tyBlindRun=dayStreakByPred(ks,t,(k,d)=>!!(d&&d.r&&d.r.typing>0));
+  const nmClockRun=dayStreakByPred(ks,t,(k,d)=>!!(d&&d.r&&d.r.namaz>=2));
+  let fjCur=0,fjBest=0;const fjTrigs=[];
+  if(ks.length){
+    let c=ks[0];
+    while(c<=t){
+      if(S.days[c]&&S.days[c].fj===1){fjCur++;if(fjCur>fjBest)fjBest=fjCur;if(fjCur%7===0)fjTrigs.push(fjCur>=365?3:fjCur>=100?2:fjCur>=30?1:0)}
+      else fjCur=0;
+      c=ad(c,1);
+    }
+  }
+
+  const arJahiz=attCnt('arabic','Текст 40 предл.',4,a=>a.errors===0)?4:attCnt('arabic','Текст 40 предл.',4,a=>a.errors!==null&&a.errors<=3)?3:attCnt('arabic','Текст 15 предл.',4,a=>a.errors!==null&&a.errors<=1)?2:attCnt('arabic','Текст 15 предл.',4,a=>a.errors!==null&&a.errors<=3)?1:0;
+  const trEfendi=attCnt('turkish','Текст 40 предл.',4,a=>a.errors!==null&&a.errors<=1)?3:attCnt('turkish','Текст 40 предл.',4,a=>a.errors!==null&&a.errors<=3)?2:attCnt('turkish','Текст 15 предл.',4,a=>a.errors!==null&&a.errors<=2)?1:0;
+  const trTaxi=attCnt('turkish','Диалог с ИИ 30 мин',7)?3:attCnt('turkish','Диалог с ИИ 30 мин',6)?2:attCnt('turkish','Диалог с ИИ 15 мин',6)?1:0;
+  const enVocab=attCnt('english','Словарь 1000 слов C1/C2',4,a=>a.pct!==null&&a.pct>=85)?2:attCnt('english','Словарь 500 слов C1/C2 через 30 дн.',4,a=>a.pct!==null&&a.pct>=85)?1:0;
+  const ox6=attCnt('english','Эссе уровня C1',6),ox7=attCnt('english','Эссе уровня C1',7);
+  const enOxford=ox7>=1?3:ox6>=3?2:ox6>=1?1:0;
+  const geoNostra=(ps.closed>=100&&ps.accuracy>=70)?3:(ps.closed>=50&&ps.accuracy>=65)?2:(ps.closed>=20&&ps.accuracy>=60)?1:0;
+  const deArt=attCnt('german','500 существительных с артиклем',4,a=>a.pct!==null&&a.pct>=90)?2:attCnt('german','200 существительных с артиклем',4,a=>a.pct!==null&&a.pct>=90)?1:0;
+  const deBis=attCnt('german','Текст 25 предл.',4,a=>a.errors!==null&&a.errors<=3)?2:attCnt('german','Текст 10 предл.',4,a=>a.errors!==null&&a.errors<=3)?1:0;
+
+  const baseSoc=(S.screen&&S.screen.baseline&&S.screen.baseline.social)||820;
+  const tgtAlw=(S.settings&&S.settings.allowanceTarget)||60;
+  const scrKeys=Object.keys((S.screen&&S.screen.weeks)||{}).map(mon).sort();
+  const scrWks=scrKeys.length?weekSpan(scrKeys[0],scrKeys[scrKeys.length-1]):[];
+  let nsStage=0,ns25Cur=0,wordCur=0,wordBest=0,halfStage=0,ascCur=0,ascBest=0,ladCur=0,ladBest=0;
+  const nsTrigs=[];
+  scrWks.forEach(wk=>{
+    const w=S.screen.weeks[wk],ok=!!(w&&w.entered);
+    if(ok&&w.social<=baseSoc*0.25)ns25Cur++;else ns25Cur=0;
+    if(ok&&w.social<=baseSoc*0.5){
+      const stg=ns25Cur>=4?4:w.social<=baseSoc*0.1?3:w.social<=baseSoc*0.25?2:1;
+      if(stg>nsStage)nsStage=stg;
+      nsTrigs.push(stg-1);
+    }
+    if(ok&&w.fee===0&&w.allowance>0){wordCur++;if(wordCur>wordBest)wordBest=wordCur}else wordCur=0;
+    if(ok){
+      const avgNW=Math.max(0,(w.total||0)-(w.work||0))/7;
+      const hs=avgNW<=120?5:avgNW<=180?4:avgNW<=240?3:avgNW<=300?2:avgNW<=360?1:0;
+      if(hs>halfStage)halfStage=hs;
+    }
+    if(ok&&((w.social||0)+Math.max(0,(w.video||0)-(w.studyVideo||0)))/7<=60){ascCur++;if(ascCur>ascBest)ascBest=ascCur}else ascCur=0;
+    if(ok&&w.allowance>0&&w.allowance<=tgtAlw&&w.fee===0){ladCur++;if(ladCur>ladBest)ladBest=ladCur}else ladCur=0;
+  });
+
+  const addA=rows=>rows.forEach(([id,n,cat,tag,st,ti,u,v,rep,desc,sk,repTriggers])=>{
+    const o={id,n,cat,tag,st,ti,u,v,rep:!!rep,desc};
+    if(sk)o.sk=sk;
+    if(repTriggers)o.repTriggers=repTriggers;
+    L.push(o);
+  });
+
+  addA([
+    ['ar_words','Корнеплод','prof','[метр]',[100,300,800,1500],[0,1,2,3],'слов',met.words.arabic,0,'Слов в активе по арабскому','Арабский'],
+    ['ar_jahiz','Сам себе Аль-Джахиз','prof','[журн]',[1,2,3,4],[1,2,3,4],'уровн.',arJahiz,0,'Текст 15/40 предл. без ошибок (оценка ≥4)','Арабский'],
+    ['ar_unvocal','Без огласовок и без паники','prof','[журн]',[1,5],[1,2],'абзацев',attCnt('arabic','Перевод неогласованного абзаца',6),0,'Перевод неогласованного абзаца на ≥6','Арабский'],
+    ['ar_gram','Грамматист','prof','[журн]',[10,25,50],[1,2,3],'тем',attCnt('arabic','Тема грамматики',6),0,'Тема грамматики на ≥6','Арабский'],
+    ['ar_bayts','Хранитель бейтов','prof','[ручн]',[10,30,100],[0,1,2],'бейтов',logSum('arabic','bayts'),0,'Бейты наизусть в журнале','Арабский'],
+
+    ['tr_words','Свой на базаре','prof','[метр]',[100,300,800,1500],[0,1,2,3],'слов',met.words.turkish,0,'Слов в активе по турецкому','Турецкий'],
+    ['tr_efendi','Эфенди пера','prof','[журн]',[1,2,3],[1,2,3],'уровн.',trEfendi,0,'Текст 15/40 предл. с минимумом ошибок (оценка ≥4)','Турецкий'],
+    ['tr_taxi','Таксист не заметил подвоха','prof','[журн]',[1,2,3],[1,2,3],'уровн.',trTaxi,0,'Диалог с ИИ 15/30 мин на 6–7/7','Турецкий'],
+    ['tr_chai','Бир чай, лютфен ♻️','prof','[ручн]',[1,10,30,100],[0,1,2,3],'разговоров',logCnt('turkish','live_tr'),1,'Живой разговор с носителем в журнале','Турецкий'],
+    ['tr_news','Газета без словаря','prof','[журн]',[5,20],[1,2],'пересказов',attCnt('turkish','Пересказ статьи/главы',6),0,'Пересказ статьи/главы на ≥6','Турецкий'],
+
+    ['en_vocab','Словарь на двух ногах','prof','[журн]',[1,2],[2,3],'уровн.',enVocab,0,'Словарь 500/1000 слов C1/C2 с точностью ≥85%','Английский'],
+    ['en_recruiter','Вербовщик завербован','prof','[журн]',[1,3,10],[1,2,3],'книг',attCnt('english','Книга на английском',5),0,'Книга на английском на ≥5','Английский'],
+    ['en_oxford','Оксфорд сделал вид, что не заметил','prof','[журн]',[1,2,3],[1,2,3],'уровн.',enOxford,0,'Эссе уровня C1 на 6–7/7','Английский'],
+    ['en_nosubs','Без субтитров','prof','[журн]',[1,10,30],[0,1,2],'фильмов',attCnt('english','Фильм без субтитров и пересказ',6),0,'Фильм без субтитров и пересказ на ≥6','Английский'],
+
+    ['py_duck','Утёнок сказал, что ты прав ♻️','prof','[ручн]',[1,10,50],[0,1,2],'багов',logCnt('python','bug_self'),1,'Самостоятельно найденные баги в журнале','Python'],
+    ['py_lazy','Лень — двигатель автоматизации','prof','[ручн]',[1,3,10],[1,2,3],'скриптов',logCnt('python','auto_script'),0,'Скрипты автоматизации (≥30 дн. использования)','Python'],
+    ['py_tasks','Задачи пали','prof','[метр]',[25,100,300,1000],[0,1,2,3],'задач',met.tasks,0,'Решённые задачи по Python','Python'],
+    ['py_review','Ревьюер молчит','prof','[журн]',[1,5],[1,2],'ревью',attCnt('python','Код-ревью без критических замечаний',6),0,'Код-ревью без критических замечаний на ≥6','Python'],
+    ['py_proj','Проект из пепла','prof','[ручн]',[1,3,7],[2,3,4],'проектов',logCnt('python','project_done'),0,'Завершённые проекты с README и тестами','Python'],
+
+    ['geo_map','Картограф ♻️','prof','[журн]',[1,5,15,40],[0,1,2,3],'досье',attCnt('geopolitics','Досье по стране',6),1,'Досье по стране на ≥6','Геополитика'],
+    ['geo_proph1','Первый пророк','prof','[прогн]',[5],[0],'прогнозов',ps.closed,0,'Закрыто ≥5 прогнозов','Геополитика'],
+    ['geo_nostra','Нострадамус со ссылками','prof','[прогн]',[1,2,3],[2,3,4],'уровн.',geoNostra,0,'≥20 (60%), ≥50 (65%), ≥100 (70%) закрытых прогнозов','Геополитика'],
+    ['geo_chron','Хронист мира','prof','[авто]',[12,26,52],[1,2,3],'недель подряд',geoChronRun,0,'Недельная сводка мира ≥300 символов подряд','Геополитика'],
+    ['geo_shadow','Теневой советник','prof','[ручн]',[10,30],[1,2],'разборов',logCnt('geopolitics','sources_geo'),0,'Разборы по 3 источникам в журнале','Геополитика'],
+
+    ['de_words','Собиратель длинных слов','prof','[метр]',[100,300,800,1500],[0,1,2,3],'слов',met.words.german,0,'Слов в активе по немецкому','Немецкий'],
+    ['de_art','Артиклевая паника отступила','prof','[журн]',[1,2],[1,2],'уровн.',deArt,0,'200/500 существительных с артиклем (≥90%)','Немецкий'],
+    ['de_bismarck','Железный канцлер','prof','[журн]',[1,2],[1,2],'уровн.',deBis,0,'Текст 10/25 предл. (≤3 ошибок, оценка ≥4)','Немецкий'],
+    ['de_burger','Пунктуальный бюргер','prof','[авто]',[4,12],[1,2],'недель подряд',deBurgerRun,0,'Немецкий ≥5 дней в неделю (Пн–Вс) подряд','Немецкий'],
+
+    ['ty_speed','Скорость мысли','prof','[метр]',[40,60,80,100,120],[0,1,2,3,4],'WPM',met.typing.max97,0,'Макс WPM при точности ≥97%','Слепая печать'],
+    ['ty_blind','Без оглядки','prof','[авто]',[7,30],[0,1],'дней подряд',tyBlindRun,0,'Дни подряд с отметкой слепой печати >0','Слепая печать'],
+    ['ty_acc','Точность выше скорости','prof','[метр]',[1],[2],'дней',met.typing.max99>=60?1:0,0,'В одном дне точность ≥99% и скорость ≥60 WPM','Слепая печать'],
+
+    ['si_pages','Свидетель эпохи','prof','[метр]',[100,300,800,2000],[0,1,2,3],'стр.',met.pages,0,'Прочитано страниц по Сире','Сира'],
+    ['si_book','От закладки до закладки','prof','[журн]',[1,3,7],[1,2,3],'книг',attCnt('sira','Дочитанная книга по Сире',5),0,'Дочитанная книга по Сире на ≥5','Сира'],
+    ['si_chron','Хронолог','prof','[журн]',[1,3],[2,3],'периодов',attCnt('sira','Восстановление хронологии периода без подсказок',6),0,'Восстановление хронологии периода на ≥6','Сира'],
+
+    ['rel_40','Сорок жемчужин','prof','[метр]',[10,40,100,300],[0,1,2,3],'хадисов',met.hadiths,0,'Хадисов из аль-Бухари с иснадом','Религиозное знание'],
+    ['rel_src','Исследователь преданий','prof','[ручн]',[5,20],[1,2],'разборов',logCnt('religion','sources_rel'),0,'Разборы темы по 3 источникам в журнале','Религиозное знание'],
+    ['rel_teach','Учитель самому себе','prof','[журн]',[3,10],[1,2],'объяснений',attCnt('religion','Письменное объяснение темы по эталону',6),0,'Письменное объяснение темы по эталону на ≥6','Религиозное знание'],
+
+    ['qr_rep','Страница не выветрилась','prof','[метр]',[10,30,100],[0,1,2],'стр.',met.quran.pagesRep,0,'Повторено страниц давностью 30+ дн. без ошибок','Куран'],
+    ...(S.settings.quranMem?[['qr_mem','Хранитель','prof','[метр]',[1,20,100,300,604],[0,1,2,3,4],'стр.',met.quran.pagesMem,0,'Заучено страниц Курана','Куран']]:[]),
+    ['qr_khatm','Хатм ♻️','prof','[ручн]',[1,3,10],[1,2,3],'хатмов',logCnt('quran','khatm'),1,'Полное прочтение Мусхафа (Хатм)','Куран'],
+
+    ['nm_clock','Часы сверяют по тебе','prof','[авто]',[30,100,365],[1,2,4],'дней подряд',nmClockRun,0,'Дни подряд с намазом ≥2 (Сред)','Намаз'],
+    ...(S.settings.fajrTrack?[['nm_fajr','Фаджр не проспал ♻️','prof','[авто]',[7,30,100,365],[0,1,2,3],'дней подряд',fjBest,1,'Строгие календарные дни подряд с Фаджром вовремя','Намаз',fjTrigs]]:[]),
+
+    ['wo_1001','Тысяча и одно отжимание ♻️','prof','[метр]',[1,3,12],[1,2,3],'мес.',pushMonths1001,1,'Календарные месяцы с ≥1001 отжиманием','Тренировка'],
+    ['wo_100','Сотка','prof','[метр]',[30,50,100],[0,1,2],'повт.',met.workout.maxSet,0,'Максимум отжиманий за подход','Тренировка'],
+    ['wo_club','Абонемент без абонемента','prof','[авто]',[30,100,300,1000],[0,1,2,3],'дней',dc.workout||0,0,'Дни с тренировкой >0 суммарно','Тренировка'],
+    ['wo_week','Железная неделя ♻️','prof','[авто]',[1,4,12],[1,2,3],'недель',woBest,1,'Недели Пн–Вс с ≥5 днями тренировки (1 нед. · 4 подряд · 12 подряд)','Тренировка',woTrigs],
+
+    ['fc_monk','Монах без монастыря ♻️','prof','[метр]',[1,2,3],[1,2,3],'уровн.',monkTier,1,'Календарный месяц фокуса: ≥20ч (серебро) · ≥40ч (золото) · ≥60ч (платина)','Фокус',monkTrigs],
+    ['fc_deep','Глубокая вода','prof','[метр]',[1,10,50],[0,1,2],'сессий',met.custom.sessions90,0,'Сумма фокус-сессий 90+ мин','Фокус'],
+    ['fc_3h','Трёхчасовой поток','prof','[метр]',[1,10],[2,3],'дней',focus3hDays,0,'Дни с суммарным фокусом ≥180 мин','Фокус'],
+
+    ['sc_noshorts','Неделя без шортсов ♻️','screen','[экран]',[1,2,3,4],[0,1,2,3],'уровн.',nsStage,1,'Ленты ≤50%/25%/10% от старта, 4 нед. подряд ≤25%','Экран',nsTrigs],
+    ['sc_word','Сдержал слово','screen','[экран]',[1,4,12,26],[0,1,2,3],'недель подряд',wordBest,0,'Сверенные недели подряд в лимите без списаний','Экран'],
+    ['sc_half','Полсуток на обратной стороне','screen','[экран]',[1,2,3,4,5],[0,1,2,3,4],'уровн.',halfStage,0,'Средний экран без рабочих ≤6ч · ≤5ч · ≤4ч · ≤3ч · ≤2ч/день','Экран'],
+    ['sc_ascetic','Цифровой аскет','screen','[экран]',[1,4,12],[1,2,3],'недель подряд',ascBest,0,'Развлекательный экран ≤60 мин/день: 1 нед. · 4 подряд · 12 подряд','Экран'],
+    ['sc_ladder','Лестница пройдена','screen','[экран]',[4],[2],'недель подряд',ladBest,0,'Целевой лимит достигнут и удержан 4 недели подряд','Экран']
+  ]);
+
   return L;
 }
 
@@ -1380,16 +1540,20 @@ function vA(){
   });
   const genList=L.filter(x=>x.cat==='general');
   const dirList=L.filter(x=>x.cat==='dir');
+  const profList=L.filter(x=>x.cat==='prof');
+  const scrList=L.filter(x=>x.cat==='screen');
   const secList=L.filter(x=>x.cat==='secret');
   const secUnlocked=secList.filter(x=>normAchEntry(S.ach[x.id]).s>0).length;
+  const profGroups=[...new Set(profList.map(x=>x.sk))].map(sk=>`<div class="mu" style="margin:10px 2px 6px;font-weight:700">${esc(sk)}</div>`+profList.filter(x=>x.sk===sk).map(renderAchCard).join('')).join('');
 
   let h=`<div class="cd row"><div><b>Очки славы</b><div class="mu">Открыто линеек: ${unlockedLines} из ${L.length}</div></div><span class="chip">${pts} 🏅</span></div>`;
   h+=`<h3>Дисциплина — общие (${genList.length})</h3>`+genList.map(renderAchCard).join('');
-  h+=`<h3>По направлениям (${dirList.length})</h3>`+dirList.map(renderAchCard).join('');
+  h+=`<h3>По направлениям — базовые (${dirList.length})</h3>`+dirList.map(renderAchCard).join('');
+  h+=`<h3>Профильные по направлениям (${profList.length})</h3>`+profGroups;
+  h+=`<h3>Экранное время и цифровая среда (${scrList.length})</h3>`+scrList.map(renderAchCard).join('');
   h+=`<h3>Тайные ачивки (${secUnlocked}/${secList.length})</h3>`+secList.map(renderAchCard).join('');
   return h;
 }
-
 /* Воскресный обзор и сверка Экранного времени */
 function weekAchPts(wk){
   const wEnd=ad(wk,6);let pts=0,cnt=0;
@@ -1757,6 +1921,27 @@ function stt(){
     const compatNorm=norm({ach:{streak:{s:1,d:'2026-12-01'}}});
     const compatOk=compatNorm.ach.streak.s===1&&compatNorm.ach.streak.dates[0]==='2026-12-01'&&compatNorm.ach.streak.count===0;
     T('27. Тайные ачивки («???» до открытия), «Ранняя пташка» по d.cl и повторяемый счётчик ♻️',()=>maskedBefore&&revealedAfter&&rep1Ok&&rep2Ok&&compatOk);
+
+    /* 28. Профильные ачивки из d.m, аттестаций S.att (только 1-я попытка) и экранной сверки S.screen.weeks */
+    {
+      S=mk();
+      S.days[t]=Object.assign(mkd(1),{m:{arabic:{words:320},typing:{wpm:65,acc:99.2},workout:{pushups:1005}}});
+      S.logs.push({id:'l28',skId:'arabic',type:'bayts',date:t,count:12,note:'Муаллака Имрулькайса'});
+      S.att=[
+        {id:'a28_retake',skId:'arabic',kind:'Текст 40 предл.',date:t,grade:7,grade2:7,examiner2:'Пров2',errors:0,pct:null,isRetake:true,parentId:'a28_old',weakSpots:[],closedSpots:[]},
+        {id:'a28_no2',skId:'arabic',kind:'Текст 15 предл.',date:t,grade:7,grade2:null,examiner2:'',errors:0,pct:null,isRetake:false,parentId:null,weakSpots:[],closedSpots:[]},
+        {id:'a28_gold',skId:'arabic',kind:'Текст 15 предл.',date:t,grade:6,grade2:6,examiner2:'Пров2',errors:1,pct:null,isRetake:false,parentId:null,weakSpots:[],closedSpots:[]},
+        {id:'a28_ox6',skId:'english',kind:'Эссе уровня C1',date:t,grade:7,grade2:6,examiner2:'Пров2',errors:null,pct:null,isRetake:false,parentId:null,weakSpots:[],closedSpots:[]}
+      ];
+      const w28=mon(t);
+      S.screen.weeks[w28]={social:80,video:400,studyVideo:100,work:160,total:1000,entered:true,allowance:180,excess:0,fee:0,hitCap:false};
+      ev();
+      const mOk=S.ach.ar_words&&S.ach.ar_words.s===2&&S.ach.ty_acc&&S.ach.ty_acc.s===1&&S.ach.wo_1001&&S.ach.wo_1001.s===1&&S.ach.ar_bayts&&S.ach.ar_bayts.s===1;
+      const attOk=S.ach.ar_jahiz&&S.ach.ar_jahiz.s===2&&S.ach.en_oxford&&S.ach.en_oxford.s===1;
+      const scrOk=S.ach.sc_noshorts&&S.ach.sc_noshorts.s===3&&S.ach.sc_word&&S.ach.sc_word.s===1&&S.ach.sc_half&&S.ach.sc_half.s===5&&S.ach.sc_ascetic&&S.ach.sc_ascetic.s===1;
+      const uiOk=vA().includes('Профильные по направлениям')&&vA().includes('Экранное время и цифровая среда');
+      T('28. Профильные ачивки (d.m, S.att с учётом первой попытки и S.screen.weeks)',()=>mOk&&attOk&&scrOk&&uiOk);
+    }
   }finally{S=keep;sw=keepSw;sel=keepSel;TS=0}
   const ok=R.filter(r=>r[1]).length;
   om(`<b>Самопроверка: ${ok}/${R.length}</b><div style="margin-top:8px">${R.map(r=>`<div style="padding:3px 0">${r[1]?'✅':'❌'} ${esc(r[0])}</div>`).join('')}</div><button class="bt n" style="width:100%;margin-top:10px" onclick="cm()">Закрыть</button>`);
