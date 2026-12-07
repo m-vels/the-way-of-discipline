@@ -5,17 +5,22 @@
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{background:var(--bg);color:var(--tx);font:15px/1.4 -apple-system,"SF Pro Text",Roboto,Arial,sans-serif}
 #app{max-width:520px;margin:0 auto;padding:12px 14px 100px}
-button,input,textarea{font:inherit;color:inherit}button{border:0;cursor:pointer;touch-action:manipulation}button:active{transform:scale(.97)}
+button,input,textarea,select{font:inherit;color:inherit}button{border:0;cursor:pointer;touch-action:manipulation}button:active{transform:scale(.97)}
 .cd{background:var(--cd);border:1px solid var(--ln);border-radius:14px;padding:12px;margin-bottom:10px}
 .row{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .mu{color:var(--mu);font-size:12px}
 .bar{height:6px;background:var(--ln);border-radius:4px;overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:var(--a)}
 .chip{background:var(--bg);border:1px solid var(--ln);border-radius:20px;padding:3px 9px;font-size:13px;font-weight:700}
+.bdg{display:inline-flex;align-items:center;gap:4px;background:var(--bg);border:1px solid var(--ln);border-radius:12px;padding:2px 8px;font-size:11px;color:var(--mu)}
+.bdg.g{border-color:var(--g);color:var(--g)}.bdg.a{border-color:var(--a);color:var(--a)}.bdg.r{border-color:var(--r);color:var(--r)}
 h3{font-size:12px;color:var(--mu);text-transform:uppercase;letter-spacing:.5px;margin:16px 2px 8px}
-.tk{width:100%;text-align:left;display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--cd);border:1px solid var(--ln);border-radius:14px;padding:14px;margin-bottom:8px;min-height:58px}
+.tk-wrap{display:flex;align-items:stretch;gap:6px;margin-bottom:8px}
+.tk{width:100%;flex:1;text-align:left;display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--cd);border:1px solid var(--ln);border-radius:14px;padding:14px;min-height:58px}
 .tk.on{border-color:var(--g);background:rgba(16,185,129,.1)}.tk b{display:block}
+.tk-m{background:var(--cd);border:1px solid var(--ln);border-radius:14px;padding:0 11px;min-width:46px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:12px;color:var(--mu)}
+.tk-m.has{border-color:var(--b);color:var(--tx)}
 .dots{display:flex;gap:4px;justify-content:flex-end;margin-bottom:2px}.dots i{width:12px;height:12px;border-radius:50%;background:var(--ln)}.dots i.on{background:var(--g)}
-.bt{background:var(--b);color:#fff;border-radius:12px;padding:11px 14px;font-weight:700;min-height:44px}.bt.g{background:var(--g)}.bt.n{background:var(--ln);color:var(--tx)}.bt.r{background:var(--r)}.bt:disabled{opacity:.35}
+.bt{background:var(--b);color:#fff;border-radius:12px;padding:11px 14px;font-weight:700;min-height:44px}.bt.g{background:var(--g)}.bt.n{background:var(--ln);color:var(--tx)}.bt.r{background:var(--r)}.bt.sm{padding:6px 10px;min-height:34px;font-size:13px;border-radius:10px}.bt:disabled{opacity:.35}
 .in{width:100%;background:var(--bg);border:1px solid var(--ln);border-radius:10px;padding:11px}
 .wk{display:flex;gap:6px;margin-top:10px}.wk div{flex:1;text-align:center;font-size:11px;color:var(--mu)}.wk i{display:block;height:20px;border-radius:7px;background:var(--ln);margin-top:3px}
 .wk .g{background:var(--g)}.wk .a{background:var(--a)}.wk .r{background:var(--r);opacity:.6}.wk .z{background:var(--b)}.wk .td{outline:2px solid var(--tx)}
@@ -24,11 +29,13 @@ h3{font-size:12px;color:var(--mu);text-transform:uppercase;letter-spacing:.5px;m
 #nv{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--cd);border-top:1px solid var(--ln);padding-bottom:env(safe-area-inset-bottom,0px)}
 .nb{flex:1;background:none;padding:9px 0 7px;font-size:11px;color:var(--mu);position:relative}.nb.a{color:var(--tx);font-weight:700}.nb b{display:block;font-size:20px}.nb u{position:absolute;top:6px;right:26%;width:8px;height:8px;border-radius:50%;background:var(--a)}
 #ov{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:flex-end;justify-content:center;z-index:50}#ov.o{display:flex}
-#mb{background:var(--cd);width:100%;max-width:520px;border-radius:18px 18px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px));max-height:85%;overflow:auto}
+#mb{background:var(--cd);width:100%;max-width:520px;border-radius:18px 18px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px));max-height:88%;overflow:auto}
 #ts{position:fixed;top:calc(env(safe-area-inset-top,0px) + 8px);left:0;right:0;z-index:60;display:flex;flex-direction:column;align-items:center;pointer-events:none}
 .ti{background:var(--cd);border:1px solid var(--g);padding:8px 14px;border-radius:12px;margin-bottom:6px;font-size:14px}
+.spot{display:inline-flex;align-items:center;gap:4px;background:var(--bg);border:1px solid var(--ln);border-radius:8px;padding:3px 8px;font-size:12px;margin:2px 4px 2px 0;cursor:pointer}
+.spot.ok{border-color:var(--g);color:var(--g);text-decoration:line-through;opacity:.8}
 </style></head><body><div id="app"></div><nav id="nv"></nav><div id="ov" onclick="if(event.target===this)cm()"><div id="mb"></div></div><div id="ts"></div><script>
-/* ПУТЬ ДИСЦИПЛИНЫ: автономная сборка (GitHub Pages / iOS PWA), схема данных v4, миграция v1/v2/v3, IndexedDB-зеркало, магазин, цель-копилка, воскресный обзор и сверка Экранного времени. */
+/* ПУТЬ ДИСЦИПЛИНЫ: автономная сборка (GitHub Pages / iOS PWA), схема данных v4, миграция v1/v2/v3, IndexedDB-зеркало, метрики направлений, журнал достижений, аттестации 0–7, прогнозы и сверка Экранного времени. */
 let TS=0;
 const LK='pult_v3',OLD_KEYS=['pult_v2','pult_v1','pult','put_discipliny_v2'],MAX_BK_BYTES=65536,LS_LIMIT_BYTES=5242880;
 const BX=[0,1,2,3],EX=[0,1.5,3,5],TH=[0,15,45,100,200,350,600],LB=['—','Мин','Сред','Макс'],CL=['—','15м','30м','60м'];
@@ -65,6 +72,63 @@ const DS=[
 ['sira','Сира','e','','Путник по страницам|Свидетель эпохи|Знаток хронологии|Исследователь жизнеописания|Хранитель уроков|Знаток сподвижников|Наследник памяти',1],
 ['custom','Своя задача (фокус)','c','','Случайный прохожий|Ловец тишины|Монах концентрации|Гроссмейстер фокуса|Непробиваемый поток|Мастер глубокой работы|Абсолютная дисциплина']];
 
+const LOG_TYPES={
+  arabic:[{type:'bayts',label:'Бейты наизусть и по памяти с самопроверкой',hasCount:true,countLabel:'Кол-во бейтов',notePh:'Какие бейты выучены (автор, матн, тема)…'}],
+  turkish:[{type:'live_tr',label:'Живой разговор ≥ 5 мин с носителем',hasCount:false,notePh:'С кем разговаривал, длительность и о чём…'}],
+  python:[
+    {type:'bug_self',label:'Нашёл баг сам без подсказок ИИ',hasCount:false,notePh:'Что за баг был и как самостоятельно его нашёл…'},
+    {type:'auto_script',label:'Скрипт, используемый ≥ 30 дней',hasCount:false,notePh:'Описание скрипта и какую задачу он автоматизирует…'},
+    {type:'project_done',label:'Завершённый проект с README и тестами',hasCount:false,notePh:'Название проекта, стек, тесты и результат…'}
+  ],
+  geopolitics:[{type:'sources_geo',label:'Разбор события по 3 разным источникам',hasCount:false,notePh:'Событие, 3 источника и зафиксированные расхождения…'}],
+  religion:[{type:'sources_rel',label:'Разбор темы по 3 источникам с конспектом',hasCount:false,notePh:'Тема, 3 источника и основные тезисы конспекта…'}],
+  quran:[{type:'khatm',label:'Полное прочтение Мусхафа (Хатм)',hasCount:false,notePh:'Дата завершения хатма и заметки по чтению…'}]
+};
+
+const ATT_KINDS={
+  arabic:[
+    {kind:'Текст 15 предл.',metric:'errors',mLabel:'Ошибок'},
+    {kind:'Текст 40 предл.',metric:'errors',mLabel:'Ошибок'},
+    {kind:'Перевод неогласованного абзаца',metric:null},
+    {kind:'Тема грамматики',metric:null}
+  ],
+  turkish:[
+    {kind:'Текст 15 предл.',metric:'errors',mLabel:'Ошибок'},
+    {kind:'Текст 40 предл.',metric:'errors',mLabel:'Ошибок'},
+    {kind:'Диалог с ИИ 15 мин',metric:null},
+    {kind:'Диалог с ИИ 30 мин',metric:null},
+    {kind:'Пересказ статьи/главы',metric:null}
+  ],
+  english:[
+    {kind:'Словарь 500 слов C1/C2 через 30 дн.',metric:'pct',mLabel:'Точность %'},
+    {kind:'Словарь 1000 слов C1/C2',metric:'pct',mLabel:'Точность %'},
+    {kind:'Книга на английском',metric:null},
+    {kind:'Эссе уровня C1',metric:null},
+    {kind:'Фильм без субтитров и пересказ',metric:null}
+  ],
+  python:[
+    {kind:'Код-ревью без критических замечаний',metric:null}
+  ],
+  geopolitics:[
+    {kind:'Досье по стране',metric:null}
+  ],
+  german:[
+    {kind:'200 существительных с артиклем',metric:'pct',mLabel:'Точность %'},
+    {kind:'500 существительных с артиклем',metric:'pct',mLabel:'Точность %'},
+    {kind:'Текст 10 предл.',metric:'errors',mLabel:'Ошибок'},
+    {kind:'Текст 25 предл.',metric:'errors',mLabel:'Ошибок'}
+  ],
+  sira:[
+    {kind:'Дочитанная книга по Сире',metric:null},
+    {kind:'Восстановление хронологии периода без подсказок',metric:null}
+  ],
+  religion:[
+    {kind:'Письменное объяснение темы по эталону',metric:null}
+  ]
+};
+
+const HAS_METRICS=new Set(['arabic','turkish','german','python','typing','sira','religion','quran','workout','custom']);
+
 let S,sel,tab='t',all=0,pend=null;
 const $=s=>document.querySelector(s),r1=n=>Math.round(n*10)/10;
 const ds=(d=new Date())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
@@ -73,6 +137,7 @@ const ad=(s,n)=>{const d=pd(s);d.setDate(d.getDate()+n);return ds(d)};
 const mon=s=>{const w=pd(s).getDay();return ad(s,w===0?-6:1-w)};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fd=k=>{const x=pd(k);return WD[x.getDay()]+', '+x.getDate()+' '+MN[x.getMonth()]};
+const uid=(p='id')=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 
 /* Схема данных v4 */
 const defBase=()=>({social:820,video:739,total:3178,work:265});
@@ -84,14 +149,16 @@ const mk=()=>({
   wishes:[],
   ex:{},
   att:[],
+  logs:[],
   preds:[],
+  geoSummaries:{},
   bk:0,
   up:0,
   goal:null,
   screen:{weeks:{},allowance:{start:180,step:12,target:60,retreatHold:0},baseline:defBase(),startMon:mon(ds())},
   ach:{},
   anti:{},
-  settings:{coinsForReligion:true,realCap:2,strict:false,allowanceTarget:60}
+  settings:{coinsForReligion:true,realCap:2,strict:false,allowanceTarget:60,fajrTrack:false,quranMem:false,antiEmbellish:false}
 });
 
 const CAT_MAP={'Мелочи':'small','Выход':'out','Вечер и день':'rest','Желания':'wish'};
@@ -102,6 +169,31 @@ function mapBuy(b){
   const mins=b.mins!==undefined?+b.mins:(cat==='screen'?15:0);
   const kind=b.kind||(b.i==='scr_video'?'video':b.i==='scr_social'?'social':'');
   return{i:b.i||'item',k:b.k||(sh?sh[1]:'🎁'),t:b.t||(sh?sh[2]:'Награда'),c:+b.c||0,d:b.d||ds(),u:b.u||0,category:cat,real,mins,kind};
+}
+
+function normAttItem(a,idx){
+  if(Array.isArray(a)){
+    if(a.length===2){
+      return{id:'att_m_'+idx,skId:'general',kind:'Базовая аттестация',date:a[0]||ds(),grade:+a[1]||0,grade2:null,examiner2:'',errors:null,pct:null,isRetake:false,parentId:null,weakSpots:[],closedSpots:[]};
+    }
+    return{id:'att_m_'+idx,skId:a[0]||'general',kind:'Базовая аттестация',date:a[1]||ds(),grade:+a[2]||0,grade2:null,examiner2:'',errors:null,pct:null,isRetake:false,parentId:null,weakSpots:[],closedSpots:[]};
+  }
+  const obj=a||{};
+  return{
+    id:obj.id||uid('att'),
+    skId:obj.skId||'general',
+    kind:obj.kind||'Аттестация',
+    date:obj.date||ds(),
+    grade:+obj.grade||0,
+    grade2:(obj.grade2!==null&&obj.grade2!==undefined&&obj.grade2!=='')?+obj.grade2:null,
+    examiner2:obj.examiner2||'',
+    errors:(obj.errors!==null&&obj.errors!==undefined&&obj.errors!=='')?+obj.errors:null,
+    pct:(obj.pct!==null&&obj.pct!==undefined&&obj.pct!=='')?+obj.pct:null,
+    isRetake:!!obj.isRetake,
+    parentId:obj.parentId||null,
+    weakSpots:Array.isArray(obj.weakSpots)?obj.weakSpots.slice():[],
+    closedSpots:Array.isArray(obj.closedSpots)?obj.closedSpots.slice():[]
+  };
 }
 
 function conv(r){
@@ -143,8 +235,10 @@ function norm(r){
   o.buys=Array.isArray(r.buys)?r.buys.map(mapBuy):[];
   o.wishes=Array.isArray(r.wishes)?r.wishes.map(w=>({id:w.id||'w'+Math.random().toString(36).slice(2,7),t:w.t||w.title||'Желание',c:Math.max(200,+w.c||+w.cost||200),real:!!w.real})):[];
   o.ex=r.ex||{};
-  o.att=Array.isArray(r.att)?r.att:[];
-  o.preds=Array.isArray(r.preds)?r.preds:[];
+  o.att=Array.isArray(r.att)?r.att.map((a,i)=>normAttItem(a,i)):[];
+  o.logs=Array.isArray(r.logs)?r.logs.map(l=>({id:l.id||uid('lg'),skId:l.skId||'',type:l.type||'',date:l.date||ds(),count:Math.max(1,+l.count||1),note:String(l.note||'')})):[];
+  o.preds=Array.isArray(r.preds)?r.preds.map(p=>({id:p.id||uid('pr'),dateCreated:p.dateCreated||ds(),deadline:p.deadline||ds(),statement:String(p.statement||''),sources:String(p.sources||''),status:['open','true','false'].includes(p.status)?p.status:'open',dateClosed:p.dateClosed||''})):[];
+  o.geoSummaries=r.geoSummaries&&typeof r.geoSummaries==='object'?Object.assign({},r.geoSummaries):{};
   o.bk=+r.bk||0;
   o.up=+r.up||0;
   if(r.goal&&(r.goal.title||r.goal.t)){
@@ -156,7 +250,10 @@ function norm(r){
     coinsForReligion:rs.coinsForReligion!==undefined?!!rs.coinsForReligion:true,
     realCap:rs.realCap!==undefined?+rs.realCap:(rs.rc!==undefined?+rs.rc:2),
     strict:rs.strict!==undefined?!!rs.strict:false,
-    allowanceTarget:Math.min(180,Math.max(20,rawTgt||60))
+    allowanceTarget:Math.min(180,Math.max(20,rawTgt||60)),
+    fajrTrack:!!rs.fajrTrack,
+    quranMem:!!rs.quranMem,
+    antiEmbellish:!!rs.antiEmbellish
   };
   o.screen.allowance.target=o.settings.allowanceTarget;
   const ks=Object.keys(o.days).sort();
@@ -172,7 +269,7 @@ function norm(r){
   }else if(r.scr&&typeof r.scr==='object'){
     for(const wk in r.scr){
       const w=r.scr[wk];
-      o.screen.weeks[wk]={social:+w.so||0,video:+w.vi||0,work:+w.work||0,total:+w.total||((+w.so||0)+(+w.vi||0)),entered:!!w.done,allowance:+w.al||0,excess:+w.ex||0,fee:+w.fee||0,hitCap:!!w.hitCap};
+      o.screen.weeks[wk]={social:+w.so||0,video:+w.vi||0,studyVideo:+w.studyVi||0,work:+w.work||0,total:+w.total||((+w.so||0)+(+w.vi||0)),entered:!!w.done,allowance:+w.al||0,excess:+w.ex||0,fee:+w.fee||0,hitCap:!!w.hitCap};
     }
     const scrKs=Object.keys(o.screen.weeks).sort();
     o.screen.startMon=scrKs.length&&scrKs[0]<fallbackStart?mon(scrKs[0]):fallbackStart;
@@ -196,10 +293,14 @@ function packBackup(state){
     for(const sk in d.r)if(d.r[sk])r[tok(sk)]=d.r[sk];
     const row=[r,tok(JSON.stringify(d.nb)),tok(JSON.stringify(d.pk))];
     const c=(d.c||[]).filter(x=>x.t||x.l);
-    if(c.length||d.n||d.rest||d.cl||d.ed||d.fj)row.push(c,d.n||'',d.rest||0,d.cl||'',d.ed||0,d.fj||0);
+    const hasM=d.m&&Object.keys(d.m).length>0;
+    if(c.length||d.n||d.rest||d.cl||d.ed||d.fj||hasM){
+      row.push(c,d.n||'',d.rest||0,d.cl||'',d.ed||0,d.fj||0);
+      if(hasM)row.push(d.m);
+    }
     days[k]=row;
   }
-  const payload={v:4,d:dict,sk:s.sk,days,buys:s.buys,wishes:s.wishes,ex:s.ex,att:s.att,preds:s.preds,bk:s.bk,up:s.up,goal:s.goal,screen:s.screen,ach:s.ach,anti:s.anti,settings:s.settings};
+  const payload={v:4,d:dict,sk:s.sk,days,buys:s.buys,wishes:s.wishes,ex:s.ex,att:s.att,logs:s.logs,preds:s.preds,geoSummaries:s.geoSummaries,bk:s.bk,up:s.up,goal:s.goal,screen:s.screen,ach:s.ach,anti:s.anti,settings:s.settings};
   return 'DPV4:'+JSON.stringify(payload);
 }
 
@@ -223,7 +324,7 @@ function unpackBackup(raw){
         cl:row[6]||'',
         ed:row[7]||0,
         fj:row[8]||0,
-        m:{}
+        m:Object.assign({},row[9]||{})
       };
     }
     return norm(Object.assign({},p,{days}));
@@ -344,6 +445,186 @@ function WK(m=mon(ds())){
   return{g,b,x:r1(x),c};
 }
 
+/* Агрегация количественных метрик направлений (d.m) */
+function calcMetrics(refDate=ds()){
+  const curMonth=refDate.slice(0,7);
+  const out={
+    words:{arabic:0,turkish:0,german:0},
+    tasks:0,
+    typing:{max97:0,max99:0},
+    pages:0,
+    hadiths:0,
+    quran:{pagesMem:0,pagesRep:0},
+    workout:{pushupsMonth:0,maxSet:0},
+    custom:{focusDay:0,focusMonth:0,focusTotal:0,sessions90:0}
+  };
+  for(const k in S.days){
+    const m=(S.days[k]&&S.days[k].m)||{};
+    ['arabic','turkish','german'].forEach(id=>{
+      if(m[id]&&m[id].words)out.words[id]+=Math.max(0,+m[id].words||0);
+    });
+    if(m.python&&m.python.tasks)out.tasks+=Math.max(0,+m.python.tasks||0);
+    if(m.typing){
+      const wpm=Math.max(0,+m.typing.wpm||0),acc=Math.max(0,+m.typing.acc||0);
+      if(wpm>0&&acc>=97)out.typing.max97=Math.max(out.typing.max97,wpm);
+      if(wpm>0&&acc>=99)out.typing.max99=Math.max(out.typing.max99,wpm);
+    }
+    if(m.sira&&m.sira.pages)out.pages+=Math.max(0,+m.sira.pages||0);
+    if(m.religion&&m.religion.hadiths)out.hadiths+=Math.max(0,+m.religion.hadiths||0);
+    if(m.quran){
+      out.quran.pagesMem+=Math.max(0,+m.quran.pagesMem||0);
+      out.quran.pagesRep+=Math.max(0,+m.quran.pagesRep||0);
+    }
+    if(m.workout){
+      const pu=Math.max(0,+m.workout.pushups||0),ms=Math.max(0,+m.workout.maxSet||0);
+      if(k.slice(0,7)===curMonth)out.workout.pushupsMonth+=pu;
+      out.workout.maxSet=Math.max(out.workout.maxSet,ms);
+    }
+    if(m.custom){
+      const fm=Math.max(0,+m.custom.focusMin||0),s90=Math.max(0,+m.custom.sessions90||0);
+      if(k===refDate)out.custom.focusDay+=fm;
+      if(k.slice(0,7)===curMonth)out.custom.focusMonth+=fm;
+      out.custom.focusTotal+=fm;
+      out.custom.sessions90+=s90;
+    }
+  }
+  return out;
+}
+
+function dayMetricTag(d,id){
+  const m=(d&&d.m&&d.m[id])||{};
+  if(['arabic','turkish','german'].includes(id)&&m.words)return m.words+' сл.';
+  if(id==='python'&&m.tasks)return m.tasks+' зад.';
+  if(id==='typing'&&(m.wpm||m.acc))return(m.wpm||0)+' wpm'+(m.acc?' · '+m.acc+'%':'');
+  if(id==='sira'&&m.pages)return m.pages+' стр.';
+  if(id==='religion'&&m.hadiths)return m.hadiths+' хад.';
+  if(id==='quran'&&(m.pagesMem||m.pagesRep)){
+    const p=[];
+    if(S.settings.quranMem&&m.pagesMem)p.push('зауч. '+m.pagesMem);
+    if(m.pagesRep)p.push('повт. '+m.pagesRep);
+    return p.join(' · ');
+  }
+  if(id==='workout'&&(m.pushups||m.maxSet)){
+    const p=[];
+    if(m.pushups)p.push(m.pushups+' отж.');
+    if(m.maxSet)p.push('макс '+m.maxSet);
+    return p.join(' · ');
+  }
+  if(id==='custom'&&(m.focusMin||m.sessions90)){
+    const p=[];
+    if(m.focusMin)p.push(m.focusMin+' мин');
+    if(m.sessions90)p.push('90+ ×'+m.sessions90);
+    return p.join(' · ');
+  }
+  return'';
+}
+
+function openDirDetail(skId){
+  const sk=S.sk.find(x=>x.id===skId)||{id:skId,n:skId};
+  const d=ens(sel);
+  const m=d.m[skId]||{};
+  let mHtml='';
+  if(['arabic','turkish','german'].includes(skId)){
+    mHtml=`<label class="mu">Новых слов за день</label><input id="dm_words" class="in" type="number" inputmode="numeric" placeholder="0" value="${m.words||''}">`;
+  }else if(skId==='python'){
+    mHtml=`<label class="mu">Решённых задач за день</label><input id="dm_tasks" class="in" type="number" inputmode="numeric" placeholder="0" value="${m.tasks||''}">`;
+  }else if(skId==='typing'){
+    mHtml=`<div class="row" style="gap:8px"><div style="flex:1"><label class="mu">Скорость (WPM)</label><input id="dm_wpm" class="in" type="number" inputmode="numeric" placeholder="0" value="${m.wpm||''}"></div><div style="flex:1"><label class="mu">Точность (%)</label><input id="dm_acc" class="in" type="number" inputmode="decimal" step="0.1" placeholder="98.5" value="${m.acc||''}"></div></div>`;
+  }else if(skId==='sira'){
+    mHtml=`<label class="mu">Страниц прочитано за день</label><input id="dm_pages" class="in" type="number" inputmode="numeric" placeholder="0" value="${m.pages||''}">`;
+  }else if(skId==='religion'){
+    mHtml=`<label class="mu">Хадисов из аль-Бухари с иснадом</label><input id="dm_hadiths" class="in" type="number" inputmode="numeric" placeholder="0" value="${m.hadiths||''}">`;
+  }else if(skId==='quran'){
+    mHtml=`${S.settings.quranMem?`<div style="margin-bottom:8px"><label class="mu">Страниц заучено за день</label><input id="dm_pagesMem" class="in" type="number" inputmode="numeric" placeholder="0" value="${m.pagesMem||''}"></div>`:''}<label class="mu">Страниц давностью 30+ дней повторено без ошибок по закрытому мусхафу</label><input id="dm_pagesRep" class="in" type="number" inputmode="numeric" placeholder="0" value="${m.pagesRep||''}">`;
+  }else if(skId==='workout'){
+    mHtml=`<div class="row" style="gap:8px"><div style="flex:1"><label class="mu">Отжиманий за день</label><input id="dm_pushups" class="in" type="number" inputmode="numeric" placeholder="0" value="${m.pushups||''}"></div><div style="flex:1"><label class="mu">Максимум за 1 подход</label><input id="dm_maxSet" class="in" type="number" inputmode="numeric" placeholder="0" value="${m.maxSet||''}"></div></div>`;
+  }else if(skId==='custom'){
+    mHtml=`<div class="row" style="gap:8px"><div style="flex:1"><label class="mu">Минут фокуса за день</label><input id="dm_focusMin" class="in" type="number" inputmode="numeric" placeholder="0" value="${m.focusMin||''}"></div><div style="flex:1"><label class="mu">Сессий 90+ мин</label><input id="dm_sessions90" class="in" type="number" inputmode="numeric" placeholder="0" value="${m.sessions90||''}"></div></div>`;
+  }
+  const logDefs=LOG_TYPES[skId]||[];
+  const logs=S.logs.filter(l=>l.skId===skId).slice().reverse();
+  let logHtml='';
+  if(logDefs.length){
+    logHtml+=`<div style="border-top:1px solid var(--ln);margin-top:12px;padding-top:10px"><b>🏅 Журнал достижений с описанием</b>
+    <div class="mu" style="margin:4px 0 8px">Сохранение без текстового описания заблокировано.</div>
+    <select id="lg_type" class="in" style="margin-bottom:6px" onchange="onLogTypeChange('${skId}')">${logDefs.map(lt=>`<option value="${lt.type}">${esc(lt.label)}</option>`).join('')}</select>
+    <div id="lg_cnt_wrap" style="margin-bottom:6px;${logDefs[0].hasCount?'':'display:none'}"><input id="lg_count" class="in" type="number" inputmode="numeric" placeholder="${esc(logDefs[0].countLabel||'Количество')}" value="1"></div>
+    <textarea id="lg_note" class="in" rows="2" placeholder="${esc(logDefs[0].notePh||'Обязательное описание…')}"></textarea>
+    <button class="bt g" style="width:100%;margin-top:6px" onclick="addManualLog('${skId}')">+ Записать достижение</button>
+    <div style="margin-top:10px">${logs.length?logs.map(l=>{
+      const def=logDefs.find(x=>x.type===l.type);
+      return`<div class="cd" style="padding:8px;margin-bottom:6px"><div class="row"><span class="mu">${esc(l.date)} · ${esc(def?def.label:l.type)}${def&&def.hasCount?' ('+l.count+')':''}</span><button class="bt n sm" onclick="delManualLog('${l.id}','${skId}')">✕</button></div><div style="margin-top:4px;font-size:13px">${esc(l.note)}</div></div>`;
+    }).join(''):'<div class="mu">Записей пока нет</div>'}</div></div>`;
+  }
+  om(`<b>${esc(sk.n)} · ${fd(sel)}</b>
+  ${mHtml?`<div style="margin-top:10px">${mHtml}<button class="bt" style="width:100%;margin-top:8px" onclick="saveDirMetric('${skId}')">Сохранить показатели</button></div>`:''}
+  ${logHtml}
+  <button class="bt n" style="width:100%;margin-top:10px" onclick="cm()">Закрыть</button>`);
+}
+
+function onLogTypeChange(skId){
+  const logDefs=LOG_TYPES[skId]||[];
+  const t=$('#lg_type').value;
+  const def=logDefs.find(x=>x.type===t)||logDefs[0];
+  if(!def)return;
+  $('#lg_cnt_wrap').style.display=def.hasCount?'block':'none';
+  if($('#lg_count'))$('#lg_count').placeholder=def.countLabel||'Количество';
+  if($('#lg_note'))$('#lg_note').placeholder=def.notePh||'Обязательное описание…';
+}
+
+function saveDirMetric(skId){
+  const d=ens(sel);
+  const obj={};
+  const num=id=>{const el=$(id);return el?Math.max(0,+el.value||0):0};
+  if(['arabic','turkish','german'].includes(skId)){const v=num('#dm_words');if(v>0)obj.words=v}
+  else if(skId==='python'){const v=num('#dm_tasks');if(v>0)obj.tasks=v}
+  else if(skId==='typing'){
+    const w=num('#dm_wpm'),a=num('#dm_acc');
+    if(w>0)obj.wpm=w;
+    if(a>0)obj.acc=Math.min(100,a);
+  }else if(skId==='sira'){const v=num('#dm_pages');if(v>0)obj.pages=v}
+  else if(skId==='religion'){const v=num('#dm_hadiths');if(v>0)obj.hadiths=v}
+  else if(skId==='quran'){
+    const pm=num('#dm_pagesMem'),pr=num('#dm_pagesRep');
+    if(pm>0)obj.pagesMem=pm;
+    if(pr>0)obj.pagesRep=pr;
+  }else if(skId==='workout'){
+    const pu=num('#dm_pushups'),ms=num('#dm_maxSet');
+    if(pu>0)obj.pushups=pu;
+    if(ms>0)obj.maxSet=ms;
+  }else if(skId==='custom'){
+    const fm=num('#dm_focusMin'),s9=num('#dm_sessions90');
+    if(fm>0)obj.focusMin=fm;
+    if(s9>0)obj.sessions90=s9;
+  }
+  if(Object.keys(obj).length)d.m[skId]=obj;else delete d.m[skId];
+  markEdit(d);save();cm();rd();toast('Показатели сохранены');
+}
+
+function addManualLog(skId,opts){
+  const type=opts?opts.type:($('#lg_type')?$('#lg_type').value:'');
+  const note=String(opts?opts.note:($('#lg_note')?$('#lg_note').value:'')).trim();
+  const count=Math.max(1,+(opts?opts.count:($('#lg_count')?$('#lg_count').value:1))||1);
+  const date=(opts&&opts.date)||sel||ds();
+  if(!note){
+    if(!TS)toast('Нельзя сохранить без текстового описания');
+    return false;
+  }
+  S.logs.push({id:uid('lg'),skId,type,date,count,note});
+  save();
+  if(!TS&&$('#ov').classList.contains('o'))openDirDetail(skId);
+  if(!TS)rd();
+  if(!TS)toast('Достижение записано');
+  return true;
+}
+
+function delManualLog(id,skId){
+  S.logs=S.logs.filter(x=>x.id!==id);
+  save();
+  if($('#ov').classList.contains('o'))openDirDetail(skId);
+  rd();
+}
+
 function persist(){
   if(TS)return;
   const raw=JSON.stringify(S);
@@ -354,7 +635,24 @@ function save(){S.up=Date.now();persist()}
 
 function toast(m){const e=document.createElement('div');e.className='ti';e.textContent=m;$('#ts').appendChild(e);setTimeout(()=>e.remove(),3200)}
 function om(h){$('#mb').innerHTML=h;$('#ov').classList.add('o')}function cm(){$('#ov').classList.remove('o')}
-function tk(i,l,n,sub){return`<button class="tk${l?' on':''}" onclick="cy('${i}')"><span><b>${esc(n)}</b><span class="mu">${esc(sub||'')}</span></span><span style="text-align:right"><span class="dots">${[1,2,3].map(x=>`<i class="${x<=l?'on':''}"></i>`).join('')}</span><span class="mu">${LB[l]}</span></span></button>`}
+
+function tk(i,l,n,sub,d){
+  const tag=dayMetricTag(d,i);
+  const hasDetail=HAS_METRICS.has(i)||!!LOG_TYPES[i];
+  const subLine=[sub,tag].filter(Boolean).join(' · ');
+  const btn=`<button class="tk${l?' on':''}" onclick="cy('${i}')"><span><b>${esc(n)}</b><span class="mu">${esc(subLine)}</span></span><span style="text-align:right"><span class="dots">${[1,2,3].map(x=>`<i class="${x<=l?'on':''}"></i>`).join('')}</span><span class="mu">${LB[l]}</span></span></button>`;
+  if(i==='namaz'&&S.settings.fajrTrack){
+    return`<div style="margin-bottom:8px">${btn}<button class="bt ${d&&d.fj?'g':'n'} sm" style="width:100%;margin-top:4px" onclick="tgFajr()">${d&&d.fj?'🌅 Фаджр вовремя ✓':'🌅 Фаджр вовремя?'}</button></div>`;
+  }
+  if(!hasDetail)return`<div style="margin-bottom:8px">${btn}</div>`;
+  return`<div class="tk-wrap">${btn}<button class="tk-m${tag?' has':''}" title="Показатели и журнал" onclick="openDirDetail('${i}')"><b>📊</b><span>${tag?'✓':'+'}</span></button></div>`;
+}
+
+function tgFajr(){
+  const d=ens(sel);
+  d.fj=d.fj?0:1;
+  markEdit(d);save();rd();
+}
 
 function hd(){
   const g=G(),w=WK(),r=RK[g.ri],nx=RK[g.ri+1],pc=nx?Math.min(100,(g.xp-r[0])/(nx[0]-r[0])*100):100,t=ds();
@@ -367,27 +665,175 @@ function hd(){
 
 function vT(){
   const d=ens(sel),s=st(d),isT=sel===ds();
-  let h=`<div class="row" style="margin:2px 0 6px"><button class="bt n" onclick="go(-1)">‹</button><b>${fd(sel)}${isT?' · сегодня':''}</b><button class="bt n" onclick="go(1)"${isT?' disabled':''}>›</button></div><div class="mu" style="text-align:center">День: ${r1(s.xp)} XP · допов: ${s.e}</div>`+gb(G())+`<button class="bt n" style="width:100%;margin:8px 0" onclick="tb('r')">⏱ Купить время</button>`;
+  const metaBadges=[];
+  if(d.cl)metaBadges.push(`<span class="bdg g">🔒 База закрыта в ${esc(d.cl)}</span>`);
+  if(d.ed)metaBadges.push(`<span class="bdg a">✏️ Правка задним числом</span>`);
+  const focusTag=dayMetricTag(d,'custom');
+  let h=`<div class="row" style="margin:2px 0 6px"><button class="bt n" onclick="go(-1)">‹</button><b>${fd(sel)}${isT?' · сегодня':''}</b><button class="bt n" onclick="go(1)"${isT?' disabled':''}>›</button></div>
+  <div class="mu" style="text-align:center">День: ${r1(s.xp)} XP · допов: ${s.e}</div>
+  ${metaBadges.length?`<div style="display:flex;justify-content:center;flex-wrap:wrap;gap:6px;margin-top:6px">${metaBadges.join('')}</div>`:''}`+gb(G())+`<button class="bt n" style="width:100%;margin:8px 0" onclick="tb('r')">⏱ Купить время</button>`;
   h+=`<h3>База · ${s.bc}/${s.nb}${s.bo?' · бонус +2 ✓':''}</h3>`;
-  d.nb.forEach(i=>{const x=S.sk.find(q=>q.id===i)||{n:i,a:''};h+=tk(i,d.r[i]||0,x.n,x.a)});
+  d.nb.forEach(i=>{const x=S.sk.find(q=>q.id===i)||{n:i,a:''};h+=tk(i,d.r[i]||0,x.n,x.a,d)});
   const E=S.sk.filter(x=>x.t==='e'&&x.on),pk=d.pk||[];
-  h+=`<h3>Допы дня · норма 3 · сделано ${s.e}</h3>`+E.filter(x=>all||pk.includes(x.id)||d.r[x.id]).map(x=>tk(x.id,d.r[x.id]||0,x.n,x.a)).join('')+`<button class="bt n" style="width:100%;margin-bottom:8px" onclick="ta()">${all?'Скрыть остальные':'Показать все направления'}</button>`;
+  h+=`<h3>Допы дня · норма 3 · сделано ${s.e}</h3>`+E.filter(x=>all||pk.includes(x.id)||d.r[x.id]).map(x=>tk(x.id,d.r[x.id]||0,x.n,x.a,d)).join('')+`<button class="bt n" style="width:100%;margin-bottom:8px" onclick="ta()">${all?'Скрыть остальные':'Показать все направления'}</button>`;
+  h+=`<div class="row" style="margin:12px 2px 6px"><span style="font-size:12px;color:var(--mu);text-transform:uppercase;letter-spacing:.5px">Фокус и свои задачи</span><button class="bt n sm" onclick="openDirDetail('custom')">📊 Фокус${focusTag?' ('+esc(focusTag)+')':''}</button></div>`;
   d.c.forEach((c,i)=>{h+=`<div class="cd"><input class="in" placeholder="Своя задача: книга, тема…" value="${esc(c.t)}" oninput="ct(${i},this.value)"><div class="row" style="gap:6px;margin-top:8px">${[1,2,3].map(l=>`<button class="bt ${c.l===l?'g':'n'}" style="flex:1" onclick="cc(${i},${l})">${CL[l]} · ${EX[l]}</button>`).join('')}</div></div>`});
   h+=`<button class="bt n" style="width:100%" onclick="ca()">+ ещё строка</button><h3>Итог дня</h3><textarea class="in" rows="3" placeholder="Что сделал, что понял…" oninput="cn(this.value)">${esc(d.n||'')}</textarea>
   <button class="bt ${d.rest?'g':'n'}" style="width:100%;margin-top:8px" onclick="rs()">😌 Щадящий день${d.rest===2?' (оплачен ✓)':d.rest===1?' ✓':''}</button><div class="mu" style="margin-top:4px">Серия и неделя сохраняются. Бесплатно раз в неделю.</div>`;
   return h;
 }
 
+/* Журнал аттестаций 0–7 (S.att) */
+function attEffectiveGrade(a){
+  if(!a)return 0;
+  const g1=+a.grade||0;
+  const hasG2=a.grade2!==null&&a.grade2!==undefined&&a.grade2!=='';
+  if(g1>=6&&!hasG2)return null;
+  return hasG2?Math.min(g1,+a.grade2):g1;
+}
+
+function isAttRedeemed(a,list=S.att){
+  if(!a||!a.isRetake||!a.parentId)return false;
+  const orig=(list||[]).find(x=>x.id===a.parentId);
+  if(!orig)return false;
+  const gOrig=attEffectiveGrade(orig);
+  const gNew=attEffectiveGrade(a);
+  if(gOrig===null||gNew===null||gOrig>=4)return false;
+  const diffDays=Math.round((pd(a.date)-pd(orig.date))/864e5);
+  return diffDays>=7&&(gNew-gOrig)>=2;
+}
+
+function countedAttestations(list=S.att,skId=null){
+  return(list||[]).filter(a=>{
+    if(skId&&a.skId!==skId)return false;
+    if(a.isRetake)return false;
+    const eg=attEffectiveGrade(a);
+    return eg!==null&&eg>=4;
+  });
+}
+
+function dirMetricSummary(id,met){
+  if(['arabic','turkish','german'].includes(id))return`Слов за всё время: ${met.words[id]||0}`;
+  if(id==='python')return`Решённых задач: ${met.tasks}`;
+  if(id==='typing')return`Макс WPM (≥97%): ${met.typing.max97} · (≥99%): ${met.typing.max99}`;
+  if(id==='sira')return`Страниц прочитано: ${met.pages}`;
+  if(id==='religion')return`Хадисов аль-Бухари с иснадом: ${met.hadiths}`;
+  if(id==='quran')return`${S.settings.quranMem?`Заучено: ${met.quran.pagesMem} стр. · `:''}Повторено 30+ дн.: ${met.quran.pagesRep} стр.`;
+  if(id==='workout')return`Отжиманий за месяц: ${met.workout.pushupsMonth} · Макс подход: ${met.workout.maxSet}`;
+  if(id==='custom')return`Фокус: день ${met.custom.focusDay}м · мес. ${met.custom.focusMonth}м · всего ${met.custom.focusTotal}м · сессий 90+: ${met.custom.sessions90}`;
+  return'';
+}
+
+function geoWeeklySummaryCard(wk=sw){
+  const txt=S.geoSummaries[wk]||'';
+  const len=txt.length;
+  const ok=len>=300;
+  return`<div style="border-top:1px solid var(--ln);margin-top:8px;padding-top:8px">
+    <div class="row"><b style="font-size:13px">🌍 Недельная сводка мира (${wk.slice(5)})</b><span class="bdg ${ok?'g':'a'}">${len}/300 симв. ${ok?'✓':''}</span></div>
+    <textarea class="in" style="margin-top:6px" rows="3" placeholder="Аналитическая сводка событий недели (цель: от 300 символов)…" oninput="saveGeoSummary('${wk}',this.value,this)">${esc(txt)}</textarea>
+  </div>`;
+}
+
+function saveGeoSummary(wk,val,el){
+  S.geoSummaries[wk]=val;
+  save();
+  if(el&&el.parentElement){
+    const bdg=el.parentElement.querySelector('.bdg');
+    if(bdg){
+      const ok=val.length>=300;
+      bdg.className='bdg '+(ok?'g':'a');
+      bdg.textContent=`${val.length}/300 симв. ${ok?'✓':''}`;
+    }
+  }
+}
+
+/* Журнал прогнозов (S.preds) */
+function calcPredStats(list=S.preds){
+  const all=list||[];
+  const closed=all.filter(p=>p.status==='true'||p.status==='false');
+  const hits=closed.filter(p=>p.status==='true').length;
+  const misses=closed.filter(p=>p.status==='false').length;
+  const accuracy=closed.length?r1(hits/closed.length*100):0;
+  return{total:all.length,open:all.length-closed.length,closed:closed.length,hits,misses,accuracy};
+}
+
+function addPrediction(opts){
+  const statement=String(opts?opts.statement:($('#pr_stmt')?$('#pr_stmt').value:'')).trim();
+  const deadline=String(opts?opts.deadline:($('#pr_dead')?$('#pr_dead').value:'')).trim()||ad(ds(),30);
+  const sources=String(opts?opts.sources:($('#pr_src')?$('#pr_src').value:'')).trim();
+  if(!statement||!sources){
+    if(!TS)toast('Укажи формулировку прогноза и источники/аргументы');
+    return null;
+  }
+  const item={id:uid('pr'),dateCreated:ds(),deadline,statement,sources,status:'open',dateClosed:''};
+  S.preds.push(item);
+  save();
+  if(!TS){cm();rd();toast('Прогноз добавлен')}
+  return item;
+}
+
+function closePrediction(id,isTrue){
+  const p=S.preds.find(x=>x.id===id);
+  if(!p)return;
+  p.status=isTrue?'true':'false';
+  p.dateClosed=ds();
+  save();
+  if(!TS){rd();toast(isTrue?'Прогноз закрыт: сбылся':'Прогноз закрыт: не сбылся')}
+}
+
+function openPredModal(){
+  om(`<b>🔮 Новый геополитический прогноз</b>
+  <p class="mu" style="margin:6px 0">Чёткая проверяемая формулировка, дедлайн и обязательные источники/аргументы.</p>
+  <textarea id="pr_stmt" class="in" rows="2" placeholder="Формулировка прогноза…"></textarea>
+  <label class="mu" style="display:block;margin-top:8px">Дедлайн проверки</label>
+  <input id="pr_dead" class="in" type="date" value="${ad(ds(),30)}">
+  <textarea id="pr_src" class="in" style="margin-top:8px" rows="2" placeholder="Источники и аргументы (обязательно)…"></textarea>
+  <div class="row" style="gap:8px;margin-top:10px"><button class="bt n" style="flex:1" onclick="cm()">Отмена</button><button class="bt g" style="flex:1" onclick="addPrediction()">Сохранить прогноз</button></div>`);
+}
+
+function geoPredsBlock(){
+  const ps=calcPredStats(S.preds);
+  const openList=S.preds.filter(p=>p.status==='open').slice().reverse();
+  const closedList=S.preds.filter(p=>p.status!=='open').slice().reverse();
+  return`<div style="border-top:1px solid var(--ln);margin-top:8px;padding-top:8px">
+    <div class="row"><b style="font-size:13px">🔮 Журнал прогнозов</b><span class="chip">${ps.closed?`Точность: ${ps.accuracy}% (${ps.hits}/${ps.closed})`:'Нет закрытых'}</span></div>
+    <button class="bt n sm" style="width:100%;margin-top:6px" onclick="openPredModal()">+ Новый прогноз</button>
+    ${openList.map(p=>`<div class="cd" style="padding:8px;margin-top:6px;margin-bottom:0">
+      <div class="row"><span class="bdg a">Открыт · до ${esc(p.deadline)}</span><span class="mu">от ${esc(p.dateCreated)}</span></div>
+      <div style="margin-top:4px;font-weight:600;font-size:13px">${esc(p.statement)}</div>
+      <div class="mu" style="margin-top:2px">Источники: ${esc(p.sources)}</div>
+      <div class="row" style="gap:6px;margin-top:6px"><button class="bt g sm" style="flex:1" onclick="closePrediction('${p.id}',true)">✓ Сбылся</button><button class="bt r sm" style="flex:1" onclick="closePrediction('${p.id}',false)">✕ Не сбылся</button></div>
+    </div>`).join('')}
+    ${closedList.slice(0,5).map(p=>`<div class="cd" style="padding:8px;margin-top:6px;margin-bottom:0">
+      <div class="row"><span class="bdg ${p.status==='true'?'g':'r'}">${p.status==='true'?'✓ Сбылся':'✕ Не сбылся'}</span><span class="mu">закрыт ${esc(p.dateClosed)}</span></div>
+      <div style="margin-top:4px;font-size:13px">${esc(p.statement)}</div>
+      <div class="mu" style="margin-top:2px">Источники: ${esc(p.sources)}</div>
+    </div>`).join('')}
+  </div>`;
+}
+
 function vP(){
-  const g=G(),t=ds(),days=[...Array(14)].map((_,i)=>ad(t,i-13)),xs=days.map(k=>st(S.days[k]).xp),sum=xs.reduce((a,b)=>a+b,0),m=Math.max(1,...xs);
+  const g=G(),t=ds(),met=calcMetrics(t),days=[...Array(14)].map((_,i)=>ad(t,i-13)),xs=days.map(k=>st(S.days[k]).xp),sum=xs.reduce((a,b)=>a+b,0),m=Math.max(1,...xs);
   let h=`<h3>Последние 14 дней · XP</h3><div class="cd"><div class="bars">${xs.map(v=>`<i style="height:${Math.max(3,v/m*100)}%"></i>`).join('')}</div><div class="row mu" style="margin-top:6px"><span>${days[0].slice(5)}</span><span>Σ ${r1(sum)} · в среднем ${r1(sum/14)}</span><span>${t.slice(5)}</span></div></div>`;
   const m0=ad(mon(t),-49);let hm=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'].map(x=>`<span>${x}</span>`).join('');
   for(let i=0;i<56;i++){const k=ad(m0,i),d=S.days[k],s=st(d);hm+=`<i style="background:${k>t?'transparent':d&&d.rest?'var(--b)':s.gr?'var(--g)':s.ok?'var(--a)':d&&s.xp>0?'var(--r)':'var(--ln)'}"></i>`}
   h+=`<h3>8 недель</h3><div class="cd"><div class="hm">${hm}</div><div class="mu" style="margin-top:8px">🟩 база + 3 допа · 🟧 только база · 🟦 щадящий · 🟥 база не закрыта · серый — пусто</div></div><h3>Направления</h3>`;
   S.sk.filter(x=>x.on).forEach(x=>{
-    const xp=r1(g.sx[x.id]||0),li=TH.filter(v=>xp>=v).length-1,nx=TH[li+1],pc=nx?(xp-TH[li])/(nx-TH[li])*100:100,ex=(S.ex[x.id]||[]).slice(-5).map(e=>e[1]).join(' → ');
+    const xp=r1(g.sx[x.id]||0),li=TH.filter(v=>xp>=v).length-1,nx=TH[li+1],pc=nx?(xp-TH[li])/(nx-TH[li])*100:100;
+    const mSum=dirMetricSummary(x.id,met);
+    const logsCount=S.logs.filter(l=>l.skId===x.id).length;
+    const skAtts=S.att.filter(a=>a.skId===x.id);
+    const countedCnt=countedAttestations(S.att,x.id).length;
+    const recentGrades=skAtts.slice(-4).map(a=>{
+      const eg=attEffectiveGrade(a);
+      return(eg===null?a.grade+'?':eg)+(a.isRetake?'↻':'');
+    }).join(' → ');
     h+=`<div class="cd"><div class="row"><b>${esc(x.n)}</b><span class="chip">Ур. ${li+1}/7</span></div><div style="color:var(--a);font-size:13px">${esc((x.l||GEN).split('|')[li]||'')}</div><div class="bar"><i style="width:${pc}%"></i></div>
-    <div class="row mu" style="margin-top:4px"><span>${xp} XP${nx?' / '+nx:''}</span><span>7 дней: ${g.c7[x.id]||0} · Макс ×${g.mx[x.id]||0}</span></div>${x.x?`<div class="row" style="margin-top:8px"><span class="mu">${ex?'Экзамены: '+ex:'Экзаменов пока нет'}</span><button class="bt n" onclick="exm('${x.id}')">🎓 Экзамен</button></div>`:''}</div>`;
+    <div class="row mu" style="margin-top:4px"><span>${xp} XP${nx?' / '+nx:''}</span><span>7 дней: ${g.c7[x.id]||0} · Макс ×${g.mx[x.id]||0}</span></div>
+    ${mSum?`<div class="mu" style="margin-top:4px;color:var(--tx)">📊 ${esc(mSum)}</div>`:''}
+    ${LOG_TYPES[x.id]?`<div class="row" style="margin-top:6px"><span class="mu">Достижений в журнале: ${logsCount}</span><button class="bt n sm" onclick="openDirDetail('${x.id}')">🏅 Журнал</button></div>`:''}
+    ${x.x?`<div class="row" style="margin-top:8px"><span class="mu">${skAtts.length?`Аттестации (зачтено ${countedCnt}): ${recentGrades}`:'Аттестаций пока нет'}</span><button class="bt n sm" onclick="exm('${x.id}')">🎓 Аттестации (${skAtts.length})</button></div>`:''}
+    ${x.id==='geopolitics'?geoWeeklySummaryCard(mon(ds()))+geoPredsBlock():''}</div>`;
   });
   const M=[['7 дней серии',g.best>=7],['30 дней серии',g.best>=30],['Неделя в плане (5 зелёных)',g.gwk>=1],['4 недели в плане',g.gwk>=4],['Идеальная база: всё на Макс',g.pf],['День на 25+ XP',g.mxd>=25]];
   return h+`<h3>Вехи</h3><div class="cd">${M.map(q=>`<div style="padding:4px 0">${q[1]?'✅':'🔒'} ${q[0]}</div>`).join('')}</div>`;
@@ -634,15 +1080,44 @@ function weekSummaryLine(wk){
   return`Неделя ${wk.slice(5)}: ${w.g}/5 зелёных дней · ${w.x} XP · ${scrTxt}`;
 }
 
+function baselineProgressBlock(w,base){
+  const baseLeisure=(base.social||820)+(base.video||739);
+  const baseNonWork=(base.total||3178)-(base.work||265);
+  if(w&&w.entered){
+    const effVi=Math.max(0,(w.video||0)-(w.studyVideo||0));
+    const curLeisure=(w.social||0)+effVi;
+    const curNonWork=Math.max(0,(w.total||0)-(w.work||0));
+    const savedLeisureHrs=r1((baseLeisure-curLeisure)/60);
+    const savedTotalHrs=r1((baseNonWork-curNonWork)/60);
+    const pos=savedLeisureHrs>=0;
+    return`<div style="background:var(--bg);border:1px solid ${pos?'var(--g)':'var(--a)'};border-radius:10px;padding:8px 10px;margin-top:8px">
+      <div class="row"><span style="font-size:13px;font-weight:700">⏳ Прогресс от старта</span><span class="bdg ${pos?'g':'a'}">${savedLeisureHrs>=0?'+'+savedLeisureHrs:savedLeisureHrs} ч/нед развлечений</span></div>
+      <div class="mu" style="margin-top:4px">Отыграно у лент и развлекательного видео: <b>${savedLeisureHrs} ч/нед</b> (общий экран без рабочих: <b>${savedTotalHrs} ч/нед</b> относительно старта ${r1(baseLeisure/60)} ч).</div>
+    </div>`;
+  }
+  const enteredList=Object.values(S.screen.weeks).filter(x=>x&&x.entered);
+  if(enteredList.length){
+    const avgLeisure=enteredList.reduce((a,x)=>a+(x.social||0)+Math.max(0,(x.video||0)-(x.studyVideo||0)),0)/enteredList.length;
+    const savedAvgHrs=r1((baseLeisure-avgLeisure)/60);
+    return`<div style="background:var(--bg);border:1px solid var(--ln);border-radius:10px;padding:8px 10px;margin-top:8px">
+      <div class="row"><span style="font-size:13px;font-weight:700">⏳ Средний прогресс от старта</span><span class="bdg ${savedAvgHrs>=0?'g':'a'}">${savedAvgHrs>=0?'+'+savedAvgHrs:savedAvgHrs} ч/нед</span></div>
+      <div class="mu" style="margin-top:4px">В среднем по сверенным неделям отыграно <b>${savedAvgHrs} ч/нед</b> от стартового замера (${r1(baseLeisure/60)} ч/нед развлечений).</div>
+    </div>`;
+  }
+  return`<div class="mu" style="margin-top:6px">Стартовый замер: ${r1(baseLeisure/60)} ч/нед лент и видео (${r1(baseNonWork/60)} ч всего без рабочих). После сверки недели покажем, сколько часов в неделю отыграно у телефона.</div>`;
+}
+
 function scrInner(wk){
   const idx=WI(wk),al=alwAt(wk),w=S.screen.weeks[wk]||{};
   const base=S.screen.baseline||defBase();
   return`<div class="row"><button class="bt n" onclick="sx(-1)">‹</button><b>Неделя с ${wk.slice(5)}</b><button class="bt n" onclick="sx(1)">›</button></div>
   <div class="mu" style="margin:6px 0">${idx<2?`Неделя замера (${idx+1}/2) — без списаний`:`Дневной лимит: ${al} мин (недельный ${al*7} мин)`}</div>
-  <div class="row" style="gap:6px;margin-top:8px"><input id="sso" class="in" type="number" inputmode="numeric" placeholder="Ленты, мин" value="${w.social??''}"><input id="svi" class="in" type="number" inputmode="numeric" placeholder="Видео, мин" value="${w.video??''}"></div>
+  <div class="row" style="gap:6px;margin-top:8px"><input id="sso" class="in" type="number" inputmode="numeric" placeholder="Ленты, мин" value="${w.social??''}"><input id="svi" class="in" type="number" inputmode="numeric" placeholder="Видео всего, мин" value="${w.video??''}"></div>
+  <div style="margin-top:6px"><input id="ssv" class="in" type="number" inputmode="numeric" placeholder="Учебное видео (YouTube), мин" value="${w.studyVideo??''}"></div>
   <div class="row" style="gap:6px;margin-top:6px"><input id="sto" class="in" type="number" inputmode="numeric" placeholder="Всего в телефоне, мин" value="${w.total??''}"><input id="swo" class="in" type="number" inputmode="numeric" placeholder="Рабочие (Gemini), мин" value="${w.work??''}"></div>
   <div class="mu" style="margin:6px 0">Ориентир замера: ленты ${base.social}, видео ${base.video}, всего ${base.total}, рабочие ${base.work} мин/нед.<br>Куплено блоков: ${wBo(wk)} мин · заработано за неделю: ${wInc(wk)} 🪙.</div>
-  ${w.entered?`<div style="margin-top:6px">✅ Сверено: излишек ${w.excess} мин, списано ${w.fee} 🪙${w.hitCap?' · достигнут потолок 30%':''}</div>`:`<button class="bt" style="width:100%;margin-top:6px" onclick="sr()">Сверить неделю</button>`}`;
+  ${baselineProgressBlock(w,base)}
+  ${w.entered?`<div style="margin-top:8px">✅ Сверено: излишек ${w.excess} мин, списано ${w.fee} 🪙${w.hitCap?' · достигнут потолок 30%':''}</div>`:`<button class="bt" style="width:100%;margin-top:8px" onclick="sr()">Сверить неделю</button>`}`;
 }
 
 function openSundayReview(){
@@ -650,6 +1125,7 @@ function openSundayReview(){
   om(`<b>📊 Воскресный обзор</b>
   <div class="cd" style="margin-top:8px"><div class="row"><span>Очки славы за неделю</span><b>+${ap.pts} 🏅 (${ap.cnt} ачив.)</b></div><div class="mu" style="margin-top:6px">${esc(weekSummaryLine(sw))}</div></div>
   <div class="cd">${scrInner(sw)}</div>
+  <div class="cd">${geoWeeklySummaryCard(sw)}</div>
   <button class="bt n" style="width:100%;margin-top:6px" onclick="cm()">Закрыть</button>`);
 }
 
@@ -667,27 +1143,29 @@ function sx(n){
 function sr(opts){
   const so=Math.max(0,+(opts?opts.so:($('#sso')?$('#sso').value:0))||0);
   const vi=Math.max(0,+(opts?opts.vi:($('#svi')?$('#svi').value:0))||0);
+  const studyVi=Math.max(0,+(opts?opts.studyVi:($('#ssv')?$('#ssv').value:0))||0);
   const wo=Math.max(0,+(opts?opts.wo:($('#swo')?$('#swo').value:0))||0);
   const rawTo=+(opts?opts.to:($('#sto')?$('#sto').value:0))||0;
   const to=Math.max(so+vi+wo,rawTo);
   const al=alwAt(sw),bo=wBo(sw),inc=wInc(sw),bal=G().coins;
   let f=0,ex=0,hitCap=false;
   if(al>0){
-    ex=Math.max(0,so+vi-7*al-bo);
-    const rf=rawFee(al,so,vi,bo,0);
-    const dueFee=fee(al,so,vi,bo,inc,Infinity,0);
+    const effVi=Math.max(0,vi-studyVi);
+    ex=Math.max(0,so+effVi-7*al-bo);
+    const rf=rawFee(al,so,vi,bo,studyVi);
+    const dueFee=fee(al,so,vi,bo,inc,Infinity,studyVi);
     const unredeemed=S.buys.filter(b=>!b.u).reduce((a,b)=>a+b.c,0);
     if(dueFee>bal&&(bal+unredeemed>bal)){
       toast('В инвентаре есть неиспользованные награды — сначала отметь их использованными или верни, затем проведи сверку');
       return;
     }
-    f=fee(al,so,vi,bo,inc,bal,0);
+    f=fee(al,so,vi,bo,inc,bal,studyVi);
     hitCap=rf>r1(0.3*inc);
   }
   if(f>0){
     S.buys.push({i:'fee',k:'📉',t:'Сверка экрана '+sw.slice(5),c:f,d:ds(),u:ds(),category:'fee',real:false,mins:0,kind:''});
   }
-  S.screen.weeks[sw]={social:so,video:vi,work:wo,total:to,entered:true,allowance:al,excess:ex,fee:f,hitCap};
+  S.screen.weeks[sw]={social:so,video:vi,studyVideo:studyVi,work:wo,total:to,entered:true,allowance:al,excess:ex,fee:f,hitCap};
   save();
   if($('#ov').classList.contains('o'))openSundayReview();
   rd();
@@ -696,8 +1174,11 @@ function sr(opts){
 
 function setCard(){
   const stg=S.settings;
-  return`<h3>Настройки экономики и экрана</h3><div class="cd">
+  return`<h3>Настройки экономики, экрана и режимов</h3><div class="cd">
   <div class="row"><span>Монеты за религиозную базу</span><button class="bt ${stg.coinsForReligion?'g':'n'}" style="min-height:36px;padding:6px 12px" onclick="tgSet('coinsForReligion')">${stg.coinsForReligion?'Да':'Нет'}</button></div>
+  <div class="row" style="margin-top:8px"><span>Учёт Фаджра вовремя</span><button class="bt ${stg.fajrTrack?'g':'n'}" style="min-height:36px;padding:6px 12px" onclick="tgSet('fajrTrack')">${stg.fajrTrack?'Да':'Нет'}</button></div>
+  <div class="row" style="margin-top:8px"><span>Режим заучивания Курана</span><button class="bt ${stg.quranMem?'g':'n'}" style="min-height:36px;padding:6px 12px" onclick="tgSet('quranMem')">${stg.quranMem?'Да':'Нет'}</button></div>
+  <div class="row" style="margin-top:8px"><span>Анти-ачивка «Приукраситель»</span><button class="bt ${stg.antiEmbellish?'g':'n'}" style="min-height:36px;padding:6px 12px" onclick="tgSet('antiEmbellish')">${stg.antiEmbellish?'Да':'Нет'}</button></div>
   <div class="row" style="margin-top:8px"><span>Реальных трат в неделю</span><span class="row" style="gap:6px"><button class="bt n" style="min-height:36px" onclick="sv('realCap',-1)">−</button><b>${stg.realCap}</b><button class="bt n" style="min-height:36px" onclick="sv('realCap',1)">+</button></span></div>
   <div class="row" style="margin-top:8px"><span>Режим строгости</span><button class="bt ${stg.strict?'g':'n'}" style="min-height:36px;padding:6px 12px" onclick="tgSet('strict')">${stg.strict?'Да':'Нет'}</button></div>
   <div class="row" style="margin-top:8px"><span>Цель лимита экрана, мин/день</span><span class="row" style="gap:6px"><button class="bt n" style="min-height:36px" onclick="sv('allowanceTarget',-1)">−</button><b>${stg.allowanceTarget}</b><button class="bt n" style="min-height:36px" onclick="sv('allowanceTarget',1)">+</button></span></div>
@@ -841,6 +1322,38 @@ function stt(){
     const bytes365=new TextEncoder().encode(packed365).length;
     const unpacked365=unpackBackup(packed365);
     T(`22. Размер бэкапа за 365 дней (${Math.round(bytes365/1024)} КБ < 64 КБ)`,()=>bytes365<MAX_BK_BYTES&&Object.keys(unpacked365.days).length===365);
+
+    /* 23. Накопление количественных метрик (d.m), фильтр слепой печати (>=97%) и отжимания за месяц */
+    S=mk();
+    const mCur='2026-12-05',mCur2='2026-12-06',mPrev='2026-11-28';
+    S.days[mCur]={r:{},c:[{t:'',l:0}],n:'',rest:0,nb,pk:[],m:{arabic:{words:15},typing:{wpm:95,acc:96.5},workout:{pushups:60,maxSet:25}},fj:0,cl:'',ed:0};
+    S.days[mCur2]={r:{},c:[{t:'',l:0}],n:'',rest:0,nb,pk:[],m:{arabic:{words:20},typing:{wpm:82,acc:97.5},workout:{pushups:80,maxSet:30}},fj:0,cl:'',ed:0};
+    S.days[mPrev]={r:{},c:[{t:'',l:0}],n:'',rest:0,nb,pk:[],m:{workout:{pushups:100,maxSet:35}},fj:0,cl:'',ed:0};
+    const metRes=calcMetrics('2026-12-07');
+    T('23. Метрики (d.m): сумма слов, фильтр слепой печати >=97%, отжимания за месяц',()=>metRes.words.arabic===35&&metRes.typing.max97===82&&metRes.typing.max99===0&&metRes.workout.pushupsMonth===140&&metRes.workout.maxSet===35);
+
+    /* 24. Журнал аттестаций (S.att): только первая попытка, 2 проверяющих (min), искупление */
+    S=mk();
+    S.att=[
+      {id:'a1',skId:'arabic',kind:'Текст 15 предл.',date:'2026-11-01',grade:3,grade2:null,examiner2:'',errors:5,pct:null,isRetake:false,parentId:null,weakSpots:['Идафа'],closedSpots:[]},
+      {id:'a2',skId:'arabic',kind:'Текст 15 предл.',date:'2026-11-08',grade:5,grade2:null,examiner2:'',errors:1,pct:null,isRetake:true,parentId:'a1',weakSpots:[],closedSpots:[]},
+      {id:'a3',skId:'arabic',kind:'Текст 40 предл.',date:'2026-11-15',grade:7,grade2:6,examiner2:'Проверяющий 2',errors:0,pct:null,isRetake:false,parentId:null,weakSpots:[],closedSpots:[]}
+    ];
+    const counted=countedAttestations(S.att,'arabic');
+    const effGold=attEffectiveGrade(S.att[2]);
+    const redeemedOk=isAttRedeemed(S.att[1],S.att);
+    T('24. Журнал аттестаций: зачёт первой попытки, min двух проверяющих, искупление',()=>counted.length===1&&counted[0].id==='a3'&&effGold===6&&redeemedOk);
+
+    /* 25. Журнал прогнозов (S.preds): закрытые прогнозы и расчёт точности */
+    S=mk();
+    S.preds=[
+      {id:'p1',dateCreated:'2026-11-01',deadline:'2026-12-01',statement:'Прогноз 1',sources:'Ист. 1, 2',status:'true',dateClosed:'2026-11-20'},
+      {id:'p2',dateCreated:'2026-11-02',deadline:'2026-12-01',statement:'Прогноз 2',sources:'Ист. 1, 2',status:'true',dateClosed:'2026-11-22'},
+      {id:'p3',dateCreated:'2026-11-03',deadline:'2026-12-01',statement:'Прогноз 3',sources:'Ист. 1, 2',status:'false',dateClosed:'2026-11-25'},
+      {id:'p4',dateCreated:'2026-11-04',deadline:'2026-12-20',statement:'Прогноз 4',sources:'Ист. 1, 2',status:'open',dateClosed:''}
+    ];
+    const pStats=calcPredStats(S.preds);
+    T('25. Журнал прогнозов: подсчёт закрытых и процент точности',()=>pStats.closed===3&&pStats.open===1&&pStats.accuracy===66.7);
   }finally{S=keep;sw=keepSw;sel=keepSel;TS=0}
   const ok=R.filter(r=>r[1]).length;
   om(`<b>Самопроверка: ${ok}/${R.length}</b><div style="margin-top:8px">${R.map(r=>`<div style="padding:3px 0">${r[1]?'✅':'❌'} ${esc(r[0])}</div>`).join('')}</div><button class="bt n" style="width:100%;margin-top:10px" onclick="cm()">Закрыть</button>`);
@@ -884,10 +1397,20 @@ function tb(t){tab=t;rd();window.scrollTo(0,0)}
 function tick(){const e=$('#ck');if(!e)return;const n=new Date(),m=1440-(n.getHours()*60+n.getMinutes());e.textContent=WD[n.getDay()]+', '+n.getDate()+' '+MN[n.getMonth()]+' · '+String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0')+' · до конца дня '+Math.floor(m/60)+'ч '+m%60+'м'}
 
 function markEdit(d){
-  if(sel<ds())d.ed=1;
-  if(st(d).bo&&!d.cl){
-    const n=new Date();
-    d.cl=String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0');
+  const today=ds();
+  if(sel<today){
+    d.ed=1;
+    return;
+  }
+  if(sel===today){
+    if(st(d).bo){
+      if(!d.cl){
+        const n=new Date();
+        d.cl=String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0');
+      }
+    }else if(d.cl){
+      d.cl='';
+    }
   }
 }
 
@@ -937,10 +1460,147 @@ function rf(i){
 function tg(i){S.sk[i].on=!S.sk[i].on;save();rd()}
 function addSk(t){const v=$('#nn').value.trim();if(!v)return;S.sk.push({id:'s'+Date.now().toString(36),n:v,t,a:'',l:GEN,x:1,on:1});save();rd();toast('Добавлено: '+v)}
 
-function exm(i){const x=S.sk.find(s=>s.id===i);om(`<b>Экзамен: ${esc(x.n)}</b><p class="mu" style="margin:8px 0">Скопируй билет, пройди 7 вопросов у ИИ и запиши итоговую оценку. (Расширенный журнал аттестаций 0–7 подключается на Этапе 2 по ТЗ.)</p><button class="bt" style="width:100%;margin-bottom:10px" onclick="cp('${i}')">📋 Скопировать билет</button><div class="row" style="flex-wrap:wrap;justify-content:flex-start">${[0,1,2,3,4,5,6,7].map(n=>`<button class="bt n" style="flex:1;min-width:20%;margin:3px" onclick="sc('${i}',${n})">${n}/7</button>`).join('')}</div>`)}
+/* Модальное окно расширенного журнала аттестаций 0–7 */
+let attDraft={skId:'',grade:5,parentId:null};
+
+function exm(i,parentId=null){
+  const x=S.sk.find(s=>s.id===i)||{id:i,n:i};
+  const kinds=ATT_KINDS[i]||[{kind:'Билет по направлению (7 вопросов)',metric:null}];
+  const parent=parentId?S.att.find(a=>a.id===parentId):null;
+  const defGrade=parent?Math.min(7,(+parent.grade||0)+2):5;
+  attDraft={skId:i,grade:defGrade,parentId:parentId||null};
+  const skAtts=S.att.filter(a=>a.skId===i).slice().reverse();
+  om(`<b>🎓 Аттестации: ${esc(x.n)}</b>
+  <p class="mu" style="margin:6px 0">Шкала 0–7. В зачёт достижений идёт только первая попытка. Для уровня Золото (6–7/7) обязательна оценка второго проверяющего (в зачёт идёт меньшая).</p>
+  <button class="bt n sm" style="width:100%;margin-bottom:10px" onclick="cp('${i}')">📋 Скопировать билет для ИИ</button>
+  <div class="cd" style="padding:10px">
+    <b>${parent?'🔄 Пересдача: '+esc(parent.kind):'+ Новая аттестация'}</b>
+    <select id="at_kind" class="in" style="margin-top:6px" onchange="onAttKindChange('${i}')">
+      ${kinds.map(k=>`<option value="${esc(k.kind)}"${parent&&parent.kind===k.kind?' selected':''}>${esc(k.kind)}</option>`).join('')}
+    </select>
+    <div id="at_metric_wrap" style="margin-top:6px"></div>
+    <div class="mu" style="margin-top:8px">Оценка (0–7):</div>
+    <div class="row" style="flex-wrap:wrap;justify-content:flex-start;margin-top:4px" id="at_grades">
+      ${[0,1,2,3,4,5,6,7].map(n=>`<button class="bt ${n===defGrade?'g':'n'} sm" style="flex:1;min-width:21%;margin:2px" onclick="pickAttGrade(${n})">${n}/7</button>`).join('')}
+    </div>
+    <div id="at_ex2_wrap" style="margin-top:8px;${defGrade>=6?'':'display:none'}">
+      <div class="mu" style="color:var(--a);margin-bottom:4px">🥇 Уровень Золото+: укажи второго проверяющего и его оценку</div>
+      <div class="row" style="gap:6px">
+        <input id="at_ex2" class="in" placeholder="2-й проверяющий">
+        <input id="at_g2" class="in" type="number" inputmode="numeric" min="0" max="7" placeholder="Оценка 2">
+      </div>
+    </div>
+    <input id="at_spots" class="in" style="margin-top:8px" placeholder="Слабые места через запятую (необязательно)">
+    <button class="bt g" style="width:100%;margin-top:8px" onclick="saveAtt()">Сохранить аттестацию</button>
+  </div>
+  <div style="margin-top:10px"><b>История аттестаций (${skAtts.length})</b>
+  ${skAtts.length?skAtts.map(a=>{
+    const eg=attEffectiveGrade(a);
+    const redeemed=isAttRedeemed(a,S.att);
+    const hasG2=a.grade2!==null&&a.grade2!==undefined&&a.grade2!=='';
+    const meta=[];
+    if(a.errors!==null)meta.push('ошибок: '+a.errors);
+    if(a.pct!==null)meta.push('точность: '+a.pct+'%');
+    if(hasG2)meta.push(`2-й пров. (${esc(a.examiner2||'—')}): ${a.grade2}/7`);
+    return`<div class="cd" style="padding:9px;margin-top:6px;margin-bottom:0">
+      <div class="row"><b>${esc(a.kind)}</b><span class="chip">${eg===null?a.grade+'?':eg}/7</span></div>
+      <div class="row mu" style="margin-top:4px"><span>${esc(a.date)}${meta.length?' · '+meta.join(' · '):''}</span><span>${a.isRetake?'<span class="bdg">Пересдача</span>':(eg!==null&&eg>=4?'<span class="bdg g">Зачтено</span>':'<span class="bdg r">Не зачтено</span>')}</span></div>
+      ${redeemed?'<div style="margin-top:4px"><span class="bdg g">🏅 Искупление засчитано</span></div>':''}
+      ${a.weakSpots&&a.weakSpots.length?`<div style="margin-top:6px"><span class="mu">Слабые места (нажми, чтобы закрыть):</span><div style="margin-top:3px">${a.weakSpots.map((sp,idx)=>{
+        const isCl=(a.closedSpots||[]).includes(sp);
+        return`<span class="spot${isCl?' ok':''}" onclick="toggleWeakSpot('${a.id}',${idx})">${isCl?'✓ ':''}${esc(sp)}</span>`;
+      }).join('')}</div></div>`:''}
+      <div class="row" style="gap:6px;margin-top:8px">
+        ${!a.isRetake?`<button class="bt n sm" style="flex:1" onclick="exm('${i}','${a.id}')">🔄 Пересдать</button>`:''}
+        <button class="bt n sm" onclick="delAtt('${a.id}','${i}')">✕</button>
+      </div>
+    </div>`;
+  }).join(''):'<div class="mu" style="margin-top:4px">Записей пока нет</div>'}
+  </div>
+  <button class="bt n" style="width:100%;margin-top:10px" onclick="cm()">Закрыть</button>`);
+  onAttKindChange(i);
+}
+
+function onAttKindChange(skId){
+  const kinds=ATT_KINDS[skId]||[];
+  const selKind=$('#at_kind')?$('#at_kind').value:'';
+  const def=kinds.find(k=>k.kind===selKind);
+  const wrap=$('#at_metric_wrap');
+  if(!wrap)return;
+  if(def&&def.metric){
+    wrap.innerHTML=`<input id="at_mval" class="in" type="number" inputmode="decimal" placeholder="${esc(def.mLabel)}">`;
+  }else{
+    wrap.innerHTML='';
+  }
+}
+
+function pickAttGrade(n){
+  attDraft.grade=n;
+  const btns=document.querySelectorAll('#at_grades button');
+  btns.forEach((b,idx)=>{b.className='bt '+(idx===n?'g':'n')+' sm'});
+  const ex2Wrap=$('#at_ex2_wrap');
+  if(ex2Wrap)ex2Wrap.style.display=n>=6?'block':'none';
+}
+
+function saveAtt(){
+  const skId=attDraft.skId;
+  const kind=$('#at_kind')?$('#at_kind').value:'Билет по направлению';
+  const grade=attDraft.grade;
+  const ex2=$('#at_ex2')?$('#at_ex2').value.trim():'';
+  const rawG2=$('#at_g2')?$('#at_g2').value:'';
+  const hasG2=rawG2!==''&&!isNaN(+rawG2);
+  if(grade>=6&&(!hasG2||!ex2)){
+    toast('Для оценки 6–7 (Золото+) укажи имя второго проверяющего и его оценку');
+    return;
+  }
+  const kinds=ATT_KINDS[skId]||[];
+  const def=kinds.find(k=>k.kind===kind);
+  const mVal=$('#at_mval')&&$('#at_mval').value!==''?+$('#at_mval').value:null;
+  const spotsRaw=$('#at_spots')?$('#at_spots').value:'';
+  const weakSpots=spotsRaw.split(',').map(s=>s.trim()).filter(Boolean);
+  const rec={
+    id:uid('att'),
+    skId,
+    kind,
+    date:ds(),
+    grade,
+    grade2:hasG2?Math.min(7,Math.max(0,+rawG2)):null,
+    examiner2:hasG2?ex2:'',
+    errors:def&&def.metric==='errors'?mVal:null,
+    pct:def&&def.metric==='pct'?mVal:null,
+    isRetake:!!attDraft.parentId,
+    parentId:attDraft.parentId||null,
+    weakSpots,
+    closedSpots:[]
+  };
+  S.att.push(rec);
+  (S.ex[skId]=S.ex[skId]||[]).push([rec.date,attEffectiveGrade(rec)??grade]);
+  save();
+  exm(skId);
+  rd();
+  toast('Аттестация сохранена');
+}
+
+function toggleWeakSpot(attId,spotIdx){
+  const a=S.att.find(x=>x.id===attId);
+  if(!a||!a.weakSpots||a.weakSpots[spotIdx]===undefined)return;
+  const sp=a.weakSpots[spotIdx];
+  a.closedSpots=a.closedSpots||[];
+  const pos=a.closedSpots.indexOf(sp);
+  if(pos>=0)a.closedSpots.splice(pos,1);else a.closedSpots.push(sp);
+  save();
+  exm(a.skId);
+}
+
+function delAtt(attId,skId){
+  S.att=S.att.filter(x=>x.id!==attId);
+  save();
+  exm(skId);
+  rd();
+}
+
 function cp(i){const x=S.sk.find(s=>s.id===i),t='Прими у меня строгий экзамен по теме «'+x.n+'»: 7 разноплановых вопросов без подсказок, не завышай оценку. В конце напиши «Оценка: N/7» и перечисли слабые места.';
 navigator.clipboard?navigator.clipboard.writeText(t).then(()=>toast('Билет скопирован'),()=>toast('Не удалось скопировать')):toast('Буфер недоступен')}
-function sc(i,n){(S.ex[i]=S.ex[i]||[]).push([ds(),n]);save();cm();rd();toast('Записано: '+n+'/7')}
 
 async function dl(){
   const j=packBackup(S);
