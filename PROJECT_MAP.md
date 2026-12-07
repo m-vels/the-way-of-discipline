@@ -1,4 +1,4 @@
-# Technical Map — Путь Дисциплины (the-way-of-dicsipline_v0.0.5)
+# Technical Map — Путь Дисциплины (the-way-of-dicsipline_v0.0.6)
 
 ## 1. Стек и развёртывание
 - **Формат:** Single-File Vanilla HTML/CSS/JS (`index.html`) + PWA-манифест (`manifest.json`). Без сборщиков, фреймворков и внешнего бэкенда.
@@ -30,8 +30,8 @@
 - `calcMetrics()`, `openDirDetail()`, `saveDirMetric()`, `addManualLog()`: агрегация количественных метрик `d.m` и ведение журнала достижений `S.logs`.
 - `attEffectiveGrade()`, `saveAtt()`, `calcPredStats()`, `addPrediction()`, `saveGeoSummary()`: аттестации 0–7, прогнозы и недельные сводки.
 - `WI(k)`, `alwAt(targetMon)`, `fee()`, `rawFee()`, `sr()`, `rf()`, `isRefundLocked()`, `openSundayReview()`: расчёт лимитов и штрафа за экранное время, защита от обхода через инвентарь и воскресный обзор.
-- `dl()`, `ul()`, `packBackup()`, `unpackBackup()`, `forceAppUpdate()`: экспорт/импорт бэкапов и сброс кэша.
-- `stt()`: встроенный набор из 23 юнит-тестов (№ 1–18, 21–25; запускается с флагом `TS = 1`, не затирает `localStorage`/`IndexedDB`).
+- `dl()`, `copyBkCode()`, `shareBkFile()`, `openRestoreModal()`, `checkRestoreCode()`, `ul()`, `packBackup()`, `unpackBackup()`, `forceAppUpdate()`: модальный экспорт/импорт бэкапов (копирование строки `DPV4:` и выбор файла) и сброс кэша.
+- `stt()`: встроенный набор из 24 юнит-тестов (№ 1–18, 21–26; запускается с флагом `TS = 1`, не затирает `localStorage`/`IndexedDB`).
 
 ## 5. Правила работы с кодом для ИИ-инженера
 1. При точечных правках выдавать минимальные патчи с точными якорями замены (либо полный монолитный `index.html` от `<!DOCTYPE html>` до `</html>`, если пользователь явно запросил целый файл).
