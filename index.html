@@ -35,8 +35,8 @@ h3{font-size:12px;color:var(--mu);text-transform:uppercase;letter-spacing:.5px;m
 .spot{display:inline-flex;align-items:center;gap:4px;background:var(--bg);border:1px solid var(--ln);border-radius:8px;padding:3px 8px;font-size:12px;margin:2px 4px 2px 0;cursor:pointer}
 .spot.ok{border-color:var(--g);color:var(--g);text-decoration:line-through;opacity:.8}
 </style></head><body><div id="app"></div><nav id="nv"></nav><div id="ov" onclick="if(event.target===this)cm()"><div id="mb"></div></div><div id="ts"></div><script>
-/* ПУТЬ ДИСЦИПЛИНЫ: автономная сборка (GitHub Pages / iOS PWA), схема данных v4, миграция v1/v2/v3, IndexedDB-зеркало, метрики направлений, журнал достижений, аттестации 0–7, прогнозы, сверка Экранного времени и движок ачивок Этапа 3.1. */
-let TS=0;const APP_VER='the-way-of-dicsipline_v0.0.7';
+/* ПУТЬ ДИСЦИПЛИНЫ: автономная сборка (GitHub Pages / iOS PWA), схема данных v4, миграция v1/v2/v3, IndexedDB-зеркало, метрики направлений, журнал достижений, аттестации 0–7, прогнозы и сверка Экранного времени. */
+let TS=0;const APP_VER='the-way-of-dicsipline_v0.0.6';
 const LK='pult_v3',OLD_KEYS=['pult_v2','pult_v1','pult','put_discipliny_v2'],MAX_BK_BYTES=65536,LS_LIMIT_BYTES=5242880;
 const BX=[0,1,2,3],EX=[0,1.5,3,5],TH=[0,15,45,100,200,350,600],LB=['—','Мин','Сред','Макс'],CL=['—','15м','30м','60м'];
 const REL_IDS=['namaz','quran','religion'];
@@ -139,17 +139,6 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const fd=k=>{const x=pd(k);return WD[x.getDay()]+', '+x.getDate()+' '+MN[x.getMonth()]};
 const uid=(p='id')=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 
-/* Нормализация записи достижения с обратной совместимостью { s, d } -> { s, d, dates, count } */
-function normAchEntry(a){
-  if(!a||typeof a!=='object')return{s:0,d:'',dates:{},count:0};
-  const s=Math.max(0,+a.s||0);
-  const d=typeof a.d==='string'?a.d:'';
-  const dates=a.dates&&typeof a.dates==='object'&&!Array.isArray(a.dates)?Object.assign({},a.dates):{};
-  if(s>0&&d&&!dates[s-1])dates[s-1]=d;
-  const count=Math.max(0,+a.count||0);
-  return{s,d,dates,count};
-}
-
 /* Схема данных v4 */
 const defBase=()=>({social:820,video:739,total:3178,work:265});
 const mk=()=>({
@@ -168,7 +157,6 @@ const mk=()=>({
   goal:null,
   screen:{weeks:{},allowance:{start:180,step:12,target:60,retreatHold:0},baseline:defBase(),startMon:mon(ds())},
   ach:{},
-  achLastOpened:'',
   anti:{},
   settings:{coinsForReligion:true,realCap:2,strict:false,allowanceTarget:60,fajrTrack:false,quranMem:false,antiEmbellish:false}
 });
@@ -288,11 +276,7 @@ function norm(r){
   }else{
     o.screen.startMon=fallbackStart;
   }
-  o.ach={};
-  if(r.ach&&typeof r.ach==='object'){
-    for(const id in r.ach)o.ach[id]=normAchEntry(r.ach[id]);
-  }
-  o.achLastOpened=typeof r.achLastOpened==='string'?r.achLastOpened:'';
+  o.ach=Object.assign({},r.ach||{});
   o.anti=Object.assign({},r.anti||{});
   return o;
 }
@@ -316,7 +300,7 @@ function packBackup(state){
     }
     days[k]=row;
   }
-  const payload={v:4,d:dict,sk:s.sk,days,buys:s.buys,wishes:s.wishes,ex:s.ex,att:s.att,logs:s.logs,preds:s.preds,geoSummaries:s.geoSummaries,bk:s.bk,up:s.up,goal:s.goal,screen:s.screen,ach:s.ach,achLastOpened:s.achLastOpened||'',anti:s.anti,settings:s.settings};
+  const payload={v:4,d:dict,sk:s.sk,days,buys:s.buys,wishes:s.wishes,ex:s.ex,att:s.att,logs:s.logs,preds:s.preds,geoSummaries:s.geoSummaries,bk:s.bk,up:s.up,goal:s.goal,screen:s.screen,ach:s.ach,anti:s.anti,settings:s.settings};
   return 'DPV4:'+JSON.stringify(payload);
 }
 
@@ -355,7 +339,7 @@ function unpackBackup(raw){
   }
   const p=JSON.parse(t);
   if(!p||typeof p!=='object'||Array.isArray(p))throw new Error('Неверный формат бэкапа');
-  const hasKnownKey=['days','sk','buys','purchases','version','screen','settings','ach'].some(k=>Object.prototype.hasOwnProperty.call(p,k));
+  const hasKnownKey=['days','sk','buys','purchases','version','screen','settings'].some(k=>Object.prototype.hasOwnProperty.call(p,k));
   if(!hasKnownKey)throw new Error('Неверный формат бэкапа');
   return norm(p);
 }
@@ -431,28 +415,6 @@ function st(d){
   return{bo,bx,relBx,e,ex,xp,coinXp,bc,nb:nb.length,nbl:nb,ok:bo||d.rest?1:0,gr:(bo&&e>=3)||d.rest?1:0};
 }
 
-/* Правило «подряд» для дней: 1 пропуск не обрывает, 2 подряд обрывают; rest:1 сохраняет серию без инкремента, rest:2 не обрывает */
-function dayStreakByPred(ks,t,pred){
-  if(!ks.length)return 0;
-  let run=0,best=0,miss=0,c=ks[0];
-  while(c<=t){
-    const d=S.days[c];
-    if(pred(c,d)){
-      run++;miss=0;
-      if(run>best)best=run;
-    }else if(d&&d.rest===1){
-      miss=0;
-    }else if(d&&d.rest===2){
-      miss=0;
-    }else if(c!==t){
-      miss++;
-      if(miss>1)run=0;
-    }
-    c=ad(c,1);
-  }
-  return best;
-}
-
 function G(){
   const t=ds(),w0=ad(t,-6),sx={},c7={},mx={},ks=Object.keys(S.days).sort();
   let xp=0,coinXp=0,run=0,best=0,miss=0,gwk=0,pf=0,mxd=0;
@@ -467,10 +429,8 @@ function G(){
   if(ks.length){
     let c=ks[0];
     while(c<=t){
-      const d=S.days[c],s=st(d);
-      if(s.bo){run++;miss=0;if(run>best)best=run}
-      else if(d&&d.rest===1){miss=0}
-      else if(d&&d.rest===2){miss=0}
+      const s=st(S.days[c]);
+      if(s.ok){run++;miss=0;if(run>best)best=run}
       else if(c!==t){miss++;if(miss>1)run=0}
       c=ad(c,1);
     }
@@ -893,6 +853,7 @@ function vP(){
 
 /* Экономика, магазин, цель-копилка, экранное время */
 const TI=['🥉','🥈','🥇','💎','👑'],PT=[10,25,60,150,400];
+const LD=[['streak','Несгораемый',[7,30,100,200,365],[0,1,2,3,4],'дней серии'],['wp','Неделя в плане',[1,4,12,26,52],[0,1,2,3,4],'недель'],['pd','Идеальный день',[1,10,50,150],[0,1,2,3],'дней'],['hv','Тяжеловес (25+ XP)',[1,15,60],[0,1,2],'дней'],['xp','Накопитель опыта',[500,1000,2500,5000,10000],[0,1,2,3,4],'XP'],['rp','Летописец',[30,100,250,365],[0,1,2,3],'отчётов'],['sc','Сдержал слово',[1,4,12,26],[0,1,2,3],'недель в лимите']];
 let sw=mon(ds()),pend2=null;
 
 const bp=(k,n)=>n>2?0:[[5,10,15],[8,16,24]][k==='video'?0:1][n];
@@ -1077,331 +1038,50 @@ function vR(){
   return h+`<h3>Ранги</h3><div class="cd">${RK.map((r,i)=>`<div class="row" style="padding:3px 0;${i===g.ri?'color:var(--a);font-weight:700':''}"><span>${g.xp>=r[0]?'✅':'🔒'} ${r[1]}</span><span class="mu">${r[0]} XP</span></div>`).join('')}</div>`;
 }
 
-/* Движок достижений (Этап 3.1: 13 общих линеек, 2 линейки по направлениям, 12 тайных ачивок, повторяемые ♻️) */
-function buildCountTriggers(l){
-  const cnt=Math.max(0,Math.floor(l.v||0));
-  const out=[];
-  for(let c=1;c<=cnt;c++){
-    const k=Math.max(1,l.st.filter(th=>c>=th).length);
-    out.push(l.ti[k-1]);
-  }
-  return out;
-}
-
-function achItemPoints(l,entry){
-  const o=normAchEntry(entry);
-  if(!l.rep){
-    let p=0;
-    for(let i=0;i<o.s;i++)p+=PT[l.ti[i]];
-    return p;
-  }
-  const trigs=l.repTriggers||buildCountTriggers(l);
-  const cnt=Math.max(o.count,trigs.length);
-  let p=0;
-  for(let c=0;c<cnt;c++){
-    if(c<trigs.length)p+=PT[trigs[c]];
-    else if(o.s>0)p+=PT[l.ti[o.s-1]];
-  }
-  return p;
-}
-
+/* Ачивки (базовый каркас Этапа 1; полный каталог подключается на Этапах 3–4) */
 function AC(){
-  const g=G(),t=ds(),ks=Object.keys(S.days).sort();
-  let pdCnt=0,hv25Cnt=0,hv35Cnt=0,rpCnt=0,ombCnt=0,earlyCnt=0,trioCnt=0,roundCnt=0,lastWagonCnt=0;
-  const dc={},dmax={};
-  const activeDirs=S.sk.filter(x=>(x.t==='b'||x.t==='e')&&x.on);
-  const activeEx=S.sk.filter(x=>x.t==='e'&&x.on);
-
-  let cumXp=0;
-  ks.forEach(k=>{
+  const g=G(),v={streak:g.best,xp:g.xp,wp:g.gwk,pd:0,hv:0,rp:0,sc:0},dc={};
+  Object.keys(S.days).forEach(k=>{
     const d=S.days[k],s=st(d),R=d.r||{},C=d.c||[];
-    cumXp=r1(cumXp+s.xp);
-    if(cumXp>=1000&&Math.abs(cumXp%1000)<0.01)roundCnt++;
-
-    if(s.bo&&s.nbl.every(i=>R[i]===3)&&Object.keys(R).filter(i=>!s.nbl.includes(i)&&R[i]>=2).length+C.filter(c=>c.l>=2).length>=3)pdCnt++;
-    if(s.xp>=25)hv25Cnt++;
-    if(s.xp>=35)hv35Cnt++;
-    if((d.n||'').trim().length>=40)rpCnt++;
-
-    for(const i in R){
-      if(R[i]>0){
-        dc[i]=(dc[i]||0)+1;
-        if(R[i]===3)dmax[i]=(dmax[i]||0)+1;
-      }
-    }
-    if(C.some(c=>c.l>0)){
-      dc.custom=(dc.custom||0)+1;
-      if(C.some(c=>c.l===3))dmax.custom=(dmax.custom||0)+1;
-    }
-
-    if(activeDirs.length>0&&activeDirs.every(x=>R[x.id]>0))ombCnt++;
-
-    if(d.cl&&d.cl.length===5){
-      if(d.cl<'09:00')earlyCnt++;
-      if(d.cl>='23:45'&&d.cl<='23:59')lastWagonCnt++;
-    }
-
-    if(R.namaz===3&&R.workout===3&&d.m&&d.m.custom&&(+d.m.custom.focusMin||0)>=60)trioCnt++;
+    if(s.bo&&s.nbl.every(i=>R[i]===3)&&Object.keys(R).filter(i=>!s.nbl.includes(i)&&R[i]>=2).length+C.filter(c=>c.l>=2).length>=3)v.pd++;
+    if(s.xp>=25)v.hv++;
+    if((d.n||'').length>=40)v.rp++;
+    for(const i in R)if(R[i])dc[i]=(dc[i]||0)+1;
+    if(C.some(c=>c.l))dc.custom=(dc.custom||0)+1;
   });
-
-  /* Календарные месяцы без пропусков базы */
-  const monthsSet=new Set(ks.map(k=>k.slice(0,7)));
-  let fullMonths=0;
-  monthsSet.forEach(ym=>{
-    const[yy,mm]=ym.split('-').map(Number);
-    const dim=new Date(yy,mm,0).getDate();
-    let okM=true;
-    for(let day=1;day<=dim;day++){
-      const dk=ym+'-'+String(day).padStart(2,'0');
-      if(!st(S.days[dk]).ok){okM=false;break}
-    }
-    if(okM)fullMonths++;
-  });
-
-  /* Недельные метрики: Рабочая лошадка, Широкий фронт, Полиглот, Сквозняк */
-  let maxWeekXp=0,wfCnt=0,polyCnt=0,draftCnt=0;
-  const whTriggers=[];
-  const langs=['arabic','turkish','english','german'];
-  const metricIds=Array.from(HAS_METRICS);
-  if(ks.length){
-    let m=mon(ks[0]);
-    const endM=mon(t);
-    while(m<=endM){
-      const wDays=[0,1,2,3,4,5,6].map(i=>S.days[ad(m,i)]);
-      const wXp=r1(wDays.reduce((a,d)=>a+st(d).xp,0));
-      if(wXp>maxWeekXp)maxWeekXp=wXp;
-      if(wXp>=150)whTriggers.push(wXp>=250?3:wXp>=200?2:1);
-
-      if(activeEx.length>0&&activeEx.every(x=>wDays.some(d=>d&&d.r&&d.r[x.id]>0)))wfCnt++;
-      if(langs.every(id=>wDays.filter(d=>d&&d.r&&d.r[id]>0).length>=5))polyCnt++;
-      if(metricIds.every(id=>wDays.some(d=>d&&d.m&&d.m[id]&&Object.values(d.m[id]).some(v=>+v>0))))draftCnt++;
-
-      m=ad(m,7);
-    }
-  }
-
-  /* Воскресный обзор: строгие календарные недели Пн–Вс подряд */
-  const enteredWeeks=[...new Set(Object.keys(S.screen.weeks||{}).filter(wk=>S.screen.weeks[wk]&&S.screen.weeks[wk].entered).map(wk=>mon(wk)))].sort();
-  let sunCur=0,sunBest=0,prevWk='';
-  enteredWeeks.forEach(wk=>{
-    if(prevWk&&wk===ad(prevWk,7))sunCur++;else sunCur=1;
-    if(sunCur>sunBest)sunBest=sunCur;
-    prevWk=wk;
-  });
-
-  /* Копилка: ≥300 монет и 14 дней подряд без трат (кроме fee) — серебро; ≥1000 монет и 30 дней — золото */
-  let piggyStage=0,curNoSpend=0,bestNoSpend300=0,bestNoSpend1000=0;
-  if(ks.length){
-    const spendByDay={};
-    S.buys.forEach(b=>{
-      if(b.category!=='fee'&&b.i!=='fee')spendByDay[b.d]=(spendByDay[b.d]||0)+1;
-    });
-    const buysSorted=S.buys.slice().sort((a,b)=>a.d.localeCompare(b.d));
-    let bIdx=0,cumCoins=0,cumSpent=0,c=ks[0];
-    while(c<=t){
-      if(S.days[c])cumCoins=r1(cumCoins+st(S.days[c]).coinXp);
-      while(bIdx<buysSorted.length&&buysSorted[bIdx].d<=c){
-        cumSpent=r1(cumSpent+buysSorted[bIdx].c);
-        bIdx++;
-      }
-      const bal=r1(cumCoins-cumSpent);
-      if(spendByDay[c]){
-        curNoSpend=0;
-      }else{
-        curNoSpend++;
-        if(bal>=300){
-          if(curNoSpend>bestNoSpend300)bestNoSpend300=curNoSpend;
-          if(curNoSpend>=14&&piggyStage<1)piggyStage=1;
-        }
-        if(bal>=1000){
-          if(curNoSpend>bestNoSpend1000)bestNoSpend1000=curNoSpend;
-          if(curNoSpend>=30&&piggyStage<2)piggyStage=2;
-        }
-      }
-      c=ad(c,1);
-    }
-  }
-
-  /* Цель достигнута ♻️ */
-  let goalDoneCnt=0;
-  S.buys.forEach(b=>{
-    const isGoal=b.category==='wish'||(S.goal&&S.goal.title&&b.t===S.goal.title);
-    if(!isGoal)return;
-    const dFrom=ad(b.d,-5);
-    const hadScreen=S.buys.some(x=>x.category==='screen'&&x.d>=dFrom&&x.d<=b.d);
-    if(!hadScreen)goalDoneCnt++;
-  });
-
-  /* Сова наоборот: 10 дней подряд база закрыта до 21:00 */
-  const owlBest=dayStreakByPred(ks,t,(k,d)=>!!(d&&d.cl&&d.cl.length===5&&d.cl<'21:00'));
-
-  /* Метроном: ровно одинаковый дневной XP (>0) 5 дней подряд (по правилу серии) */
-  let metroBest=0;
-  if(ks.length){
-    let mRun=0,mMiss=0,lastXp=0,c=ks[0];
-    while(c<=t){
-      const d=S.days[c],dxp=r1(st(d).xp);
-      if(dxp>0){
-        if(dxp===lastXp){mRun++}else{lastXp=dxp;mRun=1}
-        mMiss=0;
-        if(mRun>metroBest)metroBest=mRun;
-      }else if(d&&(d.rest===1||d.rest===2)){
-        mMiss=0;
-      }else if(c!==t){
-        mMiss++;
-        if(mMiss>1){mRun=0;lastXp=0}
-      }
-      c=ad(c,1);
-    }
-  }
-
-  /* Книжный червь: 3 дочитанные книги в S.att (оценка >= 5) за 90 дней */
-  const bookDates=(S.att||[]).filter(a=>{
-    const eg=attEffectiveGrade(a);
-    return/книга/i.test(a.kind||'')&&eg!==null&&eg>=5;
-  }).map(a=>a.date).sort();
-  let maxBooks90=0;
-  for(let i=0;i<bookDates.length;i++){
-    let cnt=1;
-    for(let j=i+1;j<bookDates.length;j++){
-      if(Math.round((pd(bookDates[j])-pd(bookDates[i]))/864e5)<=90)cnt++;
-    }
-    if(cnt>maxBooks90)maxBooks90=cnt;
-  }
-
-  /* Нулевая точка: после перерыва >=7 календарных дней без записей закрыл базу */
-  const activeDays=ks.filter(k=>{
-    const d=S.days[k];
-    return d&&(st(d).xp>0||d.rest||(d.n||'').trim().length>0);
-  });
-  let zeroPoint=0;
-  for(let i=1;i<activeDays.length;i++){
-    const gap=Math.round((pd(activeDays[i])-pd(activeDays[i-1]))/864e5);
-    if(gap>=8&&st(S.days[activeDays[i]]).bo){zeroPoint=1;break}
-  }
-
-  /* Нострадамус-новичок: первый закрытый прогноз сбылся */
-  const closedPreds=(S.preds||[]).filter(p=>p.status==='true'||p.status==='false').slice().sort((a,b)=>(a.dateClosed||'').localeCompare(b.dateClosed||''));
-  const nostraOk=closedPreds.length>0&&closedPreds[0].status==='true'?1:0;
-
-  /* Круг замкнулся: 365 дней с самой первой записи в S.days */
-  const spanDays=ks.length?Math.max(0,Math.round((pd(t)-pd(ks[0]))/864e5)):0;
-
-  const L=[
-    /* А. Дисциплина — общие (13 линеек / 14 карточек с разделением Тяжеловеса) */
-    {id:'streak',n:'Несгораемый',cat:'general',tag:'[авто]',st:[7,30,100,200,365],ti:[0,1,2,3,4],u:'дней серии',v:g.best,rep:false,desc:'Серия закрытия базы: 7 · 30 · 100 · 200 · 365 дней'},
-    {id:'wp',n:'Неделя в плане ♻️',cat:'general',tag:'[авто]',st:[1,4,12,26,52],ti:[0,1,2,3,4],u:'недель',v:g.gwk,rep:true,desc:'Неделя Пн–Вс с ≥5 зелёными днями'},
-    {id:'mbase',n:'Месяц без пропусков базы',cat:'general',tag:'[авто]',st:[1,3,6,12],ti:[1,2,3,4],u:'мес.',v:fullMonths,rep:false,desc:'Полный календарный месяц без пропусков базы'},
-    {id:'pd',n:'Идеальный день ♻️',cat:'general',tag:'[авто]',st:[1,10,50,150],ti:[0,1,2,3],u:'дней',v:pdCnt,rep:true,desc:'Вся база на Макс (3) и ≥3 допа не ниже Сред (≥2)'},
-    {id:'hv25',n:'Тяжеловес 25+ ♻️',cat:'general',tag:'[авто]',st:[1,15,60],ti:[0,1,2],u:'дней',v:hv25Cnt,rep:true,desc:'День на ≥25 XP'},
-    {id:'hv35',n:'Тяжеловес 35+ ♻️',cat:'general',tag:'[авто]',st:[1,10],ti:[2,3],u:'дней',v:hv35Cnt,rep:true,desc:'День на ≥35 XP'},
-    {id:'wh',n:'Рабочая лошадка ♻️',cat:'general',tag:'[авто]',st:[150,200,250],ti:[1,2,3],u:'XP/нед',v:maxWeekXp,rep:true,repTriggers:whTriggers,desc:'Неделя Пн–Вс на ≥150 XP (серебро) · ≥200 XP (золото) · ≥250 XP (платина)'},
-    {id:'rp',n:'Летописец',cat:'general',tag:'[авто]',st:[30,100,250,365],ti:[0,1,2,3],u:'отчётов',v:rpCnt,rep:false,desc:'Вечерний отчёт от 40 символов'},
-    {id:'sun',n:'Воскресный обзор',cat:'general',tag:'[авто]',st:[4,12,26,52],ti:[0,1,2,3],u:'недель подряд',v:sunBest,rep:false,desc:'Календарные недели подряд с заполненным воскресным обзором'},
-    {id:'xp',n:'Накопитель опыта',cat:'general',tag:'[авто]',st:[500,1000,2500,5000,10000],ti:[0,1,2,3,4],u:'XP',v:g.xp,rep:false,desc:'Суммарный опыт: 500 · 1000 · 2500 · 5000 · 10000 XP'},
-    {id:'wf',n:'Широкий фронт ♻️',cat:'general',tag:'[авто]',st:[1,8,26],ti:[1,2,3],u:'недель',v:wfCnt,rep:true,desc:'Неделя Пн–Вс, в которой отмечены все активные допы'},
-    {id:'omb',n:'Человек-оркестр ♻️',cat:'general',tag:'[авто]',st:[1,10],ti:[2,3],u:'дней',v:ombCnt,rep:true,desc:'День, в котором отмечены база и все активные допы'},
-    {id:'piggy',n:'Копилка',cat:'general',tag:'[авто]',st:[1,2],ti:[1,2],u:'ступени',v:piggyStage,rep:false,desc:'≥300 🪙 и 14 дн. подряд без трат (серебро) · ≥1000 🪙 и 30 дн. (золото)'},
-    {id:'goal_done',n:'Цель достигнута ♻️',cat:'general',tag:'[авто]',st:[1,5,15],ti:[1,2,3],u:'целей',v:goalDoneCnt,rep:true,desc:'Покупка закреплённой цели/желания без покупки блоков экрана за 5 дней до этого'}
-  ];
-
-  /* Б. По направлениям (для каждого активного направления из S.sk, кроме custom) */
-  S.sk.filter(x=>x.on&&x.t!=='c').forEach(x=>{
-    L.push({id:'dc_'+x.id,n:'Постоянство: '+x.n,cat:'dir',tag:'[авто]',st:[50,120,250,365],ti:[0,1,2,3],u:'дней',v:dc[x.id]||0,rep:false,desc:'Дни с отметкой > 0 в направлении «'+x.n+'»'});
-    L.push({id:'dd_'+x.id,n:'Глубокое погружение: '+x.n,cat:'dir',tag:'[авто]',st:[35,90],ti:[0,1],u:'дней на Макс',v:dmax[x.id]||0,rep:false,desc:'Дни на Макс (3) в направлении «'+x.n+'»'});
-  });
-
-  /* В. Тайные ачивки (12 шт., условия скрыты под «???» до получения) */
-  L.push(
-    {id:'sec_early',n:'Ранняя пташка',cat:'secret',tag:'[авто]',st:[10,50],ti:[1,2],u:'раз',v:earlyCnt,rep:false,secret:true,hint:'Дисциплина просыпается раньше будильника',desc:'База закрыта до 09:00: 10 раз (серебро) · 50 раз (золото)'},
-    {id:'sec_owl',n:'Сова наоборот',cat:'secret',tag:'[авто]',st:[10],ti:[1],u:'дней подряд',v:owlBest,rep:false,secret:true,hint:'Вечер принадлежит тому, кто закрыл дела до девяти',desc:'10 дней подряд база закрыта до 21:00'},
-    {id:'sec_poly',n:'Полиглот ♻️',cat:'secret',tag:'[авто]',st:[1,4],ti:[2,3],u:'недель',v:polyCnt,rep:true,secret:true,hint:'Четыре языка за одну неделю',desc:'Неделя Пн–Вс: арабский, турецкий, английский и немецкий по ≥5 дней каждый'},
-    {id:'sec_books',n:'Книжный червь',cat:'secret',tag:'[журн]',st:[3],ti:[2],u:'книг',v:maxBooks90,rep:false,secret:true,hint:'Три переплёта за один сезон',desc:'Три дочитанные книги в журнале аттестаций (оценка ≥5) за 90 дней'},
-    {id:'sec_trio',n:'Три в одном',cat:'secret',tag:'[авто]',st:[1],ti:[1],u:'дней',v:trioCnt,rep:false,secret:true,hint:'Дух, тело и концентрация в одних сутках',desc:'За один день: намаз на Макс, тренировка на Макс и ≥60 минут фокуса'},
-    {id:'sec_metro',n:'Метроном',cat:'secret',tag:'[авто]',st:[5],ti:[0],u:'дней подряд',v:metroBest,rep:false,secret:true,hint:'Ни шагу в сторону от ритма',desc:'Ровно одинаковый дневной XP (>0) пять дней подряд'},
-    {id:'sec_round',n:'Круглая цифра ♻️',cat:'secret',tag:'[авто]',st:[1],ti:[0],u:'раз',v:roundCnt,rep:true,secret:true,hint:'Ровный тысячный рубеж',desc:'Суммарный XP при закрытии дня стал ровно 1000, 2000, 3000 и т.д.'},
-    {id:'sec_zero',n:'Нулевая точка',cat:'secret',tag:'[авто]',st:[1],ti:[1],u:'раз',v:zeroPoint,rep:false,secret:true,hint:'Возвращение после долгой тишины',desc:'После перерыва в ≥7 календарных дней без записей закрыл базу на следующий день'},
-    {id:'sec_draft',n:'Сквозняк',cat:'secret',tag:'[метр]',st:[1],ti:[2],u:'недель',v:draftCnt,rep:false,secret:true,hint:'Ни одна шкала не осталась пустой за неделю',desc:'Неделя Пн–Вс, в которой по каждому направлению с метрикой заполнена хотя бы одна шкала'},
-    {id:'sec_last',n:'Последний вагон',cat:'secret',tag:'[авто]',st:[1],ti:[0],u:'раз',v:lastWagonCnt,rep:false,secret:true,hint:'Успеть за минуты до полуночи',desc:'База закрыта между 23:45 и 23:59'},
-    {id:'sec_nostra',n:'Нострадамус-новичок',cat:'secret',tag:'[прогн]',st:[1],ti:[0],u:'прогнозов',v:nostraOk,rep:false,secret:true,hint:'Первый выстрел в десятку',desc:'Первый закрытый прогноз в журнале сбылся'},
-    {id:'sec_year',n:'Круг замкнулся',cat:'secret',tag:'[авто]',st:[365],ti:[4],u:'дней',v:spanDays,rep:false,secret:true,hint:'Полный оборот вокруг солнца',desc:'Прошло 365 дней с самой первой записи в дневнике'}
-  );
-
+  v.sc=Object.values(S.screen.weeks).filter(w=>w.entered&&w.fee===0&&w.allowance>0).length;
+  const L=LD.map(l=>({id:l[0],n:l[1],st:l[2],ti:l[3],u:l[4],v:v[l[0]]}));
+  S.sk.filter(x=>x.on).forEach(x=>L.push({id:'dc_'+x.id,n:'Постоянство: '+x.n,st:[50,120,250,365],ti:[0,1,2,3],u:'дней',v:dc[x.id]||0}));
   return L;
 }
-
 function ev(){
-  let nw=0,changed=false;
-  const today=ds();
+  let nw=0;
   AC().forEach(l=>{
-    const prev=normAchEntry(S.ach[l.id]);
-    const k=l.st.filter(th=>l.v>=th).length;
-    const newS=Math.max(prev.s,k);
-    const dates=Object.assign({},prev.dates);
-    for(let idx=prev.s;idx<newS;idx++)dates[idx]=today;
-    const lastD=newS>prev.s?today:prev.d;
-
-    const trigs=l.rep?(l.repTriggers||buildCountTriggers(l)):[];
-    const newCount=l.rep?Math.max(prev.count,trigs.length):0;
-
-    if(newS>prev.s||newCount>prev.count){
-      S.ach[l.id]={s:newS,d:lastD,dates,count:newCount};
-      changed=true;
-      if(nw++<2){
-        if(newS>prev.s){
-          toast(TI[l.ti[newS-1]]+' '+l.n+': '+l.st[newS-1]+' '+l.u);
-        }else if(l.rep&&newCount>prev.count){
-          const curTi=l.ti[Math.max(0,newS-1)];
-          toast(TI[curTi]+' '+l.n+' (×'+newCount+', +'+PT[curTi]+' ОС)');
-        }
-      }
+    const k=l.st.filter(t=>l.v>=t).length,o=S.ach[l.id]||{s:0};
+    if(k>o.s){
+      S.ach[l.id]={s:k,d:ds()};
+      if(nw++<2)toast(TI[l.ti[k-1]]+' '+l.n+': '+l.st[k-1]+' '+l.u);
     }
   });
-  if(changed)persist();
+  if(nw)persist();
 }
-
-function renderAchCard(l){
-  const o=normAchEntry(S.ach[l.id]);
-  if(l.secret&&o.s===0){
-    return`<div class="cd"><div class="row"><b>🔮 ${esc(l.n)}</b><span>${l.ti.map(()=>'🔒').join(' ')}</span></div><div class="mu" style="margin-top:4px;font-style:italic">💡 «${esc(l.hint)}»</div><div class="mu" style="margin-top:4px">Условие: <b>???</b></div></div>`;
-  }
-  const nx=l.st[o.s],pr=l.st[o.s-1]||0,p=nx?Math.min(100,Math.max(0,(l.v-pr)/(nx-pr)*100)):100;
-  const repBadge=l.rep&&o.count>0?` <span class="bdg g">×${o.count}</span>`:'';
-  const subInfo=l.secret?`<div class="mu" style="margin-top:3px;color:var(--g)">✅ ${esc(l.desc)}</div>`:'';
-  return`<div class="cd"><div class="row"><b>${l.secret?'🔮 ':''}${esc(l.n)}${repBadge}</b><span>${l.ti.map((t,i)=>i<o.s?TI[t]:'🔒').join(' ')}</span></div>${subInfo}<div class="bar"><i style="width:${Math.max(2,p)}%"></i></div><div class="mu" style="margin-top:4px">${r1(l.v)}${nx?' / '+nx:''} ${l.u}${nx?'':' · все ступени взяты'}${o.d?' · '+o.d:''}</div></div>`;
-}
-
 function vA(){
-  const L=AC();let pts=0,unlockedLines=0;
+  const L=AC();let pts=0;
+  L.forEach(l=>{const o=(S.ach[l.id]||{s:0}).s;for(let i=0;i<o;i++)pts+=PT[l.ti[i]]});
+  let h=`<h3>Очки славы · ${pts} 🏅</h3>`;
   L.forEach(l=>{
-    const o=normAchEntry(S.ach[l.id]);
-    if(o.s>0)unlockedLines++;
-    pts+=achItemPoints(l,o);
+    const o=(S.ach[l.id]||{s:0}).s,nx=l.st[o],pr=l.st[o-1]||0,p=nx?Math.min(100,(l.v-pr)/(nx-pr)*100):100;
+    h+=`<div class="cd"><div class="row"><b>${esc(l.n)}</b><span>${l.ti.map((t,i)=>i<o?TI[t]:'🔒').join(' ')}</span></div><div class="bar"><i style="width:${Math.max(2,p)}%"></i></div><div class="mu" style="margin-top:4px">${r1(l.v)}${nx?' / '+nx:''} ${l.u}${nx?'':' · все ступени взяты'}</div></div>`;
   });
-  const genList=L.filter(x=>x.cat==='general');
-  const dirList=L.filter(x=>x.cat==='dir');
-  const secList=L.filter(x=>x.cat==='secret');
-  const secUnlocked=secList.filter(x=>normAchEntry(S.ach[x.id]).s>0).length;
-
-  let h=`<div class="cd row"><div><b>Очки славы</b><div class="mu">Открыто линеек: ${unlockedLines} из ${L.length}</div></div><span class="chip">${pts} 🏅</span></div>`;
-  h+=`<h3>Дисциплина — общие (${genList.length})</h3>`+genList.map(renderAchCard).join('');
-  h+=`<h3>По направлениям (${dirList.length})</h3>`+dirList.map(renderAchCard).join('');
-  h+=`<h3>Тайные ачивки (${secUnlocked}/${secList.length})</h3>`+secList.map(renderAchCard).join('');
-  return h;
+  return h+'<div class="mu" style="text-align:center;margin:10px">Полный каталог ачивок, тайные ачивки, испытания месяца и анти-ачивки подключаются на Этапах 3–4 по ТЗ.</div>';
 }
 
 /* Воскресный обзор и сверка Экранного времени */
 function weekAchPts(wk){
   const wEnd=ad(wk,6);let pts=0,cnt=0;
   AC().forEach(l=>{
-    const o=normAchEntry(S.ach[l.id]);
-    if(o.s<=0)return;
-    let wkPts=0;
-    for(let idx=0;idx<o.s;idx++){
-      const dt=o.dates[idx]||(idx===o.s-1?o.d:'');
-      if(dt>=wk&&dt<=wEnd)wkPts+=PT[l.ti[idx]];
-    }
-    if(wkPts>0){cnt++;pts+=wkPts}
+    const o=S.ach[l.id];
+    if(o&&o.s>0&&o.d>=wk&&o.d<=wEnd){cnt++;pts+=PT[l.ti[o.s-1]]}
   });
   return{pts,cnt};
 }
@@ -1726,37 +1406,6 @@ function stt(){
       try{unpackBackup(bad);rejectsBadOk=false}catch(e){}
     });
     T('26. Восстановление из DPV4: (дни, монеты, настройки) и защита от пустой/битой строки',()=>restoreFieldsOk&&rejectsBadOk);
-
-    /* 27. Маскировка «???» у тайных ачивок, срабатывание «Ранней пташки» по d.cl и повторяемый счётчик ♻️ */
-    S=mk();
-    const htmlLocked=vA();
-    const maskedBefore=htmlLocked.includes('Ранняя пташка')&&htmlLocked.includes('Дисциплина просыпается раньше будильника')&&htmlLocked.includes('???')&&!htmlLocked.includes('База закрыта до 09:00');
-    for(let i=0;i<10;i++){
-      const dk=ad(t,-i);
-      S.days[dk]=Object.assign(mkd(1),{cl:'08:30'});
-    }
-    ev();
-    const earlyUnlocked=S.ach.sec_early&&S.ach.sec_early.s===1;
-    const htmlUnlocked=vA();
-    const revealedAfter=earlyUnlocked&&htmlUnlocked.includes('База закрыта до 09:00');
-
-    S=mk();
-    const w1=ad(mon(t),-7),w2=mon(t);
-    for(let i=0;i<5;i++){
-      S.days[ad(w1,i)]=Object.assign(mkd(1),{rest:1});
-    }
-    ev();
-    const wpItem1=AC().find(x=>x.id==='wp');
-    const rep1Ok=S.ach.wp&&S.ach.wp.s===1&&S.ach.wp.count===1&&achItemPoints(wpItem1,S.ach.wp)===10;
-    for(let i=0;i<5;i++){
-      S.days[ad(w2,i)]=Object.assign(mkd(1),{rest:1});
-    }
-    ev();
-    const wpItem2=AC().find(x=>x.id==='wp');
-    const rep2Ok=S.ach.wp&&S.ach.wp.s===1&&S.ach.wp.count===2&&achItemPoints(wpItem2,S.ach.wp)===20;
-    const compatNorm=norm({ach:{streak:{s:1,d:'2026-12-01'}}});
-    const compatOk=compatNorm.ach.streak.s===1&&compatNorm.ach.streak.dates[0]==='2026-12-01'&&compatNorm.ach.streak.count===0;
-    T('27. Тайные ачивки («???» до открытия), «Ранняя пташка» по d.cl и повторяемый счётчик ♻️',()=>maskedBefore&&revealedAfter&&rep1Ok&&rep2Ok&&compatOk);
   }finally{S=keep;sw=keepSw;sel=keepSel;TS=0}
   const ok=R.filter(r=>r[1]).length;
   om(`<b>Самопроверка: ${ok}/${R.length}</b><div style="margin-top:8px">${R.map(r=>`<div style="padding:3px 0">${r[1]?'✅':'❌'} ${esc(r[0])}</div>`).join('')}</div><button class="bt n" style="width:100%;margin-top:10px" onclick="cm()">Закрыть</button>`);
@@ -1796,12 +1445,7 @@ function rd(){
   $('#nv').innerHTML=[['t','⚔️','Сегодня'],['p','📈','Прогресс'],['r','🪙','Магазин'],['a','🏆','Ачивки'],['s','⚙️','Ещё']].map(q=>`<button class="nb${tab===q[0]?' a':''}" onclick="tb('${q[0]}')"><b>${q[1]}</b>${q[2]}${q[0]==='s'&&stale?'<u></u>':''}</button>`).join('');
   tick();
 }
-function tb(t){
-  tab=t;
-  if(t==='a'){S.achLastOpened=ds();save()}
-  rd();
-  window.scrollTo(0,0);
-}
+function tb(t){tab=t;rd();window.scrollTo(0,0)}
 function tick(){const e=$('#ck');if(!e)return;const n=new Date(),m=1440-(n.getHours()*60+n.getMinutes());e.textContent=WD[n.getDay()]+', '+n.getDate()+' '+MN[n.getMonth()]+' · '+String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0')+' · до конца дня '+Math.floor(m/60)+'ч '+m%60+'м'}
 
 function markEdit(d){
