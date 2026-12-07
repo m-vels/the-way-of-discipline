@@ -141,13 +141,14 @@ const uid=(p='id')=>p+Date.now().toString(36)+Math.random().toString(36).slice(2
 
 /* Нормализация записи достижения с обратной совместимостью { s, d } -> { s, d, dates, count } */
 function normAchEntry(a){
-  if(!a||typeof a!=='object')return{s:0,d:'',dates:{},count:0};
+  if(!a||typeof a!=='object')return{s:0,d:'',dates:{},count:0,repLog:[]};
   const s=Math.max(0,+a.s||0);
   const d=typeof a.d==='string'?a.d:'';
   const dates=a.dates&&typeof a.dates==='object'&&!Array.isArray(a.dates)?Object.assign({},a.dates):{};
   if(s>0&&d&&!dates[s-1])dates[s-1]=d;
   const count=Math.max(0,+a.count||0);
-  return{s,d,dates,count};
+  const repLog=Array.isArray(a.repLog)?a.repLog.slice():[];
+  return{s,d,dates,count,repLog};
 }
 
 /* Схема данных v4 */
@@ -1257,9 +1258,9 @@ function AC(){
 
   /* Книжный червь: 3 дочитанные книги в S.att (оценка >= 5) за 90 дней */
   const bookDates=(S.att||[]).filter(a=>{
-    const eg=attEffectiveGrade(a);
-    return/книга/i.test(a.kind||'')&&eg!==null&&eg>=5;
-  }).map(a=>a.date).sort();
+  const eg=attEffectiveGrade(a);
+  return!a.isRetake&&/книга/i.test(a.kind||'')&&eg!==null&&eg>=5;
+}).map(a=>a.date).sort();
   let maxBooks90=0;
   for(let i=0;i<bookDates.length;i++){
     let cnt=1;
@@ -1370,7 +1371,7 @@ function AC(){
   if(ks.length){
     let c=ks[0];
     while(c<=t){
-      if(S.days[c]&&S.days[c].fj===1){fjCur++;if(fjCur>fjBest)fjBest=fjCur;if(fjCur%7===0)fjTrigs.push(fjCur>=365?3:fjCur>=100?2:fjCur>=30?1:0)}
+      if(S.days[c]&&S.days[c].fj===1){fjCur++;if(fjCur>fjBest)fjBest=fjCur;if(fjCur===30||fjCur===100||fjCur===365||(fjCur%7===0&&fjCur!==28&&fjCur!==98&&fjCur!==364))fjTrigs.push(fjCur>=365?3:fjCur>=100?2:fjCur>=30?1:0)}
       else fjCur=0;
       c=ad(c,1);
     }
@@ -1400,14 +1401,14 @@ function AC(){
       if(stg>nsStage)nsStage=stg;
       nsTrigs.push(stg-1);
     }
-    if(ok&&w.fee===0&&w.allowance>0){wordCur++;if(wordCur>wordBest)wordBest=wordCur}else wordCur=0;
+    if(ok&&w.excess===0&&w.fee===0&&w.allowance>0){wordCur++;if(wordCur>wordBest)wordBest=wordCur}else wordCur=0;
     if(ok){
       const avgNW=Math.max(0,(w.total||0)-(w.work||0))/7;
       const hs=avgNW<=120?5:avgNW<=180?4:avgNW<=240?3:avgNW<=300?2:avgNW<=360?1:0;
       if(hs>halfStage)halfStage=hs;
     }
     if(ok&&((w.social||0)+Math.max(0,(w.video||0)-(w.studyVideo||0)))/7<=60){ascCur++;if(ascCur>ascBest)ascBest=ascCur}else ascCur=0;
-    if(ok&&w.allowance>0&&w.allowance<=tgtAlw&&w.fee===0){ladCur++;if(ladCur>ladBest)ladBest=ladCur}else ladCur=0;
+    if(ok&&w.allowance>0&&w.allowance<=tgtAlw&&w.excess===0&&w.fee===0){ladCur++;if(ladCur>ladBest)ladBest=ladCur}else ladCur=0;
   });
 
   const addA=rows=>rows.forEach(([id,n,cat,tag,st,ti,u,v,rep,desc,sk,repTriggers])=>{
@@ -1505,7 +1506,11 @@ function ev(){
     const newCount=l.rep?Math.max(prev.count,trigs.length):0;
 
     if(newS>prev.s||newCount>prev.count){
-      S.ach[l.id]={s:newS,d:lastD,dates,count:newCount};
+      const repLog=prev.repLog.slice();
+      if(l.rep&&newCount>prev.count){
+        for(let idx=prev.count;idx<newCount;idx++)repLog.push({d:today,p:PT[trigs[idx]??l.ti[Math.max(0,newS-1)]]});
+      }
+      S.ach[l.id]={s:newS,d:lastD,dates,count:newCount,repLog};
       changed=true;
       if(nw++<2){
         if(newS>prev.s){
@@ -1561,9 +1566,13 @@ function weekAchPts(wk){
     const o=normAchEntry(S.ach[l.id]);
     if(o.s<=0)return;
     let wkPts=0;
-    for(let idx=0;idx<o.s;idx++){
-      const dt=o.dates[idx]||(idx===o.s-1?o.d:'');
-      if(dt>=wk&&dt<=wEnd)wkPts+=PT[l.ti[idx]];
+    if(l.rep&&o.repLog.length){
+      o.repLog.forEach(x=>{if(x.d>=wk&&x.d<=wEnd)wkPts+=x.p});
+    }else{
+      for(let idx=0;idx<o.s;idx++){
+        const dt=o.dates[idx]||(idx===o.s-1?o.d:'');
+        if(dt>=wk&&dt<=wEnd)wkPts+=PT[l.ti[idx]];
+      }
     }
     if(wkPts>0){cnt++;pts+=wkPts}
   });
