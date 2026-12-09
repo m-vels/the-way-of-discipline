@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Путь Дисциплины"><meta name="theme-color" content="#0b0e14"><link rel="manifest" href="manifest.json"><title>Путь Дисциплины</title><style>
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Путь Дисциплины"><meta name="theme-color" content="#0b0e14"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" type="image/png" href="icon-192.png"><title>Путь Дисциплины</title><style>
 :root{color-scheme:dark;--bg:#0b0e14;--cd:#131822;--ln:#2a3447;--tx:#f3f5f8;--mu:#8f9ab0;--g:#10b981;--a:#f59e0b;--r:#ef4444;--b:#3b82f6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media(prefers-color-scheme:light){:root:not([data-theme=dark]){color-scheme:light;--bg:#f2f4f8;--cd:#fff;--ln:#d3dae6;--tx:#111827;--mu:#5b667a}}
 :root[data-theme=light]{color-scheme:light;--bg:#f2f4f8;--cd:#fff;--ln:#d3dae6;--tx:#111827;--mu:#5b667a}
@@ -23,6 +23,7 @@ h3{font-size:12px;color:var(--mu);text-transform:uppercase;letter-spacing:.5px;m
 .bt{background:var(--b);color:#fff;border-radius:12px;padding:11px 14px;font-weight:700;min-height:44px}.bt.g{background:var(--g)}.bt.n{background:var(--ln);color:var(--tx)}.bt.r{background:var(--r)}.bt.sm{padding:6px 10px;min-height:34px;font-size:13px;border-radius:10px}.bt:disabled{opacity:.35}
 .in{width:100%;background:var(--bg);border:1px solid var(--ln);border-radius:10px;padding:11px;font-size:16px}
 .ro{border:0;min-width:0;opacity:.6}
+.cgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}.cgrid .bt{padding:6px 2px;line-height:1.2}
 .wk{display:flex;gap:6px;margin-top:10px}.wk div{flex:1;text-align:center;font-size:11px;color:var(--mu)}.wk i{display:block;height:20px;border-radius:7px;background:var(--ln);margin-top:3px}
 .wk .g{background:var(--g)}.wk .a{background:var(--a)}.wk .r{background:var(--r);opacity:.6}.wk .z{background:var(--b)}.wk .td{outline:2px solid var(--tx)}
 .bars{display:flex;align-items:flex-end;gap:4px;height:80px}.bars i{flex:1;background:var(--g);border-radius:4px 4px 0 0}
@@ -37,9 +38,9 @@ h3{font-size:12px;color:var(--mu);text-transform:uppercase;letter-spacing:.5px;m
 .spot.ok{border-color:var(--g);color:var(--g);text-decoration:line-through;opacity:.8}
 </style></head><body><div id="app"></div><nav id="nv"></nav><div id="ov" onclick="if(event.target===this)cm()"><div id="mb"></div></div><div id="ts"></div><script>
 /* ПУТЬ ДИСЦИПЛИНЫ: автономная сборка (GitHub Pages / iOS PWA), схема данных v4, миграция v1/v2/v3, IndexedDB-зеркало, метрики направлений, журнал достижений, аттестации 0–7, прогнозы, сверка Экранного времени и движок ачивок Этапа 3.1. */
-let TS=0;const APP_VER='the-way-of-dicsipline_v0.0.9';
+let TS=0;const APP_VER='the-way-of-discipline_v0.0.10';
 const LK='pult_v3',OLD_KEYS=['pult_v2','pult_v1','pult','put_discipliny_v2'],MAX_BK_BYTES=65536,LS_LIMIT_BYTES=5242880;
-const BX=[0,1,2,3],EX=[0,1.5,3,5],TH=[0,15,45,100,200,350,600],LB=['—','Мин','Сред','Макс'],CL=['—','15м','30м','60м'];
+const BX=[0,1,2,3],EX=[0,1.5,3,5],CX=[0,1.5,3,5,7.5,10,15,30],TH=[0,15,45,100,200,350,600],LB=['—','Мин','Сред','Макс'],CL=['—','15м','30м','60м','1.5ч','2ч','3ч','5ч+'];
 const REL_IDS=['namaz','quran','religion'];
 const GEN='Новичок|Ученик|Практик|Уверенный|Мастер|Эксперт|Легенда';
 const WD=['Воскресенье','Понедельник','Вторник','Среда','Четверг','Пятница','Суббота'],MN=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
@@ -203,7 +204,7 @@ function normAttItem(a,idx){
   }
   const obj=a||{};
   return{
-    id:obj.id||uid('att'),
+    id:sid(obj.id,'att'),
     skId:obj.skId||'general',
     kind:obj.kind||'Аттестация',
     date:obj.date||ds(),
@@ -213,7 +214,7 @@ function normAttItem(a,idx){
     errors:(obj.errors!==null&&obj.errors!==undefined&&obj.errors!=='')?+obj.errors:null,
     pct:(obj.pct!==null&&obj.pct!==undefined&&obj.pct!=='')?+obj.pct:null,
     isRetake:!!obj.isRetake,
-    parentId:obj.parentId||null,
+    parentId:obj.parentId?sid(obj.parentId,'att'):null,
     weakSpots:Array.isArray(obj.weakSpots)?obj.weakSpots.slice():[],
     closedSpots:Array.isArray(obj.closedSpots)?obj.closedSpots.slice():[]
   };
@@ -233,11 +234,13 @@ function conv(r){
   return r;
 }
 
+/* id попадают в кнопки: оставляем только буквы, цифры, _ и - (настоящие id приложения такими и бывают) */
+const sid=(v,p)=>{const x=String(v||'').replace(/[^\w-]/g,'');return x||uid(p)};
 function norm(r){
   r=conv(r||{});
   const o=mk();
   if(!r||typeof r!=='object')return o;
-  if(Array.isArray(r.sk)&&r.sk.length)o.sk=r.sk.map(x=>Object.assign({x:0,on:1},x));
+  if(Array.isArray(r.sk)&&r.sk.length)o.sk=r.sk.map(x=>Object.assign({x:0,on:1},x,{id:sid(x&&x.id,'s')}));
   if(r.days&&typeof r.days==='object'){
     for(const k in r.days){
       const d=r.days[k]||{};
@@ -256,11 +259,17 @@ function norm(r){
     }
   }
   o.buys=Array.isArray(r.buys)?r.buys.map(mapBuy):[];
-  o.wishes=Array.isArray(r.wishes)?r.wishes.map(w=>({id:w.id||'w'+Math.random().toString(36).slice(2,7),t:w.t||w.title||'Желание',c:Math.max(200,+w.c||+w.cost||200),real:!!w.real})):[];
+  /* До v0.0.10 «Выходной от допов» записывался как rest:2. Переводим такие дни в rest:3 (если в тот день не было «Полного дня отдыха») */
+  {
+    const used=id=>new Set(o.buys.filter(b=>b.i===id&&b.u).map(b=>b.u));
+    const offD=used('off'),dayD=used('day');
+    offD.forEach(k=>{const d=o.days[k];if(d&&d.rest===2&&!dayD.has(k))d.rest=3});
+  }
+  o.wishes=Array.isArray(r.wishes)?r.wishes.map(w=>({id:sid(w.id,'w'),t:w.t||w.title||'Желание',c:Math.max(200,+w.c||+w.cost||200),real:!!w.real})):[];
   o.ex=r.ex||{};
   o.att=Array.isArray(r.att)?r.att.map((a,i)=>normAttItem(a,i)):[];
-  o.logs=Array.isArray(r.logs)?r.logs.map(l=>({id:l.id||uid('lg'),skId:l.skId||'',type:l.type||'',date:l.date||ds(),count:Math.max(1,+l.count||1),note:String(l.note||'')})):[];
-  o.preds=Array.isArray(r.preds)?r.preds.map(p=>({id:p.id||uid('pr'),dateCreated:p.dateCreated||ds(),deadline:p.deadline||ds(),statement:String(p.statement||''),sources:String(p.sources||''),status:['open','true','false'].includes(p.status)?p.status:'open',dateClosed:p.dateClosed||''})):[];
+  o.logs=Array.isArray(r.logs)?r.logs.map(l=>({id:sid(l.id,'lg'),skId:l.skId||'',type:l.type||'',date:l.date||ds(),count:Math.max(1,+l.count||1),note:String(l.note||'')})):[];
+  o.preds=Array.isArray(r.preds)?r.preds.map(p=>({id:sid(p.id,'pr'),dateCreated:p.dateCreated||ds(),deadline:p.deadline||ds(),statement:String(p.statement||''),sources:String(p.sources||''),status:['open','true','false'].includes(p.status)?p.status:'open',dateClosed:p.dateClosed||''})):[];
   o.geoSummaries=r.geoSummaries&&typeof r.geoSummaries==='object'?Object.assign({},r.geoSummaries):{};
   o.bk=+r.bk||0;
   o.up=+r.up||0;
@@ -438,11 +447,13 @@ function st(d){
   for(const k in R){
     if(!nb.includes(k)&&R[k]){e++;ex+=EX[R[k]]}
   }
-  (d.c||[]).forEach(c=>{if(c.l){e++;ex+=EX[c.l]}});
+  (d.c||[]).forEach(c=>{if(c.l){e++;ex+=CX[c.l]||0}});
   const bo=nb.length>0&&bc===nb.length;
   const xp=bx+(bo?2:0)+ex;
   const coinXp=S&&S.settings&&!S.settings.coinsForReligion?Math.max(0,xp-relBx):xp;
-  return{bo,bx,relBx,e,ex,xp,coinXp,bc,nb:nb.length,nbl:nb,ok:bo||d.rest?1:0,gr:(bo&&e>=3)||d.rest?1:0};
+  /* rest: 1 бесплатный щадящий, 2 «Полный день отдыха», 3 «Выходной от допов» (засчитывается только с закрытой базой) */
+  const rz=d.rest===1||d.rest===2||(d.rest===3&&bo)?1:0;
+  return{bo,bx,relBx,e,ex,xp,coinXp,bc,nb:nb.length,nbl:nb,rz,ok:bo||rz?1:0,gr:(bo&&e>=3)||rz?1:0};
 }
 
 /* Правило «подряд» для дней: 1 пропуск не обрывает, 2 подряд обрывают; rest:1 сохраняет серию без инкремента, rest:2 не обрывает */
@@ -454,9 +465,7 @@ function dayStreakByPred(ks,t,pred){
     if(pred(c,d)){
       run++;miss=0;
       if(run>best)best=run;
-    }else if(d&&d.rest===1){
-      miss=0;
-    }else if(d&&d.rest===2){
+    }else if(st(d).rz){
       miss=0;
     }else if(c!==t){
       miss++;
@@ -470,21 +479,20 @@ function dayStreakByPred(ks,t,pred){
 function G(){
   const t=ds(),w0=ad(t,-6),sx={},c7={},mx={},ks=Object.keys(S.days).sort();
   let xp=0,coinXp=0,run=0,best=0,miss=0,gwk=0,pf=0,mxd=0;
-  const add=(i,v,l,k)=>{sx[i]=(sx[i]||0)+v;if(k>=w0)c7[i]=(c7[i]||0)+1;if(l===3)mx[i]=(mx[i]||0)+1};
+  const add=(i,v,l,k)=>{sx[i]=(sx[i]||0)+v;if(k>=w0)c7[i]=(c7[i]||0)+1;if(l>=3)mx[i]=(mx[i]||0)+1};
   ks.forEach(k=>{
     const d=S.days[k],s=st(d);
     xp+=s.xp;coinXp+=s.coinXp;mxd=Math.max(mxd,s.xp);
     if(s.bo&&s.nbl.every(i=>d.r[i]===3))pf=1;
     for(const i in d.r){const l=d.r[i];if(l)add(i,(s.nbl.includes(i)?BX:EX)[l],l,k)}
-    (d.c||[]).forEach(c=>{if(c.l)add('custom',EX[c.l],c.l,k)});
+    (d.c||[]).forEach(c=>{if(c.l)add('custom',CX[c.l]||0,c.l,k)});
   });
   if(ks.length){
     let c=ks[0];
     while(c<=t){
       const d=S.days[c],s=st(d);
       if(s.bo){run++;miss=0;if(run>best)best=run}
-      else if(d&&d.rest===1){miss=0}
-      else if(d&&d.rest===2){miss=0}
+      else if(s.rz){miss=0}
       else if(c!==t){miss++;if(miss>1)run=0}
       c=ad(c,1);
     }
@@ -506,7 +514,7 @@ function WK(m=mon(ds())){
   for(let i=0;i<7;i++){
     const k=ad(m,i),d=S.days[k],s=st(d);
     x+=s.xp;if(s.gr)g++;if(s.ok)b++;
-    c.push({k,c:d&&d.rest?'z':s.gr?'g':s.ok?'a':k<t?'r':''});
+    c.push({k,c:s.rz?'z':s.gr?'g':s.ok?'a':k<t?'r':''});
   }
   return{g,b,x:r1(x),c};
 }
@@ -685,10 +693,11 @@ function addManualLog(skId,opts){
   return true;
 }
 
-function delManualLog(id,skId){
+function delManualLog(id,skId,yes){
+  if(!yes&&!TS)return ask('Удалить запись из журнала достижений?',()=>delManualLog(id,skId,1),()=>openDirDetail(skId));
   S.logs=S.logs.filter(x=>x.id!==id);
   save();
-  if($('#ov').classList.contains('o'))openDirDetail(skId);
+  if(!TS)openDirDetail(skId);
   rd();
 }
 
@@ -701,6 +710,11 @@ function persist(){
 }
 function save(){S.up=Date.now();persist()}
 
+/* Подтверждение перед удалением: back() возвращает в окно, откуда пришли */
+let askFn=null,askBack=null;
+function ask(msg,fn,back,btn='Удалить'){askFn=fn;askBack=back||null;om(`<b>${esc(msg)}</b><p class="mu" style="margin:6px 0">Отменить это действие будет нельзя.</p><div class="row" style="gap:8px;margin-top:12px"><button class="bt n" style="flex:1" onclick="askNo()">Отмена</button><button class="bt r" style="flex:1" onclick="askYes()">${esc(btn)}</button></div>`)}
+function askYes(){const f=askFn;askFn=askBack=null;cm();if(f)f()}
+function askNo(){const b=askBack;askFn=askBack=null;if(b)b();else cm()}
 function toast(m){if(TS)return;const e=document.createElement('div');e.className='ti';e.textContent=m;$('#ts').appendChild(e);setTimeout(()=>e.remove(),3200)}
 function om(h){$('#mb').innerHTML=h;$('#ov').classList.add('o')}function cm(){$('#ov').classList.remove('o')}
 
@@ -745,12 +759,12 @@ function vT(){
   h+=`<fieldset class="${locked?'ro':''}" style="border:0;min-width:0"${locked?' disabled':''}>`;
   h+=`<h3>База · ${s.bc}/${s.nb}${s.bo?' · бонус +2 ✓':''}</h3>`;
   d.nb.forEach(i=>{const x=S.sk.find(q=>q.id===i)||{n:i,a:''};h+=tk(i,d.r[i]||0,x.n,x.a,d)});
-  const E=S.sk.filter(x=>x.t==='e'&&x.on),pk=d.pk||[];
+  const E=S.sk.filter(x=>x.t==='e'&&(x.on||d.r[x.id])),pk=d.pk||[];
   h+=`<h3>Допы дня · норма 3 · сделано ${s.e}</h3>`+E.filter(x=>all||pk.includes(x.id)||d.r[x.id]).map(x=>tk(x.id,d.r[x.id]||0,x.n,x.a,d)).join('')+`<button class="bt n" style="width:100%;margin-bottom:8px" onclick="ta()">${all?'Скрыть остальные':'Показать все направления'}</button>`;
   h+=`<div class="row" style="margin:12px 2px 6px"><span style="font-size:12px;color:var(--mu);text-transform:uppercase;letter-spacing:.5px">Фокус и свои задачи</span><button class="bt n sm" onclick="openDirDetail('custom')">📊 Фокус${focusTag?' ('+esc(focusTag)+')':''}</button></div>`;
-  d.c.forEach((c,i)=>{h+=`<div class="cd"><input class="in" placeholder="Своя задача: книга, тема…" value="${esc(c.t)}" oninput="ct(${i},this.value)"><div class="row" style="gap:6px;margin-top:8px">${[1,2,3].map(l=>`<button class="bt ${c.l===l?'g':'n'}" style="flex:1" onclick="cc(${i},${l})">${CL[l]} · ${EX[l]}</button>`).join('')}</div></div>`});
+  d.c.forEach((c,i)=>{h+=`<div class="cd"><div class="row" style="gap:6px"><input class="in" placeholder="Своя задача: книга, поручение, проект…" value="${esc(c.t)}" oninput="ct(${i},this.value)"><button class="bt n" style="min-width:44px" title="Удалить строку" onclick="delRow(${i})">✕</button></div><div class="cgrid">${[1,2,3,4,5,6,7].map(l=>`<button class="bt ${c.l===l?'g':'n'} sm" onclick="cc(${i},${l})">${CL[l]}<br><span style="font-weight:400">${CX[l]} 🪙</span></button>`).join('')}</div></div>`});
   h+=`<button class="bt n" style="width:100%" onclick="ca()">+ ещё строка</button><h3>Итог дня</h3><textarea class="in" rows="3" placeholder="Что сделал, что понял…" oninput="cn(this.value)">${esc(d.n||'')}</textarea>
-  <button class="bt ${d.rest?'g':'n'}" style="width:100%;margin-top:8px" onclick="rs()">😌 Щадящий день${d.rest===2?' (оплачен ✓)':d.rest===1?' ✓':''}</button><div class="mu" style="margin-top:4px">Серия и неделя сохраняются. Бесплатно раз в неделю.</div></fieldset>`;
+  <button class="bt ${d.rest?'g':'n'}" style="width:100%;margin-top:8px" onclick="rs()">${d.rest===3?'🛡️ Выходной от допов ✓':'😌 Щадящий день'+(d.rest===2?' (оплачен ✓)':d.rest===1?' ✓':'')}</button><div class="mu" style="margin-top:4px">${d.rest===3?'Допы сегодня не нужны. День зелёный, если база закрыта.':'Серия и неделя сохраняются. Бесплатно раз в неделю.'}</div></fieldset>`;
   return h;
 }
 
@@ -829,13 +843,20 @@ function calcPredStats(list=S.preds){
   return{total:all.length,open:all.length-closed.length,closed:closed.length,hits,misses,accuracy};
 }
 
-function addPrediction(opts){
+function addPrediction(opts,editId){
   const statement=String(opts?opts.statement:($('#pr_stmt')?$('#pr_stmt').value:'')).trim();
   const deadline=String(opts?opts.deadline:($('#pr_dead')?$('#pr_dead').value:'')).trim()||ad(ds(),30);
   const sources=String(opts?opts.sources:($('#pr_src')?$('#pr_src').value:'')).trim();
   if(!statement||!sources){
     if(!TS)toast('Укажи формулировку прогноза и источники/аргументы');
     return null;
+  }
+  const ex=editId?S.preds.find(x=>x.id===editId):null;
+  if(ex){
+    Object.assign(ex,{statement,deadline,sources});
+    save();
+    if(!TS){cm();rd();toast('Прогноз изменён')}
+    return ex;
   }
   const item={id:uid('pr'),dateCreated:ds(),deadline,statement,sources,status:'open',dateClosed:''};
   S.preds.push(item);
@@ -854,14 +875,24 @@ function closePrediction(id,isTrue){
   if(!TS){rd();toast(isTrue?'Прогноз закрыт: сбылся':'Прогноз закрыт: не сбылся')}
 }
 
-function openPredModal(){
-  om(`<b>🔮 Новый геополитический прогноз</b>
+function openPredModal(id){
+  const p=id?S.preds.find(x=>x.id===id):null;
+  om(`<b>🔮 ${p?'Изменить прогноз':'Новый геополитический прогноз'}</b>
   <p class="mu" style="margin:6px 0">Чёткая проверяемая формулировка, дедлайн и обязательные источники/аргументы.</p>
-  <textarea id="pr_stmt" class="in" rows="2" placeholder="Формулировка прогноза…"></textarea>
+  <textarea id="pr_stmt" class="in" rows="2" placeholder="Формулировка прогноза…">${p?esc(p.statement):''}</textarea>
   <label class="mu" style="display:block;margin-top:8px">Дедлайн проверки</label>
-  <input id="pr_dead" class="in" type="date" value="${ad(ds(),30)}">
-  <textarea id="pr_src" class="in" style="margin-top:8px" rows="2" placeholder="Источники и аргументы (обязательно)…"></textarea>
-  <div class="row" style="gap:8px;margin-top:10px"><button class="bt n" style="flex:1" onclick="cm()">Отмена</button><button class="bt g" style="flex:1" onclick="addPrediction()">Сохранить прогноз</button></div>`);
+  <input id="pr_dead" class="in" type="date" value="${esc(p?p.deadline:ad(ds(),30))}">
+  <textarea id="pr_src" class="in" style="margin-top:8px" rows="2" placeholder="Источники и аргументы (обязательно)…">${p?esc(p.sources):''}</textarea>
+  <div class="row" style="gap:8px;margin-top:10px"><button class="bt n" style="flex:1" onclick="cm()">Отмена</button><button class="bt g" style="flex:1" onclick="addPrediction(null${p?",'"+p.id+"'":''})">Сохранить прогноз</button></div>`);
+}
+function delPrediction(id,yes){
+  if(!yes&&!TS)return ask('Удалить прогноз?',()=>delPrediction(id,1));
+  S.preds=S.preds.filter(x=>x.id!==id);save();if(!TS)rd();
+}
+function reopenPrediction(id,yes){
+  const p=S.preds.find(x=>x.id===id);if(!p)return;
+  if(!yes&&!TS)return ask('Вернуть прогноз в открытые? Отметка «'+(p.status==='true'?'сбылся':'не сбылся')+'» снимется.',()=>reopenPrediction(id,1),null,'Вернуть');
+  p.status='open';p.dateClosed='';save();if(!TS){rd();toast('Прогноз снова открыт')}
 }
 
 function geoPredsBlock(){
@@ -876,11 +907,13 @@ function geoPredsBlock(){
       <div style="margin-top:4px;font-weight:600;font-size:13px">${esc(p.statement)}</div>
       <div class="mu" style="margin-top:2px">Источники: ${esc(p.sources)}</div>
       <div class="row" style="gap:6px;margin-top:6px"><button class="bt g sm" style="flex:1" onclick="closePrediction('${p.id}',true)">✓ Сбылся</button><button class="bt r sm" style="flex:1" onclick="closePrediction('${p.id}',false)">✕ Не сбылся</button></div>
+      <div class="row" style="gap:6px;margin-top:6px"><button class="bt n sm" style="flex:1" onclick="openPredModal('${p.id}')">✎ Изменить</button><button class="bt n sm" onclick="delPrediction('${p.id}')">Удалить</button></div>
     </div>`).join('')}
     ${closedList.slice(0,5).map(p=>`<div class="cd" style="padding:8px;margin-top:6px;margin-bottom:0">
       <div class="row"><span class="bdg ${p.status==='true'?'g':'r'}">${p.status==='true'?'✓ Сбылся':'✕ Не сбылся'}</span><span class="mu">закрыт ${esc(p.dateClosed)}</span></div>
       <div style="margin-top:4px;font-size:13px">${esc(p.statement)}</div>
       <div class="mu" style="margin-top:2px">Источники: ${esc(p.sources)}</div>
+      <div class="row" style="gap:6px;margin-top:6px"><button class="bt n sm" style="flex:1" onclick="reopenPrediction('${p.id}')">↩ Вернуть в открытые</button><button class="bt n sm" onclick="delPrediction('${p.id}')">Удалить</button></div>
     </div>`).join('')}
   </div>`;
 }
@@ -889,7 +922,7 @@ function vP(){
   const g=G(),t=ds(),met=calcMetrics(t),days=[...Array(14)].map((_,i)=>ad(t,i-13)),xs=days.map(k=>st(S.days[k]).xp),sum=xs.reduce((a,b)=>a+b,0),m=Math.max(1,...xs);
   let h=`<h3>Последние 14 дней · XP</h3><div class="cd"><div class="bars">${xs.map(v=>`<i style="height:${Math.max(3,v/m*100)}%"></i>`).join('')}</div><div class="row mu" style="margin-top:6px"><span>${days[0].slice(5)}</span><span>Σ ${r1(sum)} · в среднем ${r1(sum/14)}</span><span>${t.slice(5)}</span></div></div>`;
   const m0=ad(mon(t),-49);let hm=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'].map(x=>`<span>${x}</span>`).join('');
-  for(let i=0;i<56;i++){const k=ad(m0,i),d=S.days[k],s=st(d);hm+=`<i style="background:${k>t?'transparent':d&&d.rest?'var(--b)':s.gr?'var(--g)':s.ok?'var(--a)':d&&s.xp>0?'var(--r)':'var(--ln)'}"></i>`}
+  for(let i=0;i<56;i++){const k=ad(m0,i),d=S.days[k],s=st(d);hm+=`<i style="background:${k>t?'transparent':s.rz?'var(--b)':s.gr?'var(--g)':s.ok?'var(--a)':d&&s.xp>0?'var(--r)':'var(--ln)'}"></i>`}
   h+=`<h3>8 недель</h3><div class="cd"><div class="hm">${hm}</div><div class="mu" style="margin-top:8px">🟩 база + 3 допа · 🟧 только база · 🟦 щадящий · 🟥 база не закрыта · серый — пусто</div></div><h3>Направления</h3>`;
   S.sk.filter(x=>x.on).forEach(x=>{
     const xp=r1(g.sx[x.id]||0),li=TH.filter(v=>xp>=v).length-1,nx=TH[li+1],pc=nx?(xp-TH[li])/(nx-TH[li])*100:100;
@@ -1020,7 +1053,9 @@ function pinWish(id){
   const w=S.wishes.find(x=>x.id===id);if(!w)return;
   S.goal={title:w.t,cost:w.c,pinnedAt:ds()};save();rd();toast('Закреплено: '+w.t);
 }
-function delWish(id){
+function delWish(id,yes){
+  const w=S.wishes.find(x=>x.id===id);if(!w)return;
+  if(!yes&&!TS)return ask('Удалить желание «'+w.t+'»?',()=>delWish(id,1));
   S.wishes=S.wishes.filter(x=>x.id!==id);save();rd();
 }
 
@@ -1058,7 +1093,8 @@ function pc(o){
 }
 
 function cb(){
-  const o=pend2;if(!o||G().coins<o.c)return cm();
+  const o=pend2;if(!o)return cm();
+  if(G().coins<o.c){cm();return toast('Не хватает монет: нужно '+o.c+' 🪙, есть '+G().coins)}
   if(o.real&&!canBuyReal().ok)return cm();
   S.buys.push({i:o.i,k:o.k,t:o.t,c:o.c,d:ds(),u:o.category==='screen'?ds():0,category:o.category,real:!!o.real,mins:o.mins||0,kind:o.kind||''});
   if(o.category==='wish'&&S.goal&&S.goal.title===o.t)S.goal=null;
@@ -1159,7 +1195,7 @@ function AC(){
     }
     if(C.some(c=>c.l>0)){
       dc.custom=(dc.custom||0)+1;
-      if(C.some(c=>c.l===3))dmax.custom=(dmax.custom||0)+1;
+      if(C.some(c=>c.l>=3))dmax.custom=(dmax.custom||0)+1;
     }
 
     if(activeEx.length>=MIN_EX&&activeDirs.every(x=>R[x.id]>0))ombCnt++;
@@ -1272,7 +1308,7 @@ function AC(){
         if(dxp===lastXp){mRun++}else{lastXp=dxp;mRun=1}
         mMiss=0;
         if(mRun>metroBest)metroBest=mRun;
-      }else if(d&&(d.rest===1||d.rest===2)){
+      }else if(st(d).rz){
         mMiss=0;
       }else if(c!==t){
         mMiss++;
@@ -1655,9 +1691,9 @@ function scrInner(wk){
   const block=reconcileBlock(wk);
   return`<div class="scrbox"><div class="row"><button class="bt n" onclick="sx(-1)">‹</button><b>Неделя с ${wk.slice(5)}</b><button class="bt n" onclick="sx(1)">›</button></div>
   <div class="mu" style="margin:6px 0">${idx<2?`Неделя замера (${idx+1}/2) — без списаний`:`Дневной лимит: ${al} мин (недельный ${al*7} мин)`}</div>
-  <div class="row" style="gap:6px;margin-top:8px"><input data-f="so" class="in" type="number" inputmode="numeric" placeholder="Ленты, мин" value="${w.social??''}"><input data-f="vi" class="in" type="number" inputmode="numeric" placeholder="Видео всего, мин" value="${w.video??''}"></div>
-  <div style="margin-top:6px"><input data-f="studyVi" class="in" type="number" inputmode="numeric" placeholder="Учебное видео (YouTube), мин" value="${w.studyVideo??''}"></div>
-  <div class="row" style="gap:6px;margin-top:6px"><input data-f="to" class="in" type="number" inputmode="numeric" placeholder="Всего в телефоне, мин" value="${w.total??''}"><input data-f="wo" class="in" type="number" inputmode="numeric" placeholder="Рабочие (Gemini), мин" value="${w.work??''}"></div>
+  <div class="row" style="gap:6px;margin-top:8px"><input data-f="so" class="in" type="number" inputmode="numeric" placeholder="Ленты, мин" value="${esc(w.social??'')}"><input data-f="vi" class="in" type="number" inputmode="numeric" placeholder="Видео всего, мин" value="${esc(w.video??'')}"></div>
+  <div style="margin-top:6px"><input data-f="studyVi" class="in" type="number" inputmode="numeric" placeholder="Учебное видео (YouTube), мин" value="${esc(w.studyVideo??'')}"></div>
+  <div class="row" style="gap:6px;margin-top:6px"><input data-f="to" class="in" type="number" inputmode="numeric" placeholder="Всего в телефоне, мин" value="${esc(w.total??'')}"><input data-f="wo" class="in" type="number" inputmode="numeric" placeholder="Рабочие (Gemini), мин" value="${esc(w.work??'')}"></div>
   <div class="mu" style="margin:6px 0">Ориентир замера: ленты ${base.social}, видео ${base.video}, всего ${base.total}, рабочие ${base.work} мин/нед.<br>Куплено блоков: ${wBo(wk)} мин · заработано за неделю: ${wInc(wk)} 🪙.</div>
   ${baselineProgressBlock(w,base)}
   ${w.entered?`<div style="margin-top:8px">✅ Сверено: излишек ${w.excess} мин, списано ${w.fee} 🪙${w.hitCap?' · достигнут потолок 30%':''}</div>${isEmptyWeek(w)?`<div class="mu" style="margin-top:6px;color:var(--a)">Все значения нулевые: похоже на пустую сверку из-за старой ошибки.</div><button class="bt n" style="width:100%;margin-top:6px" onclick="clearEmptyWeek('${wk}')">Удалить пустую сверку</button>`:''}`:block?`<div class="mu" style="margin-top:8px">🔒 ${block}</div>`:`<button class="bt" style="width:100%;margin-top:8px" onclick="srUI(this)">Сверить неделю</button>`}</div>`;
@@ -1821,7 +1857,8 @@ function stt(){
 
     /* 6. Экспорт, очистка, импорт дают идентичное состояние */
     S=mk();S.days[t]=mkd(1);S.goal={title:'Поездка',cost:400,pinnedAt:t};
-    T('6. Экспорт, очистка, импорт дают идентичное состояние',()=>{const packed=packBackup(S);S=mk();const rest=unpackBackup(packed);return JSON.stringify(rest.days)===JSON.stringify(unpackBackup(packed).days)&&rest.days[t].r.namaz===1&&rest.goal.title==='Поездка'&&rest.version===4&&rest.screen.startMon===mon(t)});
+    S.days[t].n='Заметка';S.days[t].c=[{t:'Поручение',l:7}];S.days[t].rest=3;S.logs.push({id:'l6',skId:'arabic',type:'bayts',date:t,count:2,note:'бейты'});
+    T('6. Экспорт, очистка, импорт дают идентичное состояние',()=>{const orig=JSON.stringify(norm(S));const packed=packBackup(S);S=mk();const rest=unpackBackup(packed);return JSON.stringify(rest)===orig&&rest.days[t].r.namaz===1&&rest.days[t].c[0].l===7&&rest.days[t].rest===3&&rest.goal.title==='Поездка'&&rest.version===4});
 
     /* 7. Импорт бэкапов v1 и v2 */
     T('7. Импорт бэкапов v1 и v2',()=>{
@@ -1900,12 +1937,16 @@ function stt(){
     sv('allowanceTarget',30);const maxOk=S.settings.allowanceTarget===180;
     T('18. Ограничение цели лимита экрана в пределах 20..180 мин',()=>minOk&&maxOk);
 
-    /* 21. Смена суток */
-    S=mk();const prevD=ad(t,-1);S.days[prevD]=mkd(1);sel=prevD;
-    if(sel===prevD)sel=t;ens(sel);
-    T('21. Смена суток (новый день без потери истории)',()=>!!S.days[prevD]&&!!S.days[t]&&sel===t);
+    /* 19. Смена суток: настоящая newDayCheck() */
+    {
+      S=mk();const prevD=ad(t,-1);S.days[prevD]=mkd(1);const keepCur=cur;
+      cur=prevD;sel=prevD;newDayCheck();const moved=sel===t&&cur===t&&!!S.days[prevD];
+      cur=prevD;sel=ad(t,-3);newDayCheck();const stayed=sel===ad(t,-3);
+      cur=keepCur;
+      T('19. Смена суток: открытый «сегодня» переходит на новый день, просмотр старого дня не сбивается',()=>moved&&stayed);
+    }
 
-    /* 22. Размер сжатого бэкапа за 365 дней */
+    /* 20. Размер сжатого бэкапа за 365 дней */
     S=mk();
     for(let i=0;i<365;i++){
       const dk=ad('2026-01-01',i);
@@ -1914,18 +1955,18 @@ function stt(){
     const packed365=packBackup(S);
     const bytes365=new TextEncoder().encode(packed365).length;
     const unpacked365=unpackBackup(packed365);
-    T(`22. Размер бэкапа за 365 дней (${Math.round(bytes365/1024)} КБ < 64 КБ)`,()=>bytes365<MAX_BK_BYTES&&Object.keys(unpacked365.days).length===365);
+    T(`20. Размер бэкапа за 365 дней (${Math.round(bytes365/1024)} КБ < 64 КБ)`,()=>bytes365<MAX_BK_BYTES&&Object.keys(unpacked365.days).length===365);
 
-    /* 23. Накопление количественных метрик (d.m), фильтр слепой печати (>=97%) и отжимания за месяц */
+    /* 21. Накопление количественных метрик (d.m), фильтр слепой печати (>=97%) и отжимания за месяц */
     S=mk();
     const mCur='2026-12-05',mCur2='2026-12-06',mPrev='2026-11-28';
     S.days[mCur]={r:{},c:[{t:'',l:0}],n:'',rest:0,nb,pk:[],m:{arabic:{words:15},typing:{wpm:95,acc:96.5},workout:{pushups:60,maxSet:25}},fj:0,cl:'',ed:0};
     S.days[mCur2]={r:{},c:[{t:'',l:0}],n:'',rest:0,nb,pk:[],m:{arabic:{words:20},typing:{wpm:82,acc:97.5},workout:{pushups:80,maxSet:30}},fj:0,cl:'',ed:0};
     S.days[mPrev]={r:{},c:[{t:'',l:0}],n:'',rest:0,nb,pk:[],m:{workout:{pushups:100,maxSet:35}},fj:0,cl:'',ed:0};
     const metRes=calcMetrics('2026-12-07');
-    T('23. Метрики (d.m): сумма слов, фильтр слепой печати >=97%, отжимания за месяц',()=>metRes.words.arabic===35&&metRes.typing.max97===82&&metRes.typing.max99===0&&metRes.workout.pushupsMonth===140&&metRes.workout.maxSet===35);
+    T('21. Метрики (d.m): сумма слов, фильтр слепой печати >=97%, отжимания за месяц',()=>metRes.words.arabic===35&&metRes.typing.max97===82&&metRes.typing.max99===0&&metRes.workout.pushupsMonth===140&&metRes.workout.maxSet===35);
 
-    /* 24. Журнал аттестаций (S.att): только первая попытка, 2 проверяющих (min), искупление */
+    /* 22. Журнал аттестаций (S.att): только первая попытка, 2 проверяющих (min), искупление */
     S=mk();
     S.att=[
       {id:'a1',skId:'arabic',kind:'Текст 15 предл.',date:'2026-11-01',grade:3,grade2:null,examiner2:'',errors:5,pct:null,isRetake:false,parentId:null,weakSpots:['Идафа'],closedSpots:[]},
@@ -1935,9 +1976,9 @@ function stt(){
     const counted=countedAttestations(S.att,'arabic');
     const effGold=attEffectiveGrade(S.att[2]);
     const redeemedOk=isAttRedeemed(S.att[1],S.att);
-    T('24. Журнал аттестаций: зачёт первой попытки, min двух проверяющих, искупление',()=>counted.length===1&&counted[0].id==='a3'&&effGold===6&&redeemedOk);
+    T('22. Журнал аттестаций: зачёт первой попытки, min двух проверяющих, искупление',()=>counted.length===1&&counted[0].id==='a3'&&effGold===6&&redeemedOk);
 
-    /* 25. Журнал прогнозов (S.preds): закрытые прогнозы и расчёт точности */
+    /* 23. Журнал прогнозов (S.preds): закрытые прогнозы и расчёт точности */
     S=mk();
     S.preds=[
       {id:'p1',dateCreated:'2026-11-01',deadline:'2026-12-01',statement:'Прогноз 1',sources:'Ист. 1, 2',status:'true',dateClosed:'2026-11-20'},
@@ -1946,9 +1987,9 @@ function stt(){
       {id:'p4',dateCreated:'2026-11-04',deadline:'2026-12-20',statement:'Прогноз 4',sources:'Ист. 1, 2',status:'open',dateClosed:''}
     ];
     const pStats=calcPredStats(S.preds);
-    T('25. Журнал прогнозов: подсчёт закрытых и процент точности',()=>pStats.closed===3&&pStats.open===1&&pStats.accuracy===66.7);
+    T('23. Журнал прогнозов: подсчёт закрытых и процент точности',()=>pStats.closed===3&&pStats.open===1&&pStats.accuracy===66.7);
 
-    /* 26. Восстановление из строки DPV4: сохранение дней, монет, настроек и защита от пустой/битой строки */
+    /* 24. Восстановление из строки DPV4: сохранение дней, монет, настроек и защита от пустой/битой строки */
     S=mk();
     const d26=ad(t,-2);
     S.days[d26]=Object.assign(mkd(0),{r:{namaz:3,quran:3,english:3,religion:3,workout:3,turkish:2},n:'Заметка 26'});
@@ -1967,9 +2008,9 @@ function stt(){
     ['','   ','DPV4:','DPV4:{broken','DPV4:{}','{}','null'].forEach(bad=>{
       try{unpackBackup(bad);rejectsBadOk=false}catch(e){}
     });
-    T('26. Восстановление из DPV4: (дни, монеты, настройки) и защита от пустой/битой строки',()=>restoreFieldsOk&&rejectsBadOk);
+    T('24. Восстановление из DPV4: (дни, монеты, настройки) и защита от пустой/битой строки',()=>restoreFieldsOk&&rejectsBadOk);
 
-    /* 27. Маскировка «???» у тайных ачивок, срабатывание «Ранней пташки» по d.cl и повторяемый счётчик ♻️ */
+    /* 25. Маскировка «???» у тайных ачивок, срабатывание «Ранней пташки» по d.cl и повторяемый счётчик ♻️ */
     S=mk();
     const htmlLocked=vA();
     const maskedBefore=htmlLocked.includes('Ранняя пташка')&&htmlLocked.includes('Дисциплина просыпается раньше будильника')&&htmlLocked.includes('???')&&!htmlLocked.includes('База закрыта до 09:00');
@@ -1998,9 +2039,9 @@ function stt(){
     const rep2Ok=S.ach.wp&&S.ach.wp.s===1&&S.ach.wp.count===2&&achItemPoints(wpItem2,S.ach.wp)===20;
     const compatNorm=norm({ach:{streak:{s:1,d:'2026-12-01'}}});
     const compatOk=compatNorm.ach.streak.s===1&&compatNorm.ach.streak.dates[0]==='2026-12-01'&&compatNorm.ach.streak.count===0;
-    T('27. Тайные ачивки («???» до открытия), «Ранняя пташка» по d.cl и повторяемый счётчик ♻️',()=>maskedBefore&&revealedAfter&&rep1Ok&&rep2Ok&&compatOk);
+    T('25. Тайные ачивки («???» до открытия), «Ранняя пташка» по d.cl и повторяемый счётчик ♻️',()=>maskedBefore&&revealedAfter&&rep1Ok&&rep2Ok&&compatOk);
 
-    /* 28. Профильные ачивки из d.m, аттестаций S.att (только 1-я попытка) и экранной сверки S.screen.weeks */
+    /* 26. Профильные ачивки из d.m, аттестаций S.att (только 1-я попытка) и экранной сверки S.screen.weeks */
     {
       S=mk();
       S.days[t]=Object.assign(mkd(1),{m:{arabic:{words:320},typing:{wpm:65,acc:99.2},workout:{pushups:1005}}});
@@ -2018,37 +2059,79 @@ function stt(){
       const attOk=S.ach.ar_jahiz&&S.ach.ar_jahiz.s===2&&S.ach.en_oxford&&S.ach.en_oxford.s===1;
       const scrOk=S.ach.sc_noshorts&&S.ach.sc_noshorts.s===3&&S.ach.sc_word&&S.ach.sc_word.s===1&&S.ach.sc_half&&S.ach.sc_half.s===5&&S.ach.sc_ascetic&&S.ach.sc_ascetic.s===1;
       const uiOk=vA().includes('Профильные по направлениям')&&vA().includes('Экранное время и цифровая среда');
-      T('28. Профильные ачивки (d.m, S.att с учётом первой попытки и S.screen.weeks)',()=>mOk&&attOk&&scrOk&&uiOk);
+      T('26. Профильные ачивки (d.m, S.att с учётом первой попытки и S.screen.weeks)',()=>mOk&&attOk&&scrOk&&uiOk);
     }
 
-    /* 29. Окно правки: сегодня и вчера, не раньше и не в будущем */
-    T('29. Править можно только сегодня и вчера',()=>inWindow(t,t)&&inWindow(ad(t,-1),t)&&!inWindow(ad(t,-2),t)&&!inWindow(ad(t,1),t));
+    /* 27. Окно правки: сегодня и вчера, не раньше и не в будущем */
+    T('27. Править можно только сегодня и вчера',()=>inWindow(t,t)&&inWindow(ad(t,-1),t)&&!inWindow(ad(t,-2),t)&&!inWindow(ad(t,1),t));
 
-    /* 30. Сверка экрана: не раньше воскресенья и не задним числом */
+    /* 28. Сверка экрана: не раньше воскресенья и не задним числом */
     S=mk();S.screen.startMon='2026-11-02';
-    T('30. Сверка только законченной и свежей недели',()=>!!reconcileBlock('2026-12-07','2026-12-12')&&!reconcileBlock('2026-12-07','2026-12-13')&&!reconcileBlock('2026-11-30','2026-12-09')&&!!reconcileBlock('2026-11-23','2026-12-09'));
+    T('28. Сверка только законченной и свежей недели',()=>!!reconcileBlock('2026-12-07','2026-12-12')&&!reconcileBlock('2026-12-07','2026-12-13')&&!reconcileBlock('2026-11-30','2026-12-09')&&!!reconcileBlock('2026-11-23','2026-12-09'));
 
-    /* 31. Просмотр прошлого не создаёт записей; пустые дни не дают «Круг замкнулся» */
+    /* 29. Просмотр прошлого не создаёт записей; пустые дни не дают «Круг замкнулся» */
     S=mk();peek(ad(t,-400));const noEntry=Object.keys(S.days).length===0;
     S.days[ad(t,-400)]=mkd(0);ev();
-    T('31. Пустые прошлые дни не дают ачивок',()=>noEntry&&!S.ach.sec_year);
+    T('29. Пустые прошлые дни не дают ачивок',()=>noEntry&&!S.ach.sec_year);
 
-    /* 32. Случайный тап: сегодняшняя ачивка снимается, вчерашняя остаётся */
+    /* 30. Случайный тап: сегодняшняя ачивка снимается, вчерашняя остаётся */
     S=mk();S.days[t]=Object.assign(mkd(1),{r:{namaz:3,quran:3,english:3,religion:3,workout:3,turkish:3,arabic:3}});
     ev();const got=!!(S.ach.hv25&&S.ach.hv25.s===1);
     S.days[t].r={};ev();const revoked=!S.ach.hv25;
     S.ach.hv25={s:1,d:ad(t,-1),dates:{0:ad(t,-1)},count:1,repLog:[{d:ad(t,-1),p:10}]};ev();
-    T('32. Отмена отметки в тот же день снимает ачивку, прошлую не трогает',()=>got&&revoked&&S.ach.hv25.s===1&&S.ach.hv25.count===1);
+    T('30. Отмена отметки в тот же день снимает ачивку, прошлую не трогает',()=>got&&revoked&&S.ach.hv25.s===1&&S.ach.hv25.count===1);
 
-    /* 33. «Круглая цифра» не копится на пустых днях */
+    /* 31. «Круглая цифра» не копится на пустых днях */
     S=mk();S.days[ad(t,-3)]=Object.assign(mkd(0),{c:Array.from({length:200},()=>({t:'',l:3}))});
     S.days[ad(t,-2)]=mkd(0);S.days[ad(t,-1)]=mkd(0);
-    T('33. «Круглая цифра» считается один раз',()=>AC().find(x=>x.id==='sec_round').v===1);
+    T('31. «Круглая цифра» считается один раз',()=>AC().find(x=>x.id==='sec_round').v===1);
 
-    /* 34. Пустая сверка удаляется вместе с наградами за неё */
+    /* 32. Пустая сверка удаляется вместе с наградами за неё */
     S=mk();const w34=mon(t);S.screen.weeks[w34]={social:0,video:0,studyVideo:0,work:0,total:0,entered:true,allowance:0,excess:0,fee:0};
     ev();const had=!!S.ach.sc_half;clearEmptyWeek(w34);
-    T('34. Удаление пустой сверки убирает незаслуженные награды',()=>had&&!S.screen.weeks[w34]&&!S.ach.sc_half);
+    T('32. Удаление пустой сверки убирает незаслуженные награды',()=>had&&!S.screen.weeks[w34]&&!S.ach.sc_half);
+
+    /* 33. «Выходной от допов» засчитывается только с закрытой базой */
+    S=mk();
+    const off0=st(Object.assign(mkd(0),{rest:3})),off1=st(Object.assign(mkd(1),{rest:3})),day2=st(Object.assign(mkd(0),{rest:2}));
+    T('33. «Выходной от допов»: без базы день не зелёный, с базой зелёный без допов',()=>!off0.ok&&!off0.gr&&off1.ok&&off1.gr&&off1.e===0&&day2.ok);
+
+    /* 34. Купленный отдых не снимается кнопкой «Щадящий день» и не тратится дважды */
+    S=mk();
+    S.buys.push({i:'off',k:'🛡️',t:'Выходной от допов',c:120,d:t,u:0,category:'rest',real:false,mins:0,kind:''},{i:'off',k:'🛡️',t:'Выходной от допов',c:120,d:t,u:0,category:'rest',real:false,mins:0,kind:''});
+    us(0);sel=t;rs();rs();us(1);
+    T('34. Купленный отдых защищён от случайных нажатий',()=>S.days[t].rest===3&&S.buys[0].u===t&&!S.buys[1].u);
+
+    /* 35. Свои задачи: длинные отрезки времени и удаление строки */
+    S=mk();S.days[t]=Object.assign(mkd(0),{c:[{t:'Автоматон',l:7},{t:'Магазин',l:4},{t:'Книга',l:3}]});
+    const cxp=st(S.days[t]).xp;sel=t;delRow(1);const afterDel=S.days[t].c.map(c=>c.t).join('|');
+    delRow(0);delRow(0);
+    T('35. Свои задачи: 5ч+ = 30, 1.5ч = 7.5, строку можно удалить',()=>cxp===42.5&&afterDel==='Автоматон|Книга'&&S.days[t].c.length===1&&!S.days[t].c[0].t&&!S.days[t].c[0].l);
+
+    /* 36. Старые записи «Выходного от допов» переводятся в новый вид */
+    {
+      const d1=ad(t,-1),d2=ad(t,-2);
+      const n38=norm({days:{[d1]:Object.assign(mkd(0),{rest:2}),[d2]:Object.assign(mkd(0),{rest:2})},buys:[{i:'off',c:120,d:d1,u:d1,category:'rest'},{i:'day',c:300,d:d2,u:d2,category:'rest'}]});
+      T('36. Перенос: старый «Выходной от допов» становится rest:3, «Полный день отдыха» не трогаем',()=>n38.days[d1].rest===3&&n38.days[d2].rest===2&&norm(n38).days[d1].rest===3);
+    }
+
+    /* 37. Удаление и правка записей */
+    S=mk();
+    S.logs.push({id:'l39',skId:'arabic',type:'bayts',date:t,count:1,note:'x'});
+    S.wishes.push({id:'w39',t:'Поездка',c:500,real:true});
+    const p39=addPrediction({statement:'Прогноз',deadline:t,sources:'Источник'});
+    closePrediction(p39.id,true);reopenPrediction(p39.id);const reopened=p39.status==='open'&&!p39.dateClosed;
+    addPrediction({statement:'Прогноз 2',deadline:t,sources:'Источник'},p39.id);const edited=S.preds.length===1&&S.preds[0].statement==='Прогноз 2';
+    delManualLog('l39','arabic');delWish('w39');delPrediction(p39.id);
+    T('37. Журнал, желания и прогнозы: правка, возврат в открытые и удаление',()=>reopened&&edited&&!S.logs.length&&!S.wishes.length&&!S.preds.length);
+
+    /* 38. Проверка чисел в аттестациях и безопасные id */
+    {
+      const er={metric:'errors'},pc={metric:'pct'};
+      const valOk=!attInputError(er,0,null)&&!attInputError(pc,85.5,7)&&!!attInputError(er,-1,null)&&!!attInputError(er,2.5,null)&&!!attInputError(pc,150,null)&&!!attInputError(null,null,8);
+      const n40=norm({logs:[{id:"x');alert(1)//",skId:'arabic',type:'bayts',note:'a'}]});
+      T('38. Аттестации не принимают невозможные числа; id из бэкапа без опасных символов',()=>valOk&&/^[\w-]+$/.test(n40.logs[0].id));
+    }
   }finally{S=keep;sw=keepSw;sel=keepSel;TS=0}
   rd();
   const ok=R.filter(r=>r[1]).length;
@@ -2077,7 +2160,7 @@ function vS(){
   const stInfo=storageStats();
   let h='<h3>Направления</h3>'+S.sk.map((x,i)=>x.t==='c'?'':`<div class="cd row"><span>${x.t==='b'?'🧱':'➕'} ${esc(x.n)}</span><button class="bt ${x.on?'g':'n'}" onclick="tg(${i})">${x.on?'Активно':'Архив'}</button></div>`).join('');
   h+=`<div class="cd"><input id="nn" class="in" placeholder="Новое направление, например Испанский"><div class="row" style="gap:6px;margin-top:8px"><button class="bt n" style="flex:1" onclick="addSk('e')">В допы</button><button class="bt n" style="flex:1" onclick="addSk('b')">В базу</button></div><div class="mu" style="margin-top:4px">Архив не стирает XP и историю. Новая база действует со следующего дня.</div></div>`;
-  h+=scrCard()+setCard()+`<h3>Данные и резервные копии</h3><div class="cd"><div class="mu">Память устройства: ${stInfo.kb} КБ / 5120 КБ (${stInfo.pct}%)</div><div class="mu" style="margin:4px 0 8px;${stInfo.bkWarn?'color:var(--r);font-weight:600':''}">${stInfo.bkText}</div><div class="row" style="gap:6px"><button class="bt" style="flex:1" onclick="dl()">⬇️ Сохранить бэкап</button><button class="bt n" style="flex:1" onclick="openRestoreModal()">📥 Восстановить</button></div>${hasPrev()?'<button class="bt n" style="width:100%;margin-top:6px" onclick="undoRestore()">↩️ Вернуть данные до замены или сброса</button>':''}</div><button class="bt n" style="width:100%;margin-bottom:8px" onclick="stt()">🧪 Самопроверка</button><button class="bt r" style="width:100%" onclick="rz()">Сбросить всё</button><div class="cd" style="margin-top:14px;text-align:center"><button class="bt" style="width:100%" onclick="forceAppUpdate()">Обновить версию</button><div class="mu" style="margin-top:8px;font-size:12px">Загружает свежий index.html без потери данных. При смене иконки/манифеста на iPhone ярлык PWA может потребовать пересоздания.</div><div class="mu" style="margin-top:8px">${APP_VER}</div></div>`;
+  h+=scrCard()+setCard()+`<h3>Данные и резервные копии</h3><div class="cd"><div class="mu">Память устройства: ${stInfo.kb} КБ / 5120 КБ (${stInfo.pct}%)</div><div class="mu" style="margin:4px 0 8px;${stInfo.bkWarn?'color:var(--r);font-weight:600':''}">${stInfo.bkText}</div><div class="row" style="gap:6px"><button class="bt" style="flex:1" onclick="dl()">⬇️ Сохранить бэкап</button><button class="bt n" style="flex:1" onclick="openRestoreModal()">📥 Восстановить</button></div>${hasPrev()?'<button class="bt n" style="width:100%;margin-top:6px" onclick="undoRestore()">↩️ Вернуть данные до замены или сброса</button>':''}${copyKeys().length?'<button class="bt n" style="width:100%;margin-top:6px" onclick="openCopies()">🗂 Служебные копии ('+copyKeys().length+')</button>':''}</div><button class="bt n" style="width:100%;margin-bottom:8px" onclick="stt()">🧪 Самопроверка</button><button class="bt r" style="width:100%" onclick="rz()">Сбросить всё</button><div class="cd" style="margin-top:14px;text-align:center"><button class="bt" style="width:100%" onclick="forceAppUpdate()">Обновить версию</button><div class="mu" style="margin-top:8px;font-size:12px">Загружает свежий index.html без потери данных. При смене иконки/манифеста на iPhone ярлык PWA может потребовать пересоздания.</div><div class="mu" style="margin-top:8px">${APP_VER}</div></div>`;
   return h;
 }
 
@@ -2123,13 +2206,21 @@ function ct(i,v){if(roDay())return;const d=ens(sel);d.c[i].t=v;markEdit(d);save(
 function cc(i,l){if(roDay())return;const d=ens(sel),c=d.c[i];c.l=c.l===l?0:l;markEdit(d);save();rd()}
 function ca(){if(roDay())return;const d=ens(sel);d.c.push({t:'',l:0});markEdit(d);save();rd()}
 function cn(v){if(roDay())return;const d=ens(sel);d.n=v;markEdit(d);save()}
+function delRow(i,yes){
+  if(roDay())return;
+  const d=ens(sel),c=d.c[i];if(!c)return;
+  if(!yes&&!TS&&((c.t||'').trim()||c.l))return ask('Удалить строку «'+((c.t||'').trim()||'без названия')+'»?',()=>delRow(i,1));
+  d.c.splice(i,1);
+  if(!d.c.length)d.c=[{t:'',l:0}];
+  markEdit(d);save();rd();
+}
 function ta(){all=!all;rd()}
 function go(n){const x=ad(sel,n);if(x<=ds()){sel=x;rd()}}
 
 function rs(force){
   if(roDay())return;
   const d=ens(sel);
-  if(d.rest===2)return toast('Этот день отдыха оплачен монетами и не отменяется');
+  if(d.rest===2||d.rest===3)return toast('Этот день отдыха оплачен монетами и не отменяется');
   if(d.rest){d.rest=0}
   else{
     const m=mon(sel);let u=0;
@@ -2148,8 +2239,14 @@ function useReward(i){
   om(`<b>Использовать «${esc(b.t)}»?</b><p class="mu" style="margin:8px 0">Сегодняшние отметки сотрутся: база станет «Мин», допы и свои задачи удалятся.</p><div class="row" style="gap:8px"><button class="bt n" style="flex:1" onclick="cm()">Отмена</button><button class="bt r" style="flex:1" onclick="cm();us(${i})">Использовать</button></div>`);
 }
 function us(i){
-  const b=S.buys[i];b.u=ds();
-  if(b.i==='off'){const d=ens(ds());d.rest=2;markEdit(d,ds())}
+  const b=S.buys[i];if(!b)return;
+  /* Защита от случайной траты: второй оплаченный отдых на тот же день не списываем */
+  if(b.i==='off'||b.i==='day'){
+    const d0=S.days[ds()];
+    if(d0&&(d0.rest===2||(d0.rest===3&&b.i==='off')))return toast('Сегодня уже оплаченный отдых. Награда осталась в инвентаре');
+  }
+  b.u=ds();
+  if(b.i==='off'){const d=ens(ds());d.rest=3;markEdit(d,ds())}
   if(b.i==='day'){
     const d=ens(ds());d.rest=2;
     d.nb.forEach(id=>{d.r[id]=1});
@@ -2269,6 +2366,8 @@ function saveAtt(){
   const kinds=ATT_KINDS[skId]||[];
   const def=kinds.find(k=>k.kind===kind);
   const mVal=$('#at_mval')&&$('#at_mval').value!==''?+$('#at_mval').value:null;
+  const bad=attInputError(def,mVal,hasG2?+rawG2:null);
+  if(bad){toast(bad);return}
   const spotsRaw=$('#at_spots')?$('#at_spots').value:'';
   const weakSpots=spotsRaw.split(',').map(s=>s.trim()).filter(Boolean);
   const rec={
@@ -2287,11 +2386,18 @@ function saveAtt(){
     closedSpots:[]
   };
   S.att.push(rec);
-  (S.ex[skId]=S.ex[skId]||[]).push([rec.date,attEffectiveGrade(rec)??grade]);
   save();
   exm(skId);
   rd();
   toast('Аттестация сохранена');
+}
+
+/* Проверка введённых чисел: ошибки целые от 0, точность 0–100, вторая оценка 0–7 */
+function attInputError(def,mVal,g2){
+  if(g2!==null&&!(Number.isInteger(g2)&&g2>=0&&g2<=7))return'Оценка второго проверяющего: целое число от 0 до 7';
+  if(def&&def.metric==='errors'&&mVal!==null&&!(Number.isInteger(mVal)&&mVal>=0))return'Ошибок: целое число от 0';
+  if(def&&def.metric==='pct'&&mVal!==null&&!(isFinite(mVal)&&mVal>=0&&mVal<=100))return'Точность: число от 0 до 100';
+  return'';
 }
 
 function toggleWeakSpot(attId,spotIdx){
@@ -2305,7 +2411,8 @@ function toggleWeakSpot(attId,spotIdx){
   exm(a.skId);
 }
 
-function delAtt(attId,skId){
+function delAtt(attId,skId,yes){
+  if(!yes&&!TS)return ask('Удалить аттестацию из истории?',()=>delAtt(attId,skId,1),()=>exm(skId));
   S.att=S.att.filter(x=>x.id!==attId);
   save();
   exm(skId);
@@ -2444,6 +2551,29 @@ function hasPrev(){try{return!!localStorage.getItem(LK+'_prev')}catch(e){return 
 function undoRestore(){
   try{confirmRestore(unpackBackup(localStorage.getItem(LK+'_prev')))}catch(e){toast('Копия не читается')}
 }
+/* Служебные копии: до замены/сброса, повреждённая строка, копия зеркала */
+const COPY_KEYS=[['_prev','До замены или сброса'],['_broken','Повреждённые данные (как были)'],['_mirror','Копия резервной памяти']];
+function copyKeys(){try{return COPY_KEYS.filter(c=>localStorage.getItem(LK+c[0]))}catch(e){return[]}}
+function copyRaw(sfx){try{return localStorage.getItem(LK+sfx)||''}catch(e){return''}}
+function copyParse(sfx){try{return unpackBackup(copyRaw(sfx))}catch(e){return null}}
+function openCopies(){
+  const list=copyKeys();
+  om(`<b>🗂 Служебные копии</b><p class="mu" style="margin:6px 0">Приложение само откладывает сюда данные перед заменой, при повреждении и при расхождении с резервной памятью. Код можно сохранить в Заметки, а читаемую копию восстановить.</p>
+  ${list.length?list.map(([sfx,name])=>{
+    const raw=copyRaw(sfx),p=copyParse(sfx);
+    return`<div class="cd"><b>${esc(name)}</b><div class="mu" style="margin-top:4px">${r1(raw.length/1024)} КБ · ${p?'читается, дней: '+Object.keys(p.days).length:'не читается, можно только скопировать'}</div><div class="row" style="gap:6px;margin-top:8px"><button class="bt n sm" style="flex:1" onclick="showCopy('${sfx}')">Показать код</button>${p?`<button class="bt g sm" style="flex:1" onclick="restoreCopy('${sfx}')">Восстановить</button>`:''}</div></div>`;
+  }).join(''):'<div class="mu">Копий нет</div>'}
+  <button class="bt n" style="width:100%;margin-top:6px" onclick="cm()">Закрыть</button>`);
+}
+function showCopy(sfx){
+  const p=copyParse(sfx),code=p?packBackup(p):copyRaw(sfx);
+  om(`<b>Код копии</b><p class="mu" style="margin:6px 0">Выдели и скопируй в Заметки.</p><textarea id="bk_code" class="in" rows="6" readonly style="font-size:12px;font-family:monospace;word-break:break-all" onclick="this.focus();this.select()">${esc(code)}</textarea><button class="bt g" style="width:100%;margin-top:8px" onclick="copyText()">📋 Скопировать</button><button class="bt n" style="width:100%;margin-top:6px" onclick="openCopies()">Назад</button>`);
+}
+async function copyText(){
+  const ta=$('#bk_code');if(!ta)return;
+  try{await navigator.clipboard.writeText(ta.value);toast('Скопировано')}catch(e){ta.focus();ta.select();toast('Выдели текст и скопируй вручную')}
+}
+function restoreCopy(sfx){const p=copyParse(sfx);if(p)confirmRestore(p);else toast('Копия не читается')}
 function wipe(){savePrev();S=mk();sw=defWeek();save();cm();rd()}
 function ap(){
   if(!pend)return;
@@ -2502,5 +2632,7 @@ if(initRaw&&!broken){
 function newDayCheck(){if(ds()!==cur){if(sel===cur)sel=ds();cur=ds();sw=defWeek();rd()}}
 setInterval(()=>{tick();newDayCheck()},30000);
 /* iPhone замораживает таймеры в фоне: проверяем дату сразу при возвращении */
+/* Офлайн-режим: только на сайте (http/https), из файла не работает */
+if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){newDayCheck();tick()}});
 </script></body></html>
