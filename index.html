@@ -19,6 +19,10 @@ h3{font-size:12px;color:var(--mu);text-transform:uppercase;letter-spacing:.5px;m
 .tk.on{border-color:var(--g);background:rgba(16,185,129,.1)}.tk b{display:block}
 .tk-m{background:var(--cd);border:1px solid var(--ln);border-radius:14px;padding:0 11px;min-width:46px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:12px;color:var(--mu)}
 .tk-m.has{border-color:var(--b);color:var(--tx)}
+.nzbox{background:var(--cd);border:1px solid var(--ln);border-radius:14px;padding:12px}.nzbox.on{border-color:var(--g);background:rgba(16,185,129,.1)}
+.nzrow{display:flex;gap:4px;margin-top:8px}.nzc{flex:1;background:none;display:flex;flex-direction:column;align-items:center;gap:3px;padding:2px 0;font-size:11px;color:var(--mu)}.nzc i{width:34px;height:34px;border-radius:50%;border:2px solid var(--ln);background:var(--bg)}.nzc.on i{background:var(--g);border-color:var(--g)}.nzc.on{color:var(--tx)}
+.pubox{background:var(--cd);border:1px solid var(--ln);border-top:0;border-radius:0 0 14px 14px;padding:8px 12px 10px;margin:-6px 0 0}.pubox label{display:block}.pubox .in{padding:8px;margin-top:2px}
+.ban{display:block;width:100%;text-align:left;background:var(--a);color:#111;border-radius:14px;padding:14px;margin:8px 0;font-weight:700;font-size:16px}.ban span{display:block;font-weight:400;font-size:13px;margin-top:2px}
 .dots{display:flex;gap:4px;justify-content:flex-end;margin-bottom:2px}.dots i{width:12px;height:12px;border-radius:50%;background:var(--ln)}.dots i.on{background:var(--g)}
 .bt{background:var(--b);color:#fff;border-radius:12px;padding:11px 14px;font-weight:700;min-height:44px}.bt.g{background:var(--g)}.bt.n{background:var(--ln);color:var(--tx)}.bt.r{background:var(--r)}.bt.sm{padding:6px 10px;min-height:34px;font-size:13px;border-radius:10px}.bt:disabled{opacity:.35}
 .in{width:100%;background:var(--bg);border:1px solid var(--ln);border-radius:10px;padding:11px;font-size:16px}
@@ -38,10 +42,18 @@ h3{font-size:12px;color:var(--mu);text-transform:uppercase;letter-spacing:.5px;m
 .spot.ok{border-color:var(--g);color:var(--g);text-decoration:line-through;opacity:.8}
 </style></head><body><div id="app"></div><nav id="nv"></nav><div id="ov" onclick="if(event.target===this)cm()"><div id="mb"></div></div><div id="ts"></div><script>
 /* ПУТЬ ДИСЦИПЛИНЫ: автономная сборка (GitHub Pages / iOS PWA), схема данных v4, миграция v1/v2/v3, IndexedDB-зеркало, метрики направлений, журнал достижений, аттестации 0–7, прогнозы, сверка Экранного времени и движок ачивок Этапа 3.1. */
-let TS=0;const APP_VER='the-way-of-discipline_v0.0.11';
+let TS=0;const APP_VER='the-way-of-discipline_v0.0.12';
 const LK='pult_v3',OLD_KEYS=['pult_v2','pult_v1','pult','put_discipliny_v2'],MAX_BK_BYTES=65536,LS_LIMIT_BYTES=5242880;
 const BX=[0,1,2,3],EX=[0,1.5,3,5],CX=[0,1.5,3,5,7.5,10,15,30],TH=[0,15,45,100,200,350,600],LB=['—','Мин','Сред','Макс'],CL=['—','15м','30м','60м','1.5ч','2ч','3ч','5ч+'];
 const REL_IDS=['namaz','quran','religion'];
+/* Намаз с v0.0.12: 5 кружков (nz, биты), суннаты sn (0 нет, 1 минимум, 2 максимум), мечеть ms. Сами фарды XP не дают */
+const NZ_NAMES=['Фаджр','Зухр','Аср','Магриб','Иша'],SN_XP=[0,3,10],MS_XP=5,SN_LB=['—','минимум','максимум'];
+/* Отжимания: 1 XP за каждые полные 50 за день, не больше 4 (засчитываются первые 200) */
+const PU_STEP=50,PU_MAX=4,PU_GOAL=100;
+/* Экран с v0.0.12: YouTube и Instagram, по 90 мин в день бесплатно на каждое, штраф только за недельную сумму выше 630 */
+const FREE_DAY=90,FREE_WEEK=FREE_DAY*7;
+/* Причины щадящего дня */
+const RR={tired:'Очень устал',busy:'Был занят',sick:'Заболел'},RT_MAX=100;
 const GEN='Новичок|Ученик|Практик|Уверенный|Мастер|Эксперт|Легенда';
 const WD=['Воскресенье','Понедельник','Вторник','Среда','Четверг','Пятница','Суббота'],MN=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
 const RK=[[0,'Новобранец'],[30,'Искатель'],[100,'Устойчивый'],[250,'Дисциплинированный'],[500,'Тактик'],[900,'Стратег'],[1500,'Мастер фокуса'],[2500,'Железный']];
@@ -55,7 +67,6 @@ const SHOP=[
   ['din','🍽️','Ужин вне дома',150,'out','Выход',1],
   ['mov','🎬','Фильм или документалка',65,'rest','Вечер и день',0],
   ['eve','🌙','Свободный вечер',85,'rest','Вечер и день',0],
-  ['off','🛡️','Выходной от допов',120,'rest','Вечер и день',0],
   ['day','🏖️','Полный день отдыха',300,'rest','Вечер и день',0],
   ['pk','💵','Карманный бонус',150,'rest','Вечер и день',1]
 ];
@@ -255,7 +266,13 @@ function norm(r){
         m:Object.assign({},d.m||{}),
         fj:d.fj?1:0,
         cl:d.cl||'',
-        ed:d.ed?1:0
+        ed:d.ed?1:0,
+        nv:d.nv?1:0,
+        nz:Math.max(0,Math.min(31,(+d.nz||0)|0)),
+        sn:[0,1,2].includes(+d.sn)?+d.sn:0,
+        ms:d.ms?1:0,
+        rr:RR[d.rr]?d.rr:'',
+        rt:String(d.rt||'').slice(0,RT_MAX)
       };
     }
   }
@@ -337,9 +354,13 @@ function packBackup(state){
     const row=[r,tok(JSON.stringify(d.nb)),tok(JSON.stringify(d.pk))];
     const c=(d.c||[]).filter(x=>x.t||x.l);
     const hasM=d.m&&Object.keys(d.m).length>0;
-    if(c.length||d.n||d.rest||d.cl||d.ed||d.fj||hasM){
+    /* С v0.0.12: 11-й элемент строки дня — новые поля (намаз, суннаты, мечеть, причина отдыха) */
+    const x={};['nv','nz','sn','ms','rr','rt'].forEach(f=>{if(d[f])x[f]=d[f]});
+    const hasX=Object.keys(x).length>0;
+    if(c.length||d.n||d.rest||d.cl||d.ed||d.fj||hasM||hasX){
       row.push(c,d.n||'',d.rest||0,d.cl||'',d.ed||0,d.fj||0);
-      if(hasM)row.push(d.m);
+      if(hasM||hasX)row.push(d.m||{});
+      if(hasX)row.push(x);
     }
     days[k]=row;
   }
@@ -377,6 +398,8 @@ function unpackBackup(raw){
         fj:row[8]||0,
         m:Object.assign({},row[9]||{})
       };
+      const x=row[10];
+      if(x&&typeof x==='object'&&!Array.isArray(x))['nv','nz','sn','ms','rr','rt'].forEach(f=>{if(x[f]!==undefined)days[k][f]=x[f]});
     }
     return norm(Object.assign({},p,{days}));
   }
@@ -431,7 +454,7 @@ function ens(k){
   let d=S.days[k];
   if(!d){
     const E=exs(),n=Math.floor(pd(k)/864e5);
-    d=S.days[k]={r:{},c:[{t:'',l:0}],n:'',rest:0,nb:bids(),pk:E.length?[0,1,2].map(i=>E[(n*3+i)%E.length].id).filter((v,i,a)=>a.indexOf(v)===i):[],m:{},fj:0,cl:'',ed:0};
+    d=S.days[k]={r:{},c:[{t:'',l:0}],n:'',rest:0,nb:bids(),pk:E.length?[0,1,2].map(i=>E[(n*3+i)%E.length].id).filter((v,i,a)=>a.indexOf(v)===i):[],m:{},fj:0,cl:'',ed:0,nv:1,nz:0,sn:0,ms:0,rr:'',rt:''};
   }
   if(!d.c||!d.c.length)d.c=[{t:'',l:0}];
   if(!d.r)d.r={};
@@ -440,27 +463,41 @@ function ens(k){
 }
 
 /* Прошлый день вне окна правки только показываем, запись о нём не создаём */
-function peek(k){return S.days[k]||{r:{},c:[{t:'',l:0}],n:'',rest:0,nb:bids(),pk:[],m:{},fj:0,cl:'',ed:0}}
+function peek(k){return S.days[k]||{r:{},c:[{t:'',l:0}],n:'',rest:0,nb:bids(),pk:[],m:{},fj:0,cl:'',ed:0,nv:1,nz:0,sn:0,ms:0,rr:'',rt:''}}
+
+/* Награда за намаз нового вида (суннаты и мечеть) и за отжимания */
+const nmXp=d=>d&&d.nv?(SN_XP[d.sn]||0)+(d.ms?MS_XP:0):0;
+const puXp=d=>{const pu=Math.max(0,+(d&&d.m&&d.m.workout&&d.m.workout.pushups)||0);return Math.min(PU_MAX,Math.floor(pu/PU_STEP))};
+/* Уровень намаза для старых проверок и ачивок: все 5 кружков = Мин, с суннатами минимум = Сред, максимум = Макс */
+function nmSync(d){
+  d.r=d.r||{};
+  if((d.nz&31)===31)d.r.namaz=1+(d.sn||0);else delete d.r.namaz;
+}
 
 function st(d){
-  const z={bo:0,bx:0,relBx:0,e:0,ex:0,xp:0,coinXp:0,bc:0,nb:0,nbl:[],ok:0,gr:0};
+  const z={bo:0,bx:0,relBx:0,e:0,ex:0,xp:0,coinXp:0,bc:0,nb:0,nbl:[],ok:0,gr:0,b2:0,nmx:0,pux:0};
   if(!d)return z;
-  const nb=d.nb||bids(),R=d.r||{};
-  let bx=0,relBx=0,bc=0,e=0,ex=0;
+  const nb=d.nb||bids(),R=d.r||{},nv=!!d.nv;
+  let bx=0,relBx=0,bc=0,e=0,ex=0,bcNoNm=0,nbNoNm=0;
   nb.forEach(i=>{
-    const l=R[i]||0;
-    if(l){bc++;bx+=BX[l];if(REL_IDS.includes(i))relBx+=BX[l]}
+    const l=R[i]||0,free=nv&&i==='namaz';
+    if(!free)nbNoNm++;
+    if(l){bc++;if(!free){bcNoNm++;bx+=BX[l];if(REL_IDS.includes(i))relBx+=BX[l]}}
   });
   for(const k in R){
     if(!nb.includes(k)&&R[k]){e++;ex+=EX[R[k]]}
   }
   (d.c||[]).forEach(c=>{if(c.l){e++;ex+=CX[c.l]||0}});
   const bo=nb.length>0&&bc===nb.length;
-  const xp=bx+(bo?2:0)+ex;
+  /* Бонус +2: в днях нового вида намаз в него не входит (считается по остальной базе) */
+  const b2=nv?(nbNoNm>0&&bcNoNm===nbNoNm?2:0):(bo?2:0);
+  const nmx=nmXp(d),pux=puXp(d);
+  relBx+=nmx;
+  const xp=bx+b2+ex+nmx+pux;
   const coinXp=S&&S.settings&&!S.settings.coinsForReligion?Math.max(0,xp-relBx):xp;
   /* rest: 1 бесплатный щадящий, 2 «Полный день отдыха», 3 «Выходной от допов» (засчитывается только с закрытой базой) */
   const rz=d.rest===1||d.rest===2||(d.rest===3&&bo)?1:0;
-  return{bo,bx,relBx,e,ex,xp,coinXp,bc,nb:nb.length,nbl:nb,rz,ok:bo||rz?1:0,gr:(bo&&e>=3)||rz?1:0};
+  return{bo,bx,relBx,e,ex,xp,coinXp,bc,nb:nb.length,nbl:nb,rz,ok:bo||rz?1:0,gr:(bo&&e>=3)||rz?1:0,b2,nmx,pux};
 }
 
 /* Правило «подряд» для дней: 1 пропуск не обрывает, 2 подряд обрывают; rest:1 сохраняет серию без инкремента, rest:2 не обрывает */
@@ -491,8 +528,10 @@ function G(){
     const d=S.days[k],s=st(d);
     xp+=s.xp;coinXp+=s.coinXp;mxd=Math.max(mxd,s.xp);
     if(s.bo&&s.nbl.every(i=>d.r[i]===3))pf=1;
-    for(const i in d.r){const l=d.r[i];if(l)add(i,(s.nbl.includes(i)?BX:EX)[l],l,k)}
+    for(const i in d.r){const l=d.r[i];if(l)add(i,i==='namaz'&&d.nv?0:(s.nbl.includes(i)?BX:EX)[l],l,k)}
     (d.c||[]).forEach(c=>{if(c.l)add('custom',CX[c.l]||0,c.l,k)});
+    if(s.nmx)sx.namaz=(sx.namaz||0)+s.nmx;
+    if(s.pux)sx.workout=(sx.workout||0)+s.pux;
   });
   if(ks.length){
     let c=ks[0];
@@ -536,7 +575,7 @@ function calcMetrics(refDate=ds()){
     pages:0,
     hadiths:0,
     quran:{pagesMem:0,pagesRep:0},
-    workout:{pushupsMonth:0,maxSet:0},
+    workout:{pushupsMonth:0,pushupsTotal:0,maxSet:0},
     custom:{focusDay:0,focusMonth:0,focusTotal:0,sessions90:0}
   };
   for(const k in S.days){
@@ -559,6 +598,7 @@ function calcMetrics(refDate=ds()){
     if(m.workout){
       const pu=Math.max(0,+m.workout.pushups||0),ms=Math.max(0,+m.workout.maxSet||0);
       if(k.slice(0,7)===curMonth)out.workout.pushupsMonth+=pu;
+      out.workout.pushupsTotal+=pu;
       out.workout.maxSet=Math.max(out.workout.maxSet,ms);
     }
     if(m.custom){
@@ -725,7 +765,60 @@ function askNo(){const b=askBack;askFn=askBack=null;if(b)b();else cm()}
 function toast(m){if(TS)return;const e=document.createElement('div');e.className='ti';e.textContent=m;$('#ts').appendChild(e);setTimeout(()=>e.remove(),3200)}
 function om(h){$('#mb').innerHTML=h;$('#ov').classList.add('o')}function cm(){$('#ov').classList.remove('o')}
 
+/* Намаз: 5 кружков, под ними суннаты (по кругу) и мечеть */
+function nmRow(n,sub,d){
+  const nz=d.nz||0,old=!d.nv&&(d.r.namaz||0),cnt=NZ_NAMES.filter((_,j)=>nz&(1<<j)).length,done=cnt===5;
+  const circ=NZ_NAMES.map((nm,j)=>{const on=!!(nz&(1<<j));return`<button class="nzc${on?' on':''}" onclick="tgNz(${j})" aria-label="${nm}"><i></i><span>${nm}</span></button>`}).join('');
+  const rw=nmXp(d);
+  let h=`<div class="nzbox${done?' on':''}"><div class="row"><span><b>${esc(n)}</b><span class="mu"> ${esc(sub)}</span></span><span class="mu">${done?'✓ закрыт':cnt+'/5'}</span></div><div class="nzrow">${circ}</div>`;
+  if(old)h+=`<div class="mu" style="margin-top:2px">Старая отметка этого дня: ${LB[old]}. Тап по кружку переведёт день на новый вид.</div>`;
+  h+=`<div class="row" style="gap:6px;margin-top:6px"><button class="bt ${d.sn?'g':'n'} sm" style="flex:1" onclick="tgSn()">🤲 Суннаты: ${SN_LB[d.sn||0]}</button><button class="bt ${d.ms?'g':'n'} sm" style="flex:1" onclick="tgMs()">🕌 ${d.ms?'Был в мечети ✓':'Сходил в мечеть?'}</button></div>`;
+  h+=`<div class="mu" style="margin-top:4px">Фарды не дают XP. Суннаты: минимум +${SN_XP[1]}, максимум +${SN_XP[2]}; мечеть +${MS_XP} за день.${rw?' Сегодня: +'+rw+' XP и 🪙.':''}</div>`;
+  if(S.settings.fajrTrack)h+=`<button class="bt ${d.fj?'g':'n'} sm" style="width:100%;margin-top:6px" onclick="tgFajr()">${d.fj?'🌅 Фаджр вовремя ✓':'🌅 Фаджр вовремя?'}</button>`;
+  return h+`</div>`;
+}
+function tgNz(j){
+  if(roDay())return;
+  const d=ens(sel);
+  if(!d.nv){d.nv=1;delete d.r.namaz}
+  d.nz=(d.nz||0)^(1<<j);
+  nmSync(d);markEdit(d);save();rd();
+}
+function tgSn(){
+  if(roDay())return;
+  const d=ens(sel);
+  if(!d.nv){d.nv=1;d.nz=0;delete d.r.namaz}
+  d.sn=((d.sn||0)+1)%3;
+  nmSync(d);markEdit(d);save();rd();
+}
+function tgMs(){
+  if(roDay())return;
+  const d=ens(sel);
+  if(!d.nv){d.nv=1;d.nz=0;delete d.r.namaz}
+  d.ms=d.ms?0:1;
+  nmSync(d);markEdit(d);save();rd();
+}
+/* Отжимания под тренировкой: поля читаем из своего блока, без id */
+function puBox(d){
+  const m=(d.m&&d.m.workout)||{},rec=calcMetrics().workout.maxSet,px=puXp(d);
+  return`<div class="pubox"><div class="row" style="gap:6px"><label style="flex:1"><span class="mu">Отжимания сегодня</span><input data-f="pu" class="in" type="number" inputmode="numeric" min="0" placeholder="0" value="${m.pushups||''}" onchange="puSave(this)"></label><label style="flex:1"><span class="mu">Лучший подход сегодня</span><input data-f="ms" class="in" type="number" inputmode="numeric" min="0" placeholder="0" value="${m.maxSet||''}" onchange="puSave(this)"></label></div><div class="mu" style="margin-top:4px">Рекорд за подход: <b>${rec}</b> / ${PU_GOAL}${rec>=PU_GOAL?' 🏆':' · до цели '+(PU_GOAL-rec)}${px?' · сегодня +'+px+' XP и 🪙':' · +1 XP за каждые 50 (до 4)'}</div></div>`;
+}
+function puSave(el){
+  if(roDay())return;
+  const box=el.closest('.pubox'),v=f=>{const i=box.querySelector('input[data-f="'+f+'"]');return Math.max(0,Math.floor(+(i&&i.value)||0))};
+  puSet(sel,v('pu'),v('ms'));
+  rd();
+}
+function puSet(k,pu,ms){
+  const d=ens(k),o=Object.assign({},d.m.workout||{});
+  if(pu>0)o.pushups=pu;else delete o.pushups;
+  if(ms>0)o.maxSet=ms;else delete o.maxSet;
+  if(Object.keys(o).length)d.m.workout=o;else delete d.m.workout;
+  markEdit(d,k);save();
+}
+
 function tk(i,l,n,sub,d){
+  if(i==='namaz'&&(d.nv||!l||canEdit(sel)))return`<div style="margin-bottom:8px">${nmRow(n,sub,d)}</div>`;
   const tag=dayMetricTag(d,i);
   const hasDetail=HAS_METRICS.has(i)||!!LOG_TYPES[i];
   const subLine=[sub,tag].filter(Boolean).join(' · ');
@@ -734,7 +827,8 @@ function tk(i,l,n,sub,d){
     return`<div style="margin-bottom:8px">${btn}<button class="bt ${d&&d.fj?'g':'n'} sm" style="width:100%;margin-top:4px" onclick="tgFajr()">${d&&d.fj?'🌅 Фаджр вовремя ✓':'🌅 Фаджр вовремя?'}</button></div>`;
   }
   if(!hasDetail)return`<div style="margin-bottom:8px">${btn}</div>`;
-  return`<div class="tk-wrap">${btn}<button class="tk-m${tag?' has':''}" title="Показатели и журнал" onclick="openDirDetail('${i}')"><b>📊</b><span>${tag?'✓':'+'}</span></button></div>`;
+  const wrap=`<div class="tk-wrap">${btn}<button class="tk-m${tag?' has':''}" title="Показатели и журнал" onclick="openDirDetail('${i}')"><b>📊</b><span>${tag?'✓':'+'}</span></button></div>`;
+  return i==='workout'?`<div style="margin-bottom:8px">${wrap.replace('class="tk-wrap"','class="tk-wrap" style="margin-bottom:0"')}${puBox(d)}</div>`:wrap;
 }
 
 function tgFajr(){
@@ -762,16 +856,16 @@ function vT(){
   const focusTag=dayMetricTag(d,'custom');
   let h=`<div class="row" style="margin:2px 0 6px"><button class="bt n" onclick="go(-1)">‹</button><b>${fd(sel)}${isT?' · сегодня':''}</b><button class="bt n" onclick="go(1)"${isT?' disabled':''}>›</button></div>
   <div class="mu" style="text-align:center">День: ${r1(s.xp)} XP · допов: ${s.e}</div>
-  ${metaBadges.length?`<div style="display:flex;justify-content:center;flex-wrap:wrap;gap:6px;margin-top:6px">${metaBadges.join('')}</div>`:''}`+gb(G())+`<button class="bt n" style="width:100%;margin:8px 0" onclick="tb('r')">⏱ Купить время</button>`;
+  ${metaBadges.length?`<div style="display:flex;justify-content:center;flex-wrap:wrap;gap:6px;margin-top:6px">${metaBadges.join('')}</div>`:''}`+(scrDue()?`<button class="ban" onclick="openScrDue()">📱 Внеси экранное время за неделю<span>YouTube и Instagram, минуты из «Экранного времени» iPhone. Тап, чтобы открыть сверку.</span></button>`:'')+gb(G())+`<button class="bt n" style="width:100%;margin:8px 0" onclick="tb('r')">⏱ Купить время</button>`;
   h+=`<fieldset class="${locked?'ro':''}" style="border:0;min-width:0"${locked?' disabled':''}>`;
-  h+=`<h3>База · ${s.bc}/${s.nb}${s.bo?' · бонус +2 ✓':''}</h3>`;
+  h+=`<h3>База · ${s.bc}/${s.nb}${s.b2?' · бонус +2 ✓':''}</h3>`;
   d.nb.forEach(i=>{const x=S.sk.find(q=>q.id===i)||{n:i,a:''};h+=tk(i,d.r[i]||0,x.n,x.a,d)});
   const E=S.sk.filter(x=>x.t==='e'&&(x.on||d.r[x.id])),pk=d.pk||[];
   h+=`<h3>Допы дня · норма 3 · сделано ${s.e}</h3>`+E.filter(x=>all||pk.includes(x.id)||d.r[x.id]).map(x=>tk(x.id,d.r[x.id]||0,x.n,x.a,d)).join('')+`<button class="bt n" style="width:100%;margin-bottom:8px" onclick="ta()">${all?'Скрыть остальные':'Показать все направления'}</button>`;
   h+=`<div class="row" style="margin:12px 2px 6px"><span style="font-size:12px;color:var(--mu);text-transform:uppercase;letter-spacing:.5px">Фокус и свои задачи</span><button class="bt n sm" onclick="openDirDetail('custom')">📊 Фокус${focusTag?' ('+esc(focusTag)+')':''}</button></div>`;
   d.c.forEach((c,i)=>{h+=`<div class="cd"><div class="row" style="gap:6px"><input class="in" placeholder="Своя задача: книга, поручение, проект…" value="${esc(c.t)}" oninput="ct(${i},this.value)"><button class="bt n" style="min-width:44px" title="Удалить строку" onclick="delRow(${i})">✕</button></div><div class="cgrid">${[1,2,3,4,5,6,7].map(l=>`<button class="bt ${c.l===l?'g':'n'} sm" onclick="cc(${i},${l})">${CL[l]}<br><span style="font-weight:400">${CX[l]} 🪙</span></button>`).join('')}</div></div>`});
   h+=`<button class="bt n" style="width:100%" onclick="ca()">+ ещё строка</button><h3>Итог дня</h3><textarea class="in" rows="3" placeholder="Что сделал, что понял…" oninput="cn(this.value)">${esc(d.n||'')}</textarea>
-  <button class="bt ${d.rest?'g':'n'}" style="width:100%;margin-top:8px" onclick="rs()">${d.rest===3?'🛡️ Выходной от допов ✓':'😌 Щадящий день'+(d.rest===2?' (оплачен ✓)':d.rest===1?' ✓':'')}</button><div class="mu" style="margin-top:4px">${d.rest===3?'Допы сегодня не нужны. День зелёный, если база закрыта.':'Серия и неделя сохраняются. Бесплатно раз в неделю.'}</div></fieldset>`;
+  <button class="bt ${d.rest?'g':'n'}" style="width:100%;margin-top:8px" onclick="rs()">${d.rest===3?'🛡️ Выходной от допов ✓':d.rest===2?'🏖️ Полный день отдыха (оплачен ✓)':'😌 Щадящий день'+(d.rest===1?' ✓':'')}</button><div class="mu" style="margin-top:4px">${d.rest===3?'Допы сегодня не нужны. День зелёный, если база закрыта.':d.rest===2?'День отмечен как отдых. Что закрыть сегодня, решаешь сам: незакрытая база не делает день красным.':d.rest===1?'Причина: '+esc(restReason(d)):'Серия и неделя сохраняются. Бесплатно раз в неделю, с причиной.'}</div></fieldset>`;
   return h;
 }
 
@@ -811,7 +905,7 @@ function dirMetricSummary(id,met){
   if(id==='sira')return`Страниц прочитано: ${met.pages}`;
   if(id==='religion')return`Хадисов аль-Бухари с иснадом: ${met.hadiths}`;
   if(id==='quran')return`${S.settings.quranMem?`Заучено: ${met.quran.pagesMem} стр. · `:''}Повторено 30+ дн.: ${met.quran.pagesRep} стр.`;
-  if(id==='workout')return`Отжиманий за месяц: ${met.workout.pushupsMonth} · Макс подход: ${met.workout.maxSet}`;
+  if(id==='workout')return`Отжиманий: всего ${met.workout.pushupsTotal} · за месяц ${met.workout.pushupsMonth} · рекорд подхода ${met.workout.maxSet}`;
   if(id==='custom')return`Фокус: день ${met.custom.focusDay}м · мес. ${met.custom.focusMonth}м · всего ${met.custom.focusTotal}м · сессий 90+: ${met.custom.sessions90}`;
   return'';
 }
@@ -930,7 +1024,9 @@ function vP(){
   let h=`<h3>Последние 14 дней · XP</h3><div class="cd"><div class="bars">${xs.map(v=>`<i style="height:${Math.max(3,v/m*100)}%"></i>`).join('')}</div><div class="row mu" style="margin-top:6px"><span>${days[0].slice(5)}</span><span>Σ ${r1(sum)} · в среднем ${r1(sum/14)}</span><span>${t.slice(5)}</span></div></div>`;
   const m0=ad(mon(t),-49);let hm=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'].map(x=>`<span>${x}</span>`).join('');
   for(let i=0;i<56;i++){const k=ad(m0,i),d=S.days[k],s=st(d);hm+=`<i style="background:${k>t?'transparent':s.rz?'var(--b)':s.gr?'var(--g)':s.ok?'var(--a)':d&&s.xp>0?'var(--r)':'var(--ln)'}"></i>`}
-  h+=`<h3>8 недель</h3><div class="cd"><div class="hm">${hm}</div><div class="mu" style="margin-top:8px">🟩 база + 3 допа · 🟧 только база · 🟦 щадящий · 🟥 база не закрыта · серый — пусто</div></div><h3>Направления</h3>`;
+  {const W=met.workout,pc=Math.min(100,W.maxSet/PU_GOAL*100);
+  h+=`<h3>💪 Отжимания</h3><div class="cd"><div class="row"><span>Всего за всё время</span><b>${W.pushupsTotal}</b></div><div class="row" style="margin-top:6px"><span>Рекорд за один подход</span><b>${W.maxSet} / ${PU_GOAL}</b></div><div class="bar"><i style="width:${pc}%"></i></div><div class="mu" style="margin-top:4px">${W.maxSet>=PU_GOAL?'Цель 100 за подход достигнута 🏆':'До цели 100 за подход: '+(PU_GOAL-W.maxSet)} · за месяц ${W.pushupsMonth}</div></div>`}
+  h+=`<h3>8 недель</h3><div class="cd"><div class="hm">${hm}</div><div class="mu" style="margin-top:8px">🟩 база + 3 допа · 🟧 только база · 🟦 отдых · 🟥 база не закрыта · серый — пусто</div></div><h3>Направления</h3>`;
   S.sk.filter(x=>x.on).forEach(x=>{
     const xp=r1(g.sx[x.id]||0),li=TH.filter(v=>xp>=v).length-1,nx=TH[li+1],pc=nx?(xp-TH[li])/(nx-TH[li])*100:100;
     const mSum=dirMetricSummary(x.id,met);
@@ -971,52 +1067,30 @@ const WI=k=>{
   return Math.max(0,Math.round((pd(mon(k))-pd(startMon))/6048e5));
 };
 
-/* Лестница лимита от фиксированного startMon с учётом правила отступления (+12 на 2 недели после двух срывов >50%) */
+/* С v0.0.12 лестницы нет: после двух недель замера у YouTube и у Instagram свой бесплатный потолок 90 мин в день (630 за неделю) */
 function alwAt(targetMon){
   const startMon=(S.screen&&S.screen.startMon)||mon(ds());
-  const tgt=S.settings.allowanceTarget||60;
   if(targetMon<=startMon)return 0;
-  const totalIdx=Math.max(0,Math.round((pd(targetMon)-pd(startMon))/6048e5));
-  if(totalIdx<2)return 0;
-  let cur=180,hold=0;
-  const hist=[];
-  for(let idx=2;idx<=totalIdx;idx++){
-    if(idx>2){
-      const p1=hist[hist.length-1],p2=hist[hist.length-2];
-      if(p1&&p2&&!p1.retreated&&p1.over50&&p2.over50){
-        cur=Math.min(180,p1.al+12);
-        hold=1;
-        const wk=ad(startMon,idx*7),w=S.screen.weeks[wk];
-        const over50=!!(w&&w.entered&&w.excess>0.5*(7*cur));
-        hist.push({al:cur,over50,retreated:true});
-        continue;
-      }
-      if(hold>0){
-        hold--;
-      }else{
-        cur=Math.max(tgt,cur-12);
-      }
-    }
-    const wk=ad(startMon,idx*7),w=S.screen.weeks[wk];
-    const over50=!!(w&&w.entered&&w.excess>0.5*(7*cur));
-    hist.push({al:cur,over50,retreated:false});
-  }
-  return cur;
+  return WI(targetMon)<2?0:FREE_DAY;
 }
 
-const fee=(al,so,vi,bo,inc,bal,studyVi=0)=>{
+/* Перерасход каждого приложения отдельно: сумма за неделю минус 630 минус купленные блоки этого приложения */
+const scrEx=(so,vi,boSo,boVi,studyVi=0)=>{
   const effVi=Math.max(0,vi-studyVi);
-  const ex=Math.max(0,so+effVi-7*al-bo),t=so+effVi;
-  return ex&&t?r1(Math.min(ex/15*(so*24+effVi*15)/t,.3*inc,Math.max(0,bal))):0;
+  return{so:Math.max(0,so-FREE_WEEK-boSo),vi:Math.max(0,effVi-FREE_WEEK-boVi)};
 };
-const rawFee=(al,so,vi,bo,studyVi=0)=>{
-  const effVi=Math.max(0,vi-studyVi);
-  const ex=Math.max(0,so+effVi-7*al-bo),t=so+effVi;
-  return ex&&t?r1(ex/15*(so*24+effVi*15)/t):0;
+/* Размер штрафа прежний: 24 🪙 за 15 мин лент (Instagram), 15 🪙 за 15 мин видео (YouTube); не больше 30% недельного заработка и не в минус */
+const rawFee=(so,vi,boSo,boVi,studyVi=0)=>{
+  const e=scrEx(so,vi,boSo,boVi,studyVi);
+  return r1(e.so/15*24+e.vi/15*15);
+};
+const fee=(so,vi,boSo,boVi,inc,bal,studyVi=0)=>{
+  const f=rawFee(so,vi,boSo,boVi,studyVi);
+  return f?r1(Math.min(f,.3*inc,Math.max(0,bal))):0;
 };
 
 const wInc=k=>r1([0,1,2,3,4,5,6].reduce((a,j)=>a+st(S.days[ad(k,j)]).coinXp,0));
-const wBo=k=>S.buys.filter(b=>b.category==='screen'&&mon(b.d)===k).reduce((a,b)=>a+(b.mins||0),0);
+const wBo=(k,kind)=>S.buys.filter(b=>b.category==='screen'&&mon(b.d)===k&&(!kind||b.kind===kind)).reduce((a,b)=>a+(b.mins||0),0);
 
 function priceInDays(cost,coins,goal,inc){
   const nDays=r1(cost/inc);
@@ -1471,7 +1545,7 @@ function AC(){
       nsTrigs.push(stg-1);
     }
     if(ok&&w.excess===0&&w.fee===0&&w.allowance>0){wordCur++;if(wordCur>wordBest)wordBest=wordCur}else wordCur=0;
-    if(ok){
+    if(ok&&w.total>0){
       const avgNW=Math.max(0,(w.total||0)-(w.work||0))/7;
       const hs=avgNW<=120?5:avgNW<=180?4:avgNW<=240?3:avgNW<=300?2:avgNW<=360?1:0;
       if(hs>halfStage)halfStage=hs;
@@ -1952,7 +2026,7 @@ function baselineProgressBlock(w,base){
     const pos=savedLeisureHrs>=0;
     return`<div style="background:var(--bg);border:1px solid ${pos?'var(--g)':'var(--a)'};border-radius:10px;padding:8px 10px;margin-top:8px">
       <div class="row"><span style="font-size:13px;font-weight:700">⏳ Прогресс от старта</span><span class="bdg ${pos?'g':'a'}">${savedLeisureHrs>=0?'+'+savedLeisureHrs:savedLeisureHrs} ч/нед развлечений</span></div>
-      <div class="mu" style="margin-top:4px">Отыграно у лент и развлекательного видео: <b>${savedLeisureHrs} ч/нед</b> (общий экран без рабочих: <b>${savedTotalHrs} ч/нед</b> относительно старта ${r1(baseLeisure/60)} ч).</div>
+      <div class="mu" style="margin-top:4px">Отыграно у лент и развлекательного видео: <b>${savedLeisureHrs} ч/нед</b> (${w.total?`общий экран без рабочих: <b>${savedTotalHrs} ч/нед</b>, `:''}старт ${r1(baseLeisure/60)} ч).</div>
     </div>`;
   }
   const enteredList=Object.values(S.screen.weeks).filter(x=>x&&x.entered);
@@ -1972,13 +2046,13 @@ function scrInner(wk){
   const base=S.screen.baseline||defBase();
   const block=reconcileBlock(wk);
   return`<div class="scrbox"><div class="row"><button class="bt n" onclick="sx(-1)">‹</button><b>Неделя с ${wk.slice(5)}</b><button class="bt n" onclick="sx(1)">›</button></div>
-  <div class="mu" style="margin:6px 0">${idx<2?`Неделя замера (${idx+1}/2) — без списаний`:`Дневной лимит: ${al} мин (недельный ${al*7} мин)`}</div>
-  <div class="row" style="gap:6px;margin-top:8px"><input data-f="so" class="in" type="number" inputmode="numeric" placeholder="Ленты, мин" value="${esc(w.social??'')}"><input data-f="vi" class="in" type="number" inputmode="numeric" placeholder="Видео всего, мин" value="${esc(w.video??'')}"></div>
-  <div style="margin-top:6px"><input data-f="studyVi" class="in" type="number" inputmode="numeric" placeholder="Учебное видео (YouTube), мин" value="${esc(w.studyVideo??'')}"></div>
-  <div class="row" style="gap:6px;margin-top:6px"><input data-f="to" class="in" type="number" inputmode="numeric" placeholder="Всего в телефоне, мин" value="${esc(w.total??'')}"><input data-f="wo" class="in" type="number" inputmode="numeric" placeholder="Рабочие (Gemini), мин" value="${esc(w.work??'')}"></div>
-  <div class="mu" style="margin:6px 0">Ориентир замера: ленты ${base.social}, видео ${base.video}, всего ${base.total}, рабочие ${base.work} мин/нед.<br>Куплено блоков: ${wBo(wk)} мин · заработано за неделю: ${wInc(wk)} 🪙.</div>
+  <div class="mu" style="margin:6px 0">${idx<2?`Неделя замера (${idx+1}/2) — без списаний`:`Бесплатно по ${FREE_DAY} мин в день на YouTube и на Instagram отдельно: до ${FREE_WEEK} мин за неделю на каждое. Штраф только за то, что выше.`}</div>
+  <div class="row" style="gap:6px;margin-top:8px"><input data-f="vi" class="in" type="number" inputmode="numeric" placeholder="YouTube за неделю, мин" value="${esc(w.video??'')}"><input data-f="so" class="in" type="number" inputmode="numeric" placeholder="Instagram за неделю, мин" value="${esc(w.social??'')}"></div>
+  <div style="margin-top:6px"><input data-f="studyVi" class="in" type="number" inputmode="numeric" placeholder="Из YouTube учебное видео, мин (необязательно)" value="${esc(w.studyVideo??'')}"></div>
+  <div class="row" style="gap:6px;margin-top:6px"><input data-f="to" class="in" type="number" inputmode="numeric" placeholder="Всего в телефоне (необязательно)" value="${esc(w.total||'')}"><input data-f="wo" class="in" type="number" inputmode="numeric" placeholder="Рабочие (необязательно)" value="${esc(w.work||'')}"></div>
+  <div class="mu" style="margin:6px 0">Общее время телефона не сверяется, его можно не вписывать.<br>Куплено блоков: YouTube ${wBo(wk,'video')} мин, Instagram ${wBo(wk,'social')} мин (прибавляются к ${FREE_WEEK}) · заработано за неделю: ${wInc(wk)} 🪙.</div>
   ${baselineProgressBlock(w,base)}
-  ${w.entered?`<div style="margin-top:8px">✅ Сверено: излишек ${w.excess} мин, списано ${w.fee} 🪙${w.hitCap?' · достигнут потолок 30%':''}</div>${isEmptyWeek(w)?`<div class="mu" style="margin-top:6px;color:var(--a)">Все значения нулевые: похоже на пустую сверку из-за старой ошибки.</div><button class="bt n" style="width:100%;margin-top:6px" onclick="clearEmptyWeek('${wk}')">Удалить пустую сверку</button>`:''}`:block?`<div class="mu" style="margin-top:8px">🔒 ${block}</div>`:`<button class="bt" style="width:100%;margin-top:8px" onclick="srUI(this)">Сверить неделю</button>`}</div>`;
+  ${w.entered?`<div style="margin-top:8px">✅ Сверено: излишек ${w.apps?`YouTube ${w.exVi||0} мин, Instagram ${w.exSo||0} мин`:w.excess+' мин'}, списано ${w.fee} 🪙${w.hitCap?' · достигнут потолок 30%':''}</div>${isEmptyWeek(w)?`<div class="mu" style="margin-top:6px;color:var(--a)">Все значения нулевые: похоже на пустую сверку из-за старой ошибки.</div><button class="bt n" style="width:100%;margin-top:6px" onclick="clearEmptyWeek('${wk}')">Удалить пустую сверку</button>`:''}`:block?`<div class="mu" style="margin-top:8px">🔒 ${block}</div>`:`<button class="bt" style="width:100%;margin-top:8px" onclick="srUI(this)">Сверить неделю</button>`}</div>`;
 }
 
 function openSundayReview(){
@@ -2008,7 +2082,7 @@ function reconcileBlock(wk,t=ds()){
   if(wk<S.screen.startMon)return'Эта неделя была до начала замеров';
   return'';
 }
-const isEmptyWeek=w=>!!(w&&w.entered&&!w.social&&!w.video&&!w.total);
+const isEmptyWeek=w=>!!(w&&w.entered&&!w.apps&&!w.social&&!w.video&&!w.total);
 function clearEmptyWeek(wk){
   if(!isEmptyWeek(S.screen.weeks[wk]))return;
   delete S.screen.weeks[wk];
@@ -2017,6 +2091,13 @@ function clearEmptyWeek(wk){
   if($('#ov').classList.contains('o'))openSundayReview();
   rd();toast('Пустая сверка удалена, награды экрана пересчитаны');
 }
+/* Воскресный баннер: висит весь воскресный день, пока сверка текущей недели не сохранена */
+function scrDue(t=ds()){
+  if(pd(t).getDay()!==0)return false;
+  const wk=mon(t),w=S.screen.weeks[wk];
+  return!(w&&w.entered)&&!reconcileBlock(wk,t);
+}
+function openScrDue(){sw=mon(ds());openSundayReview()}
 function defWeek(){
   const t=ds(),p=ad(mon(t),-7);
   return pd(t).getDay()!==0&&p>=S.screen.startMon&&!(S.screen.weeks[p]&&S.screen.weeks[p].entered)?p:mon(t);
@@ -2027,8 +2108,7 @@ function srUI(btn){
   if(block)return toast(block);
   const box=btn.closest('.scrbox'),o={};
   box.querySelectorAll('input[data-f]').forEach(i=>o[i.dataset.f]=i.value);
-  if(o.so===''||o.vi===''||o.to==='')return toast('Заполни «Ленты», «Видео всего» и «Всего в телефоне» (можно 0)');
-  if(!(+o.to>0))return toast('«Всего в телефоне» не может быть нулём');
+  if(o.so===''||o.vi==='')return toast('Заполни минуты YouTube и Instagram за неделю (можно 0)');
   sr(o);
 }
 
@@ -2037,27 +2117,28 @@ function sr(opts){
   const vi=Math.max(0,+opts.vi||0);
   const studyVi=Math.max(0,+opts.studyVi||0);
   const wo=Math.max(0,+opts.wo||0);
-  const rawTo=+opts.to||0;
-  const to=Math.max(so+vi+wo,rawTo);
-  const al=alwAt(sw),bo=wBo(sw),inc=wInc(sw),bal=G().coins;
-  let f=0,ex=0,hitCap=false;
+  /* Общее экранное время с v0.0.12 необязательно и не сверяется: храним как вписано (0 = не вписано) */
+  const rawTo=Math.max(0,+opts.to||0);
+  const to=rawTo?Math.max(so+vi+wo,rawTo):0;
+  const al=alwAt(sw),boSo=wBo(sw,'social'),boVi=wBo(sw,'video'),inc=wInc(sw),bal=G().coins;
+  let f=0,ex=0,exSo=0,exVi=0,hitCap=false;
   if(al>0){
-    const effVi=Math.max(0,vi-studyVi);
-    ex=Math.max(0,so+effVi-7*al-bo);
-    const rf=rawFee(al,so,vi,bo,studyVi);
-    const dueFee=fee(al,so,vi,bo,inc,Infinity,studyVi);
+    const e=scrEx(so,vi,boSo,boVi,studyVi);
+    exSo=e.so;exVi=e.vi;ex=exSo+exVi;
+    const rf=rawFee(so,vi,boSo,boVi,studyVi);
+    const dueFee=fee(so,vi,boSo,boVi,inc,Infinity,studyVi);
     const unredeemed=S.buys.filter(b=>!b.u).reduce((a,b)=>a+b.c,0);
     if(dueFee>bal&&(bal+unredeemed>bal)){
       toast('В инвентаре есть неиспользованные награды — сначала отметь их использованными или верни, затем проведи сверку');
       return;
     }
-    f=fee(al,so,vi,bo,inc,bal,studyVi);
+    f=fee(so,vi,boSo,boVi,inc,bal,studyVi);
     hitCap=rf>r1(0.3*inc);
   }
   if(f>0){
     S.buys.push({i:'fee',k:'📉',t:'Сверка экрана '+sw.slice(5),c:f,d:ds(),u:ds(),category:'fee',real:false,mins:0,kind:''});
   }
-  S.screen.weeks[sw]={social:so,video:vi,studyVideo:studyVi,work:wo,total:to,entered:true,allowance:al,excess:ex,fee:f,hitCap};
+  S.screen.weeks[sw]={social:so,video:vi,studyVideo:studyVi,work:wo,total:to,entered:true,allowance:al,excess:ex,exSo,exVi,fee:f,hitCap,apps:1};
   save();
   if($('#ov').classList.contains('o'))openSundayReview();
   rd();
@@ -2117,8 +2198,8 @@ function stt(){
     T('1. Серия: один пропуск не ломает, два ломают',()=>{const a=G().run===3;S=mk();[-4,-1,0].forEach(n=>S.days[ad(t,n)]=mkd(1));return a&&G().run===2});
 
     /* 2. Щадящий день раз в неделю */
-    S=mk();const wMon=mon(t);sel=wMon;rs();const r1ok=S.days[wMon].rest===1;
-    sel=ad(wMon,1);rs();const r2blocked=!S.days[ad(wMon,1)].rest;
+    S=mk();const wMon=mon(t);const r1ok=restSave(wMon,'busy','поездка')&&S.days[wMon].rest===1;
+    const r2blocked=!restSave(ad(wMon,1),'tired','')&&!S.days[ad(wMon,1)].rest;
     T('2. Щадящий день раз в неделю (повторный запрещён)',()=>r1ok&&r2blocked);
 
     /* 3. Расчёт XP и монет (в т.ч. coinsForReligion) */
@@ -2153,30 +2234,33 @@ function stt(){
     S=mk();S.days[t]=Object.assign(mkd(0),{r:{namaz:3,quran:3,english:3,religion:3,workout:3,turkish:3,arabic:3}});
     S.buys.push({i:'day',k:'🏖️',t:'Полный день отдыха',c:300,d:t,u:0,category:'rest',real:false,mins:0,kind:''});
     us(0);
-    const fullRestOk=S.days[t].rest===2&&S.days[t].r.namaz===1&&!S.days[t].r.turkish;
+    const fullRestOk=S.days[t].rest===2&&S.days[t].r.namaz===3&&S.days[t].r.turkish===3;
     S.buys.push({i:'dr',k:'🥤',t:'Напиток',c:10,d:t,u:0,category:'small',real:false,mins:0,kind:''});
     rf(1);
-    T('8. Покупка, использование (полный отдых) и возврат',()=>fullRestOk&&S.buys.length===1);
+    T('8. Покупка, использование (полный отдых не трогает отметки) и возврат',()=>fullRestOk&&S.buys.length===1);
 
     /* 9. Тарифы блоков ×1/×2/×3 и запрет четвёртого блока */
     T('9. Тарифы блоков 5/10/15 и 8/16/24, четвёртого нет',()=>bp('video',0)===5&&bp('video',1)===10&&bp('video',2)===15&&bp('social',0)===8&&bp('social',1)===16&&bp('social',2)===24&&bp('video',3)===0&&bp('social',3)===0);
 
-    /* 10. Сверка недели из примера в разделе 4.4 = 42 монеты */
-    T('10. Сверка недели из примера ТЗ 4.4 даёт ровно 42 монеты',()=>fee(180,800,700,60,140,999)===42);
+    /* 10. Бесплатные 630 мин в неделю на каждое приложение отдельно */
+    T('10. Экран: ровно 630 мин — без штрафа, 631 — штраф (YouTube и Instagram отдельно)',()=>fee(630,630,0,0,1000,1000)===0&&fee(631,0,0,0,1000,1000)===1.6&&fee(0,631,0,0,1000,1000)===1&&fee(631,630,0,0,1000,1000)===1.6&&fee(630,631,0,0,1000,1000)===1&&fee(700,0,0,0,1000,1000)===112);
 
-    /* 11. Потолок 30% и нулевой баланс без долга */
-    T('11. Потолок 30% и нулевой баланс без долга',()=>fee(180,800,700,60,140,10)===10&&fee(180,800,700,60,140,-5)===0);
+    /* 11. Потолок 30% и нулевой баланс без долга; купленные блоки и учебное видео */
+    T('11. Потолок 30%, нулевой баланс без долга, купленные минуты прибавляются к потолку',()=>fee(800,1000,0,0,140,999)===42&&fee(800,1000,0,0,140,10)===10&&fee(800,1000,0,0,140,-5)===0&&fee(675,630,45,0,1000,1000)===0&&fee(0,675,0,45,1000,1000)===0&&fee(675,0,0,45,1000,1000)>0&&fee(0,700,0,0,1000,1000,70)===0);
 
-    /* 12. Лестница лимита по неделям (180, 168, …, 60) */
+    /* 12. Потолок фиксированный: 2 недели замера, потом 90 мин в день без лестницы */
     S=mk();const w0=mon(t);S.screen.startMon=w0;
-    T('12. Лестница лимита 180, 168, …, 60',()=>alwAt(w0)===0&&alwAt(ad(w0,7))===0&&alwAt(ad(w0,14))===180&&alwAt(ad(w0,21))===168&&alwAt(ad(w0,84))===60&&alwAt(ad(w0,140))===60);
+    T('12. Лимит: 2 недели замера, потом всегда 90 мин в день',()=>alwAt(w0)===0&&alwAt(ad(w0,7))===0&&alwAt(ad(w0,14))===90&&alwAt(ad(w0,21))===90&&alwAt(ad(w0,140))===90);
 
-    /* 13. Правило отступления (+12 на 2 недели после двух срывов >50%) */
-    S=mk();const mStart=mon(t);S.screen.startMon=mStart;
-    const w2=ad(mStart,14),w3=ad(mStart,21),w4=ad(mStart,28),w5=ad(mStart,35),w6=ad(mStart,42);
-    S.screen.weeks[w2]={social:800,video:1200,work:0,total:2000,entered:true,allowance:180,excess:740,fee:10};
-    S.screen.weeks[w3]={social:800,video:1100,work:0,total:1900,entered:true,allowance:168,excess:724,fee:10};
-    T('13. Правило отступления (+12 на 2 недели)',()=>alwAt(w4)===180&&alwAt(w5)===180&&alwAt(w6)===168);
+    /* 13. Сверка через sr: штраф по каждому приложению отдельно, общее время не обязательно */
+    {
+      S=mk();const mStart=ad(mon(t),-28);S.screen.startMon=mStart;sw=ad(mStart,14);
+      for(let i=0;i<7;i++)S.days[ad(sw,i)]=Object.assign(mkd(1),{r:{namaz:3,quran:3,english:3,religion:3,workout:3}});
+      sr({so:630,vi:630});const a=S.screen.weeks[sw];
+      sw=ad(mStart,21);for(let i=0;i<7;i++)S.days[ad(sw,i)]=mkd(1);
+      sr({so:631,vi:600,to:''});const b=S.screen.weeks[sw];
+      T('13. Сверка: 630/630 без штрафа, 631 в Instagram — штраф, «всего» можно не вписывать',()=>a.entered&&a.fee===0&&a.excess===0&&a.allowance===90&&b.entered&&b.fee===1.6&&b.exSo===1&&b.exVi===0&&b.total===0);
+    }
 
     /* 14. Цена в днях */
     S=mk();S.days[t]=Object.assign(mkd(0),{r:{namaz:3,quran:3,english:3,religion:3,workout:3,turkish:2}});
@@ -2370,8 +2454,8 @@ function stt(){
 
     /* 32. Пустая сверка удаляется вместе с наградами за неё */
     S=mk();const w34=mon(t);S.screen.weeks[w34]={social:0,video:0,studyVideo:0,work:0,total:0,entered:true,allowance:0,excess:0,fee:0};
-    ev();const had=!!S.ach.sc_half;clearEmptyWeek(w34);
-    T('32. Удаление пустой сверки убирает незаслуженные награды',()=>had&&!S.screen.weeks[w34]&&!S.ach.sc_half);
+    ev();const had=!!S.ach.sc_ascetic;clearEmptyWeek(w34);
+    T('32. Удаление пустой сверки убирает незаслуженные награды',()=>had&&!S.screen.weeks[w34]&&!S.ach.sc_ascetic);
 
     /* 33. «Выходной от допов» засчитывается только с закрытой базой */
     S=mk();
@@ -2505,6 +2589,60 @@ function stt(){
       const sv1=antiList().filter(x=>x.type==='sverka');
       T('45. «Теоретик», «Диванный критик» и «Забытая сверка»: появляются и искупаются',()=>th0&&!th0.red&&th1&&th1.red&&c0&&c0.d===ad(t,-27)&&!c0.red&&c1&&c1.red&&sv0.length>=3&&sv1.length===1&&sv1[0].red);
     }
+
+    /* 46. Намаз нового вида: 5 кружков без XP, суннаты и мечеть с наградой, бонус +2 без намаза */
+    {
+      S=mk();sel=t;S.days[t]=Object.assign(mkd(0),{nv:1});
+      [0,1,2,3].forEach(j=>tgNz(j));const four=st(S.days[t]);
+      tgNz(4);const five=st(S.days[t]);
+      const others=()=>{['quran','english','religion','workout'].forEach(i=>S.days[t].r[i]=1)};
+      others();const full=st(S.days[t]);
+      tgSn();const snMin=st(S.days[t]),lvMin=S.days[t].r.namaz;tgSn();const lvMax=S.days[t].r.namaz;const snMax=st(S.days[t]);tgSn();const snOff=st(S.days[t]);
+      tgMs();const ms=st(S.days[t]);
+      tgNz(0);const missed=st(S.days[t]);
+      T('46. Намаз: 5 кружков закрывают его без XP; база закрыта только со всеми 5; бонус +2 за остальную базу',()=>!four.bc&&five.bc===1&&five.xp===0&&!five.bo&&full.bo&&full.xp===4+2&&full.b2===2&&missed.b2===2&&!missed.bo&&missed.xp===4+2+5);
+      T('47. Суннаты по кругу: минимум +3, максимум +10, снова ничего; мечеть +5 за день',()=>snMin.xp===full.xp+3&&lvMin===2&&lvMax===3&&snMax.xp===full.xp+10&&snOff.xp===full.xp&&ms.xp===full.xp+5);
+      S.days[t].sn=2;nmSync(S.days[t]);
+      S.settings.coinsForReligion=false;const relOff=st(S.days[t]);S.settings.coinsForReligion=true;
+      const old=st(Object.assign(mkd(1),{r:{namaz:3,quran:1,english:1,religion:1,workout:1}}));
+      const back=unpackBackup(packBackup(S)).days[t];
+      T('48. Старые дни намаза как раньше; монеты за суннаты/мечеть выключаются вместе с религией; бэкап хранит кружки',()=>old.xp===3+4+2&&relOff.xp===21&&relOff.coinXp===4&&back.nv===1&&back.nz===30&&back.sn===2&&back.ms===1&&back.r.namaz===undefined);
+    }
+
+    /* 49. Отжимания: по дням, правка не удваивает, 1 XP за 50 (до 4), рекорд — максимум */
+    {
+      S=mk();S.days[t]=mkd(0);S.days[ad(t,-1)]=mkd(0);
+      puSet(t,120,30);puSet(t,120,30);puSet(ad(t,-1),400,45);
+      const m1=calcMetrics();const xT=st(S.days[t]).pux,xY=st(S.days[ad(t,-1)]).pux;
+      puSet(ad(t,-1),49,20);const m2=calcMetrics();
+      const back=unpackBackup(packBackup(S));
+      T('49. Отжимания: сумма по дням, правка не удваивает, 2 XP за 120, не больше 4, рекорд за подход — максимум',()=>m1.workout.pushupsTotal===520&&m1.workout.maxSet===45&&xT===2&&xY===4&&m2.workout.pushupsTotal===169&&m2.workout.maxSet===30&&st(S.days[ad(t,-1)]).pux===0&&back.days[t].m.workout.pushups===120);
+    }
+
+    /* 50. Причина щадящего дня обязательна, хранится и переживает бэкап */
+    {
+      S=mk();const noCat=restSave(t,'','просто');const tooLong=restSave(t,'sick','x'.repeat(150));
+      const back=unpackBackup(packBackup(S)).days[t];
+      const oldDay=norm({days:{[t]:Object.assign(mkd(0),{rest:1})}}).days[t];
+      T('50. Щадящий день: без причины не ставится, пояснение до 100 знаков, бэкап, у старых «причина не указана»',()=>!noCat&&tooLong&&S.days[t].rest===1&&back.rr==='sick'&&back.rt.length===100&&restReason(back).startsWith('Заболел')&&restReason(oldDay)==='причина не указана');
+    }
+
+    /* 51. Полный день отдыха: только метит день; «Выходного от допов» в магазине нет, старые бэкапы читаются */
+    {
+      S=mk();S.days[t]=mkd(0);S.buys.push({i:'day',k:'🏖️',t:'Полный день отдыха',c:300,d:t,u:0,category:'rest',real:false,mins:0,kind:''});
+      us(0);const s0=st(S.days[t]);
+      const oldBk=unpackBackup('DPV4:'+JSON.stringify({v:4,d:['namaz','[]'],days:{[t]:[{0:1},1,1,[],'',3,'',0,0]},buys:[{i:'off',k:'🛡️',t:'Выходной от допов',c:120,d:t,u:0,category:'rest'}]}));
+      T('51. Полный отдых не ставит отметок, день синий и засчитан; «Выходного от допов» нет в магазине; старый бэкап с ним загружается',()=>S.days[t].rest===2&&!Object.keys(S.days[t].r).length&&s0.rz&&s0.ok&&s0.gr&&WK(mon(t)).c.find(x=>x.k===t).c==='z'&&!SHOP.some(x=>x[0]==='off')&&oldBk.days[t].rest===3&&oldBk.buys[0].i==='off');
+    }
+
+    /* 52. Воскресный баннер: только в воскресенье, пока неделя не сверена */
+    {
+      S=mk();let sun=t;while(pd(sun).getDay()!==0)sun=ad(sun,1);
+      S.screen.startMon=ad(mon(sun),-21);
+      const due=scrDue(sun),monDue=scrDue(ad(sun,-6));
+      S.screen.weeks[mon(sun)]={social:100,video:100,entered:true,allowance:90,excess:0,fee:0,apps:1};
+      T('52. Баннер про экран: виден в воскресенье, пропадает после сверки, в будни не виден',()=>due&&!monDue&&!scrDue(sun));
+    }
   }finally{S=keep;sw=keepSw;sel=keepSel;TS=0}
   rd();
   const ok=R.filter(r=>r[1]).length;
@@ -2531,8 +2669,12 @@ function storageStats(){
 
 function vS(){
   const stInfo=storageStats();
-  let h='<h3>Направления</h3>'+S.sk.map((x,i)=>x.t==='c'?'':`<div class="cd row"><span>${x.t==='b'?'🧱':'➕'} ${esc(x.n)}</span><button class="bt ${x.on?'g':'n'}" onclick="tg(${i})">${x.on?'Активно':'Архив'}</button></div>`).join('');
-  h+=`<div class="cd"><input id="nn" class="in" placeholder="Новое направление, например Испанский"><div class="row" style="gap:6px;margin-top:8px"><button class="bt n" style="flex:1" onclick="addSk('e')">В допы</button><button class="bt n" style="flex:1" onclick="addSk('b')">В базу</button></div><div class="mu" style="margin-top:4px">Архив не стирает XP и историю. Новая база действует со следующего дня.</div></div>`;
+  const skN=S.sk.filter(x=>x.t!=='c'),skA=skN.filter(x=>x.on).length;
+  let h=`<button class="bt n" style="width:100%;margin-top:14px;display:flex;justify-content:space-between;align-items:center" onclick="skOpen=!skOpen;rd()"><span>🧭 Направления</span><span class="mu">${skA} активно · ${skN.length-skA} в архиве ${skOpen?'▲':'▼'}</span></button>`;
+  if(skOpen){
+    h+=`<div style="margin-top:8px">`+S.sk.map((x,i)=>x.t==='c'?'':`<div class="cd row"><span>${x.t==='b'?'🧱':'➕'} ${esc(x.n)}</span><button class="bt ${x.on?'g':'n'}" onclick="tg(${i})">${x.on?'Активно':'Архив'}</button></div>`).join('');
+    h+=`<div class="cd"><input class="in" data-f="nn" placeholder="Новое направление, например Испанский"><div class="row" style="gap:6px;margin-top:8px"><button class="bt n" style="flex:1" onclick="addSk('e',this)">В допы</button><button class="bt n" style="flex:1" onclick="addSk('b',this)">В базу</button></div><div class="mu" style="margin-top:4px">Архив не стирает XP и историю. Новая база действует со следующего дня.</div></div></div>`;
+  }
   h+=scrCard()+setCard()+`<h3>Данные и резервные копии</h3><div class="cd"><div class="mu">Память устройства: ${stInfo.kb} КБ / 5120 КБ (${stInfo.pct}%)</div><div class="mu" style="margin:4px 0 8px;${stInfo.bkWarn?'color:var(--r);font-weight:600':''}">${stInfo.bkText}</div><div class="row" style="gap:6px"><button class="bt" style="flex:1" onclick="dl()">⬇️ Сохранить бэкап</button><button class="bt n" style="flex:1" onclick="openRestoreModal()">📥 Восстановить</button></div>${hasPrev()?'<button class="bt n" style="width:100%;margin-top:6px" onclick="undoRestore()">↩️ Вернуть данные до замены или сброса</button>':''}${copyKeys().length?'<button class="bt n" style="width:100%;margin-top:6px" onclick="openCopies()">🗂 Служебные копии ('+copyKeys().length+')</button>':''}</div><button class="bt n" style="width:100%;margin-bottom:8px" onclick="stt()">🧪 Самопроверка</button><button class="bt r" style="width:100%" onclick="rz()">Сбросить всё</button><div class="cd" style="margin-top:14px;text-align:center"><button class="bt" style="width:100%" onclick="forceAppUpdate()">Обновить версию</button><div class="mu" style="margin-top:8px;font-size:12px">Загружает свежий index.html без потери данных. При смене иконки/манифеста на iPhone ярлык PWA может потребовать пересоздания.</div><div class="mu" style="margin-top:8px">${APP_VER}</div></div>`;
   return h;
 }
@@ -2545,8 +2687,10 @@ function rd(){
   $('#nv').innerHTML=[['t','⚔️','Сегодня'],['p','📈','Прогресс'],['r','🪙','Магазин'],['a','🏆','Ачивки'],['s','⚙️','Ещё']].map(q=>`<button class="nb${tab===q[0]?' a':''}" onclick="tb('${q[0]}')"><b>${q[1]}</b>${q[2]}${q[0]==='s'&&stale?'<u></u>':''}</button>`).join('');
   tick();
 }
+let skOpen=false;
 function tb(t){
   tab=t;
+  if(t==='s')skOpen=false;
   if(t==='a'){S.achLastOpened=ds();save()}
   rd();
   window.scrollTo(0,0);
@@ -2590,27 +2734,40 @@ function delRow(i,yes){
 function ta(){all=!all;rd()}
 function go(n){const x=ad(sel,n);if(x<=ds()){sel=x;rd()}}
 
+/* Щадящий день: снять — сразу; поставить — только с причиной (окно выбора) */
+const restUsed=k=>{const m=mon(k);let u=0;for(let i=0;i<7;i++){const q=S.days[ad(m,i)];if(q&&q.rest===1&&ad(m,i)!==k)u++}return u};
 function rs(force){
   if(roDay())return;
   const d=ens(sel);
   if(d.rest===2||d.rest===3)return toast('Этот день отдыха оплачен монетами и не отменяется');
-  if(d.rest){d.rest=0}
-  else{
-    const m=mon(sel);let u=0;
-    for(let i=0;i<7;i++){const q=S.days[ad(m,i)];if(q&&q.rest===1)u++}
-    if(u>=1&&!force){toast('Бесплатный щадящий день на этой неделе уже использован');return}
-    d.rest=1;
-  }
-  markEdit(d);save();rd();
+  if(d.rest){d.rest=0;d.rr='';d.rt='';markEdit(d);save();rd();return}
+  if(restUsed(sel)>=1&&!force){toast('Бесплатный щадящий день на этой неделе уже использован');return}
+  if(TS)return;
+  om(`<div class="rrbox" data-rr=""><b>😌 Щадящий день · ${fd(sel)}</b><p class="mu" style="margin:6px 0 8px">Выбери причину и коротко поясни, чтобы потом вспомнить.</p>
+  <div class="row" style="gap:6px">${Object.keys(RR).map(k=>`<button class="bt n sm" style="flex:1" data-k="${k}" onclick="pickRr(this)">${RR[k]}</button>`).join('')}</div>
+  <textarea class="in" rows="2" maxlength="${RT_MAX}" style="margin-top:8px" placeholder="Например: поехал к родным (до ${RT_MAX} знаков)"></textarea>
+  <div class="row" style="gap:8px;margin-top:10px"><button class="bt n" style="flex:1" onclick="cm()">Отмена</button><button class="bt g" style="flex:1" onclick="restSaveUI(this,${force?1:0})">Сохранить</button></div></div>`);
 }
+function pickRr(btn){
+  const box=btn.closest('.rrbox');box.dataset.rr=btn.dataset.k;
+  box.querySelectorAll('button[data-k]').forEach(b=>b.className='bt '+(b===btn?'g':'n')+' sm');
+}
+function restSaveUI(btn,force){
+  const box=btn.closest('.rrbox');
+  if(restSave(sel,box.dataset.rr,box.querySelector('textarea').value,force)){cm();rd()}
+}
+function restSave(k,cat,txt,force){
+  if(!RR[cat]){if(!TS)toast('Выбери причину: без неё щадящий день не сохраняется');return false}
+  const d=ens(k);
+  if(d.rest===2||d.rest===3)return false;
+  if(restUsed(k)>=1&&!force){if(!TS)toast('Бесплатный щадящий день на этой неделе уже использован');return false}
+  d.rest=1;d.rr=cat;d.rt=String(txt||'').trim().slice(0,RT_MAX);
+  markEdit(d,k);save();return true;
+}
+const restReason=d=>d&&d.rest===1?(RR[d.rr]?RR[d.rr]+(d.rt?' — '+d.rt:''):'причина не указана'):'';
 
-function useReward(i){
-  const b=S.buys[i];if(!b)return;
-  const d=S.days[ds()];
-  const loses=b.i==='day'&&d&&(Object.keys(d.r).some(k=>d.r[k]&&(!d.nb.includes(k)||d.r[k]>1))||(d.c||[]).some(c=>c.l||c.t));
-  if(!loses)return us(i);
-  om(`<b>Использовать «${esc(b.t)}»?</b><p class="mu" style="margin:8px 0">Сегодняшние отметки сотрутся: база станет «Мин», допы и свои задачи удалятся.</p><div class="row" style="gap:8px"><button class="bt n" style="flex:1" onclick="cm()">Отмена</button><button class="bt r" style="flex:1" onclick="cm();us(${i})">Использовать</button></div>`);
-}
+/* С v0.0.12 «Полный день отдыха» только метит день и ничего не стирает, поэтому подтверждение не нужно */
+function useReward(i){return us(i)}
 function us(i){
   const b=S.buys[i];if(!b)return;
   /* Защита от случайной траты: второй оплаченный отдых на тот же день не списываем */
@@ -2620,13 +2777,8 @@ function us(i){
   }
   b.u=ds();
   if(b.i==='off'){const d=ens(ds());d.rest=3;markEdit(d,ds())}
-  if(b.i==='day'){
-    const d=ens(ds());d.rest=2;
-    d.nb.forEach(id=>{d.r[id]=1});
-    for(const k in d.r)if(!d.nb.includes(k))delete d.r[k];
-    d.c=[{t:'',l:0}];
-    markEdit(d,ds());
-  }
+  /* «Выходной от допов» (off) из магазина убран; старая награда из бэкапа работает как раньше */
+  if(b.i==='day'){const d=ens(ds());d.rest=2;d.rr='';d.rt='';markEdit(d,ds())}
   save();rd();toast('Отмечено как использованное');
 }
 function rf(i){
@@ -2641,7 +2793,8 @@ function rf(i){
   rd();
 }
 function tg(i){S.sk[i].on=!S.sk[i].on;save();rd()}
-function addSk(t){const v=$('#nn').value.trim();if(!v)return;S.sk.push({id:'s'+Date.now().toString(36),n:v,t,a:'',l:GEN,x:1,on:1});save();rd();toast('Добавлено: '+v)}
+/* Поле читаем из своего блока (без id) */
+function addSk(t,btn){const inp=btn&&btn.closest('.cd').querySelector('input[data-f="nn"]'),v=inp?inp.value.trim():'';if(!v)return;S.sk.push({id:'s'+Date.now().toString(36),n:v,t,a:'',l:GEN,x:1,on:1});save();rd();toast('Добавлено: '+v)}
 
 /* Модальное окно расширенного журнала аттестаций 0–7 */
 let attDraft={skId:'',grade:5,parentId:null};
@@ -3007,5 +3160,5 @@ setInterval(()=>{tick();newDayCheck()},30000);
 /* iPhone замораживает таймеры в фоне: проверяем дату сразу при возвращении */
 /* Офлайн-режим: только на сайте (http/https), из файла не работает */
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{});
-document.addEventListener('visibilitychange',()=>{if(!document.hidden){newDayCheck();tick()}});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){newDayCheck();tick();if(tab==='t'&&!$('#ov').classList.contains('o'))rd()}});
 </script></body></html>
