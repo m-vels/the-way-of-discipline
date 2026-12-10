@@ -38,7 +38,7 @@ h3{font-size:12px;color:var(--mu);text-transform:uppercase;letter-spacing:.5px;m
 .spot.ok{border-color:var(--g);color:var(--g);text-decoration:line-through;opacity:.8}
 </style></head><body><div id="app"></div><nav id="nv"></nav><div id="ov" onclick="if(event.target===this)cm()"><div id="mb"></div></div><div id="ts"></div><script>
 /* ПУТЬ ДИСЦИПЛИНЫ: автономная сборка (GitHub Pages / iOS PWA), схема данных v4, миграция v1/v2/v3, IndexedDB-зеркало, метрики направлений, журнал достижений, аттестации 0–7, прогнозы, сверка Экранного времени и движок ачивок Этапа 3.1. */
-let TS=0;const APP_VER='the-way-of-discipline_v0.0.10';
+let TS=0;const APP_VER='the-way-of-discipline_v0.0.11';
 const LK='pult_v3',OLD_KEYS=['pult_v2','pult_v1','pult','put_discipliny_v2'],MAX_BK_BYTES=65536,LS_LIMIT_BYTES=5242880;
 const BX=[0,1,2,3],EX=[0,1.5,3,5],CX=[0,1.5,3,5,7.5,10,15,30],TH=[0,15,45,100,200,350,600],LB=['—','Мин','Сред','Макс'],CL=['—','15м','30м','60м','1.5ч','2ч','3ч','5ч+'];
 const REL_IDS=['namaz','quran','religion'];
@@ -181,7 +181,8 @@ const mk=()=>({
   screen:{weeks:{},allowance:{start:180,step:12,target:60,retreatHold:0},baseline:defBase(),startMon:mon(ds())},
   ach:{},
   achLastOpened:'',
-  anti:{},
+  anti:{since:'',got:{},seen:[]},
+  chal:{},
   settings:{coinsForReligion:true,realCap:2,strict:false,allowanceTarget:60,fajrTrack:false,quranMem:false,antiEmbellish:false}
 });
 
@@ -313,7 +314,13 @@ function norm(r){
     for(const id in r.ach)o.ach[id]=normAchEntry(r.ach[id]);
   }
   o.achLastOpened=typeof r.achLastOpened==='string'?r.achLastOpened:'';
-  o.anti=Object.assign({},r.anti||{});
+  {
+    const ra=r.anti&&typeof r.anti==='object'?r.anti:{},got={};
+    if(ra.got&&typeof ra.got==='object')for(const k in ra.got)if(typeof ra.got[k]==='string')got[sid(k,'a')]=ra.got[k];
+    o.anti={since:typeof ra.since==='string'?ra.since:'',got,seen:Array.isArray(ra.seen)?ra.seen.filter(x=>typeof x==='string'):[]};
+  }
+  o.chal={};
+  if(r.chal&&typeof r.chal==='object')for(const k in r.chal)if(/^\d{4}-\d{2}$/.test(k)&&r.chal[k]&&typeof r.chal[k].d==='string')o.chal[k]={d:r.chal[k].d};
   return o;
 }
 
@@ -336,7 +343,7 @@ function packBackup(state){
     }
     days[k]=row;
   }
-  const payload={v:4,d:dict,sk:s.sk,days,buys:s.buys,wishes:s.wishes,ex:s.ex,att:s.att,logs:s.logs,preds:s.preds,geoSummaries:s.geoSummaries,bk:s.bk,up:s.up,goal:s.goal,screen:s.screen,ach:s.ach,achLastOpened:s.achLastOpened||'',anti:s.anti,settings:s.settings};
+  const payload={v:4,d:dict,sk:s.sk,days,buys:s.buys,wishes:s.wishes,ex:s.ex,att:s.att,logs:s.logs,preds:s.preds,geoSummaries:s.geoSummaries,bk:s.bk,up:s.up,goal:s.goal,screen:s.screen,ach:s.ach,achLastOpened:s.achLastOpened||'',anti:s.anti,chal:s.chal,settings:s.settings};
   return 'DPV4:'+JSON.stringify(payload);
 }
 
@@ -1553,10 +1560,282 @@ function AC(){
   return L;
 }
 
+/* Испытания месяца: одно испытание на календарный месяц (февраль — «Месяц Мусхафа», под Рамадан 2027) */
+const CH_START='2026-12';
+const CH_PTS=[60,25];
+const CH_NAMES=['Монашеский январь','Месяц Мусхафа','Кодовый спринт','Языковой штурм','Физический пик','Цифровая тишина','Геополитический обозреватель','Глубокий август','Академический рейд','Слепая сотня','Хроника Сиры','Финишный рывок'];
+const ymAdd=(ym,n)=>{const[y,m]=ym.split('-').map(Number);const d=new Date(y,m-1+n,1);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')};
+const ymDays=ym=>{const[y,m]=ym.split('-').map(Number);const n=new Date(y,m,0).getDate();return Array.from({length:n},(_,i)=>ym+'-'+String(i+1).padStart(2,'0'))};
+const fdm=k=>k?k.slice(8,10)+'.'+k.slice(5,7):'';
+/* Оценка аттестации: при второй оценке берём меньшую */
+const attG=a=>{const g1=+a.grade||0;return a.grade2!==null&&a.grade2!==undefined&&a.grade2!==''?Math.min(g1,+a.grade2):g1};
+const skOn=id=>S.sk.some(x=>x.id===id&&x.on);
+const skName=id=>{const x=S.sk.find(s=>s.id===id);return x?x.n:id};
+
+/* Была ли за период [a..b] сорвана серия (два пропуска подряд) */
+function streakBroken(a,b){
+  const t=ds(),ks=Object.keys(S.days).sort();
+  if(!ks.length)return false;
+  let miss=0;
+  for(let c=ks[0];c<=b&&c<=t;c=ad(c,1)){
+    const s=st(S.days[c]);
+    if(s.bo||s.rz)miss=0;
+    else if(c!==t){miss++;if(miss>1&&c>=a)return true}
+  }
+  return false;
+}
+
+/* Получена ли за месяц хотя бы одна платиновая (💎) ступень */
+function platIn(ym,L){
+  return(L||AC()).some(l=>{
+    const o=normAchEntry(S.ach[l.id]);
+    if(Object.keys(o.dates).some(i=>(o.dates[i]||'').slice(0,7)===ym&&l.ti[+i]===3))return true;
+    return!!(l.rep&&o.repLog.some(x=>(x.d||'').slice(0,7)===ym&&x.p===PT[3]));
+  })?1:0;
+}
+
+function chalEval(ym,L){
+  const idx=+ym.slice(5,7)-1,t=ds(),days=ymDays(ym),past=days.filter(k=>k<=t),last=days[days.length-1];
+  const D=k=>S.days[k];
+  const M=(k,id,f)=>{const m=D(k)&&D(k).m&&D(k).m[id];return m?Math.max(0,+m[f]||0):0};
+  const sum=(id,f)=>past.reduce((a,k)=>a+M(k,id,f),0);
+  const inM=d=>!!d&&d.slice(0,7)===ym;
+  const green=()=>past.filter(k=>{const s=st(D(k));return s.bo&&s.e>=3}).length;
+  const weeksBy=f=>{const out=[];for(let m=mon(days[0]);m<=last;m=ad(m,7))if(f(m))out.push(m);return out};
+  const sunWeeks=()=>weeksBy(m=>inM(ad(m,6)));
+  const okScr=ws=>ws.filter(w=>{const x=S.screen.weeks[w];return x&&x.entered&&x.excess===0}).length;
+  const atts=(S.att||[]).filter(a=>inM(a.date));
+  const logs=(sk,types)=>(S.logs||[]).filter(x=>x.skId===sk&&types.includes(x.type)&&inM(x.date)).length;
+  const P=(lbl,v,need)=>({lbl,v:r1(v),need,ok:v>=need});
+  let parts=[],any=false,need=[],endOnly=false;
+  switch(idx){
+    case 0:{const ws=sunWeeks();parts=[P('Зелёных дней (дни отдыха не в счёт)',green(),25),P('Недель в лимите экрана',okScr(ws),ws.length)];break}
+    case 1:need=['quran'];any=true;parts=[P('Хатм в журнале',logs('quran',['khatm']),1),P('Страниц повторения',sum('quran','pagesRep'),15)];break;
+    case 2:need=['python'];parts=[P('Задач по Python',sum('python','tasks'),30),P('Проект или скрипт в журнале',logs('python',['project_done','auto_script']),1)];break;
+    case 3:{const ls=['arabic','turkish','german'].filter(skOn);need=ls.length?[]:['arabic'];
+      parts=[P('Слов: арабский, турецкий, немецкий',ls.reduce((a,id)=>a+sum(id,'words'),0),150),P('Аттестаций-текстов на ≥4',atts.filter(a=>ls.includes(a.skId)&&/^Текст/.test(a.kind||'')&&attG(a)>=4).length,3)];break}
+    case 4:{need=['workout'];const ws=weeksBy(m=>inM(m)&&inM(ad(m,6)));
+      const okW=ws.filter(m=>[0,1,2,3,4,5,6].filter(i=>{const d=D(ad(m,i));return d&&d.r&&d.r.workout>0}).length>=5).length;
+      parts=[P('Отжиманий',sum('workout','pushups'),2000),P('Полных недель с ≥5 тренировками',okW,ws.length)];break}
+    case 5:{endOnly=true;const ws=sunWeeks();parts=[P('Недель без перерасхода',okScr(ws),ws.length),P('Ни одного купленного блока экрана',S.buys.some(b=>b.category==='screen'&&inM(b.d))?0:1,1)];break}
+    case 6:{need=['geopolitics'];let run=0,best=0;
+      weeksBy(inM).forEach(w=>{if(((S.geoSummaries||{})[w]||'').trim().length>=300){run++;if(run>best)best=run}else run=0});
+      parts=[P('Недельных сводок подряд',best,4),P('Досье на ≥4',atts.filter(a=>a.skId==='geopolitics'&&a.kind==='Досье по стране'&&attG(a)>=4).length,5),P('Новых прогнозов',(S.preds||[]).filter(p=>inM(p.dateCreated)).length,3)];break}
+    case 7:parts=[P('Минут фокуса',sum('custom','focusMin'),2400),P('Сессий от 90 минут',sum('custom','sessions90'),10)];break;
+    case 8:{const ok=atts.filter(a=>!a.isRetake&&attG(a)>=5);parts=[P('Направлений с аттестацией на ≥5 без пересдачи',new Set(ok.map(a=>a.skId)).size,3)];break}
+    case 9:{need=['typing'];
+      const tDays=past.filter(k=>{const d=D(k);return d&&d.r&&d.r.typing>0}).length;
+      const recs=ks=>ks.map(k=>{const m=D(k)&&D(k).m&&D(k).m.typing;return m&&(+m.acc||0)>=97?Math.max(0,+m.wpm||0):0}).filter(v=>v>0);
+      const before=recs(Object.keys(S.days).filter(k=>k<days[0])),cur=recs(past);
+      /* Нет прежнего рекорда: точкой отсчёта служит первый замер месяца */
+      const base=before.length?Math.max(...before):(cur.length?cur[0]:0);
+      const gain=cur.length?Math.max(0,Math.max(...cur)-base):0;
+      parts=[P('Дней слепой печати',tDays,20),P('Прирост рекорда WPM (точность ≥97%)',gain,8)];break}
+    case 10:need=['sira'];parts=[P('Дочитанная книга по Сире на ≥5',atts.filter(a=>a.skId==='sira'&&a.kind==='Дочитанная книга по Сире'&&attG(a)>=5).length,1),P('Хронология периода на ≥6',atts.filter(a=>a.skId==='sira'&&a.kind==='Восстановление хронологии периода без подсказок'&&attG(a)>=6).length,1)];break;
+    case 11:endOnly=true;parts=[P('Зелёных дней (дни отдыха не в счёт)',green(),28),P('Серия ни разу не прервалась',streakBroken(days[0],last)?0:1,1),P('Получена 💎 ступень в этом месяце',platIn(ym,L),1)];break;
+  }
+  const skip=need.some(id=>!skOn(id));
+  const over=t>last;
+  const met=any?parts.some(p=>p.ok):parts.every(p=>p.ok);
+  return{ym,idx,n:CH_NAMES[idx],parts,any,endOnly,skip,over,left:Math.max(0,days.filter(k=>k>=t).length),done:!skip&&met&&(!endOnly||over)};
+}
+
+/* ОС за испытание: 60 за первое прохождение этого испытания, 25 за повторное в другой год */
+function chalPtsFor(ym){return Object.keys(S.chal||{}).some(k=>k<ym&&k.slice(5,7)===ym.slice(5,7))?CH_PTS[1]:CH_PTS[0]}
+function chalPts(){return Object.keys(S.chal||{}).reduce((a,ym)=>a+chalPtsFor(ym),0)}
+
+function chalEv(L,today){
+  if(!S.chal)S.chal={};
+  let changed=false;
+  const cur=today.slice(0,7);
+  for(let ym=CH_START;ym<=cur;ym=ymAdd(ym,1)){
+    const e=chalEval(ym,L),rec=S.chal[ym];
+    if(e.done&&!rec){S.chal[ym]={d:today};changed=true;toast('🗓 Испытание «'+e.n+'» пройдено: +'+chalPtsFor(ym)+' ОС')}
+    else if(!e.done&&rec&&rec.d===today){delete S.chal[ym];changed=true}
+  }
+  return changed;
+}
+
+/* Анти-ачивки: не отнимают ОС, висят красными до искупления. Намаз, Куран и Религиозное знание их не вызывают */
+const ANTI={
+  scr:{n:'Цифровой срыв',r:'Холодный душ',p:30,desc:'Перерасход экрана за неделю больше 50% лимита',rd:'неделя без перерасхода и без покупки блоков экрана'},
+  night:{n:'Полуночник',r:'Утренний порядок',p:25,desc:'За неделю 3 дня база закрыта после 23:30',rd:'7 дней подряд база закрыта до 22:00'},
+  corner:{n:'Забытый угол',r:'Возвращение долга',p:25,desc:'Доп не отмечался 14 дней подряд',rd:'5 дней подряд на Сред или выше'},
+  ko:{n:'Двойной нокаут',r:'Феникс',p:40,desc:'Два пропуска подряд оборвали серию',rd:'14 дней подряд с закрытой базой'},
+  exam:{n:'Пустой экзамен',r:'Работа над ошибками',p:35,desc:'Аттестация на 1–3',rd:'пересдача этой темы не раньше чем через 7 дней на ≥6'},
+  sverka:{n:'Забытая сверка',r:'Точный учёт',p:25,desc:'Неделя экрана не сверена, пока это было можно',rd:'4 недели подряд сверены'},
+  theory:{n:'Теоретик',r:'Трезвый взгляд',p:30,desc:'3 закрытых прогноза подряд не сбылись',rd:'2 следующих прогноза подряд сбылись'},
+  couch:{n:'Диванный критик',r:'Камбэк',p:35,desc:'14 дней подряд без тренировки',rd:'500 отжиманий за 14 дней'}
+};
+
+function antiList(){
+  const t=ds(),S0=(S.anti&&S.anti.since)||t,out=[];
+  const add=(type,key,d,extra,red,prog)=>out.push({type,key:type+':'+key,d,extra:extra||'',red:red||'',prog:prog||''});
+  const isLate=d=>!!(d&&d.cl&&d.cl.length===5&&(d.cl>'23:30'||d.cl<'04:00'));
+  const isEarly=d=>!!(d&&d.cl&&d.cl.length===5&&d.cl>='04:00'&&d.cl<'22:00');
+  /* Серия из need дней после from: день отдыха и незаконченное сегодня не обрывают и не засчитываются */
+  const runAfter=(from,pred,need)=>{let run=0;for(let c=ad(from,1);c<=t;c=ad(c,1)){const d=S.days[c];if(pred(d)){run++;if(run>=need)return{d:c,v:run}}else if(c!==t&&!st(d).rz)run=0}return{d:'',v:run}};
+  const W=(S.screen&&S.screen.weeks)||{};
+  const scrBuy=wk=>S.buys.some(b=>b.category==='screen'&&mon(b.d)===wk);
+
+  /* 1. Цифровой срыв */
+  const wks=Object.keys(W).sort();
+  wks.forEach(wk=>{
+    const w=W[wk];
+    if(!w||!w.entered||ad(wk,6)<S0||!(w.allowance>0)||!(w.excess>0.5*7*w.allowance))return;
+    const fix=wks.find(x=>x>wk&&W[x]&&W[x].entered&&W[x].excess===0&&!scrBuy(x));
+    add('scr',wk,ad(wk,6),'неделя с '+fdm(wk),fix?ad(fix,6):'');
+  });
+
+  /* 2. Полуночник */
+  for(let m=mon(S0);m<=t;m=ad(m,7)){
+    const late=[0,1,2,3,4,5,6].map(i=>ad(m,i)).filter(k=>k>=S0&&k<=t&&isLate(S.days[k]));
+    if(late.length<3)continue;
+    const r=runAfter(late[2],isEarly,7);
+    add('night',m,late[2],'неделя с '+fdm(m),r.d,r.v+'/7');
+  }
+
+  /* 3. Забытый угол */
+  S.sk.filter(x=>x.t==='e'&&x.on).forEach(x=>{
+    let miss=0,trig='',good=0;
+    for(let c=S0;c<=t;c=ad(c,1)){
+      const d=S.days[c],v=(d&&d.r&&d.r[x.id])||0;
+      if(!trig){
+        if(c===t)break;
+        if(v>0)miss=0;else if(!st(d).rz){miss++;if(miss>=14){trig=c;good=0}}
+      }else if(v>=2){good++;if(good>=5){add('corner',x.id+'_'+trig,trig,x.n,c);trig='';miss=0}}
+      else if(c!==t&&!st(d).rz)good=0;
+    }
+    if(trig)add('corner',x.id+'_'+trig,trig,x.n,'',good+'/5');
+  });
+
+  /* 4. Двойной нокаут */
+  {
+    const ks=Object.keys(S.days).sort();
+    let run=0,miss=0;
+    if(ks.length)for(let c=ks[0];c<t;c=ad(c,1)){
+      const s=st(S.days[c]);
+      if(s.bo){run++;miss=0}
+      else if(s.rz)miss=0;
+      else{miss++;if(miss>1){if(run>0&&c>=S0){const r=runAfter(c,d=>st(d).bo,14);add('ko',c,c,'',r.d,r.v+'/14')}run=0}}
+    }
+  }
+
+  /* 5. Пустой экзамен (религиозная база не в счёт) */
+  {
+    const A=S.att||[];
+    const root=a=>{let x=a,g=0;while(x&&x.parentId&&g++<50){const p=A.find(y=>y.id===x.parentId);if(!p)break;x=p}return x};
+    A.forEach(a=>{
+      if(a.isRetake||a.date<S0||REL_IDS.includes(a.skId))return;
+      const g=attG(a);if(g<1||g>3)return;
+      const fix=A.filter(b=>b.isRetake&&b.id!==a.id&&root(b)===a&&b.date>=ad(a.date,7)&&attG(b)>=6).sort((p,q)=>p.date.localeCompare(q.date))[0];
+      add('exam',a.id,a.date,skName(a.skId)+': '+a.kind+' ('+g+'/7)',fix?fix.date:'');
+    });
+  }
+
+  /* 6. Забытая сверка: неделю можно сверить до конца следующей недели */
+  {
+    const start=S.screen&&S.screen.startMon?mon(S.screen.startMon):mon(S0);
+    const ent=wk=>!!(W[wk]&&W[wk].entered);
+    const lateOver=wk=>t>ad(wk,7*SCR_BACK+6);
+    for(let wk=start;lateOver(wk);wk=ad(wk,7)){
+      if(ad(wk,6)<S0||ent(wk))continue;
+      let run=0,fix='';
+      for(let x=ad(wk,7);x<=t;x=ad(x,7)){
+        if(ent(x)){run++;if(run>=4){fix=ad(x,6);break}}
+        else if(lateOver(x))run=0;
+      }
+      add('sverka',wk,ad(wk,7*SCR_BACK+7),'неделя с '+fdm(wk),fix,run+'/4');
+    }
+  }
+
+  /* 7. Теоретик */
+  {
+    const cl=(S.preds||[]).filter(p=>p.status==='true'||p.status==='false').slice().sort((a,b)=>(a.dateClosed||'').localeCompare(b.dateClosed||'')||(a.dateCreated||'').localeCompare(b.dateCreated||''));
+    let fr=0;
+    cl.forEach((p,i)=>{
+      if(p.status!=='false'){fr=0;return}
+      fr++;
+      if(fr<3)return;
+      fr=0;
+      if((p.dateClosed||'')<S0)return;
+      let fix='';
+      for(let j=i+1;j+1<cl.length;j++)if(cl[j].status==='true'&&cl[j+1].status==='true'){fix=cl[j+1].dateClosed||t;break}
+      add('theory',p.id,p.dateClosed||t,'',fix);
+    });
+  }
+
+  /* 8. Диванный критик */
+  if(skOn('workout')){
+    let miss=0,trig='',win=[];
+    const pu=d=>Math.max(0,+(d&&d.m&&d.m.workout&&d.m.workout.pushups)||0);
+    for(let c=S0;c<=t;c=ad(c,1)){
+      const d=S.days[c];
+      if(!trig){
+        if(c===t)break;
+        if(d&&d.r&&d.r.workout>0)miss=0;else if(!st(d).rz){miss++;if(miss>=14){trig=c;win=[]}}
+      }else{
+        win.push(pu(d));if(win.length>14)win.shift();
+        if(win.reduce((a,b)=>a+b,0)>=500){add('couch',trig,trig,'',c);trig='';miss=0}
+      }
+    }
+    if(trig)add('couch',trig,trig,'','',win.reduce((a,b)=>a+b,0)+'/500 отжиманий');
+  }
+
+  return out.sort((a,b)=>b.d.localeCompare(a.d));
+}
+
+/* ОС за искупление: только за первое искупление каждого вида */
+function antiPts(){const g=(S.anti&&S.anti.got)||{};return Object.keys(g).reduce((a,k)=>a+(ANTI[k]?ANTI[k].p:0),0)}
+
+function antiEv(today){
+  let changed=false;
+  if(!S.anti||typeof S.anti!=='object')S.anti={since:'',got:{},seen:[]};
+  if(!S.anti.got)S.anti.got={};
+  if(!Array.isArray(S.anti.seen))S.anti.seen=[];
+  if(!S.anti.since){S.anti.since=today;changed=true}
+  const list=antiList();
+  const seen=new Set(S.anti.seen);
+  list.forEach(x=>{if(!x.red&&!seen.has(x.key))toast('🟥 Анти-ачивка: '+ANTI[x.type].n+(x.extra?' ('+x.extra+')':''))});
+  const keys=list.map(x=>x.key);
+  if(keys.join('|')!==S.anti.seen.join('|')){S.anti.seen=keys;changed=true}
+  Object.keys(ANTI).forEach(type=>{
+    const red=list.some(x=>x.type===type&&x.red);
+    if(red&&!S.anti.got[type]){S.anti.got[type]=today;changed=true;toast('✅ Искуплено: «'+ANTI[type].r+'» +'+ANTI[type].p+' ОС')}
+    else if(!red&&S.anti.got[type]===today){delete S.anti.got[type];changed=true}
+  });
+  return changed;
+}
+
+function renderChal(L){
+  const ym=ds().slice(0,7);
+  if(ym<CH_START)return'';
+  const e=chalEval(ym,L),rec=S.chal&&S.chal[ym],pts=chalPtsFor(ym);
+  let h=`<h3>Испытание месяца</h3><div class="cd" style="border-color:${rec?'var(--g)':'var(--a)'}"><div class="row"><b>🗓 ${esc(e.n)}</b><span class="chip">${rec?'✅ ':''}+${pts} ОС</span></div>`;
+  if(e.skip)h+=`<div class="mu" style="margin-top:6px">Направление для этого испытания выключено. Месяц пропускается без награды и без минуса.</div>`;
+  else{
+    if(e.any)h+=`<div class="mu" style="margin-top:4px">Достаточно одного из условий</div>`;
+    h+=e.parts.map(p=>{const w=p.need?Math.min(100,p.v/p.need*100):100;return`<div style="margin-top:8px">${p.ok?'✅':'▫️'} ${esc(p.lbl)}: <b>${p.v}</b> / ${p.need}</div><div class="bar"><i style="width:${Math.max(2,w)}%"></i></div>`}).join('');
+    h+=`<div class="mu" style="margin-top:8px">${rec?'Пройдено '+fdm(rec.d):e.endOnly?'Засчитается после конца месяца, если условия выполнены · осталось '+e.left+' дн.':'Осталось '+e.left+' дн.'}</div>`;
+  }
+  const hist=Object.keys(S.chal||{}).filter(k=>k!==ym).sort().reverse();
+  if(hist.length)h+=`<div class="mu" style="margin-top:6px">Пройдены раньше: ${hist.map(k=>esc(CH_NAMES[+k.slice(5,7)-1])+' ('+k.slice(5,7)+'.'+k.slice(0,4)+')').join(', ')}</div>`;
+  return h+`</div>`;
+}
+
+function renderAnti(list){
+  const open=list.filter(x=>!x.red),done=list.filter(x=>x.red),got=(S.anti&&S.anti.got)||{};
+  let h=`<h3>Анти-ачивки${list.length?' ('+(open.length?'открыто '+open.length:'всё искуплено')+')':''}</h3>`;
+  if(!list.length)return h+`<div class="cd mu">Пока чисто. Считаются с ${fdm(S.anti&&S.anti.since)}. Намаз, Куран и Религиозное знание их не вызывают.</div>`;
+  h+=open.map(x=>{const a=ANTI[x.type];return`<div class="cd" style="border-color:var(--r)"><div class="row"><b>🟥 ${esc(a.n)}</b><span class="mu">${fdm(x.d)}</span></div><div class="mu" style="margin-top:4px">${esc(a.desc)}${x.extra?' · '+esc(x.extra):''}</div><div style="margin-top:6px">Искупление «${esc(a.r)}»: ${esc(a.rd)}${x.prog?' · сейчас '+esc(x.prog):''}</div>${got[x.type]?'':`<div class="mu" style="margin-top:4px">+${a.p} ОС за первое искупление</div>`}</div>`}).join('');
+  h+=done.slice(0,10).map(x=>{const a=ANTI[x.type];return`<div class="cd" style="border-color:var(--g)"><div class="row"><b>✅ ${esc(a.n)} → «${esc(a.r)}»</b><span class="mu">${fdm(x.red)}</span></div>${x.extra?`<div class="mu" style="margin-top:4px">${esc(x.extra)}</div>`:''}</div>`}).join('');
+  return h;
+}
+
 function ev(){
   let nw=0,changed=false;
-  const today=ds();
-  AC().forEach(l=>{
+  const today=ds(),L=AC();
+  L.forEach(l=>{
     const prev=normAchEntry(S.ach[l.id]);
     const k=l.st.filter(th=>l.v>=th).length;
     /* Полученное сегодня снимается, если отметку убрали в тот же день (случайный тап). После полуночи закрепляется. */
@@ -1595,6 +1874,8 @@ function ev(){
       }
     }
   });
+  if(chalEv(L,today))changed=true;
+  if(antiEv(today))changed=true;
   if(changed)persist();
 }
 
@@ -1610,7 +1891,7 @@ function renderAchCard(l){
 }
 
 function vA(){
-  const L=AC();let pts=0,unlockedLines=0;
+  const L=AC(),antiL=antiList();let pts=chalPts()+antiPts(),unlockedLines=0;
   L.forEach(l=>{
     const o=normAchEntry(S.ach[l.id]);
     if(o.s>0)unlockedLines++;
@@ -1625,6 +1906,7 @@ function vA(){
   const profGroups=[...new Set(profList.map(x=>x.sk))].map(sk=>`<div class="mu" style="margin:10px 2px 6px;font-weight:700">${esc(sk)}</div>`+profList.filter(x=>x.sk===sk).map(renderAchCard).join('')).join('');
 
   let h=`<div class="cd row"><div><b>Очки славы</b><div class="mu">Открыто линеек: ${unlockedLines} из ${L.length}</div></div><span class="chip">${pts} 🏅</span></div>`;
+  h+=renderChal(L)+renderAnti(antiL);
   h+=`<h3>Дисциплина — общие (${genList.length})</h3>`+genList.map(renderAchCard).join('');
   h+=`<h3>По направлениям — базовые (${dirList.length})</h3>`+dirList.map(renderAchCard).join('');
   h+=`<h3>Профильные по направлениям (${profList.length})</h3>`+profGroups;
@@ -1788,7 +2070,7 @@ function setCard(){
   <div class="row"><span>Монеты за религиозную базу</span><button class="bt ${stg.coinsForReligion?'g':'n'}" style="min-height:36px;padding:6px 12px" onclick="tgSet('coinsForReligion')">${stg.coinsForReligion?'Да':'Нет'}</button></div>
   <div class="row" style="margin-top:8px"><span>Учёт Фаджра вовремя</span><button class="bt ${stg.fajrTrack?'g':'n'}" style="min-height:36px;padding:6px 12px" onclick="tgSet('fajrTrack')">${stg.fajrTrack?'Да':'Нет'}</button></div>
   <div class="row" style="margin-top:8px"><span>Режим заучивания Курана</span><button class="bt ${stg.quranMem?'g':'n'}" style="min-height:36px;padding:6px 12px" onclick="tgSet('quranMem')">${stg.quranMem?'Да':'Нет'}</button></div>
-  <div class="row" style="margin-top:8px"><span>Анти-ачивка «Приукраситель»</span><span class="mu">ещё не сделана</span></div>
+  <div class="row" style="margin-top:8px"><span>Анти-ачивка «Приукраситель»</span><span class="mu">не используется</span></div>
   <div class="row" style="margin-top:8px"><span>Реальных трат в неделю</span><span class="row" style="gap:6px"><button class="bt n" style="min-height:36px" onclick="sv('realCap',-1)">−</button><b>${stg.realCap}</b><button class="bt n" style="min-height:36px" onclick="sv('realCap',1)">+</button></span></div>
   <div class="row" style="margin-top:8px"><span>Режим строгости</span><button class="bt ${stg.strict?'g':'n'}" style="min-height:36px;padding:6px 12px" onclick="tgSet('strict')">${stg.strict?'Да':'Нет'}</button></div>
   <div class="row" style="margin-top:8px"><span>Цель лимита экрана, мин/день</span><span class="row" style="gap:6px"><button class="bt n" style="min-height:36px" onclick="sv('allowanceTarget',-1)">−</button><b>${stg.allowanceTarget}</b><button class="bt n" style="min-height:36px" onclick="sv('allowanceTarget',1)">+</button></span></div>
@@ -2131,6 +2413,97 @@ function stt(){
       const valOk=!attInputError(er,0,null)&&!attInputError(pc,85.5,7)&&!!attInputError(er,-1,null)&&!!attInputError(er,2.5,null)&&!!attInputError(pc,150,null)&&!!attInputError(null,null,8);
       const n40=norm({logs:[{id:"x');alert(1)//",skId:'arabic',type:'bayts',note:'a'}]});
       T('38. Аттестации не принимают невозможные числа; id из бэкапа без опасных символов',()=>valOk&&/^[\w-]+$/.test(n40.logs[0].id));
+    }
+
+    /* 39. Испытание февраля «Месяц Мусхафа»: хатм или 15 страниц повторения; 60 ОС за первое, 25 за повторное */
+    {
+      S=mk();const Y=+t.slice(0,4),ymF=(t.slice(0,7)>Y+'-02'?Y:Y-1)+'-02';
+      const e0=chalEval(ymF);
+      S.days[ymF+'-05']=Object.assign(mkd(0),{m:{quran:{pagesRep:14}}});const e14=chalEval(ymF);
+      S.days[ymF+'-06']=Object.assign(mkd(0),{m:{quran:{pagesRep:1}}});const e15=chalEval(ymF);
+      S=mk();S.logs.push({id:'l41',skId:'quran',type:'khatm',date:ymF+'-10',count:1,note:'хатм'});const eK=chalEval(ymF);
+      S.chal={[ymF]:{d:ymF+'-10'},[ymAdd(ymF,-12)]:{d:'x'}};
+      T('39. «Месяц Мусхафа» в феврале: хатм или 15 стр.; 60 ОС за первое, 25 за повтор',()=>e0.n==='Месяц Мусхафа'&&!e0.done&&!e14.done&&e15.done&&eK.done&&chalPts()===85&&chalPtsFor(ymF)===25);
+    }
+
+    /* 40. Испытание по выключенному направлению пропускается */
+    {
+      S=mk();const Y=+t.slice(0,4),ymM=(Y-1)+'-03';
+      S.days[ymM+'-03']=Object.assign(mkd(0),{m:{python:{tasks:40}}});
+      S.logs.push({id:'l42',skId:'python',type:'project_done',date:ymM+'-04',count:1,note:'проект'});
+      const on=chalEval(ymM);S.sk.find(x=>x.id==='python').on=false;const off=chalEval(ymM);
+      T('40. «Кодовый спринт»: засчитан, а при выключенном Python месяц пропускается',()=>on.done&&off.skip&&!off.done);
+    }
+
+    /* 41. «Финишный рывок»: 28 зелёных, серия без срыва, 💎 в декабре */
+    {
+      const Y=+t.slice(0,4)-1,ym=Y+'-12',g=()=>Object.assign(mkd(1),{r:{namaz:1,quran:1,english:1,religion:1,workout:1,turkish:1,arabic:1,german:1}});
+      S=mk();ymDays(ym).forEach(k=>S.days[k]=g());
+      S.ach.streak={s:4,d:ym+'-20',dates:{0:ym+'-01',1:ym+'-05',2:ym+'-10',3:ym+'-20'},count:0,repLog:[]};
+      const ok=chalEval(ym);
+      delete S.days[ym+'-10'];delete S.days[ym+'-11'];const broken=chalEval(ym);
+      T('41. «Финишный рывок»: засчитан, а со срывом серии нет',()=>ok.done&&!broken.done&&broken.parts[1].v===0);
+    }
+
+    /* 42. Анти-ачивки «Полуночник» и «Пустой экзамен» (без религиозной базы); ОС за искупление */
+    {
+      S=mk();S.anti.since=ad(t,-50);
+      const m0=mon(ad(t,-35));
+      [0,1,2].forEach(i=>S.days[ad(m0,i)]=Object.assign(mkd(1),{cl:'23:45'}));
+      const open1=antiList().some(x=>x.type==='night'&&!x.red);
+      for(let i=3;i<10;i++)S.days[ad(m0,i)]=Object.assign(mkd(1),{cl:'20:00'});
+      const red1=antiList().some(x=>x.type==='night'&&x.red);
+      S.att.push({id:'a1',skId:'religion',kind:'Письменное объяснение темы по эталону',date:ad(t,-20),grade:2,grade2:null,isRetake:false,parentId:null});
+      const relNo=!antiList().some(x=>x.type==='exam');
+      S.att.push({id:'a2',skId:'arabic',kind:'Тема грамматики',date:ad(t,-20),grade:3,grade2:null,isRetake:false,parentId:null});
+      const exOpen=antiList().some(x=>x.type==='exam'&&!x.red);
+      S.att.push({id:'a3',skId:'arabic',kind:'Тема грамматики',date:ad(t,-16),grade:7,grade2:null,isRetake:true,parentId:'a2'});
+      const early=antiList().some(x=>x.type==='exam'&&!x.red);
+      S.att.push({id:'a4',skId:'arabic',kind:'Тема грамматики',date:ad(t,-12),grade:6,grade2:null,isRetake:true,parentId:'a3'});
+      const exRed=antiList().some(x=>x.type==='exam'&&x.red);
+      ev();
+      T('42. «Полуночник» и «Пустой экзамен»: появляются, искупаются; религиозная база не в счёт',()=>open1&&red1&&relNo&&exOpen&&early&&exRed&&S.anti.got.night&&S.anti.got.exam&&antiPts()===60);
+    }
+
+    /* 43. «Забытый угол» и «Двойной нокаут» */
+    {
+      S=mk();S.anti.since=ad(t,-30);
+      for(let n=-30;n<=-20;n++)S.days[ad(t,n)]=mkd(1);
+      const ko0=antiList().filter(x=>x.type==='ko'&&!x.red).length;
+      for(let n=-17;n<=-4;n++)S.days[ad(t,n)]=mkd(1);
+      for(let n=-16;n<=-12;n++)S.days[ad(t,n)].r.arabic=2;
+      const L43=antiList();
+      const ar=L43.find(x=>x.type==='corner'&&x.extra==='Арабский'),tr=L43.find(x=>x.type==='corner'&&x.extra==='Турецкий'),ko=L43.find(x=>x.type==='ko'&&x.d===ad(t,-18));
+      S.sk.find(x=>x.id==='turkish').on=false;const trOff=!antiList().some(x=>x.type==='corner'&&x.extra==='Турецкий');
+      T('43. «Забытый угол» и «Двойной нокаут»: появляются и искупаются; выключенный доп не в счёт',()=>ko0===1&&ar&&ar.red&&tr&&!tr.red&&ko&&ko.red&&trOff);
+    }
+
+    /* 44. «Цифровой срыв» по минутам при нулевом штрафе; ОС только за первое искупление; бэкап */
+    {
+      S=mk();S.anti.since=ad(t,-70);const w0=mon(ad(t,-63));
+      const wk=(ex)=>({social:0,video:0,studyVideo:0,work:0,total:0,entered:true,allowance:100,excess:ex,fee:0});
+      S.screen.startMon=w0;
+      S.screen.weeks[w0]=wk(400);S.screen.weeks[ad(w0,7)]=wk(0);S.screen.weeks[ad(w0,14)]=wk(500);S.screen.weeks[ad(w0,21)]=wk(0);
+      const sc=antiList().filter(x=>x.type==='scr');
+      ev();const pts=antiPts();S.chal={'2026-12':{d:'2026-12-20'}};
+      const back=unpackBackup(packBackup(S));
+      T('44. «Цифровой срыв» при штрафе 0; +30 ОС один раз; бэкап хранит испытания и анти-ачивки',()=>sc.length===2&&sc.every(x=>x.red)&&pts===30&&back.anti.got.scr===S.anti.got.scr&&back.anti.since===S.anti.since&&back.chal['2026-12'].d==='2026-12-20');
+    }
+
+    /* 45. «Теоретик», «Диванный критик», «Забытая сверка» */
+    {
+      S=mk();S.anti.since=ad(t,-40);
+      const pr=(id,st,dc)=>({id,dateCreated:ad(t,-60),deadline:ad(t,-50),statement:'x',sources:'',status:st,dateClosed:ad(t,dc)});
+      S.preds=[pr('p1','false',-30),pr('p2','false',-29),pr('p3','false',-28),pr('p4','true',-27)];
+      const th0=antiList().find(x=>x.type==='theory');
+      S.preds.push(pr('p5','true',-26));const th1=antiList().find(x=>x.type==='theory');
+      const c0=antiList().find(x=>x.type==='couch');
+      S.days[ad(t,-20)]=Object.assign(mkd(0),{m:{workout:{pushups:500}}});const c1=antiList().find(x=>x.type==='couch'&&x.d===ad(t,-27));
+      S.screen.startMon=mon(ad(t,-35));
+      const sv0=antiList().filter(x=>x.type==='sverka');
+      for(let w=ad(mon(ad(t,-35)),7);w<=mon(t);w=ad(w,7))S.screen.weeks[w]={social:0,video:0,studyVideo:0,work:0,total:0,entered:true,allowance:100,excess:0,fee:0};
+      const sv1=antiList().filter(x=>x.type==='sverka');
+      T('45. «Теоретик», «Диванный критик» и «Забытая сверка»: появляются и искупаются',()=>th0&&!th0.red&&th1&&th1.red&&c0&&c0.d===ad(t,-27)&&!c0.red&&c1&&c1.red&&sv0.length>=3&&sv1.length===1&&sv1[0].red);
     }
   }finally{S=keep;sw=keepSw;sel=keepSel;TS=0}
   rd();
