@@ -45,7 +45,7 @@ h3{font-size:12px;color:var(--mu);text-transform:uppercase;letter-spacing:.5px;m
 .spot.ok{border-color:var(--g);color:var(--g);text-decoration:line-through;opacity:.8}
 </style></head><body><div id="app"></div><nav id="nv"></nav><div id="ov" onclick="if(event.target===this)cm()"><div id="mb"></div></div><div id="ts"></div><script>
 /* ПУТЬ ДИСЦИПЛИНЫ: автономная сборка (GitHub Pages / iOS PWA), схема данных v4, миграция v1/v2/v3, IndexedDB-зеркало, метрики направлений, журнал достижений, аттестации 0–7, прогнозы, сверка Экранного времени и движок ачивок Этапа 3.1. */
-let TS=0;const APP_VER='the-way-of-discipline_v0.0.14';
+let TS=0;const APP_VER='the-way-of-discipline_v0.0.15';
 const LK='pult_v3',OLD_KEYS=['pult_v2','pult_v1','pult','put_discipliny_v2'],MAX_BK_BYTES=65536,LS_LIMIT_BYTES=5242880;
 const BX=[0,1,2,3],EX=[0,1.5,3,5],CX=[0,1.5,3,5,7.5,10,15,30],TH=[0,15,45,100,200,350,600],LB=['—','Мин','Сред','Макс'],CL=['—','15м','30м','60м','1.5ч','2ч','3ч','5ч+'];
 const REL_IDS=['namaz','quran','religion'];
@@ -482,16 +482,18 @@ function st(d){
   if(!d)return z;
   const nb=d.nb||bids(),R=d.r||{},nv=!!d.nv;
   let bx=0,relBx=0,bc=0,e=0,ex=0;
+  /* С v0.0.15 в днях нового вида намаз не входит в закрытие базы (иша бывает поздно) и ничего не даёт */
+  const nbc=nv?nb.filter(i=>i!=='namaz'):nb;
   nb.forEach(i=>{
     const l=R[i]||0,free=nv&&i==='namaz';
-    if(l){bc++;if(!free){bx+=BX[l];if(REL_IDS.includes(i))relBx+=BX[l]}}
+    if(l&&!free){bc++;bx+=BX[l];if(REL_IDS.includes(i))relBx+=BX[l]}
   });
   for(const k in R){
     if(!nb.includes(k)&&R[k]){e++;ex+=EX[R[k]]}
   }
   (d.c||[]).forEach(c=>{if(c.l){e++;ex+=CX[c.l]||0}});
-  const bo=nb.length>0&&bc===nb.length;
-  /* Бонус +2 только за всю базу, включая намаз (с v0.0.14 и для дней нового вида). Сам намаз ни XP, ни монет не даёт */
+  const bo=nbc.length>0&&bc===nbc.length;
+  /* Бонус +2 за закрытую базу (в днях нового вида без намаза) */
   const b2=bo?2:0;
   const nmx=nmXp(d),pux=puXp(d);
   relBx+=nmx;
@@ -499,7 +501,7 @@ function st(d){
   const coinXp=S&&S.settings&&!S.settings.coinsForReligion?Math.max(0,xp-relBx):xp;
   /* rest: 1 бесплатный щадящий, 2 «Полный день отдыха», 3 «Выходной от допов» (засчитывается только с закрытой базой) */
   const rz=d.rest===1||d.rest===2||(d.rest===3&&bo)?1:0;
-  return{bo,bx,relBx,e,ex,xp,coinXp,bc,nb:nb.length,nbl:nb,rz,ok:bo||rz?1:0,gr:(bo&&e>=3)||rz?1:0,b2,nmx,pux};
+  return{bo,bx,relBx,e,ex,xp,coinXp,bc,nb:nbc.length,nbl:nb,rz,ok:bo||rz?1:0,gr:(bo&&e>=3)||rz?1:0,b2,nmx,pux};
 }
 
 /* Правило «подряд» для дней: 1 пропуск не обрывает, 2 подряд обрывают; rest:1 сохраняет серию без инкремента, rest:2 не обрывает */
@@ -775,7 +777,7 @@ function nmRow(n,sub,d){
   let h=`<div class="nzbox${done?' on':''}"><div class="row"><span><b>${esc(n)}</b><span class="mu"> ${esc(sub)}</span></span><span class="mu">${done?'✓ закрыт':cnt+'/5'}</span></div><div class="nzrow">${circ}</div>`;
   if(old)h+=`<div class="mu" style="margin-top:2px">Старая отметка этого дня: ${LB[old]}. Тап по кружку переведёт день на новый вид.</div>`;
   h+=`<div class="row" style="gap:6px;margin-top:6px"><button class="bt ${d.sn?'g':'n'} sm" style="flex:1" onclick="tgSn()">🤲 Суннаты: ${SN_LB[d.sn||0]}</button><button class="bt ${d.ms?'g':'n'} sm" style="flex:1" onclick="tgMs()">🕌 ${d.ms?'Был в мечети ✓':'Сходил в мечеть?'}</button></div>`;
-  h+=`<div class="mu" style="margin-top:4px">Фарды не дают XP. Суннаты: минимум +${SN_XP[1]}, максимум +${SN_XP[2]}; мечеть +${MS_XP} за день.${rw?' Сегодня: +'+rw+' XP и 🪙.':''}</div>`;
+  h+=`<div class="mu" style="margin-top:4px">Фарды не дают XP и не влияют на закрытие базы. Суннаты: минимум +${SN_XP[1]}, максимум +${SN_XP[2]}; мечеть +${MS_XP} за день.${rw?' Сегодня: +'+rw+' XP и 🪙.':''}</div>`;
   if(S.settings.fajrTrack)h+=`<button class="bt ${d.fj?'g':'n'} sm" style="width:100%;margin-top:6px" onclick="tgFajr()">${d.fj?'🌅 Фаджр вовремя ✓':'🌅 Фаджр вовремя?'}</button>`;
   return h+`</div>`;
 }
@@ -2689,7 +2691,7 @@ function stt(){
       T('45. «Теоретик», «Диванный критик» и «Забытая сверка»: появляются и искупаются',()=>th0&&!th0.red&&th1&&th1.red&&c0&&c0.d===ad(t,-27)&&!c0.red&&c1&&c1.red&&sv0.length>=3&&sv1.length===1&&sv1[0].red);
     }
 
-    /* 46. Намаз нового вида: 5 кружков без XP, суннаты и мечеть с наградой, бонус +2 только со всей базой и намазом */
+    /* 46. Намаз нового вида: 5 кружков без XP, суннаты и мечеть с наградой, база и бонус +2 без учёта намаза (v0.0.15) */
     {
       S=mk();sel=t;S.days[t]=Object.assign(mkd(0),{nv:1});
       [0,1,2,3].forEach(j=>tgNz(j));const four=st(S.days[t]);
@@ -2699,13 +2701,13 @@ function stt(){
       tgSn();const snMin=st(S.days[t]),lvMin=S.days[t].r.namaz;tgSn();const lvMax=S.days[t].r.namaz;const snMax=st(S.days[t]);tgSn();const snOff=st(S.days[t]);
       tgMs();const ms=st(S.days[t]);
       tgNz(0);const missed=st(S.days[t]);
-      T('46. Намаз: 5 кружков закрывают его без XP; база закрыта только со всеми 5; бонус +2 только со всей базой и намазом, пункты базы платят и без намаза',()=>!four.bc&&five.bc===1&&five.xp===0&&!five.bo&&full.bo&&full.xp===4+2&&full.b2===2&&missed.b2===0&&!missed.bo&&missed.xp===4+5);
+      T('46. Намаз: кружки без XP и не входят в базу; база и бонус +2 закрываются остальными пунктами, с намазом и без',()=>!four.bc&&five.bc===0&&five.xp===0&&!five.bo&&full.bo&&full.nb===4&&full.xp===4+2&&full.b2===2&&missed.b2===2&&missed.bo&&missed.xp===4+2+5);
       T('47. Суннаты по кругу: минимум +3, максимум +10, снова ничего; мечеть +5 за день',()=>snMin.xp===full.xp+3&&lvMin===2&&lvMax===3&&snMax.xp===full.xp+10&&snOff.xp===full.xp&&ms.xp===full.xp+5);
       S.days[t].sn=2;nmSync(S.days[t]);
       S.settings.coinsForReligion=false;const relOff=st(S.days[t]);S.settings.coinsForReligion=true;
       const old=st(Object.assign(mkd(1),{r:{namaz:3,quran:1,english:1,religion:1,workout:1}}));
       const back=unpackBackup(packBackup(S)).days[t];
-      T('48. Старые дни намаза как раньше; монеты за суннаты/мечеть выключаются вместе с религией; бэкап хранит кружки',()=>old.xp===3+4+2&&relOff.xp===19&&relOff.coinXp===2&&back.nv===1&&back.nz===30&&back.sn===2&&back.ms===1&&back.r.namaz===undefined);
+      T('48. Старые дни намаза как раньше; монеты за суннаты/мечеть выключаются вместе с религией; бэкап хранит кружки',()=>old.xp===3+4+2&&relOff.xp===21&&relOff.coinXp===4&&back.nv===1&&back.nz===30&&back.sn===2&&back.ms===1&&back.r.namaz===undefined);
     }
 
     /* 49. Отжимания: по дням, правка не удваивает, 1 XP за 50 (до 4), рекорд — максимум */
@@ -2771,6 +2773,13 @@ function stt(){
       put(2,100,500);const brokeVi=lad()===2;
       S.settings.allowanceTarget=90;const hi=lad()===4;
       T('56. «Лестница пройдена»: Instagram и YouTube каждый не выше цели в день, учебное видео не в счёт, 4 недели подряд',()=>ok4&&study&&brokeSo&&brokeVi&&hi);
+    }
+    /* 57. База без намаза: тапы по базе закрывают день, ставят время закрытия и держат серию */
+    {
+      S=mk();sel=t;S.days[t]=Object.assign(mkd(0),{nv:1});
+      ['quran','english','religion'].forEach(i=>cy(i));const before=st(S.days[t]).bo,clBefore=S.days[t].cl;
+      cy('workout');const d=S.days[t],s1=st(d);
+      T('57. База закрывается без кружков намаза: время закрытия, серия, бонус +2',()=>!before&&!clBefore&&s1.bo&&s1.b2===2&&!!d.cl&&G().run===1&&(d.nz||0)===0);
     }
   }finally{S=keep;sw=keepSw;sel=keepSel;TS=0}
   rd();
