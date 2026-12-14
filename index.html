@@ -39,10 +39,13 @@ h3{font-size:12px;color:var(--mu);text-transform:uppercase;letter-spacing:.5px;m
 #ts{position:fixed;top:calc(env(safe-area-inset-top,0px) + 8px);left:0;right:0;z-index:60;display:flex;flex-direction:column;align-items:center;pointer-events:none}
 .ti{background:var(--cd);border:1px solid var(--g);padding:8px 14px;border-radius:12px;margin-bottom:6px;font-size:14px}
 .spot{display:inline-flex;align-items:center;gap:4px;background:var(--bg);border:1px solid var(--ln);border-radius:8px;padding:3px 8px;font-size:12px;margin:2px 4px 2px 0;cursor:pointer}
+.ib{width:24px;height:24px;min-width:24px;border-radius:50%;border:1.5px solid var(--mu);background:none;color:var(--mu);font:italic 700 13px Georgia,serif;line-height:1;display:inline-flex;align-items:center;justify-content:center;padding:0;text-transform:none;letter-spacing:0;position:relative}.ib::after{content:'';position:absolute;inset:-10px}.ib.on{background:var(--b);border-color:var(--b);color:#fff}
+.inf{display:none;margin-top:8px;padding:8px 10px;background:var(--bg);border-radius:10px;font-size:13px;line-height:1.4;text-transform:none;letter-spacing:0;color:var(--tx);font-weight:400}.inf.o{display:block}h3.row{margin:16px 2px 8px}
+.lvb{background:none;padding:0;font-size:18px;font-weight:700;text-align:left}
 .spot.ok{border-color:var(--g);color:var(--g);text-decoration:line-through;opacity:.8}
 </style></head><body><div id="app"></div><nav id="nv"></nav><div id="ov" onclick="if(event.target===this)cm()"><div id="mb"></div></div><div id="ts"></div><script>
 /* ПУТЬ ДИСЦИПЛИНЫ: автономная сборка (GitHub Pages / iOS PWA), схема данных v4, миграция v1/v2/v3, IndexedDB-зеркало, метрики направлений, журнал достижений, аттестации 0–7, прогнозы, сверка Экранного времени и движок ачивок Этапа 3.1. */
-let TS=0;const APP_VER='the-way-of-discipline_v0.0.12';
+let TS=0;const APP_VER='the-way-of-discipline_v0.0.13';
 const LK='pult_v3',OLD_KEYS=['pult_v2','pult_v1','pult','put_discipliny_v2'],MAX_BK_BYTES=65536,LS_LIMIT_BYTES=5242880;
 const BX=[0,1,2,3],EX=[0,1.5,3,5],CX=[0,1.5,3,5,7.5,10,15,30],TH=[0,15,45,100,200,350,600],LB=['—','Мин','Сред','Макс'],CL=['—','15м','30м','60м','1.5ч','2ч','3ч','5ч+'];
 const REL_IDS=['namaz','quran','religion'];
@@ -841,7 +844,7 @@ function tgFajr(){
 function hd(){
   const g=G(),w=WK(),r=RK[g.ri],nx=RK[g.ri+1],pc=nx?Math.min(100,(g.xp-r[0])/(nx[0]-r[0])*100):100,t=ds();
   const risk=g.run>0&&!st(S.days[t]).ok&&!st(S.days[ad(t,-1)]).ok,names=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'];
-  return`<div class="cd"><div class="mu" id="ck"></div><div class="row" style="flex-wrap:wrap"><b style="font-size:18px">${r[1]}</b><span class="row" style="gap:6px"><span class="chip">🔥 ${g.run}</span><span class="chip">🪙 ${g.coins}</span></span></div>
+  return`<div class="cd"><div class="mu" id="ck"></div><div class="row" style="flex-wrap:wrap"><button class="lvb" onclick="openLv()">${r[1]} <span class="mu">📶 ›</span></button><span class="row" style="gap:6px"><span class="chip">🔥 ${g.run}</span><span class="chip">🪙 ${g.coins}</span></span></div>
   <div class="bar"><i style="width:${pc}%"></i></div><div class="mu" style="margin-top:4px">${g.xp} XP${nx?' · до «'+nx[1]+'» ещё '+r1(nx[0]-g.xp):''} · лучшая серия ${g.best}</div>
   <div class="wk">${w.c.map((x,i)=>`<div>${names[i]}<i class="${x.c}${x.k===t?' td':''}"></i></div>`).join('')}</div>
   <div class="mu" style="margin-top:6px">Неделя: ${w.g}/5 зелёных дней · база ${w.b}/7 · ${w.x} XP</div>${risk?'<div style="color:var(--a);font-size:13px;margin-top:6px">⚠️ Вчера пропущен. Закрой базу сегодня, иначе серия сгорит.</div>':''}</div>`;
@@ -1019,6 +1022,29 @@ function geoPredsBlock(){
   </div>`;
 }
 
+/* Список уровней: общие ранги (RK) и 7 уровней направлений (TH). Открывается тапом по рангу в шапке или кнопкой в «Прогрессе» */
+function lvRows(list,xp){
+  let cur=0;list.forEach((r,i)=>{if(xp>=r[0])cur=i});
+  return list.map((r,i)=>{
+    const ok=xp>=r[0],me=i===cur;
+    return`<div class="row" style="padding:6px 0;border-bottom:1px solid var(--ln);${me?'color:var(--a);font-weight:700':''}"><span>${ok?'✅':'🔒'} ${i+1}. ${esc(r[1])}${me?' · ты здесь':''}</span><span class="mu" style="text-align:right;white-space:nowrap">${r[0]} XP${ok?'':'<br>ещё '+r1(r[0]-xp)}</span></div>`;
+  }).join('');
+}
+function openLv(id){
+  const g=G();
+  if(id){
+    const x=S.sk.find(q=>q.id===id);if(!x)return;
+    const xp=r1(g.sx[x.id]||0),names=(x.l||GEN).split('|');
+    om(`<b>📶 ${esc(x.n)}: уровни</b><p class="mu" style="margin:6px 0">Опыт направления: ${xp} XP. Он копится только от отметок этого направления.</p>${lvRows(TH.map((v,i)=>[v,names[i]||GEN.split('|')[i]]),xp)}<div class="row" style="gap:8px;margin-top:12px"><button class="bt n" style="flex:1" onclick="openLv()">‹ Все уровни</button><button class="bt n" style="flex:1" onclick="cm()">Закрыть</button></div>`);
+    return;
+  }
+  const dirs=S.sk.filter(x=>x.on);
+  om(`<b>📶 Уровни</b><p class="mu" style="margin:6px 0">Общий ранг растёт от всего опыта (XP) за всё время. Сейчас у тебя ${g.xp} XP.</p>${lvRows(RK,g.xp)}
+  <p style="margin:14px 0 4px"><b>Уровни направлений</b></p><p class="mu" style="margin:0 0 6px">У каждого направления свои 7 уровней и свои названия. Опыт для них одинаковый: ${TH.map((v,i)=>(i+1)+' — '+v).join(' · ')} XP. Тапни направление, чтобы увидеть его названия.</p>
+  ${dirs.map(x=>{const xp=r1(g.sx[x.id]||0),li=TH.filter(v=>xp>=v).length-1;return`<button class="bt n" style="width:100%;margin-top:6px;display:flex;justify-content:space-between;text-align:left" onclick="openLv('${x.id}')"><span>${esc(x.n)}</span><span class="mu">Ур. ${li+1}/7 ›</span></button>`}).join('')}
+  <button class="bt n" style="width:100%;margin-top:12px" onclick="cm()">Закрыть</button>`);
+}
+
 function vP(){
   const g=G(),t=ds(),met=calcMetrics(t),days=[...Array(14)].map((_,i)=>ad(t,i-13)),xs=days.map(k=>st(S.days[k]).xp),sum=xs.reduce((a,b)=>a+b,0),m=Math.max(1,...xs);
   let h=`<h3>Последние 14 дней · XP</h3><div class="cd"><div class="bars">${xs.map(v=>`<i style="height:${Math.max(3,v/m*100)}%"></i>`).join('')}</div><div class="row mu" style="margin-top:6px"><span>${days[0].slice(5)}</span><span>Σ ${r1(sum)} · в среднем ${r1(sum/14)}</span><span>${t.slice(5)}</span></div></div>`;
@@ -1026,7 +1052,7 @@ function vP(){
   for(let i=0;i<56;i++){const k=ad(m0,i),d=S.days[k],s=st(d);hm+=`<i style="background:${k>t?'transparent':s.rz?'var(--b)':s.gr?'var(--g)':s.ok?'var(--a)':d&&s.xp>0?'var(--r)':'var(--ln)'}"></i>`}
   {const W=met.workout,pc=Math.min(100,W.maxSet/PU_GOAL*100);
   h+=`<h3>💪 Отжимания</h3><div class="cd"><div class="row"><span>Всего за всё время</span><b>${W.pushupsTotal}</b></div><div class="row" style="margin-top:6px"><span>Рекорд за один подход</span><b>${W.maxSet} / ${PU_GOAL}</b></div><div class="bar"><i style="width:${pc}%"></i></div><div class="mu" style="margin-top:4px">${W.maxSet>=PU_GOAL?'Цель 100 за подход достигнута 🏆':'До цели 100 за подход: '+(PU_GOAL-W.maxSet)} · за месяц ${W.pushupsMonth}</div></div>`}
-  h+=`<h3>8 недель</h3><div class="cd"><div class="hm">${hm}</div><div class="mu" style="margin-top:8px">🟩 база + 3 допа · 🟧 только база · 🟦 отдых · 🟥 база не закрыта · серый — пусто</div></div><h3>Направления</h3>`;
+  h+=`<h3>8 недель</h3><div class="cd"><div class="hm">${hm}</div><div class="mu" style="margin-top:8px">🟩 база + 3 допа · 🟧 только база · 🟦 отдых · 🟥 база не закрыта · серый — пусто</div></div><h3>Направления</h3><button class="bt n" style="width:100%;margin-bottom:8px" onclick="openLv()">📶 Все уровни: ранги и направления</button>`;
   S.sk.filter(x=>x.on).forEach(x=>{
     const xp=r1(g.sx[x.id]||0),li=TH.filter(v=>xp>=v).length-1,nx=TH[li+1],pc=nx?(xp-TH[li])/(nx-TH[li])*100:100;
     const mSum=dirMetricSummary(x.id,met);
@@ -1037,7 +1063,7 @@ function vP(){
       const eg=attEffectiveGrade(a);
       return(eg===null?a.grade+'?':eg)+(a.isRetake?'↻':'');
     }).join(' → ');
-    h+=`<div class="cd"><div class="row"><b>${esc(x.n)}</b><span class="chip">Ур. ${li+1}/7</span></div><div style="color:var(--a);font-size:13px">${esc((x.l||GEN).split('|')[li]||'')}</div><div class="bar"><i style="width:${pc}%"></i></div>
+    h+=`<div class="cd"><div class="row"><b>${esc(x.n)}</b><button class="chip" onclick="openLv('${x.id}')">Ур. ${li+1}/7 ›</button></div><div style="color:var(--a);font-size:13px">${esc((x.l||GEN).split('|')[li]||'')}</div><div class="bar"><i style="width:${pc}%"></i></div>
     <div class="row mu" style="margin-top:4px"><span>${xp} XP${nx?' / '+nx:''}</span><span>7 дней: ${g.c7[x.id]||0} · Макс ×${g.mx[x.id]||0}</span></div>
     ${mSum?`<div class="mu" style="margin-top:4px;color:var(--tx)">📊 ${esc(mSum)}</div>`:''}
     ${LOG_TYPES[x.id]?`<div class="row" style="margin-top:6px"><span class="mu">Достижений в журнале: ${logsCount}</span><button class="bt n sm" onclick="openDirDetail('${x.id}')">🏅 Журнал</button></div>`:''}
@@ -1885,7 +1911,8 @@ function renderChal(L){
   const ym=ds().slice(0,7);
   if(ym<CH_START)return'';
   const e=chalEval(ym,L),rec=S.chal&&S.chal[ym],pts=chalPtsFor(ym);
-  let h=`<h3>Испытание месяца</h3><div class="cd" style="border-color:${rec?'var(--g)':'var(--a)'}"><div class="row"><b>🗓 ${esc(e.n)}</b><span class="chip">${rec?'✅ ':''}+${pts} ОС</span></div>`;
+  const cal=CH_NAMES.map((n,i)=>`<div${i===e.idx?' style="color:var(--tx);font-weight:700"':''}>${['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'][i]}: ${esc(n)}</div>`).join('');
+  let h=`<h3>Испытание месяца</h3><div class="cd" style="border-color:${rec?'var(--g)':'var(--a)'}"><div class="row"><b>🗓 ${esc(e.n)}</b><span class="row" style="gap:6px"><span class="chip">${rec?'✅ ':''}+${pts} ОС</span>${ib()}</span></div><div class="inf"><div>${esc(CH_ABOUT[e.idx])}</div><div class="mu" style="margin-top:6px">Одно испытание на календарный месяц, каждый год то же самое. Первое прохождение +60 ОС, повтор в другой год +25. Если нужное направление выключено, месяц пропускается без награды и без минуса.</div><div class="mu" style="margin-top:6px">${cal}</div></div>`;
   if(e.skip)h+=`<div class="mu" style="margin-top:6px">Направление для этого испытания выключено. Месяц пропускается без награды и без минуса.</div>`;
   else{
     if(e.any)h+=`<div class="mu" style="margin-top:4px">Достаточно одного из условий</div>`;
@@ -1899,9 +1926,9 @@ function renderChal(L){
 
 function renderAnti(list){
   const open=list.filter(x=>!x.red),done=list.filter(x=>x.red),got=(S.anti&&S.anti.got)||{};
-  let h=`<h3>Анти-ачивки${list.length?' ('+(open.length?'открыто '+open.length:'всё искуплено')+')':''}</h3>`;
+  let h=`<h3 class="row"><span>Анти-ачивки${list.length?' ('+(open.length?'открыто '+open.length:'всё искуплено')+')':''}</span>${ib()}</h3><div class="inf cd">Анти-ачивка вешается за срыв. Очки она не отнимает, но висит красной, пока не выполнишь искупление. За первое искупление каждого вида даются ОС. Намаз, Куран и Религиозное знание анти-ачивок не вызывают.${Object.keys(ANTI).map(k=>{const a=ANTI[k];return`<div style="margin-top:8px"><b>🟥 ${esc(a.n)}</b><div class="mu">Когда: ${esc(a.desc)}</div><div class="mu">Искупление «${esc(a.r)}»: ${esc(a.rd)} · +${a.p} ОС</div></div>`}).join('')}</div>`;
   if(!list.length)return h+`<div class="cd mu">Пока чисто. Считаются с ${fdm(S.anti&&S.anti.since)}. Намаз, Куран и Религиозное знание их не вызывают.</div>`;
-  h+=open.map(x=>{const a=ANTI[x.type];return`<div class="cd" style="border-color:var(--r)"><div class="row"><b>🟥 ${esc(a.n)}</b><span class="mu">${fdm(x.d)}</span></div><div class="mu" style="margin-top:4px">${esc(a.desc)}${x.extra?' · '+esc(x.extra):''}</div><div style="margin-top:6px">Искупление «${esc(a.r)}»: ${esc(a.rd)}${x.prog?' · сейчас '+esc(x.prog):''}</div>${got[x.type]?'':`<div class="mu" style="margin-top:4px">+${a.p} ОС за первое искупление</div>`}</div>`}).join('');
+  h+=open.map(x=>{const a=ANTI[x.type];return`<div class="cd" style="border-color:var(--r)"><div class="row"><b>🟥 ${esc(a.n)}</b><span class="row" style="gap:6px"><span class="mu">${fdm(x.d)}</span>${ib()}</span></div><div class="inf">Анти-ачивка за срыв. Очки не отнимает, но висит, пока не выполнишь искупление ниже. ${got[x.type]?'Этот вид уже искупался раньше, поэтому повторное искупление без бонуса.':'За первое искупление этого вида +'+a.p+' ОС.'}</div><div class="mu" style="margin-top:4px">${esc(a.desc)}${x.extra?' · '+esc(x.extra):''}</div><div style="margin-top:6px">Искупление «${esc(a.r)}»: ${esc(a.rd)}${x.prog?' · сейчас '+esc(x.prog):''}</div>${got[x.type]?'':`<div class="mu" style="margin-top:4px">+${a.p} ОС за первое искупление</div>`}</div>`}).join('');
   h+=done.slice(0,10).map(x=>{const a=ANTI[x.type];return`<div class="cd" style="border-color:var(--g)"><div class="row"><b>✅ ${esc(a.n)} → «${esc(a.r)}»</b><span class="mu">${fdm(x.red)}</span></div>${x.extra?`<div class="mu" style="margin-top:4px">${esc(x.extra)}</div>`:''}</div>`}).join('');
   return h;
 }
@@ -1953,15 +1980,87 @@ function ev(){
   if(changed)persist();
 }
 
+/* Описания за значком (i): о чём ачивка простыми словами. Условие и ступени берутся из самой линейки */
+const ABOUT={
+  streak:'Главная ачивка про постоянство. Считается твоя лучшая серия дней с закрытой базой. Один пропуск серию не обрывает, два подряд обрывают. Засчитанный отдых серию держит.',
+  wp:'Неделя с понедельника по воскресенье, в которой 5 или больше зелёных дней. Зелёный день: закрыта база и сделаны 3 допа (или засчитанный отдых). Даёт очки за каждую такую неделю.',
+  mbase:'Целый календарный месяц, с 1-го по последнее число, в котором база закрыта каждый день. Засчитанный отдых тоже подходит.',
+  pd:'День на пределе: вся база на Макс и ещё минимум 3 допа или свои задачи не ниже Сред.',
+  hv25:'Насыщенный день: за сутки набрано 25 XP или больше. Даёт очки за каждый такой день.',
+  hv35:'Очень насыщенный день: за сутки набрано 35 XP или больше. Даёт очки за каждый такой день.',
+  wh:'Сильная неделя по опыту (понедельник–воскресенье): 150 XP серебро, 200 XP золото, 250 XP платина. Даёт очки за каждую такую неделю.',
+  rp:'Привычка подводить итог. Считаются дни, где поле «Итог дня» внизу вкладки «Сегодня» заполнено хотя бы на 40 знаков.',
+  sun:'Еженедельная сверка экрана в воскресном обзоре (Ещё → Воскресный обзор). Считаются недели подряд без пропуска.',
+  xp:'Весь опыт, набранный за всё время.',
+  wf:'Неделя, в которой каждый включённый доп отмечен хотя бы один раз. Работает, если включено 5 допов или больше.',
+  omb:'День, когда отмечены вся база и все включённые допы. Работает, если включено 5 допов или больше.',
+  piggy:'Умение копить. Серебро: на счету 300 🪙 и 14 дней подряд без покупок. Золото: 1000 🪙 и 30 дней подряд. Штраф за экран покупкой не считается.',
+  goal_done:'Купил желание из магазина и за 5 дней до этого не покупал время в экране. Даёт очки за каждое такое желание.',
+  sc_noshorts:'Отказ от лент. Неделя сравнивается с твоим стартовым замером Instagram: в 2 раза меньше, в 4 раза меньше, в 10 раз меньше, и 4 недели подряд в 4 раза меньше.',
+  sc_word:'Сверенные недели подряд, когда ни одно приложение не вышло за бесплатный лимит и не было штрафа. Недели замера не считаются.',
+  sc_half:'Сколько в среднем за день телефон занят не работой. Нужно вписывать общее время телефона в сверке. Ступени: 6, 5, 4, 3 и 2 часа в день.',
+  sc_ascetic:'Ленты и развлекательное видео вместе не больше 60 минут в день в среднем за неделю. Сначала 1 неделя, потом 4 и 12 недель подряд.',
+  sc_ladder:'Недельный лимит экрана не выше «Цели лимита экрана» из настроек, и без перерасхода 4 недели подряд. Сейчас лимит всегда 90 минут, поэтому ачивка откроется, только если цель в настройках 90 или больше.',
+  sec_early:'Закрываешь базу рано утром, до 09:00.',
+  sec_owl:'10 дней подряд база закрыта до 21:00, вечер свободен.',
+  sec_poly:'Неделя, когда каждый из четырёх языков (арабский, турецкий, английский, немецкий) отмечен минимум 5 дней.',
+  sec_books:'Три дочитанные книги с оценкой от 5 в аттестациях за 90 дней.',
+  sec_trio:'Один день, где намаз и тренировка на Макс и при этом 60+ минут фокуса.',
+  sec_metro:'Пять дней подряд с одинаковым опытом за день, до десятой.',
+  sec_round:'Общий опыт при закрытии дня лёг ровно на тысячу: 1000, 2000, 3000 и так далее.',
+  sec_zero:'Вернулся после перерыва в неделю и больше и сразу закрыл базу.',
+  sec_draft:'Неделя, когда у каждого направления с показателями 📊 вписано хоть что-то.',
+  sec_last:'База закрыта в последние минуты дня, с 23:45 до 23:59.',
+  sec_nostra:'Самый первый закрытый прогноз сбылся.',
+  sec_year:'Прошёл целый год с первой записи в приложении.'
+};
+const ABOUT_DIR={dc:'Сколько всего дней ты занимался этим направлением. Подходит любая отметка, даже Мин. Дни не обязаны идти подряд.',dd:'Сколько всего дней это направление сделано на Макс. Дни не обязаны идти подряд.'};
+const SRC={'[авто]':'считается само по отметкам дней','[метр]':'из показателей 📊 направления','[журн]':'из аттестаций 🎓, в зачёт первая попытка','[ручн]':'из журнала достижений 🏅','[прогн]':'из прогнозов','[экран]':'из воскресной сверки экрана'};
+const CH_ABOUT=[
+  'Январь без поблажек: много зелёных дней и все сверенные недели в лимите экрана.',
+  'Месяц Курана к Рамадану: закончить хатм или повторить 15 страниц. Хватит одного из двух.',
+  'Месяц кода: 30 задач по Python и законченный проект или скрипт в журнале.',
+  'Языковой штурм: 150 слов по арабскому, турецкому и немецкому вместе и 3 аттестации-текста на 4 и выше.',
+  'Физический пик: 2000 отжиманий за месяц и в каждую полную неделю минимум 5 тренировок.',
+  'Цифровая тишина: весь месяц без перерасхода экрана и без покупки блоков времени. Засчитается после конца месяца.',
+  'Месяц аналитика: 4 недельные сводки мира подряд, 5 досье по странам на 4 и выше и 3 новых прогноза.',
+  'Глубокий август: 40 часов фокуса за месяц и 10 сессий от 90 минут.',
+  'Академический рейд: аттестации на 5 и выше с первой попытки в трёх разных направлениях.',
+  'Слепая сотня: 20 дней слепой печати и рекорд скорости выше прежнего на 8 слов в минуту при точности от 97%.',
+  'Хроника Сиры: дочитанная книга по Сире на 5 и выше и восстановленная хронология периода на 6 и выше.',
+  'Финишный рывок года: 28 зелёных дней, серия ни разу не прервалась, и за месяц получена хотя бы одна 💎 ступень. Засчитается после конца месяца.'
+];
+const PTS_ABOUT='Очки славы (ОС) — счёт за ачивки, их не тратят, как монеты. Ступени дают: 🥉 10 · 🥈 25 · 🥇 60 · 💎 150 · 👑 400. Ачивки со значком ♻️ дают очки за каждый повтор. Испытание месяца: +60 за первое прохождение, +25 за повтор в другой год. Анти-ачивки очков не отнимают, а за первое искупление каждого вида дают бонус.';
+function achAbout(l){
+  if(ABOUT[l.id])return ABOUT[l.id];
+  const m=/^(dc|dd)_/.exec(l.id);
+  return m?ABOUT_DIR[m[1]]:'';
+}
+/* Кнопка (i) и скрытый блок: открывается тапом, без перерисовки экрана */
+const ib=()=>`<button class="ib" aria-label="Описание" onclick="infT(this)">i</button>`;
+function infT(b){
+  const c=b.closest('.cd'),x=c?c.querySelector('.inf'):b.closest('h3')&&b.closest('h3').nextElementSibling;
+  if(!x)return;
+  x.classList.toggle('o');b.classList.toggle('on');
+}
+function achInfo(l){
+  const ab=achAbout(l),src=SRC[l.tag]||'';
+  const steps=l.st.map((v,i)=>TI[l.ti[i]]+' '+v).join(' · ');
+  return`<div class="inf">${ab?`<div>${esc(ab)}</div>`:''}<div class="mu" style="margin-top:4px">Условие: ${esc(l.desc)}</div><div class="mu" style="margin-top:4px">Ступени (${esc(l.u)}): ${steps}</div>${src?`<div class="mu" style="margin-top:4px">Откуда: ${src}</div>`:''}${l.rep?'<div class="mu" style="margin-top:4px">♻️ Повторяемая: очки за каждый повтор</div>':''}</div>`;
+}
+/* Порядок в списке: сначала полученные и начатые, потом остальные; внутри групп порядок прежний */
+function achRank(l){const o=normAchEntry(S.ach[l.id]);return o.s>0||o.count>0||(!l.secret&&l.v>0)?0:1}
+const achSort=list=>list.map((l,i)=>[achRank(l),i,l]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).map(q=>q[2]);
+
 function renderAchCard(l){
   const o=normAchEntry(S.ach[l.id]);
   if(l.secret&&o.s===0){
-    return`<div class="cd"><div class="row"><b>🔮 ${esc(l.n)}</b><span>${l.ti.map(()=>'🔒').join(' ')}</span></div><div class="mu" style="margin-top:4px;font-style:italic">💡 «${esc(l.hint)}»</div><div class="mu" style="margin-top:4px">Условие: <b>???</b></div></div>`;
+    return`<div class="cd"><div class="row"><b>🔮 ${esc(l.n)}</b><span class="row" style="gap:6px"><span>${l.ti.map(()=>'🔒').join(' ')}</span>${ib()}</span></div><div class="mu" style="margin-top:4px;font-style:italic">💡 «${esc(l.hint)}»</div><div class="mu" style="margin-top:4px">Условие: <b>???</b></div><div class="inf">Тайная ачивка: условие откроется, когда получишь её. Подсказка выше намекает, что нужно сделать.</div></div>`;
   }
   const nx=l.st[o.s],pr=l.st[o.s-1]||0,p=nx?Math.min(100,Math.max(0,(l.v-pr)/(nx-pr)*100)):100;
   const repBadge=l.rep&&o.count>0?` <span class="bdg g">×${o.count}</span>`:'';
   const subInfo=l.secret?`<div class="mu" style="margin-top:3px;color:var(--g)">✅ ${esc(l.desc)}</div>`:'';
-  return`<div class="cd"><div class="row"><b>${l.secret?'🔮 ':''}${esc(l.n)}${repBadge}</b><span>${l.ti.map((t,i)=>i<o.s?TI[t]:'🔒').join(' ')}</span></div>${subInfo}<div class="bar"><i style="width:${Math.max(2,p)}%"></i></div><div class="mu" style="margin-top:4px">${r1(l.v)}${nx?' / '+nx:''} ${l.u}${nx?'':' · все ступени взяты'}${o.d?' · '+o.d:''}</div></div>`;
+  return`<div class="cd"><div class="row"><b>${l.secret?'🔮 ':''}${esc(l.n)}${repBadge}</b><span class="row" style="gap:6px"><span>${l.ti.map((t,i)=>i<o.s?TI[t]:'🔒').join(' ')}</span>${ib()}</span></div>${subInfo}${achInfo(l)}<div class="bar"><i style="width:${Math.max(2,p)}%"></i></div><div class="mu" style="margin-top:4px">${r1(l.v)}${nx?' / '+nx:''} ${l.u}${nx?'':' · все ступени взяты'}${o.d?' · '+o.d:''}</div></div>`;
 }
 
 function vA(){
@@ -1971,15 +2070,15 @@ function vA(){
     if(o.s>0)unlockedLines++;
     pts+=achItemPoints(l,o);
   });
-  const genList=L.filter(x=>x.cat==='general');
-  const dirList=L.filter(x=>x.cat==='dir');
-  const profList=L.filter(x=>x.cat==='prof');
-  const scrList=L.filter(x=>x.cat==='screen');
-  const secList=L.filter(x=>x.cat==='secret');
+  const genList=achSort(L.filter(x=>x.cat==='general'));
+  const dirList=achSort(L.filter(x=>x.cat==='dir'));
+  const profList=achSort(L.filter(x=>x.cat==='prof'));
+  const scrList=achSort(L.filter(x=>x.cat==='screen'));
+  const secList=achSort(L.filter(x=>x.cat==='secret'));
   const secUnlocked=secList.filter(x=>normAchEntry(S.ach[x.id]).s>0).length;
   const profGroups=[...new Set(profList.map(x=>x.sk))].map(sk=>`<div class="mu" style="margin:10px 2px 6px;font-weight:700">${esc(sk)}</div>`+profList.filter(x=>x.sk===sk).map(renderAchCard).join('')).join('');
 
-  let h=`<div class="cd row"><div><b>Очки славы</b><div class="mu">Открыто линеек: ${unlockedLines} из ${L.length}</div></div><span class="chip">${pts} 🏅</span></div>`;
+  let h=`<div class="cd"><div class="row"><div><b>Очки славы</b><div class="mu">Открыто линеек: ${unlockedLines} из ${L.length}</div></div><span class="row" style="gap:6px"><span class="chip">${pts} 🏅</span>${ib()}</span></div><div class="inf">${esc(PTS_ABOUT)}<div class="mu" style="margin-top:4px">В каждом разделе сверху стоят полученные и начатые ачивки. Тапни (i) на карточке, чтобы узнать, о чём она.</div></div></div>`;
   h+=renderChal(L)+renderAnti(antiL);
   h+=`<h3>Дисциплина — общие (${genList.length})</h3>`+genList.map(renderAchCard).join('');
   h+=`<h3>По направлениям — базовые (${dirList.length})</h3>`+dirList.map(renderAchCard).join('');
@@ -2642,6 +2741,23 @@ function stt(){
       const due=scrDue(sun),monDue=scrDue(ad(sun,-6));
       S.screen.weeks[mon(sun)]={social:100,video:100,entered:true,allowance:90,excess:0,fee:0,apps:1};
       T('52. Баннер про экран: виден в воскресенье, пропадает после сверки, в будни не виден',()=>due&&!monDue&&!scrDue(sun));
+    }
+    /* 53–55. Описания (i), порядок ачивок, список уровней */
+    {
+      S=mk();
+      const L=AC(),noAb=L.filter(l=>l.cat!=='prof'&&!achAbout(l)).map(l=>l.id);
+      const cards=L.every(l=>{const h=renderAchCard(l);return h.includes('infT(this)')&&h.includes('class="inf"')});
+      const page=vA();
+      T('53. У каждой ачивки есть (i) с описанием; у испытаний, анти-ачивок и очков славы тоже'+(noAb.length?' (нет: '+noAb.join(', ')+')':''),()=>!noAb.length&&cards&&CH_ABOUT.length===12&&CH_ABOUT.every(x=>x)&&(page.match(/infT\(this\)/g)||[]).length>=L.length+3);
+      const gen=L.filter(l=>l.cat==='general'),last=gen[gen.length-1];
+      S.ach[last.id]={s:1,d:t,dates:{0:t},count:0,repLog:[]};
+      const sorted=achSort(AC().filter(l=>l.cat==='general'));
+      const ord=sorted.map(l=>achRank(l));
+      T('54. Ачивки: полученные и начатые сверху, остальные ниже',()=>sorted[0].id===last.id&&ord.every((v,i)=>!i||ord[i-1]<=v)&&sorted.length===gen.length);
+      S=mk();S.days[t]=mkd(1);
+      openLv();const all=$('#mb').innerHTML;
+      openLv('namaz');const one=$('#mb').innerHTML;cm();
+      T('55. Список уровней: все ранги с опытом и 7 уровней направления с названиями',()=>RK.every(r=>all.includes(esc(r[1]))&&all.includes(r[0]+' XP'))&&TH.every(v=>one.includes(v+' XP'))&&one.includes(esc(S.sk.find(x=>x.id==='namaz').l.split('|')[6])));
     }
   }finally{S=keep;sw=keepSw;sel=keepSel;TS=0}
   rd();
