@@ -45,7 +45,7 @@ h3{font-size:12px;color:var(--mu);text-transform:uppercase;letter-spacing:.5px;m
 .spot.ok{border-color:var(--g);color:var(--g);text-decoration:line-through;opacity:.8}
 </style></head><body><div id="app"></div><nav id="nv"></nav><div id="ov" onclick="if(event.target===this)cm()"><div id="mb"></div></div><div id="ts"></div><script>
 /* ПУТЬ ДИСЦИПЛИНЫ: автономная сборка (GitHub Pages / iOS PWA), схема данных v4, миграция v1/v2/v3, IndexedDB-зеркало, метрики направлений, журнал достижений, аттестации 0–7, прогнозы, сверка Экранного времени и движок ачивок Этапа 3.1. */
-let TS=0;const APP_VER='the-way-of-discipline_v0.0.15';
+let TS=0;const APP_VER='the-way-of-discipline_v0.0.16';
 const LK='pult_v3',OLD_KEYS=['pult_v2','pult_v1','pult','put_discipliny_v2'],MAX_BK_BYTES=65536,LS_LIMIT_BYTES=5242880;
 const BX=[0,1,2,3],EX=[0,1.5,3,5],CX=[0,1.5,3,5,7.5,10,15,30],TH=[0,15,45,100,200,350,600],LB=['—','Мин','Сред','Макс'],CL=['—','15м','30м','60м','1.5ч','2ч','3ч','5ч+'];
 const REL_IDS=['namaz','quran','religion'];
@@ -57,6 +57,12 @@ const PU_STEP=50,PU_MAX=4,PU_GOAL=100;
 const FREE_DAY=90,FREE_WEEK=FREE_DAY*7;
 /* Причины щадящего дня */
 const RR={tired:'Очень устал',busy:'Был занят',sick:'Заболел'},RT_MAX=100;
+/* Версии правил (с v0.0.16). Каждый день помнит, по какой версии он считается (поле rv, по умолчанию 1).
+   Новое правило: добавь сюда версию и в расчёте пиши «если rv дня >= N, то по-новому». Старые дни так и считаются по старым правилам.
+   Версия 1 — правила на 14.12.2026 (v0.0.15): все дни до v0.0.16 считаются по ним. */
+const RULES=[{v:1,d:'2026-12-14',t:'Правила на 14.12.2026: база закрывается без намаза, бонус +2 за базу, суннаты и мечеть платят'}];
+const RV=RULES[RULES.length-1].v;
+const rvOf=d=>Math.max(1,(d&&+d.rv)||1);
 const GEN='Новичок|Ученик|Практик|Уверенный|Мастер|Эксперт|Легенда';
 const WD=['Воскресенье','Понедельник','Вторник','Среда','Четверг','Пятница','Суббота'],MN=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
 const RK=[[0,'Новобранец'],[30,'Искатель'],[100,'Устойчивый'],[250,'Дисциплинированный'],[500,'Тактик'],[900,'Стратег'],[1500,'Мастер фокуса'],[2500,'Железный']];
@@ -275,7 +281,9 @@ function norm(r){
         sn:[0,1,2].includes(+d.sn)?+d.sn:0,
         ms:d.ms?1:0,
         rr:RR[d.rr]?d.rr:'',
-        rt:String(d.rt||'').slice(0,RT_MAX)
+        rt:String(d.rt||'').slice(0,RT_MAX),
+        /* Версия правил дня: у дней до v0.0.16 её нет, это версия 1 */
+        rv:Math.min(RV,Math.max(1,(+d.rv||1)|0))
       };
     }
   }
@@ -359,6 +367,8 @@ function packBackup(state){
     const hasM=d.m&&Object.keys(d.m).length>0;
     /* С v0.0.12: 11-й элемент строки дня — новые поля (намаз, суннаты, мечеть, причина отдыха) */
     const x={};['nv','nz','sn','ms','rr','rt'].forEach(f=>{if(d[f])x[f]=d[f]});
+    /* Версию правил храним, только если она не 1: так старые строки не растут */
+    if(rvOf(d)>1)x.rv=rvOf(d);
     const hasX=Object.keys(x).length>0;
     if(c.length||d.n||d.rest||d.cl||d.ed||d.fj||hasM||hasX){
       row.push(c,d.n||'',d.rest||0,d.cl||'',d.ed||0,d.fj||0);
@@ -402,7 +412,7 @@ function unpackBackup(raw){
         m:Object.assign({},row[9]||{})
       };
       const x=row[10];
-      if(x&&typeof x==='object'&&!Array.isArray(x))['nv','nz','sn','ms','rr','rt'].forEach(f=>{if(x[f]!==undefined)days[k][f]=x[f]});
+      if(x&&typeof x==='object'&&!Array.isArray(x))['nv','nz','sn','ms','rr','rt','rv'].forEach(f=>{if(x[f]!==undefined)days[k][f]=x[f]});
     }
     return norm(Object.assign({},p,{days}));
   }
@@ -457,7 +467,7 @@ function ens(k){
   let d=S.days[k];
   if(!d){
     const E=exs(),n=Math.floor(pd(k)/864e5);
-    d=S.days[k]={r:{},c:[{t:'',l:0}],n:'',rest:0,nb:bids(),pk:E.length?[0,1,2].map(i=>E[(n*3+i)%E.length].id).filter((v,i,a)=>a.indexOf(v)===i):[],m:{},fj:0,cl:'',ed:0,nv:1,nz:0,sn:0,ms:0,rr:'',rt:''};
+    d=S.days[k]={r:{},c:[{t:'',l:0}],n:'',rest:0,nb:bids(),pk:E.length?[0,1,2].map(i=>E[(n*3+i)%E.length].id).filter((v,i,a)=>a.indexOf(v)===i):[],m:{},fj:0,cl:'',ed:0,nv:1,nz:0,sn:0,ms:0,rr:'',rt:'',rv:RV};
   }
   if(!d.c||!d.c.length)d.c=[{t:'',l:0}];
   if(!d.r)d.r={};
@@ -466,7 +476,7 @@ function ens(k){
 }
 
 /* Прошлый день вне окна правки только показываем, запись о нём не создаём */
-function peek(k){return S.days[k]||{r:{},c:[{t:'',l:0}],n:'',rest:0,nb:bids(),pk:[],m:{},fj:0,cl:'',ed:0,nv:1,nz:0,sn:0,ms:0,rr:'',rt:''}}
+function peek(k){return S.days[k]||{r:{},c:[{t:'',l:0}],n:'',rest:0,nb:bids(),pk:[],m:{},fj:0,cl:'',ed:0,nv:1,nz:0,sn:0,ms:0,rr:'',rt:'',rv:RV}}
 
 /* Награда за намаз нового вида (суннаты и мечеть) и за отжимания */
 const nmXp=d=>d&&d.nv?(SN_XP[d.sn]||0)+(d.ms?MS_XP:0):0;
@@ -501,7 +511,7 @@ function st(d){
   const coinXp=S&&S.settings&&!S.settings.coinsForReligion?Math.max(0,xp-relBx):xp;
   /* rest: 1 бесплатный щадящий, 2 «Полный день отдыха», 3 «Выходной от допов» (засчитывается только с закрытой базой) */
   const rz=d.rest===1||d.rest===2||(d.rest===3&&bo)?1:0;
-  return{bo,bx,relBx,e,ex,xp,coinXp,bc,nb:nbc.length,nbl:nb,rz,ok:bo||rz?1:0,gr:(bo&&e>=3)||rz?1:0,b2,nmx,pux};
+  return{rv:rvOf(d),bo,bx,relBx,e,ex,xp,coinXp,bc,nb:nbc.length,nbl:nb,rz,ok:bo||rz?1:0,gr:(bo&&e>=3)||rz?1:0,b2,nmx,pux};
 }
 
 /* Правило «подряд» для дней: 1 пропуск не обрывает, 2 подряд обрывают; rest:1 сохраняет серию без инкремента, rest:2 не обрывает */
@@ -2246,6 +2256,9 @@ function sr(opts){
   toast(f?'Списано '+f+' 🪙':'Неделя сверена без списаний');
 }
 
+function rulesCard(){
+  return`<h3>Правила игры</h3><div class="cd"><div class="row"><b>📜 Версия правил ${RV}</b><span class="mu">с ${fdm(RULES[RULES.length-1].d)}</span></div><div class="mu" style="margin-top:4px">Новые правила действуют только для дней, начатых после обновления. Прошлые дни, монеты и серии по ним не пересчитываются.</div>${RULES.slice().reverse().map(r=>`<div style="margin-top:6px;font-size:13px">${r.v}. ${esc(r.t)}</div>`).join('')}</div>`;
+}
 function setCard(){
   const stg=S.settings;
   return`<h3>Настройки экономики, экрана и режимов</h3><div class="cd">
@@ -2781,6 +2794,16 @@ function stt(){
       cy('workout');const d=S.days[t],s1=st(d);
       T('57. База закрывается без кружков намаза: время закрытия, серия, бонус +2',()=>!before&&!clBefore&&s1.bo&&s1.b2===2&&!!d.cl&&G().run===1&&(d.nz||0)===0);
     }
+    /* 58. Версия правил у дня: новый день помнит текущую, старые дни без неё = 1, бэкап её хранит */
+    {
+      S=mk();const nd=ens(t);const ndOk=nd.rv===RV&&st(nd).rv===RV;
+      const oldD=Object.assign(mkd(1),{});delete oldD.rv;
+      const n1=norm({version:4,days:{[t]:oldD}}).days[t].rv===1;
+      const big=norm({version:4,days:{[t]:Object.assign(mkd(1),{rv:99})}}).days[t].rv===RV;
+      S.days[ad(t,-1)]=Object.assign(mkd(1),{rv:1});const p1=packBackup(S);
+      const back=unpackBackup(p1);
+      T('58. Версия правил: новый день помнит текущую, старые = 1, версия не выше текущей, бэкап без лишних полей',()=>ndOk&&n1&&big&&back.days[ad(t,-1)].rv===1&&!/rv/.test(p1)&&RULES[0].v===1&&RV>=1);
+    }
   }finally{S=keep;sw=keepSw;sel=keepSel;TS=0}
   rd();
   const ok=R.filter(r=>r[1]).length;
@@ -2813,7 +2836,7 @@ function vS(){
     h+=`<div style="margin-top:8px">`+S.sk.map((x,i)=>x.t==='c'?'':`<div class="cd row"><span>${x.t==='b'?'🧱':'➕'} ${esc(x.n)}</span><button class="bt ${x.on?'g':'n'}" onclick="tg(${i})">${x.on?'Активно':'Архив'}</button></div>`).join('');
     h+=`<div class="cd"><input class="in" data-f="nn" placeholder="Новое направление, например Испанский"><div class="row" style="gap:6px;margin-top:8px"><button class="bt n" style="flex:1" onclick="addSk('e',this)">В допы</button><button class="bt n" style="flex:1" onclick="addSk('b',this)">В базу</button></div><div class="mu" style="margin-top:4px">Архив не стирает XP и историю. Новая база действует со следующего дня.</div></div></div>`;
   }
-  h+=scrCard()+setCard()+`<h3>Данные и резервные копии</h3><div class="cd"><div class="mu">Память устройства: ${stInfo.kb} КБ / 5120 КБ (${stInfo.pct}%)</div><div class="mu" style="margin:4px 0 8px;${stInfo.bkWarn?'color:var(--r);font-weight:600':''}">${stInfo.bkText}</div><div class="row" style="gap:6px"><button class="bt" style="flex:1" onclick="dl()">⬇️ Сохранить бэкап</button><button class="bt n" style="flex:1" onclick="openRestoreModal()">📥 Восстановить</button></div>${hasPrev()?'<button class="bt n" style="width:100%;margin-top:6px" onclick="undoRestore()">↩️ Вернуть данные до замены или сброса</button>':''}${copyKeys().length?'<button class="bt n" style="width:100%;margin-top:6px" onclick="openCopies()">🗂 Служебные копии ('+copyKeys().length+')</button>':''}</div><button class="bt n" style="width:100%;margin-bottom:8px" onclick="stt()">🧪 Самопроверка</button><button class="bt r" style="width:100%" onclick="rz()">Сбросить всё</button><div class="cd" style="margin-top:14px;text-align:center"><button class="bt" style="width:100%" onclick="forceAppUpdate()">Обновить версию</button><div class="mu" style="margin-top:8px;font-size:12px">Загружает свежий index.html без потери данных. При смене иконки/манифеста на iPhone ярлык PWA может потребовать пересоздания.</div><div class="mu" style="margin-top:8px">${APP_VER}</div></div>`;
+  h+=scrCard()+setCard()+rulesCard()+`<h3>Данные и резервные копии</h3><div class="cd"><div class="mu">Память устройства: ${stInfo.kb} КБ / 5120 КБ (${stInfo.pct}%)</div><div class="mu" style="margin:4px 0 8px;${stInfo.bkWarn?'color:var(--r);font-weight:600':''}">${stInfo.bkText}</div><div class="row" style="gap:6px"><button class="bt" style="flex:1" onclick="dl()">⬇️ Сохранить бэкап</button><button class="bt n" style="flex:1" onclick="openRestoreModal()">📥 Восстановить</button></div>${hasPrev()?'<button class="bt n" style="width:100%;margin-top:6px" onclick="undoRestore()">↩️ Вернуть данные до замены или сброса</button>':''}${copyKeys().length?'<button class="bt n" style="width:100%;margin-top:6px" onclick="openCopies()">🗂 Служебные копии ('+copyKeys().length+')</button>':''}</div><button class="bt n" style="width:100%;margin-bottom:8px" onclick="stt()">🧪 Самопроверка</button><button class="bt r" style="width:100%" onclick="rz()">Сбросить всё</button><div class="cd" style="margin-top:14px;text-align:center"><button class="bt" style="width:100%" onclick="forceAppUpdate()">Обновить версию</button><div class="mu" style="margin-top:8px;font-size:12px">Загружает свежий index.html без потери данных. При смене иконки/манифеста на iPhone ярлык PWA может потребовать пересоздания.</div><div class="mu" style="margin-top:8px">${APP_VER}</div></div>`;
   return h;
 }
 
