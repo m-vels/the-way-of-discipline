@@ -45,7 +45,7 @@ h3{font-size:12px;color:var(--mu);text-transform:uppercase;letter-spacing:.5px;m
 .spot.ok{border-color:var(--g);color:var(--g);text-decoration:line-through;opacity:.8}
 </style></head><body><div id="app"></div><nav id="nv"></nav><div id="ov" onclick="if(event.target===this)cm()"><div id="mb"></div></div><div id="ts"></div><script>
 /* ПУТЬ ДИСЦИПЛИНЫ: автономная сборка (GitHub Pages / iOS PWA), схема данных v4, миграция v1/v2/v3, IndexedDB-зеркало, метрики направлений, журнал достижений, аттестации 0–7, прогнозы, сверка Экранного времени и движок ачивок Этапа 3.1. */
-let TS=0;const APP_VER='the-way-of-discipline_v0.0.16';
+let TS=0;const APP_VER='the-way-of-discipline_v0.0.17';
 const LK='pult_v3',OLD_KEYS=['pult_v2','pult_v1','pult','put_discipliny_v2'],MAX_BK_BYTES=65536,LS_LIMIT_BYTES=5242880;
 const BX=[0,1,2,3],EX=[0,1.5,3,5],CX=[0,1.5,3,5,7.5,10,15,30],TH=[0,15,45,100,200,350,600],LB=['—','Мин','Сред','Макс'],CL=['—','15м','30м','60м','1.5ч','2ч','3ч','5ч+'];
 const REL_IDS=['namaz','quran','religion'];
@@ -2804,6 +2804,22 @@ function stt(){
       const back=unpackBackup(p1);
       T('58. Версия правил: новый день помнит текущую, старые = 1, версия не выше текущей, бэкап без лишних полей',()=>ndOk&&n1&&big&&back.days[ad(t,-1)].rv===1&&!/rv/.test(p1)&&RULES[0].v===1&&RV>=1);
     }
+    /* 59. Бэкап в GitHub: ключ живёт отдельно и не попадает в бэкап; кодировка; когда автобэкап */
+    {
+      const keepGh=localStorage.getItem(GH_KEY);
+      try{
+        S=mk();
+        const txt='DPV4:{"n":"Итог дня — проверка ✓ 🕌"}';
+        const rt=b64d(b64e(txt))===txt;
+        ghSet({repo:'me/backup',tok:'github_pat_SECRET123',auto:true,at:0,day:''});
+        const cfg=ghCfg();
+        const noLeak=!packBackup(S).includes('SECRET123')&&!JSON.stringify(S).includes('SECRET123');
+        const emptyNo=!ghNeedAuto(cfg,t);
+        S.days[t]=mkd(1);S.up=Date.now();
+        const yes=ghNeedAuto(cfg,t),doneToday=!ghNeedAuto(Object.assign({},cfg,{day:t}),t),off=!ghNeedAuto(Object.assign({},cfg,{auto:false}),t),old=!ghNeedAuto(Object.assign({},cfg,{at:S.up+1}),t);
+        T('59. Бэкап в GitHub: ключ не попадает в бэкап, русский текст не портится, автобэкап раз в день и не с пустого телефона',()=>rt&&cfg.repo==='me/backup'&&noLeak&&emptyNo&&yes&&doneToday&&off&&old&&ghRepoOk('m-vels/x_y.z')&&!ghRepoOk('bad repo'));
+      }finally{try{if(keepGh===null)localStorage.removeItem(GH_KEY);else localStorage.setItem(GH_KEY,keepGh)}catch(e){}}
+    }
   }finally{S=keep;sw=keepSw;sel=keepSel;TS=0}
   rd();
   const ok=R.filter(r=>r[1]).length;
@@ -2836,7 +2852,7 @@ function vS(){
     h+=`<div style="margin-top:8px">`+S.sk.map((x,i)=>x.t==='c'?'':`<div class="cd row"><span>${x.t==='b'?'🧱':'➕'} ${esc(x.n)}</span><button class="bt ${x.on?'g':'n'}" onclick="tg(${i})">${x.on?'Активно':'Архив'}</button></div>`).join('');
     h+=`<div class="cd"><input class="in" data-f="nn" placeholder="Новое направление, например Испанский"><div class="row" style="gap:6px;margin-top:8px"><button class="bt n" style="flex:1" onclick="addSk('e',this)">В допы</button><button class="bt n" style="flex:1" onclick="addSk('b',this)">В базу</button></div><div class="mu" style="margin-top:4px">Архив не стирает XP и историю. Новая база действует со следующего дня.</div></div></div>`;
   }
-  h+=scrCard()+setCard()+rulesCard()+`<h3>Данные и резервные копии</h3><div class="cd"><div class="mu">Память устройства: ${stInfo.kb} КБ / 5120 КБ (${stInfo.pct}%)</div><div class="mu" style="margin:4px 0 8px;${stInfo.bkWarn?'color:var(--r);font-weight:600':''}">${stInfo.bkText}</div><div class="row" style="gap:6px"><button class="bt" style="flex:1" onclick="dl()">⬇️ Сохранить бэкап</button><button class="bt n" style="flex:1" onclick="openRestoreModal()">📥 Восстановить</button></div>${hasPrev()?'<button class="bt n" style="width:100%;margin-top:6px" onclick="undoRestore()">↩️ Вернуть данные до замены или сброса</button>':''}${copyKeys().length?'<button class="bt n" style="width:100%;margin-top:6px" onclick="openCopies()">🗂 Служебные копии ('+copyKeys().length+')</button>':''}</div><button class="bt n" style="width:100%;margin-bottom:8px" onclick="stt()">🧪 Самопроверка</button><button class="bt r" style="width:100%" onclick="rz()">Сбросить всё</button><div class="cd" style="margin-top:14px;text-align:center"><button class="bt" style="width:100%" onclick="forceAppUpdate()">Обновить версию</button><div class="mu" style="margin-top:8px;font-size:12px">Загружает свежий index.html без потери данных. При смене иконки/манифеста на iPhone ярлык PWA может потребовать пересоздания.</div><div class="mu" style="margin-top:8px">${APP_VER}</div></div>`;
+  h+=scrCard()+setCard()+rulesCard()+`<h3>Данные и резервные копии</h3><div class="cd"><div class="mu">Память устройства: ${stInfo.kb} КБ / 5120 КБ (${stInfo.pct}%)</div><div class="mu" style="margin:4px 0 8px;${stInfo.bkWarn?'color:var(--r);font-weight:600':''}">${stInfo.bkText}</div><div class="row" style="gap:6px"><button class="bt" style="flex:1" onclick="dl()">⬇️ Сохранить бэкап</button><button class="bt n" style="flex:1" onclick="openRestoreModal()">📥 Восстановить</button></div>${ghCard()}${hasPrev()?'<button class="bt n" style="width:100%;margin-top:6px" onclick="undoRestore()">↩️ Вернуть данные до замены или сброса</button>':''}${copyKeys().length?'<button class="bt n" style="width:100%;margin-top:6px" onclick="openCopies()">🗂 Служебные копии ('+copyKeys().length+')</button>':''}</div><button class="bt n" style="width:100%;margin-bottom:8px" onclick="stt()">🧪 Самопроверка</button><button class="bt r" style="width:100%" onclick="rz()">Сбросить всё</button><div class="cd" style="margin-top:14px;text-align:center"><button class="bt" style="width:100%" onclick="forceAppUpdate()">Обновить версию</button><div class="mu" style="margin-top:8px;font-size:12px">Загружает свежий index.html без потери данных. При смене иконки/манифеста на iPhone ярлык PWA может потребовать пересоздания.</div><div class="mu" style="margin-top:8px">${APP_VER}</div></div>`;
   return h;
 }
 
@@ -3274,6 +3290,99 @@ function ap(){
 }
 function rz(){om(`<b>Сбросить весь прогресс?</b><p class="mu" style="margin:8px 0">Сначала сохрани файл. Это действие стирает историю, XP и награды.</p><div class="row" style="gap:8px"><button class="bt n" style="flex:1" onclick="cm()">Отмена</button><button class="bt r" style="flex:1" onclick="wipe()">Стереть</button></div>`)}
 
+/* Бэкап в приватный репозиторий GitHub (с v0.0.17).
+   Ключ и адрес хранятся отдельно от данных (localStorage 'pult_gh'), поэтому не попадают ни в бэкап, ни в зеркало.
+   Файл backup.txt в репозитории каждый раз заменяется новым; прежние версии остаются только в истории репозитория. */
+const GH_KEY='pult_gh',GH_FILE='backup.txt';
+function ghCfg(){try{const o=JSON.parse(localStorage.getItem(GH_KEY)||'null');return o&&o.tok&&o.repo?o:null}catch(e){return null}}
+function ghSet(o){try{if(o)localStorage.setItem(GH_KEY,JSON.stringify(o));else localStorage.removeItem(GH_KEY)}catch(e){}}
+const ghRepoOk=r=>/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(r||'');
+function b64e(str){const b=new TextEncoder().encode(str);let s='';for(let i=0;i<b.length;i+=32768)s+=String.fromCharCode.apply(null,b.subarray(i,i+32768));return btoa(s)}
+function b64d(b64){const s=atob(String(b64||'').replace(/\s/g,''));const b=new Uint8Array(s.length);for(let i=0;i<s.length;i++)b[i]=s.charCodeAt(i);return new TextDecoder().decode(b)}
+/* Есть ли что беречь: пустой телефон не должен затирать бэкап в облаке */
+const ghLocalDays=()=>Object.keys(S.days).filter(k=>{const d=S.days[k];return d&&(st(d).xp>0||d.rest||(d.n||'').trim())}).length;
+/* Автосохранение: раз в день, если данные менялись после прошлой выгрузки и на телефоне есть что беречь */
+function ghNeedAuto(cfg,today){return!!(cfg&&cfg.auto!==false&&cfg.day!==today&&(S.up||0)>(cfg.at||0)&&ghLocalDays()>0)}
+async function ghApi(cfg,path,opt){
+  const r=await fetch('https://api.github.com/repos/'+cfg.repo+path,Object.assign({cache:'no-store'},opt||{},{headers:Object.assign({'Accept':'application/vnd.github+json','Authorization':'Bearer '+cfg.tok,'X-GitHub-Api-Version':'2022-11-28'},(opt&&opt.headers)||{})}));
+  if(r.status===404)return{status:404,j:null};
+  const j=await r.json().catch(()=>null);
+  if(!r.ok)throw new Error(r.status===401?'Ключ не подходит или истёк':r.status===403?'У ключа нет доступа к этому репозиторию':'GitHub ответил ошибкой '+r.status);
+  return{status:r.status,j};
+}
+async function ghRead(cfg){
+  const {j}=await ghApi(cfg,'/contents/'+GH_FILE);
+  if(!j)return null;
+  return{sha:j.sha,text:b64d(j.content)};
+}
+let ghBusy=false;
+/* force: ручная кнопка (с вопросом, если в облаке больше дней); auto: тихо пропускает такие случаи */
+async function ghBackup(mode){
+  const cfg=ghCfg();if(!cfg||ghBusy)return;
+  ghBusy=true;
+  try{
+    const cur=await ghRead(cfg);
+    if(cur&&mode!=='force'){
+      let cloudDays=0;try{cloudDays=Object.keys(unpackBackup(cur.text).days).length}catch(e){}
+      if(cloudDays>Object.keys(S.days).length){
+        if(mode==='auto'){toast('☁️ Автобэкап пропущен: в GitHub дней больше, чем на телефоне');return}
+        ghBusy=false;
+        ask('В GitHub бэкап больше ('+cloudDays+' дн.), чем данные на телефоне ('+Object.keys(S.days).length+' дн.). Всё равно заменить его?',()=>ghBackup('force'),null,'Заменить');
+        return;
+      }
+    }
+    const body={message:'Бэкап '+ds()+' '+new Date().toTimeString().slice(0,5),content:b64e(packBackup(S))};
+    if(cur)body.sha=cur.sha;
+    await ghApi(cfg,'/contents/'+GH_FILE,{method:'PUT',body:JSON.stringify(body),headers:{'Content-Type':'application/json'}});
+    const now=Date.now();
+    S.bk=now;persist();
+    ghSet(Object.assign(cfg,{at:now,day:ds()}));
+    if(!TS){rd();toast(mode==='auto'?'☁️ Автобэкап сохранён в GitHub':'☁️ Бэкап сохранён в GitHub')}
+  }catch(e){toast('☁️ Бэкап не сохранён: '+(e&&e.message||'нет связи'))}
+  finally{ghBusy=false}
+}
+async function ghRestore(){
+  const cfg=ghCfg();if(!cfg)return;
+  try{
+    const cur=await ghRead(cfg);
+    if(!cur){toast('В репозитории ещё нет бэкапа');return}
+    confirmRestore(unpackBackup(cur.text));
+  }catch(e){toast('☁️ Не удалось загрузить: '+(e&&e.message||'нет связи'))}
+}
+function ghAuto(){if(!TS&&ghNeedAuto(ghCfg(),ds()))ghBackup('auto')}
+function ghCard(){
+  const cfg=ghCfg();
+  if(!cfg)return`<div style="border-top:1px solid var(--ln);margin-top:10px;padding-top:10px"><button class="bt n" style="width:100%" onclick="ghSetup()">☁️ Настроить бэкап в GitHub</button><div class="mu" style="margin-top:4px">Бэкап одной кнопкой и сам раз в день, в твой приватный репозиторий.</div></div>`;
+  const last=cfg.at?new Date(cfg.at):null;
+  return`<div style="border-top:1px solid var(--ln);margin-top:10px;padding-top:10px"><div class="row"><b>☁️ GitHub</b><span class="mu">${esc(cfg.repo)}</span></div><div class="mu" style="margin:4px 0 8px">${last?'Последний: '+fdm(ds(last))+' в '+last.toTimeString().slice(0,5):'Ещё не сохранялся'} · авто раз в день</div><div class="row" style="gap:6px"><button class="bt g" style="flex:1" onclick="ghBackup()">☁️ Бэкап</button><button class="bt n" style="flex:1" onclick="ghRestore()">📥 Из GitHub</button></div><button class="bt n sm" style="width:100%;margin-top:6px" onclick="ghSetup()">Изменить или отключить</button></div>`;
+}
+function ghSetup(){
+  const cfg=ghCfg()||{repo:'',tok:''};
+  om(`<b>☁️ Бэкап в GitHub</b><p class="mu" style="margin:6px 0">Нужен приватный репозиторий и ключ доступа только к нему. Ключ хранится лишь на этом телефоне и в бэкап не попадает.</p>
+  <label class="mu">Репозиторий (имя/репозиторий)</label><input class="in" data-f="repo" placeholder="m-vels/discipline-backup" value="${esc(cfg.repo)}" autocapitalize="off" autocorrect="off" spellcheck="false">
+  <label class="mu" style="display:block;margin-top:8px">Ключ доступа (github_pat_…)</label><input class="in" data-f="tok" type="password" placeholder="${cfg.tok?'сохранён, оставь пустым':'вставь ключ'}" autocapitalize="off" autocorrect="off" spellcheck="false">
+  <button class="bt g" style="width:100%;margin-top:10px" onclick="ghSave(this)">Проверить и сохранить</button>
+  ${ghCfg()?'<button class="bt r" style="width:100%;margin-top:6px" onclick="ghSet(null);cm();rd();toast(\'Бэкап в GitHub отключён\')">Отключить</button>':''}
+  <button class="bt n" style="width:100%;margin-top:6px" onclick="cm()">Закрыть</button>`);
+}
+async function ghSave(btn){
+  const box=btn.closest('#mb'),old=ghCfg();
+  const repo=box.querySelector('[data-f="repo"]').value.trim().replace(/^https?:\/\/github\.com\//,'').replace(/\.git$|\/$/g,'');
+  const tok=box.querySelector('[data-f="tok"]').value.trim()||(old&&old.tok)||'';
+  if(!ghRepoOk(repo)){toast('Впиши репозиторий как имя/репозиторий');return}
+  if(!tok){toast('Вставь ключ доступа');return}
+  btn.disabled=true;btn.textContent='Проверяю…';
+  try{
+    const {status,j}=await ghApi({repo,tok},'');
+    if(status===404||!j)throw new Error('Репозиторий не найден или ключ не даёт к нему доступ');
+    if(!j.private)throw new Error('Репозиторий публичный. Для бэкапа нужен приватный');
+    if(j.permissions&&!j.permissions.push)throw new Error('У ключа нет права записи');
+    ghSet({repo,tok,auto:true,at:old&&old.repo===repo?old.at:0,day:old&&old.repo===repo?old.day:''});
+    cm();rd();toast('☁️ GitHub подключён');
+    ghBackup();
+  }catch(e){btn.disabled=false;btn.textContent='Проверить и сохранить';toast(e&&e.message||'Нет связи')}
+}
+
 function getRawLocal(){
   try{
     let raw=localStorage.getItem(LK);
@@ -3321,5 +3430,6 @@ setInterval(()=>{tick();newDayCheck()},30000);
 /* iPhone замораживает таймеры в фоне: проверяем дату сразу при возвращении */
 /* Офлайн-режим: только на сайте (http/https), из файла не работает */
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{});
-document.addEventListener('visibilitychange',()=>{if(!document.hidden){newDayCheck();tick();if(tab==='t'&&!$('#ov').classList.contains('o'))rd()}});
+setTimeout(ghAuto,4000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){newDayCheck();tick();setTimeout(ghAuto,1500);if(tab==='t'&&!$('#ov').classList.contains('o'))rd()}});
 </script></body></html>
