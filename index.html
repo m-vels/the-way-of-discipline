@@ -45,7 +45,7 @@ h3{font-size:12px;color:var(--mu);text-transform:uppercase;letter-spacing:.5px;m
 .spot.ok{border-color:var(--g);color:var(--g);text-decoration:line-through;opacity:.8}
 </style></head><body><div id="app"></div><nav id="nv"></nav><div id="ov" onclick="if(event.target===this)cm()"><div id="mb"></div></div><div id="ts"></div><script>
 /* ПУТЬ ДИСЦИПЛИНЫ: автономная сборка (GitHub Pages / iOS PWA), схема данных v4, миграция v1/v2/v3, IndexedDB-зеркало, метрики направлений, журнал достижений, аттестации 0–7, прогнозы, сверка Экранного времени и движок ачивок Этапа 3.1. */
-let TS=0;const APP_VER='the-way-of-discipline_v0.0.13';
+let TS=0;const APP_VER='the-way-of-discipline_v0.0.14';
 const LK='pult_v3',OLD_KEYS=['pult_v2','pult_v1','pult','put_discipliny_v2'],MAX_BK_BYTES=65536,LS_LIMIT_BYTES=5242880;
 const BX=[0,1,2,3],EX=[0,1.5,3,5],CX=[0,1.5,3,5,7.5,10,15,30],TH=[0,15,45,100,200,350,600],LB=['—','Мин','Сред','Макс'],CL=['—','15м','30м','60м','1.5ч','2ч','3ч','5ч+'];
 const REL_IDS=['namaz','quran','religion'];
@@ -481,19 +481,18 @@ function st(d){
   const z={bo:0,bx:0,relBx:0,e:0,ex:0,xp:0,coinXp:0,bc:0,nb:0,nbl:[],ok:0,gr:0,b2:0,nmx:0,pux:0};
   if(!d)return z;
   const nb=d.nb||bids(),R=d.r||{},nv=!!d.nv;
-  let bx=0,relBx=0,bc=0,e=0,ex=0,bcNoNm=0,nbNoNm=0;
+  let bx=0,relBx=0,bc=0,e=0,ex=0;
   nb.forEach(i=>{
     const l=R[i]||0,free=nv&&i==='namaz';
-    if(!free)nbNoNm++;
-    if(l){bc++;if(!free){bcNoNm++;bx+=BX[l];if(REL_IDS.includes(i))relBx+=BX[l]}}
+    if(l){bc++;if(!free){bx+=BX[l];if(REL_IDS.includes(i))relBx+=BX[l]}}
   });
   for(const k in R){
     if(!nb.includes(k)&&R[k]){e++;ex+=EX[R[k]]}
   }
   (d.c||[]).forEach(c=>{if(c.l){e++;ex+=CX[c.l]||0}});
   const bo=nb.length>0&&bc===nb.length;
-  /* Бонус +2: в днях нового вида намаз в него не входит (считается по остальной базе) */
-  const b2=nv?(nbNoNm>0&&bcNoNm===nbNoNm?2:0):(bo?2:0);
+  /* Бонус +2 только за всю базу, включая намаз (с v0.0.14 и для дней нового вида). Сам намаз ни XP, ни монет не даёт */
+  const b2=bo?2:0;
   const nmx=nmXp(d),pux=puXp(d);
   relBx+=nmx;
   const xp=bx+b2+ex+nmx+pux;
@@ -1577,7 +1576,8 @@ function AC(){
       if(hs>halfStage)halfStage=hs;
     }
     if(ok&&((w.social||0)+Math.max(0,(w.video||0)-(w.studyVideo||0)))/7<=60){ascCur++;if(ascCur>ascBest)ascBest=ascCur}else ascCur=0;
-    if(ok&&w.allowance>0&&w.allowance<=tgtAlw&&w.excess===0&&w.fee===0){ladCur++;if(ladCur>ladBest)ladBest=ladCur}else ladCur=0;
+    /* С v0.0.14: реальное время, а не лимит. Instagram и YouTube (без учебного видео) каждый в среднем не выше цели в день */
+    if(ok&&(w.social||0)<=tgtAlw*7&&Math.max(0,(w.video||0)-(w.studyVideo||0))<=tgtAlw*7){ladCur++;if(ladCur>ladBest)ladBest=ladCur}else ladCur=0;
   });
 
   const addA=rows=>rows.forEach(([id,n,cat,tag,st,ti,u,v,rep,desc,sk,repTriggers])=>{
@@ -1654,7 +1654,7 @@ function AC(){
     ['sc_word','Сдержал слово','screen','[экран]',[1,4,12,26],[0,1,2,3],'недель подряд',wordBest,0,'Сверенные недели подряд в лимите без списаний','Экран'],
     ['sc_half','Полсуток на обратной стороне','screen','[экран]',[1,2,3,4,5],[0,1,2,3,4],'уровн.',halfStage,0,'Средний экран без рабочих ≤6ч · ≤5ч · ≤4ч · ≤3ч · ≤2ч/день','Экран'],
     ['sc_ascetic','Цифровой аскет','screen','[экран]',[1,4,12],[1,2,3],'недель подряд',ascBest,0,'Развлекательный экран ≤60 мин/день: 1 нед. · 4 подряд · 12 подряд','Экран'],
-    ['sc_ladder','Лестница пройдена','screen','[экран]',[4],[2],'недель подряд',ladBest,0,'Целевой лимит достигнут и удержан 4 недели подряд','Экран']
+    ['sc_ladder','Лестница пройдена','screen','[экран]',[4],[2],'недель подряд',ladBest,0,'Instagram и YouTube (без учебного видео) каждый в среднем не выше «Цели лимита экрана» в день, 4 сверенные недели подряд','Экран']
   ]);
 
   return L;
@@ -2000,7 +2000,7 @@ const ABOUT={
   sc_word:'Сверенные недели подряд, когда ни одно приложение не вышло за бесплатный лимит и не было штрафа. Недели замера не считаются.',
   sc_half:'Сколько в среднем за день телефон занят не работой. Нужно вписывать общее время телефона в сверке. Ступени: 6, 5, 4, 3 и 2 часа в день.',
   sc_ascetic:'Ленты и развлекательное видео вместе не больше 60 минут в день в среднем за неделю. Сначала 1 неделя, потом 4 и 12 недель подряд.',
-  sc_ladder:'Недельный лимит экрана не выше «Цели лимита экрана» из настроек, и без перерасхода 4 недели подряд. Сейчас лимит всегда 90 минут, поэтому ачивка откроется, только если цель в настройках 90 или больше.',
+  sc_ladder:'Спуск к своей цели. Смотрится реальное время за неделю: и Instagram, и YouTube (учебное видео не считается) в среднем не больше «Цели лимита экрана» в день (Ещё → Настройки, по умолчанию 60 минут). Нужно 4 сверенные недели подряд.',
   sec_early:'Закрываешь базу рано утром, до 09:00.',
   sec_owl:'10 дней подряд база закрыта до 21:00, вечер свободен.',
   sec_poly:'Неделя, когда каждый из четырёх языков (арабский, турецкий, английский, немецкий) отмечен минимум 5 дней.',
@@ -2689,7 +2689,7 @@ function stt(){
       T('45. «Теоретик», «Диванный критик» и «Забытая сверка»: появляются и искупаются',()=>th0&&!th0.red&&th1&&th1.red&&c0&&c0.d===ad(t,-27)&&!c0.red&&c1&&c1.red&&sv0.length>=3&&sv1.length===1&&sv1[0].red);
     }
 
-    /* 46. Намаз нового вида: 5 кружков без XP, суннаты и мечеть с наградой, бонус +2 без намаза */
+    /* 46. Намаз нового вида: 5 кружков без XP, суннаты и мечеть с наградой, бонус +2 только со всей базой и намазом */
     {
       S=mk();sel=t;S.days[t]=Object.assign(mkd(0),{nv:1});
       [0,1,2,3].forEach(j=>tgNz(j));const four=st(S.days[t]);
@@ -2699,13 +2699,13 @@ function stt(){
       tgSn();const snMin=st(S.days[t]),lvMin=S.days[t].r.namaz;tgSn();const lvMax=S.days[t].r.namaz;const snMax=st(S.days[t]);tgSn();const snOff=st(S.days[t]);
       tgMs();const ms=st(S.days[t]);
       tgNz(0);const missed=st(S.days[t]);
-      T('46. Намаз: 5 кружков закрывают его без XP; база закрыта только со всеми 5; бонус +2 за остальную базу',()=>!four.bc&&five.bc===1&&five.xp===0&&!five.bo&&full.bo&&full.xp===4+2&&full.b2===2&&missed.b2===2&&!missed.bo&&missed.xp===4+2+5);
+      T('46. Намаз: 5 кружков закрывают его без XP; база закрыта только со всеми 5; бонус +2 только со всей базой и намазом, пункты базы платят и без намаза',()=>!four.bc&&five.bc===1&&five.xp===0&&!five.bo&&full.bo&&full.xp===4+2&&full.b2===2&&missed.b2===0&&!missed.bo&&missed.xp===4+5);
       T('47. Суннаты по кругу: минимум +3, максимум +10, снова ничего; мечеть +5 за день',()=>snMin.xp===full.xp+3&&lvMin===2&&lvMax===3&&snMax.xp===full.xp+10&&snOff.xp===full.xp&&ms.xp===full.xp+5);
       S.days[t].sn=2;nmSync(S.days[t]);
       S.settings.coinsForReligion=false;const relOff=st(S.days[t]);S.settings.coinsForReligion=true;
       const old=st(Object.assign(mkd(1),{r:{namaz:3,quran:1,english:1,religion:1,workout:1}}));
       const back=unpackBackup(packBackup(S)).days[t];
-      T('48. Старые дни намаза как раньше; монеты за суннаты/мечеть выключаются вместе с религией; бэкап хранит кружки',()=>old.xp===3+4+2&&relOff.xp===21&&relOff.coinXp===4&&back.nv===1&&back.nz===30&&back.sn===2&&back.ms===1&&back.r.namaz===undefined);
+      T('48. Старые дни намаза как раньше; монеты за суннаты/мечеть выключаются вместе с религией; бэкап хранит кружки',()=>old.xp===3+4+2&&relOff.xp===19&&relOff.coinXp===2&&back.nv===1&&back.nz===30&&back.sn===2&&back.ms===1&&back.r.namaz===undefined);
     }
 
     /* 49. Отжимания: по дням, правка не удваивает, 1 XP за 50 (до 4), рекорд — максимум */
@@ -2758,6 +2758,19 @@ function stt(){
       openLv();const all=$('#mb').innerHTML;
       openLv('namaz');const one=$('#mb').innerHTML;cm();
       T('55. Список уровней: все ранги с опытом и 7 уровней направления с названиями',()=>RK.every(r=>all.includes(esc(r[1]))&&all.includes(r[0]+' XP'))&&TH.every(v=>one.includes(v+' XP'))&&one.includes(esc(S.sk.find(x=>x.id==='namaz').l.split('|')[6])));
+    }
+    /* 56. «Лестница пройдена» по реальному времени */
+    {
+      S=mk();S.settings.allowanceTarget=60;const w0=ad(mon(t),-21);
+      const put=(i,so,vi,sv)=>S.screen.weeks[ad(w0,7*i)]={social:so,video:vi,studyVideo:sv||0,work:0,total:0,entered:true,allowance:630,excess:0,fee:0,apps:1};
+      [0,1,2,3].forEach(i=>put(i,400,420));
+      const lad=()=>AC().find(l=>l.id==='sc_ladder').v;
+      const ok4=lad()===4;
+      put(2,400,500,100);const study=lad()===4;
+      put(2,421,100);const brokeSo=lad()===2;
+      put(2,100,500);const brokeVi=lad()===2;
+      S.settings.allowanceTarget=90;const hi=lad()===4;
+      T('56. «Лестница пройдена»: Instagram и YouTube каждый не выше цели в день, учебное видео не в счёт, 4 недели подряд',()=>ok4&&study&&brokeSo&&brokeVi&&hi);
     }
   }finally{S=keep;sw=keepSw;sel=keepSel;TS=0}
   rd();
