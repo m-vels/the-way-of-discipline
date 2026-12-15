@@ -1,6 +1,6 @@
 # Карта проекта «Путь Дисциплины»
 
-Версия: `the-way-of-discipline_v0.0.21`. Здесь описано, как всё устроено **сейчас**. История изменений лежит в `CHANGELOG.md`, правила работы с ИИ в `CLAUDE.md`.
+Версия: `the-way-of-discipline_v0.0.22`. Здесь описано, как всё устроено **сейчас**. История изменений лежит в `CHANGELOG.md`, правила работы с ИИ в `CLAUDE.md`.
 
 ## 1. Что это
 Личный игровой трекер привычек для iPhone. Один файл `index.html` (HTML, CSS, JavaScript без библиотек), `manifest.json`, иконки `icon-180/192/512.png` и `sw.js` (офлайн-режим: сначала сеть, кэш запасной). Опубликован через GitHub Pages из ветки `main`, запускается с экрана «Домой».
@@ -88,7 +88,7 @@
 | Испытания месяца | `CH_START, CH_NAMES, chalEval, chalEv, chalPts, chalPtsFor, renderChal` |
 | Анти-ачивки | `ANTI` (виды и ОС), `antiList` (вычисление), `antiEv` (ОС и уведомления), `antiPts, renderAnti` |
 | Экраны | `vT, vW, vP, vR, vA, vS (skOpen), rd` |
-| Тренировки | `woPlan` (программы из плана), `woNorm, woPack`, логика `woBegin, woNext, woMark, woUndo, woMove, woFinish, woPause, woResume, woMins, woNextPlan`, правила v2 `woLevel, woSync, WO_PU_MIN, WO_PU_MID`, неделя плана `woWeek, woLight, woAdj, woAdjP, woAdGuess, woPlanCard, woCfgOpen`, результаты `woResSet, woLogRes, woResOpen, woPrev`, карта мышц `WO_MU, WO_MU_RULES, woMuGuess, woMuOf, woMuSets, woMuLv, WO_MU_FILL, woBest, woMuPlanned, WO_BODY, woFig, woMuView, woMuDetail`, выбор мышц в редакторе `woMuChips, woMcTap, woEdName`, таймер и звук `woTick, woBeep, woUnlock, woWake`, экраны `vW, woPrView, woRun`, редактор `woEdit, woRead, woEdOp, woEdSave, woEdView` |
+| Тренировки | `woPlan` (программы из плана), `woNorm, woPack`, логика `woBegin, woNext, woMark, woUndo, woMove, woFinish, woPause, woResume, woMins, woNextPlan`, правила v2 `woLevel, woSync, WO_PU_MIN, WO_PU_MID`, неделя плана `woWeek, woLight, woAdj, woAdjP, woAdGuess, woPlanCard, woCfgOpen`, результаты `woResSet, woLogRes, woResOpen, woPrev`, карта мышц `WO_MU, WO_MU_RULES, woMuGuess, woMuOf, woMuSets, woMuLv, WO_MU_FILL, woBest, woMuPlanned, WO_BODY` (контуры фигуры из react-native-body-highlighter, MIT; ключ '' — нейтральные части), `WO_FIG` (рамка и деление дельты), `woFig` (цвета `--mz --mn --m1..--m3` в CSS), ` woMuView, woMuDetail`, выбор мышц в редакторе `woMuChips, woMcTap, woEdName`, таймер и звук `woTick, woBeep, woUnlock, woWake`, экраны `vW, woPrView, woRun`, редактор `woEdit, woRead, woEdOp, woEdSave, woEdView` |
 | Бэкап в GitHub | `GH_KEY, GH_FILE, ghCfg, ghSet, ghApi, ghRead, ghBackup(mode), ghRestore, ghAuto, ghNeedAuto, ghCard, ghSetup, ghSave, b64e, b64d` |
 | Данные | `persist, save, dl, ap, wipe, undoRestore, openCopies`, запуск и регистрация `sw.js` в конце файла |
 | Тесты | `stt` — 63 проверки (№ 1–63). На GitHub их же запускает `.github/workflows/selfcheck.yml` через `tests/selfcheck.js` при каждом PR и изменении `main` |
