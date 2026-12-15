@@ -49,7 +49,7 @@ h3{font-size:12px;color:var(--mu);text-transform:uppercase;letter-spacing:.5px;m
 .woD{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:3px;max-width:96px}.woD i{width:10px;height:10px;border-radius:50%;background:var(--ln)}.woD i.on{background:var(--g)}.woD small{width:100%;text-align:right;color:var(--mu);font-size:12px}
 </style></head><body><div id="app"></div><nav id="nv"></nav><div id="ov" onclick="if(event.target===this)cm()"><div id="mb"></div></div><div id="ts"></div><script>
 /* ПУТЬ ДИСЦИПЛИНЫ: автономная сборка (GitHub Pages / iOS PWA), схема данных v4, миграция v1/v2/v3, IndexedDB-зеркало, метрики направлений, журнал достижений, аттестации 0–7, прогнозы, сверка Экранного времени и движок ачивок Этапа 3.1. */
-let TS=0;const APP_VER='the-way-of-discipline_v0.0.19';
+let TS=0;const APP_VER='the-way-of-discipline_v0.0.20';
 const LK='pult_v3',OLD_KEYS=['pult_v2','pult_v1','pult','put_discipliny_v2'],MAX_BK_BYTES=65536,LS_LIMIT_BYTES=5242880;
 const BX=[0,1,2,3],EX=[0,1.5,3,5],CX=[0,1.5,3,5,7.5,10,15,30],TH=[0,15,45,100,200,350,600],LB=['—','Мин','Сред','Макс'],CL=['—','15м','30м','60м','1.5ч','2ч','3ч','5ч+'];
 const REL_IDS=['namaz','quran','religion'];
@@ -368,9 +368,13 @@ const WO_SIDES={'':'',nogu:'на каждую ногу',ruku:'на каждую 
 const WO_ORDER=['A','B','C'];  /* очередь по плану: после А всегда Б, после Б — С, после С — А */
 /* Упражнение: n название, b блок (одинаковый b = чередуются парой), sets подходы, sd стороны, reps повторы,
    w вес/снаряд, rest отдых после подхода (сек), wk таймер работы (сек, 0 = нет), ch раунды идут сами, tip подсказка */
-function woX(o){return Object.assign({id:uid('x'),n:'Упражнение',b:1,sets:3,sd:'',reps:'',w:'',rest:WO_REST,wk:0,ch:0,tip:''},o)}
+/* ad — что подстраивается под неделю плана ('' нет, cardioA, cardioB, german, jumps), au — подстройка включена */
+const WO_AD=['','cardioA','cardioB','german','jumps'];
+function woX(o){return Object.assign({id:uid('x'),n:'Упражнение',b:1,sets:3,sd:'',reps:'',w:'',rest:WO_REST,wk:0,ch:0,tip:'',ad:'',au:1},o)}
 /* Программа из плана. id упражнений постоянные (a0, a1…), чтобы нетронутую программу хранить в бэкапе одной меткой */
-function woPlan(src){const p=woPlan0(src);if(p)p.ex.forEach((x,i)=>x.id=src.toLowerCase()+i);return p}
+function woPlan(src){const p=woPlan0(src);if(p)p.ex.forEach((x,i)=>{x.id=src.toLowerCase()+i;if(!x.ad)x.ad=woAdGuess(src,x.n)});return p}
+/* Какие упражнения плана подстраиваются под неделю (и для программ, сохранённых до v0.0.20) */
+function woAdGuess(src,n){return n==='Кардио-круги'?(src==='B'?'cardioB':'cardioA'):/^Герман/.test(n)?'german':n==='Прыжки из приседа'?'jumps':''}
 function woPlan0(src){
   const W='Быстрая ходьба или марш на месте 3 мин; суставная разминка 2 мин; ягодичный мост 15 повторов; один лёгкий подход первого упражнения.';
   const warm=(t)=>woX({n:'Разминка',b:0,sets:1,reps:'8–10 мин',rest:0,tip:t||W});
@@ -419,31 +423,35 @@ function woPlan0(src){
   return null;
 }
 function woDefault(){return['A','B','C'].map(woPlan)}
-function woBlank(){return{pr:woDefault(),log:[],cur:null}}
+const WO_START='2026-12-15',WO_MEAS='2027-01-10';
+function woBlank(){return{pr:woDefault(),log:[],cur:null,cfg:{start:WO_START,meas:WO_MEAS,light:[]}}}
 
 const woStr=(v,n)=>String(v==null?'':v).slice(0,n);
 const woInt=(v,a,b,d)=>{v=Math.round(+v);return isFinite(v)?Math.min(b,Math.max(a,v)):d};
 function woNormX(x){
   if(!x||typeof x!=='object')return null;
-  return{id:sid(x.id,'x'),n:woStr(x.n,80)||'Упражнение',b:woInt(x.b,0,99,1),sets:woInt(x.sets,1,30,3),sd:WO_SIDES[x.sd]!==undefined?x.sd:'',reps:woStr(x.reps,80),w:woStr(x.w,160),rest:woInt(x.rest,0,900,WO_REST),wk:woInt(x.wk,0,3600,0),ch:x.ch?1:0,tip:woStr(x.tip,800)};
+  return{id:sid(x.id,'x'),n:woStr(x.n,80)||'Упражнение',b:woInt(x.b,0,99,1),sets:woInt(x.sets,1,30,3),sd:WO_SIDES[x.sd]!==undefined?x.sd:'',reps:woStr(x.reps,80),w:woStr(x.w,160),rest:woInt(x.rest,0,900,WO_REST),wk:woInt(x.wk,0,3600,0),ch:x.ch?1:0,tip:woStr(x.tip,800),ad:WO_AD.includes(x.ad)?x.ad:'',au:x.au===0||x.au===false?0:1};
 }
 function woNormPr(p){
   if(!p||typeof p!=='object')return null;
-  return{id:sid(p.id,'p'),src:WO_ORDER.includes(p.src)?p.src:'',n:woStr(p.n,60)||'Тренировка',sub:woStr(p.sub,120),dur:woStr(p.dur,30),ex:Array.isArray(p.ex)?p.ex.map(woNormX).filter(Boolean):[]};
+  return{id:sid(p.id,'p'),src:WO_ORDER.includes(p.src)?p.src:'',n:woStr(p.n,60)||'Тренировка',sub:woStr(p.sub,120),dur:woStr(p.dur,30),ex:Array.isArray(p.ex)?p.ex.map(x=>{const y=woNormX(x);if(y&&x.ad===undefined&&WO_ORDER.includes(p.src))y.ad=woAdGuess(p.src,y.n);return y}).filter(Boolean):[]};
 }
 function woNorm(w){
-  const o={pr:[],log:[],cur:null};
+  const o={pr:[],log:[],cur:null,cfg:null};
   if(!w||typeof w!=='object')return woBlank();
+  const cf=w.cfg&&typeof w.cfg==='object'?w.cfg:{},okd=v=>typeof v==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(v);
+  o.cfg={start:okd(cf.start)?cf.start:WO_START,meas:okd(cf.meas)?cf.meas:WO_MEAS,light:Array.isArray(cf.light)?[...new Set(cf.light.map(v=>woInt(v,1,999,0)).filter(Boolean))].sort((a,b)=>a-b):[]};
   /* {src, def:1} — программа как в плане без правок (так её пишет бэкап) */
   o.pr=Array.isArray(w.pr)?w.pr.map(p=>p&&p.def&&WO_ORDER.includes(p.src)?Object.assign(woPlan(p.src),{id:sid(p.id,'p')}):woNormPr(p)).filter(Boolean):woDefault();
-  if(Array.isArray(w.log))o.log=w.log.filter(l=>l&&typeof l==='object').map(l=>({id:sid(l.id,'wl'),p:woStr(l.p,40),n:woStr(l.n,60),d:/^\d{4}-\d{2}-\d{2}$/.test(l.d)?l.d:ds(),s:+l.s||0,e:+l.e||0,pz:Math.max(0,+l.pz||0),ok:l.ok?1:0,x:Array.isArray(l.x)?l.x.filter(Array.isArray).map(r=>[woStr(r[0],80),woInt(r[1],0,30,0),woInt(r[2],1,30,1)]):[]}));
+  if(Array.isArray(w.log))o.log=w.log.filter(l=>l&&typeof l==='object').map(l=>({id:sid(l.id,'wl'),p:woStr(l.p,40),n:woStr(l.n,60),d:/^\d{4}-\d{2}-\d{2}$/.test(l.d)?l.d:ds(),s:+l.s||0,e:+l.e||0,pz:Math.max(0,+l.pz||0),ok:l.ok?1:0,x:Array.isArray(l.x)?l.x.filter(Array.isArray).map(r=>[woStr(r[0],80),woInt(r[1],0,30,0),woInt(r[2],1,30,1),woStr(r[3],80),woStr(r[4],160)]):[]}));
   const c=w.cur;
   if(c&&typeof c==='object'&&Array.isArray(c.ex)){
     const ex=c.ex.map(woNormX).filter(Boolean);
     if(ex.length){
-      const dn={};ex.forEach(x=>{dn[x.id]=woInt(c.dn&&c.dn[x.id],0,x.sets,0)});
+      const dn={};ex.forEach(x=>{dn[x.id]=woInt(c.dn&&c.dn[x.id],0,30,0)});
       const has=id=>ex.some(x=>x.id===id);
-      o.cur={p:woStr(c.p,40),n:woStr(c.n,60),s:+c.s||Date.now(),ex,dn,cx:has(c.cx)?c.cx:'',re:+c.re||0,rt:+c.rt||0,we:+c.we||0,wx:has(c.wx)?c.wx:'',pa:+c.pa||0,pz:+c.pz||0,h:Array.isArray(c.h)?c.h.filter(has).slice(-200):[]};
+      o.cur={p:woStr(c.p,40),n:woStr(c.n,60),s:+c.s||Date.now(),ex,dn,cx:has(c.cx)?c.cx:'',re:+c.re||0,rt:+c.rt||0,we:+c.we||0,wx:has(c.wx)?c.wx:'',pa:+c.pa||0,pz:+c.pz||0,wn:woInt(c.wn,0,999,0),lt:c.lt?1:0,rs:{},h:Array.isArray(c.h)?c.h.filter(has).slice(-200):[]};
+      if(c.rs&&typeof c.rs==='object')for(const id in c.rs)if(has(id)&&c.rs[id])o.cur.rs[id]={r:woStr(c.rs[id].r,80),w:woStr(c.rs[id].w,160)};
     }
   }
   return o;
@@ -467,8 +475,9 @@ function woNext(c,after){
 }
 function woBegin(pid,now=Date.now()){
   const p=S.wo.pr.find(x=>x.id===pid);if(!p||!p.ex.length)return false;
-  const ex=p.ex.map(x=>Object.assign({},x)),dn={};ex.forEach(x=>dn[x.id]=0);
-  S.wo.cur={p:p.id,n:p.n,s:now,ex,dn,cx:'',re:0,rt:0,we:0,wx:'',pa:0,pz:0,h:[]};
+  const wn=woWeek(ds(new Date(now))),lt=woLight(wn)?1:0;
+  const ex=woAdj(p.ex,wn,lt),dn={};if(!ex.length)return false;ex.forEach(x=>dn[x.id]=0);
+  S.wo.cur={p:p.id,n:p.n,s:now,ex,dn,cx:'',re:0,rt:0,we:0,wx:'',pa:0,pz:0,wn,lt,rs:{},h:[]};
   S.wo.cur.cx=woNext(S.wo.cur);
   return true;
 }
@@ -505,7 +514,7 @@ function woFinish(now=Date.now()){
   S.wo.cur=null;
   if(!dn)return null;
   /* В журнал пишется копия: названия и подходы на момент тренировки. Правки программы журнал не меняют */
-  const l={id:uid('wl'),p:c.p,n:c.n,d:ds(new Date(c.s)),s:c.s,e:now,pz:c.pz||0,ok:dn>=all?1:0,x:c.ex.map(x=>[x.n,c.dn[x.id]||0,x.sets])};
+  const l={id:uid('wl'),p:c.p,n:c.n,d:ds(new Date(c.s)),s:c.s,e:now,pz:c.pz||0,ok:dn>=all?1:0,x:c.ex.map(x=>{const r=c.rs&&c.rs[x.id]||{};return[x.n,c.dn[x.id]||0,x.sets,r.r!=null?r.r:x.reps,r.w!=null?r.w:x.w]})};
   S.wo.log.unshift(l);
   woSync(l.d);
   return l;
@@ -536,6 +545,49 @@ function woSync(k){
   if((d.r.workout||0)===lv)return;
   if(lv)d.r.workout=lv;else delete d.r.workout;
   markEdit(d,k);
+}
+/* ---- Неделя плана (с v0.0.20): S.wo.cfg = {start начало плана, meas следующие замеры, light номера лёгких недель} ---- */
+function woWeek(k=ds()){const d=Math.round((pd(k)-pd(S.wo.cfg.start))/864e5);return d<0?1:Math.floor(d/7)+1}
+const woLight=wn=>S.wo.cfg.light.includes(wn);
+/* Копия упражнений под неделю: кардио по таблице, раунды и сила Германа, прыжки со 2-й недели, в лёгкую неделю вдвое меньше подходов */
+function woAdj(ex,wn,lt){
+  const out=[];
+  ex.forEach(x0=>{
+    const x=Object.assign({},x0);
+    if(x.au&&x.ad){
+      if(x.ad==='jumps'&&wn<2)return;
+      if(x.ad==='cardioA'||x.ad==='cardioB'){
+        const t=wn<=2?[8,30,60,'30 сек работа + 60 сек марш']:wn<=4?[10,40,40,'40 сек работа + 40 сек марш']:wn<=6?[3,240,60,'4 мин без остановки (по 1 мин на упражнение) + 1 мин отдыха']:wn<=8?[1,1080,0,'15–20 мин без остановки, упражнение меняется каждые 2 мин']:x.ad==='cardioA'?[1,1200,0,'20 минут ровно']:[8,20,40,'20 сек на максимум + 40 сек отдыха'];
+        Object.assign(x,{sets:t[0],wk:t[1],rest:t[2],reps:t[3],ch:1,wa:1});
+      }
+      if(x.ad==='german')Object.assign(x,{sets:wn<=4?4:5,reps:'Раунд 2 мин · сила '+(wn<=2?'50–60%':wn<=4?'70–80%':'полная, если нет боли'),wa:1});
+    }
+    if(lt&&x.b>0&&x.ad!=='cardioA'&&x.ad!=='cardioB'&&x.sets>1){x.sets=Math.ceil(x.sets/2);x.wa=1}
+    out.push(x);
+  });
+  return out;
+}
+const woAdjP=p=>Object.assign({},p,{ex:woAdj(p.ex,woWeek(),woLight(woWeek())?1:0)});
+/* Результат упражнения: по умолчанию как в программе. Правится после выполнения (во время тренировки) или в журнале */
+function woResSet(id,n,r,w){
+  const c=S.wo.cur;if(!c)return false;const x=woFind(c,id);if(!x)return false;
+  c.dn[id]=woInt(n,0,30,0);
+  r=woStr(r,80).trim();w=woStr(w,160).trim();
+  if((r&&r!==x.reps)||(w&&w!==x.w))c.rs[id]={r:r||x.reps,w:w||x.w};else delete c.rs[id];
+  if(!c.re&&!c.we&&(!c.cx||woLeft(c,woFind(c,c.cx)||x)<=0))c.cx=woNext(c,id);
+  return true;
+}
+function woLogRes(lid,i,n,r,w){
+  const l=S.wo.log.find(q=>q.id===lid);if(!l||!l.x[i])return false;
+  const row=l.x[i];row[1]=woInt(n,0,30,0);row[3]=woStr(r,80).trim();row[4]=woStr(w,160).trim();
+  l.ok=l.x.every(q=>q[1]>=q[2])?1:0;
+  return true;
+}
+/* Прошлый результат того же упражнения той же программы (для журнала) */
+function woPrev(l,name){
+  const i=S.wo.log.indexOf(l);
+  for(let j=i+1;j<S.wo.log.length;j++){const q=S.wo.log[j];if(q.p!==l.p&&q.n!==l.n)continue;const r=q.x.find(z=>z[0]===name&&z[1]>0);if(r)return{d:q.d,r}}
+  return null;
 }
 /* Оценка длительности по таймеру: работа (или ~45 сек на подход, вдвое для «на каждую сторону») + отдых */
 function woMins(p){
@@ -608,7 +660,7 @@ function woStart(pid){if(S.wo.cur)return;woUnlock();if(woBegin(pid)){woSel='';sa
 function woDone(){woUnlock();const c=S.wo.cur;if(!c)return;if(c.pa)return woResumeUI();const x=woFind(c,c.cx);if(x&&x.wk&&!c.we&&woLeft(c,x)>0){c.we=Date.now()+x.wk*1000;c.wx=x.id;c.re=0}else woMark();save();rd()}
 function woSkip(){const c=S.wo.cur;if(!c)return;c.re=0;c.we=0;c.wx='';save();rd()}
 function woAdd(s){const c=S.wo.cur;if(!c||!c.re)return;c.re+=s*1000;c.rt+=s;save();rd()}
-function woSet(id){woUnlock();const c=S.wo.cur;if(!c)return;if(c.pa)return toast('Сначала сними паузу');const x=woFind(c,id);if(!x||woLeft(c,x)<=0)return toast('Это упражнение уже сделано');if(c.we)return toast('Сначала дождись конца раунда или нажми «Готово раньше»');c.cx=id;save();rd()}
+function woSet(id){woUnlock();const c=S.wo.cur;if(!c)return;if(c.pa)return toast('Сначала сними паузу');const x=woFind(c,id);if(!x)return;if(woLeft(c,x)<=0)return woResOpen(id);if(c.we)return toast('Сначала дождись конца раунда или нажми «Готово раньше»');c.cx=id;save();rd()}
 function woPauseUI(){woPause();save();rd()}
 function woResumeUI(){woUnlock();woResume();save();rd()}
 function woUndoUI(){if(S.wo.cur&&S.wo.cur.pa)return toast('Сначала сними паузу');if(woUndo()){save();rd();toast('Последний подход отменён')}}
@@ -623,11 +675,38 @@ function woEnd(){
 function woLogOpen(id){
   const l=S.wo.log.find(q=>q.id===id);if(!l)return;
   const m=woDur(l);
-  om(`<b>${esc(l.n)} · ${fd(l.d)}</b><div class="mu" style="margin:4px 0 8px">${m} мин · ${l.ok?'выполнена полностью':'завершена досрочно'}</div>${l.x.map(r=>`<div class="row" style="padding:4px 0;border-top:1px solid var(--ln)"><span>${esc(r[0])}</span><span class="${r[1]>=r[2]?'':'mu'}">${r[1]}/${r[2]}</span></div>`).join('')}<div class="row" style="gap:8px;margin-top:12px"><button class="bt r" style="flex:1" onclick="woLogDel('${l.id}')">Удалить запись</button><button class="bt n" style="flex:1" onclick="cm()">Закрыть</button></div>`);
+  om(`<b>${esc(l.n)} · ${fd(l.d)}</b><div class="mu" style="margin:4px 0 8px">${m} мин · ${l.ok?'выполнена полностью':'завершена досрочно'} · тап по упражнению — правка</div>${l.x.map((r,i)=>{const pv=woPrev(l,r[0]);return`<button style="display:block;width:100%;text-align:left;background:none;padding:6px 0;border-top:1px solid var(--ln)" onclick="woResOpen('',${JSON.stringify(l.id).replace(/"/g,"'")},${i})"><span class="row"><b style="font-weight:600">${esc(r[0])}</b><span class="${r[1]>=r[2]?'':'mu'}">${r[1]}/${r[2]} ✏️</span></span>${r[1]&&(r[3]||r[4])?`<span class="mu" style="display:block">${esc([r[3],r[4]].filter(Boolean).join(' · '))}</span>`:''}${pv?`<span class="mu" style="display:block;font-size:11px">Прошлый раз (${pv.d.slice(8,10)}.${pv.d.slice(5,7)}): ${pv.r[1]}/${pv.r[2]}${pv.r[3]?' · '+esc(pv.r[3]):''}${pv.r[4]?' · '+esc(pv.r[4]):''}</span>`:''}</button>`}).join('')}<div class="row" style="gap:8px;margin-top:12px"><button class="bt r" style="flex:1" onclick="woLogDel('${l.id}')">Удалить запись</button><button class="bt n" style="flex:1" onclick="cm()">Закрыть</button></div>`);
+}
+/* Окно правки результата: во время тренировки (id упражнения) или в журнале (id записи и номер строки) */
+function woResOpen(id,lid,i){
+  let n,sets,reps,w,name,plan='';
+  if(lid){const l=S.wo.log.find(q=>q.id===lid),r=l&&l.x[i];if(!r)return;name=r[0];n=r[1];sets=r[2];reps=r[3];w=r[4]}
+  else{const c=S.wo.cur,x=c&&woFind(c,id);if(!x)return;const rs=c.rs[id]||{};name=x.n;n=c.dn[id]||0;sets=x.sets;reps=rs.r||x.reps;w=rs.w||x.w;plan=woExLine(x)}
+  om(`<div class="woRes"><b>✏️ ${esc(name)}</b>${plan?`<div class="mu" style="margin-top:2px">По плану: ${plan}</div>`:''}<label class="mu" style="display:block;margin-top:8px">Подходов сделано (из ${sets})<input class="in" data-f="n" type="number" inputmode="numeric" min="0" max="30" value="${n}"></label><label class="mu" style="display:block;margin-top:6px">Повторы (можно по подходам: 15, 15, 12)<input class="in" data-f="r" maxlength="80" value="${esc(reps||'')}"></label><label class="mu" style="display:block;margin-top:6px">Вес<input class="in" data-f="w" maxlength="160" value="${esc(w||'')}"></label><div class="row" style="gap:8px;margin-top:12px"><button class="bt n" style="flex:1" onclick="${lid?`woLogOpen('${lid}')`:'cm()'}">Отмена</button><button class="bt g" style="flex:1" onclick="woResSave(this,'${id||''}','${lid||''}',${i||0})">Сохранить</button></div></div>`);
+}
+function woResSave(btn,id,lid,i){
+  const box=btn.closest('.woRes'),v=f=>box.querySelector('[data-f="'+f+'"]').value;
+  if(lid){woLogRes(lid,i,v('n'),v('r'),v('w'));save();rd();woLogOpen(lid)}
+  else{woResSet(id,v('n'),v('r'),v('w'));save();cm();rd()}
 }
 function woLogDel(id){const l=S.wo.log.find(q=>q.id===id);ask('Удалить запись тренировки из журнала?',()=>{S.wo.log=S.wo.log.filter(q=>q.id!==id);if(l)woSync(l.d);save();rd()},()=>woLogOpen(id))}
 
 /* ---- Экран ---- */
+/* Карточка недели плана: номер недели, лёгкая неделя, замеры */
+function woPlanCard(){
+  const cf=S.wo.cfg,t=ds(),wn=woWeek(t),lt=woLight(wn),last=cf.light.filter(v=>v<wn).pop()||0,since=wn-last;
+  let h=`<div class="cd"><div class="row"><b>📅 Неделя ${wn} плана${lt?' · лёгкая':''}</b><button class="bt n sm" onclick="woCfgOpen()">✏️</button></div><div class="mu">Начало плана: ${fd(cf.start)}. Кардио, Герман и прыжки подстраиваются под неделю сами.</div>`;
+  if(!lt&&since>=6)h+=`<div style="margin-top:6px;color:var(--a);font-size:13px">Пора лёгкой неделе: прошло ${since} нед. (раз в 6–8 недель; если сон меньше 6 часов, раньше).</div>`;
+  h+=`<button class="bt ${lt?'g':'n'} sm" style="width:100%;margin-top:6px" onclick="woLightTg()">${lt?'✓ Эта неделя лёгкая (вдвое меньше подходов)':'Сделать эту неделю лёгкой'}</button>`;
+  const dd=Math.round((pd(cf.meas)-pd(t))/864e5);
+  if(dd<=3)h+=`<div class="row" style="margin-top:8px;gap:6px"><span style="font-size:13px;${dd<0?'color:var(--r)':''}">📏 Замеры, фото и тесты: ${dd<0?'просрочены с '+fd(cf.meas):dd===0?'сегодня':fd(cf.meas)}</span><button class="bt g sm" onclick="woMeasDone()">Сделал ✓</button></div>`;
+  else h+=`<div class="mu" style="margin-top:6px">📏 Следующие замеры: ${fd(cf.meas)}</div>`;
+  return h+`</div>`;
+}
+function woLightTg(){const wn=woWeek(),l=S.wo.cfg.light;S.wo.cfg.light=l.includes(wn)?l.filter(v=>v!==wn):l.concat(wn).sort((a,b)=>a-b);save();rd()}
+function woMeasDone(){S.wo.cfg.meas=ad(ds(),28);save();rd();toast('Следующие замеры: '+fd(S.wo.cfg.meas))}
+function woCfgOpen(){om(`<div class="woCf"><b>📅 Неделя плана</b><label class="mu" style="display:block;margin-top:8px">Начало плана (неделя 1)<input class="in" type="date" data-f="start" value="${S.wo.cfg.start}"></label><label class="mu" style="display:block;margin-top:6px">Следующие замеры<input class="in" type="date" data-f="meas" value="${S.wo.cfg.meas}"></label><div class="row" style="gap:8px;margin-top:12px"><button class="bt n" style="flex:1" onclick="cm()">Отмена</button><button class="bt g" style="flex:1" onclick="woCfgSave(this)">Сохранить</button></div></div>`)}
+function woCfgSave(btn){const box=btn.closest('.woCf'),v=f=>box.querySelector('[data-f="'+f+'"]').value,ok=x=>/^\d{4}-\d{2}-\d{2}$/.test(x);if(ok(v('start')))S.wo.cfg.start=v('start');if(ok(v('meas')))S.wo.cfg.meas=v('meas');save();cm();rd()}
 /* Отжимания за день (те же данные, что раньше были под строкой «Тренировка» на главной) */
 function woPuCard(){
   const t=ds(),d=S.days[t]||peek(t),lv=woLevel(t),v2=rvOf(d)>=2;
@@ -642,10 +721,10 @@ function vW(){
   if(c)return woRun(c);
   if(woSel){const p=S.wo.pr.find(x=>x.id===woSel);if(p)return woPrView(p);woSel=''}
   const nx=woNextPlan();
-  let h=`<div class="cd"><b style="font-size:18px">🏋️ Тренировки</b><div class="mu" style="margin-top:4px">Завершённая тренировка и отжимания отмечают строку «Тренировка» на главной. Программы и журнал входят в бэкап.</div></div><h3>Выбери тренировку</h3>`;
+  let h=`<div class="cd"><b style="font-size:18px">🏋️ Тренировки</b><div class="mu" style="margin-top:4px">Завершённая тренировка и отжимания отмечают строку «Тренировка» на главной. Программы и журнал входят в бэкап.</div></div><h3>Выбери тренировку</h3>`+woPlanCard();
   h+=S.wo.pr.map(p=>{
     const last=S.wo.log.find(l=>l.p===p.id);
-    return`<button class="tk${p.id===nx?' on':''}" style="margin-bottom:8px" onclick="woPick('${p.id}')"><span><b>${esc(p.n)}</b><span class="mu">${esc(p.sub)}</span><span class="mu" style="display:block;margin-top:2px">${p.ex.length} упр. · ${woSets(p)} подх. · ≈ ${woMins(p)} мин${last?' · была '+fd(last.d):''}</span></span><span class="mu">${p.id===nx?'по очереди ›':'›'}</span></button>`;
+    return`<button class="tk${p.id===nx?' on':''}" style="margin-bottom:8px" onclick="woPick('${p.id}')"><span><b>${esc(p.n)}</b><span class="mu">${esc(p.sub)}</span><span class="mu" style="display:block;margin-top:2px">${woAdjP(p).ex.length} упр. · ${woSets(woAdjP(p))} подх. · ≈ ${woMins(woAdjP(p))} мин${last?' · была '+fd(last.d):''}</span></span><span class="mu">${p.id===nx?'по очереди ›':'›'}</span></button>`;
   }).join('')||'<div class="cd mu">Программ нет. Добавь новую.</div>';
   h+=`<button class="bt n" style="width:100%" onclick="woEdit('')">➕ Новая программа</button>`;
   h+=woPuCard();
@@ -655,10 +734,12 @@ function vW(){
   }
   return h;
 }
-function woPrView(p){
+function woPrView(p0){
+  const p=woAdjP(p0),wn=woWeek();
   let h=`<button class="bt n sm" onclick="woPick('')">‹ Назад</button><div class="cd" style="margin-top:8px"><b style="font-size:18px">${esc(p.n)}</b><div class="mu">${esc(p.sub)}</div><div style="margin-top:6px">${p.ex.length} упражнений · ${woSets(p)} подходов · ≈ ${woMins(p)} мин по таймеру${p.dur?' <span class="mu">(по плану '+esc(p.dur)+')</span>':''}</div></div>`;
-  h+=woBlocks(p.ex).map((g,i)=>`<div class="cd">${g.length>1?'<div class="mu" style="margin-bottom:4px">Пара: упражнения чередуются</div>':''}${g.map(x=>`<div style="padding:4px 0"><b>${esc(x.n)}</b><div class="mu">${woExLine(x)}</div><div class="mu">Отдых ${x.rest?woMMSS(x.rest):'нет'}${x.wk?' · работа '+woMMSS(x.wk):''}${x.ch?' · раунды идут сами':''}</div></div>`).join('')}</div>`).join('');
-  h+=`<button class="bt g" style="width:100%;font-size:18px;min-height:56px" onclick="woStart('${p.id}')" ${p.ex.length?'':'disabled'}>▶ Начать тренировку</button><button class="bt n" style="width:100%;margin-top:8px" onclick="woEdit('${p.id}')">✏️ Изменить программу</button>`;
+  {const gone=p0.ex.filter(x=>!p.ex.some(y=>y.id===x.id));if(gone.length)h+=`<div class="mu" style="margin:0 2px 8px">На неделе ${wn} пропускается: ${gone.map(x=>esc(x.n)).join(', ')}.</div>`}
+  h+=woBlocks(p.ex).map((g,i)=>`<div class="cd">${g.length>1?'<div class="mu" style="margin-bottom:4px">Пара: упражнения чередуются</div>':''}${g.map(x=>`<div style="padding:4px 0"><b>${esc(x.n)}</b>${x.wa?' <span class="bdg a">⚙ неделя '+wn+'</span>':''}<div class="mu">${woExLine(x)}</div><div class="mu">Отдых ${x.rest?woMMSS(x.rest):'нет'}${x.wk?' · работа '+woMMSS(x.wk):''}${x.ch?' · раунды идут сами':''}</div></div>`).join('')}</div>`).join('');
+  h+=`<button class="bt g" style="width:100%;font-size:18px;min-height:56px" onclick="woStart('${p.id}')" ${p.ex.length?'':'disabled'}>▶ Начать тренировку</button><div class="mu" style="margin-top:6px">Неделя ${wn} плана${woLight(wn)?', лёгкая: подходов вдвое меньше':''}. ⚙ — подстроено под неделю.</div><button class="bt n" style="width:100%;margin-top:8px" onclick="woEdit('${p.id}')">✏️ Изменить программу</button>`;
   return h;
 }
 function woRun(c){
@@ -678,14 +759,14 @@ function woRun(c){
     top+=`<div style="font-size:19px;font-weight:700">${esc(x.n)}</div><div>${st} · <b>${esc(x.reps||'—')}</b></div>${x.w?`<div class="mu">${esc(x.w)}</div>`:''}${x.tip?`<div class="mu" style="margin-top:2px">💡 ${esc(x.tip)}</div>`:''}`;
     top+=`<button class="bt g" style="width:100%;min-height:60px;font-size:18px;margin-top:10px" onclick="woDone()">${x.wk?'▶ Старт: '+woMMSS(x.wk)+' работы':'✓ Сделал подход'}</button>`;
   }
-  let h=`<div class="cd woT" id="woTop">${top}</div>`;
+  let h=`<div class="cd woT" id="woTop">${top}</div>${c.wn?`<div class="mu" style="margin:-4px 2px 6px">Неделя ${c.wn} плана${c.lt?' · лёгкая':''}</div>`:''}`;
   const bl=woBlocks(c.ex);
-  h+=`<h3>Порядок <span style="text-transform:none;letter-spacing:0">· тап по упражнению делает его текущим</span></h3>`;
+  h+=`<h3>Порядок <span style="text-transform:none;letter-spacing:0">· тап делает текущим, по сделанному — правка результата</span></h3>`;
   h+=bl.map((g,i)=>{
     const left=g.reduce((a,q)=>a+woLeft(c,q),0);
     return`<div class="cd" style="padding:8px 10px${left?'':';opacity:.55'}"><div class="row"><span class="mu">${g.length>1?'Пара':'Упражнение'}${left?'':' · сделано ✓'}</span><span class="row" style="gap:4px"><button class="bt n sm" onclick="woMoveUI(${g[0].b},-1)" ${i?'':'disabled'} aria-label="Выше">↑</button><button class="bt n sm" onclick="woMoveUI(${g[0].b},1)" ${i<bl.length-1?'':'disabled'} aria-label="Ниже">↓</button></span></div>`+g.map(q=>{
       const d=c.dn[q.id]||0,cur=q.id===c.cx;
-      return`<button class="woR${cur?' cur':''}${d>=q.sets?' ok':''}" onclick="woSet('${q.id}')"><span><b>${esc(q.n)}</b><span class="mu" style="display:block">${woExLine(q)} · отдых ${q.rest?woMMSS(q.rest):'нет'}</span></span><span class="woD">${Array.from({length:q.sets},(_,k)=>`<i class="${k<d?'on':''}"></i>`).join('')}<small>${d}/${q.sets}</small></span></button>`;
+      return`<button class="woR${cur?' cur':''}${d>=q.sets?' ok':''}" onclick="woSet('${q.id}')"><span><b>${esc(q.n)}</b><span class="mu" style="display:block">${woExLine(q)} · отдых ${q.rest?woMMSS(q.rest):'нет'}</span>${c.rs[q.id]?`<span style="display:block;font-size:13px;color:var(--a)">Сделано: ${esc(c.rs[q.id].r)}${c.rs[q.id].w?' · '+esc(c.rs[q.id].w):''}</span>`:''}</span><span class="woD">${Array.from({length:q.sets},(_,k)=>`<i class="${k<d?'on':''}"></i>`).join('')}<small>${d>=q.sets?'✏️ ':''}${d}/${q.sets}</small></span></button>`;
     }).join('')+`</div>`;
   }).join('');
   h+=`<div class="row" style="gap:6px;margin-top:6px"><button class="bt n" style="flex:1" onclick="woUndoUI()" ${c.h.length?'':'disabled'}>↶ Отменить подход</button>${done?'':`<button class="bt r" style="flex:1" onclick="woEnd()">⏹ Завершить досрочно</button>`}</div><div class="mu" style="margin-top:8px">Экран не гаснет, пока идёт тренировка. Сигнал звучит из открытой страницы: если уйти в другое приложение, таймер досчитает, но звука не будет.</div>`;
@@ -707,7 +788,7 @@ function woRead(){
   woEd.ex=[...root.querySelectorAll('.woE')].map((el,i)=>{
     const old=woEd.ex.find(x=>x.id===el.dataset.id)||{};
     if(!(i&&f(el,'pp')))b++;
-    return woNormX({id:el.dataset.id,n:f(el,'n'),b,sets:f(el,'sets'),sd:f(el,'sd'),reps:f(el,'reps'),w:f(el,'w'),rest:f(el,'rest'),wk:f(el,'wk'),ch:f(el,'ch'),tip:f(el,'tip')})||old;
+    return woNormX({id:el.dataset.id,n:f(el,'n'),b,sets:f(el,'sets'),sd:f(el,'sd'),reps:f(el,'reps'),w:f(el,'w'),rest:f(el,'rest'),wk:f(el,'wk'),ch:f(el,'ch'),tip:f(el,'tip'),ad:old.ad||'',au:old.ad?(f(el,'au')?1:0):1})||old;
   });
 }
 function woEdOp(op,i){
@@ -740,7 +821,7 @@ function woEdView(){
   <div class="row" style="gap:6px;margin-top:6px"><label class="mu" style="flex:1">Повторы<input class="in" data-f="reps" maxlength="80" value="${v(x.reps)}" placeholder="10–15"></label><label class="mu" style="flex:1">Отдых, сек<input class="in" data-f="rest" type="number" inputmode="numeric" min="0" max="900" value="${x.rest}"></label></div>
   <label class="mu" style="display:block;margin-top:6px">Вес / снаряд<input class="in" data-f="w" maxlength="160" value="${v(x.w)}"></label>
   <div class="row" style="gap:6px;margin-top:6px"><label class="mu" style="flex:1">Таймер работы, сек (0 = нет)<input class="in" data-f="wk" type="number" inputmode="numeric" min="0" max="3600" value="${x.wk}"></label><label class="row" style="flex:1;justify-content:flex-start"><input type="checkbox" data-f="ch" ${x.ch?'checked':''}> раунды идут сами</label></div>
-  <label class="mu" style="display:block;margin-top:6px">Подсказка<textarea class="in" data-f="tip" rows="2" maxlength="800">${v(x.tip)}</textarea></label></div>`).join('');
+  <label class="mu" style="display:block;margin-top:6px">Подсказка<textarea class="in" data-f="tip" rows="2" maxlength="800">${v(x.tip)}</textarea></label>${x.ad?`<label class="row" style="justify-content:flex-start;margin-top:6px"><input type="checkbox" data-f="au" ${x.au?'checked':''}> подстраивать под неделю плана</label>`:''}</div>`).join('');
   h+=`<button class="bt n" style="width:100%" onclick="woEdOp('add')">➕ Упражнение</button><div class="row" style="gap:8px;margin-top:10px"><button class="bt n" style="flex:1" onclick="woEdCancel()">Отмена</button><button class="bt g" style="flex:1" onclick="woEdSave()">Сохранить</button></div>`;
   if(p.src)h+=`<button class="bt n" style="width:100%;margin-top:8px" onclick="woEdReset()">↺ Вернуть как в плане</button>`;
   if(!p.nw)h+=`<button class="bt r" style="width:100%;margin-top:8px" onclick="woEdDel()">Удалить программу</button>`;
@@ -3231,6 +3312,42 @@ function stt(){
       /* день версии 1 не трогается */
       const y=ad(t,-1);S.days[y]=Object.assign(mkd(0),{rv:1});puSet(y,100,20);const old=!S.days[y].r.workout;
       T('61. Правила v2: 30 отжиманий = Мин, 60 = Сред, завершённая тренировка = Макс, старые дни не трогаются; журнал не меняется от правок; пауза',()=>v2&&l0&&l1&&l2&&pzOk&&l3&&xp3>0&&logKeep&&back2&&old);
+    }
+    /* 62. Неделя плана (кардио, Герман, прыжки, лёгкая неделя) и результаты упражнений (по умолчанию как в программе, правка, журнал) */
+    {
+      S=mk();
+      const A=S.wo.pr.find(p=>p.src==='A'),B=S.wo.pr.find(p=>p.src==='B'),C=S.wo.pr.find(p=>p.src==='C');
+      const card=(p,wn,lt)=>woAdj(p.ex,wn,lt||0).find(x=>x.n==='Кардио-круги');
+      const g=(wn)=>woAdj(C.ex,wn,0).find(x=>/^Герман/.test(x.n));
+      const j=(wn)=>woAdj(C.ex,wn,0).some(x=>x.n==='Прыжки из приседа');
+      const c1=card(A,1),c3=card(A,3),c5=card(B,6),c7=card(A,8),c9a=card(A,9),c9b=card(B,9);
+      const wkOk=c1.sets===8&&c1.wk===30&&c1.rest===60&&c3.sets===10&&c3.wk===40&&c5.sets===3&&c5.wk===240&&c7.sets===1&&c9a.wk===1200&&c9b.sets===8&&c9b.wk===20&&c9b.rest===40;
+      const gOk=g(1).sets===4&&/50–60/.test(g(1).reps)&&g(3).sets===4&&/70–80/.test(g(3).reps)&&g(5).sets===5;
+      const jOk=!j(1)&&j(2);
+      const lt=woAdj(A.ex,3,1),ltOk=lt.find(x=>x.n==='Болгарские выпады').sets===2&&lt.find(x=>x.n==='Тяга рукой в упоре').sets===2&&lt.find(x=>x.n==='Кардио-круги').sets===10&&lt.find(x=>x.n==='Разминка').sets===1;
+      /* выключенная подстройка оставляет как в программе */
+      const off=woAdj([Object.assign({},A.ex.find(x=>x.ad),{au:0})],9,0)[0].wk===30;
+      /* неделя считается от даты начала */
+      S.wo.cfg.start=ad(t,-14);const wn3=woWeek(t)===3;S.wo.cfg.start=ad(t,3);const wn1=woWeek(t)===1;
+      /* программы, сохранённые до v0.0.20 без поля ad, получают его по названию */
+      const oldPr=JSON.parse(JSON.stringify(C));oldPr.ex.forEach(x=>delete x.ad);
+      const inf=woNormPr(oldPr).ex.filter(x=>x.ad).map(x=>x.ad).sort().join()==='german,jumps';
+      /* результаты */
+      S.wo.cfg.start=t;
+      S.wo.pr=[{id:'pt',src:'',n:'Тест',sub:'',dur:'',ex:[{id:'a1',n:'Тяга',b:1,sets:3,reps:'10–15',w:'14 кг'},{id:'a2',n:'Пресс',b:2,sets:2,reps:'15',w:''}]}];S.wo=woNorm(S.wo);
+      woBegin('pt');for(let i=0;i<3;i++)woMark();
+      woResSet('a1',2,'15, 15, 9','16 кг');
+      const midOk=S.wo.cur.dn.a1===2&&S.wo.cur.rs.a1.w==='16 кг';
+      woMark();woMark();
+      const l1=woFinish();const r1=l1.x.find(r=>r[0]==='Тяга'),r2=l1.x.find(r=>r[0]==='Пресс');
+      const resOk=r1[1]===2&&r1[3]==='15, 15, 9'&&r1[4]==='16 кг'&&r2[3]==='15'&&r2[1]===2&&l1.ok===0;
+      woLogRes(l1.id,0,3,'15, 15, 15','16 кг');const fixOk=S.wo.log[0].ok===1&&S.wo.log[0].x[0][1]===3;
+      woBegin('pt');woMark();const l2=woFinish();const pv=woPrev(l2,'Тяга');
+      const prevOk=pv&&pv.r[3]==='15, 15, 15'&&!woPrev(l1,'Тяга');
+      S.wo.cfg.light=[3];S.wo.cfg.meas='2027-02-01';
+      const bk=unpackBackup(packBackup(S)).wo;
+      const bkOk=bk.cfg.light.join()==='3'&&bk.cfg.meas==='2027-02-01'&&bk.cfg.start===t&&bk.log[1].x[0][3]==='15, 15, 15';
+      T('62. Неделя плана: кардио по таблице, Герман, прыжки со 2-й недели, лёгкая неделя; результат по умолчанию как в программе, правка во время тренировки и в журнале, прошлый раз',()=>wkOk&&gOk&&jOk&&ltOk&&off&&wn3&&wn1&&inf&&midOk&&resOk&&fixOk&&prevOk&&bkOk);
     }
     /* 59. Бэкап в GitHub: ключ живёт отдельно и не попадает в бэкап; кодировка; когда автобэкап */
     {
