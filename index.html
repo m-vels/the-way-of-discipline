@@ -49,7 +49,7 @@ h3{font-size:12px;color:var(--mu);text-transform:uppercase;letter-spacing:.5px;m
 .woD{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:3px;max-width:96px}.woD i{width:10px;height:10px;border-radius:50%;background:var(--ln)}.woD i.on{background:var(--g)}.woD small{width:100%;text-align:right;color:var(--mu);font-size:12px}
 </style></head><body><div id="app"></div><nav id="nv"></nav><div id="ov" onclick="if(event.target===this)cm()"><div id="mb"></div></div><div id="ts"></div><script>
 /* ПУТЬ ДИСЦИПЛИНЫ: автономная сборка (GitHub Pages / iOS PWA), схема данных v4, миграция v1/v2/v3, IndexedDB-зеркало, метрики направлений, журнал достижений, аттестации 0–7, прогнозы, сверка Экранного времени и движок ачивок Этапа 3.1. */
-let TS=0;const APP_VER='the-way-of-discipline_v0.0.19';
+let TS=0;const APP_VER='the-way-of-discipline_v0.0.20';
 const LK='pult_v3',OLD_KEYS=['pult_v2','pult_v1','pult','put_discipliny_v2'],MAX_BK_BYTES=65536,LS_LIMIT_BYTES=5242880;
 const BX=[0,1,2,3],EX=[0,1.5,3,5],CX=[0,1.5,3,5,7.5,10,15,30],TH=[0,15,45,100,200,350,600],LB=['—','Мин','Сред','Макс'],CL=['—','15м','30м','60м','1.5ч','2ч','3ч','5ч+'];
 const REL_IDS=['namaz','quran','religion'];
@@ -527,6 +527,15 @@ function woLevel(k){
   if(S.wo.log.some(l=>l.d===k))return 3;
   const pu=Math.max(0,+(d&&d.m&&d.m.workout&&d.m.workout.pushups)||0);
   return pu>=WO_PU_MID?2:pu>=WO_PU_MIN?1:0;
+}
+/* По просьбе владельца (v0.0.20): день выхода правил v2 (15.12.2026) тоже переводится на них, если ещё в окне правки.
+   Один раз и только этот день: прошлые дни не трогаются. Отжимания и тренировки этого дня сразу отмечают строку */
+const WO_V2_DAY='2026-12-15';
+function woUpgradeDay(k=WO_V2_DAY){
+  const d=S.days[k];
+  if(!d||rvOf(d)>=2||!canEdit(k))return false;
+  d.rv=2;woSync(k);
+  return true;
 }
 function woSync(k){
   if(!canEdit(k))return;
@@ -3230,7 +3239,11 @@ function stt(){
       S.wo.log=[];woSync(k);const back2=d.r.workout===2;
       /* день версии 1 не трогается */
       const y=ad(t,-1);S.days[y]=Object.assign(mkd(0),{rv:1});puSet(y,100,20);const old=!S.days[y].r.workout;
-      T('61. Правила v2: 30 отжиманий = Мин, 60 = Сред, завершённая тренировка = Макс, старые дни не трогаются; журнал не меняется от правок; пауза',()=>v2&&l0&&l1&&l2&&pzOk&&l3&&xp3>0&&logKeep&&back2&&old);
+      /* день выхода правил переводится на v2, другие старые дни нет */
+      const S2=S;S=mk();S.days[WO_V2_DAY]=Object.assign(mkd(0),{m:{workout:{pushups:62}}});S.days[ad(WO_V2_DAY,-1)]=Object.assign(mkd(0),{m:{workout:{pushups:62}}});
+      const up=woUpgradeDay()&&rvOf(S.days[WO_V2_DAY])===2&&S.days[WO_V2_DAY].r.workout===2&&!woUpgradeDay()&&rvOf(S.days[ad(WO_V2_DAY,-1)])===1&&!S.days[ad(WO_V2_DAY,-1)].r.workout;
+      S=S2;
+      T('61. Правила v2 (и день их выхода 15.12): 30 отжиманий = Мин, 60 = Сред, завершённая тренировка = Макс, старые дни не трогаются; журнал не меняется от правок; пауза',()=>v2&&l0&&l1&&l2&&pzOk&&l3&&xp3>0&&logKeep&&back2&&old&&up);
     }
     /* 59. Бэкап в GitHub: ключ живёт отдельно и не попадает в бэкап; кодировка; когда автобэкап */
     {
@@ -3867,7 +3880,7 @@ try{S=initRaw?unpackBackup(initRaw):mk()}
 catch(e){broken=true;S=mk();try{localStorage.setItem(LK+'_broken',initRaw)}catch(x){}}
 sel=cur;
 
-function start(){sw=defWeek();ens(sel);rd()}
+function start(){sw=defWeek();ens(sel);if(woUpgradeDay())save();rd()}
 
 if(initRaw&&!broken){
   start();
