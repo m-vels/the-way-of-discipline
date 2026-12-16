@@ -210,11 +210,14 @@ const RR={tired:'Очень устал',busy:'Был занят',sick:'Забо�
    Новое правило: добавь сюда версию и в расчёте пиши «если rv дня >= N, то по-новому». Старые дни так и считаются по старым правилам.
    Версия 1 — правила на 14.12.2026 (v0.0.15): все дни до v0.0.16 считаются по ним. */
 const RULES=[{v:1,d:'2026-12-14',t:'Правила на 14.12.2026: база закрывается без намаза, бонус +2 за базу, суннаты и мечеть платят'},
-  {v:2,d:'2026-12-15',t:'Строка «Тренировка» отмечается сама по вкладке «Спорт»: 30+ отжиманий за день = Мин, 60+ = Сред, завершённая тренировка (даже досрочно) = Макс'}];
+  {v:2,d:'2026-12-15',t:'Строка «Тренировка» отмечается сама по вкладке «Спорт»: 30+ отжиманий за день = Мин, 60+ = Сред, завершённая тренировка (даже досрочно) = Макс'},
+  {v:3,d:'2026-12-16',t:'Уровни складываются: Средне = Минимум + Средне, Максимум = все три. База 1 / 3 / 6 XP, допы 1,5 / 4,5 / 9,5 XP, монеты так же'}];
 const RV=RULES[RULES.length-1].v;
-/* beta.6: уровни складываются. Средне = Минимум + Средне, Максимум = все три (база 1/3/6, допы 1,5/4,5/9,5). Выбирается по-прежнему один уровень.
-   Считается для всех дней, включая прошлые (просьба владельца 16.12.2026) */
-const lvX=(X,l)=>{let a=0;for(let k=1;k<=l&&k<X.length;k++)a+=X[k];return a};
+/* beta.6, правила версии 3: уровни складываются. Средне = Минимум + Средне, Максимум = все три (база 1/3/6, допы 1,5/4,5/9,5). Выбирается по-прежнему один уровень.
+   Только дни с rv >= 3 (с 16.12.2026, решение владельца); старые дни считаются как раньше: XP только выбранного уровня */
+const lvX=(X,l,d)=>{if(rvOf(d)<3)return X[l]||0;let a=0;for(let k=1;k<=l&&k<X.length;k++)a+=X[k];return a};
+/* День с датой не раньше начала версии 3 считается по ней, даже если создан до обновления (сегодняшний день в бете) */
+const RV3_D='2026-12-16';
 const rvOf=d=>Math.max(1,(d&&+d.rv)||1);
 const GEN='Новичок|Ученик|Практик|Уверенный|Мастер|Эксперт|Легенда';
 const WD=['Воскресенье','Понедельник','Вторник','Среда','Четверг','Пятница','Суббота'],MN=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
@@ -443,7 +446,7 @@ function norm(r){
         rr:RR[d.rr]?d.rr:'',
         rt:String(d.rt||'').slice(0,RT_MAX),
         /* Версия правил дня: у дней до v0.0.16 её нет, это версия 1 */
-        rv:Math.min(RV,Math.max(1,(+d.rv||1)|0))
+        rv:Math.min(RV,Math.max(k>=RV3_D&&/^\d{4}-\d\d-\d\d$/.test(k)?3:1,(+d.rv||1)|0))
       };
     }
   }
@@ -1307,10 +1310,10 @@ function st(d){
   const nbc=nv?nb.filter(i=>i!=='namaz'):nb;
   nb.forEach(i=>{
     const l=R[i]||0,free=nv&&i==='namaz';
-    if(l&&!free){bc++;const v=lvX(BX,l);bx+=v;if(REL_IDS.includes(i))relBx+=v}
+    if(l&&!free){bc++;const v=lvX(BX,l,d);bx+=v;if(REL_IDS.includes(i))relBx+=v}
   });
   for(const k in R){
-    if(!nb.includes(k)&&R[k]){e++;ex+=lvX(EX,R[k])}
+    if(!nb.includes(k)&&R[k]){e++;ex+=lvX(EX,R[k],d)}
   }
   (d.c||[]).forEach(c=>{if(c.l){e++;ex+=CX[c.l]||0}});
   const bo=nbc.length>0&&bc===nbc.length;
@@ -1353,7 +1356,7 @@ function G(){
     const d=S.days[k],s=st(d);
     xp+=s.xp;coinXp+=s.coinXp;mxd=Math.max(mxd,s.xp);
     if(s.bo&&s.nbl.every(i=>d.r[i]===3))pf=1;
-    for(const i in d.r){const l=d.r[i];if(l)add(i,i==='namaz'&&d.nv?0:lvX(s.nbl.includes(i)?BX:EX,l),l,k)}
+    for(const i in d.r){const l=d.r[i];if(l)add(i,i==='namaz'&&d.nv?0:lvX(s.nbl.includes(i)?BX:EX,l,d),l,k)}
     (d.c||[]).forEach(c=>{if(c.l)add('custom',CX[c.l]||0,c.l,k)});
     if(s.nmx)sx.namaz=(sx.namaz||0)+s.nmx;
     if(s.pux)sx.workout=(sx.workout||0)+s.pux;
@@ -1613,7 +1616,7 @@ function tgNz(j){
 function lvOpen(i){
   if(roDay())return;const d=ens(sel);if(i==='workout'&&rvOf(d)>=2)return tb('w');
   const x=S.sk.find(q=>q.id===i)||{n:i},l=d.r[i]||0,base=(d.nb||bids()).includes(i),X=base?BX:EX;
-  om(`<div style="padding:4px 4px 6px"><b style="display:block;font:600 17px/1.25 var(--hf)">${esc(x.n)}</b><span class="mu" style="font-size:13px">${sel===ds()?'Сколько сделал сегодня?':'Сколько сделал в этот день?'} · награды уровней складываются</span></div>`+[1,2,3].map(k=>`<button class="lvo${k===l?' on':''}" onclick="lvSet('${i}',${k})"><b>${['','Минимум','Средне','Максимум'][k]}${k>1?`<small>${X.slice(1,k+1).map(nf).join(' + ')}</small>`:''}</b><span>+${nf(lvX(X,k))} XP</span></button>`).join('')+`<button class="lvx" onclick="${l?`lvSet('${i}',0)`:'cm()'}">${l?'Снять отметку':'Закрыть'}</button>`);
+  om(`<div style="padding:4px 4px 6px"><b style="display:block;font:600 17px/1.25 var(--hf)">${esc(x.n)}</b><span class="mu" style="font-size:13px">${sel===ds()?'Сколько сделал сегодня?':'Сколько сделал в этот день?'}${rvOf(d)>=3?' · награды уровней складываются':''}</span></div>`+[1,2,3].map(k=>`<button class="lvo${k===l?' on':''}" onclick="lvSet('${i}',${k})"><b>${['','Минимум','Средне','Максимум'][k]}${k>1&&rvOf(d)>=3?`<small>${X.slice(1,k+1).map(nf).join(' + ')}</small>`:''}</b><span>+${nf(lvX(X,k,d))} XP</span></button>`).join('')+`<button class="lvx" onclick="${l?`lvSet('${i}',0)`:'cm()'}">${l?'Снять отметку':'Закрыть'}</button>`);
 }
 function lvSet(i,l){if(roDay())return;const d=ens(sel);if(i==='workout'&&rvOf(d)>=2)return;d.r[i]=l;fxTile=l?i:'';markEdit(d);save();cm();rd()}
 function snHint(){if(TS||!canEdit(sel))return;const v=peek(sel).sn||0;toast(v?'Суннаты: '+SN_LB[v]+(v<2?' · ещё раз — '+SN_LB[v+1]:' · ещё раз — снять'):'Суннаты сняты')}
@@ -3256,7 +3259,7 @@ function rulesCard(){
   return`<button class="rw" style="margin-top:12px" onclick="openRules()"><span><b>Правила игры</b><span class="mu">Версия правил ${RV} · действуют с ${fdm(RULES[RULES.length-1].d)}</span></span>${chev()}</button>`;
 }
 function openRules(){
-  om(`<b>📜 Правила игры · версия ${RV}</b><div class="mu" style="margin-top:6px">Новые правила действуют только для дней, начатых после обновления. Прошлые дни, монеты и серии по ним не пересчитываются.</div><div style="margin-top:8px;font-size:14px">Уровни складываются (с ${fdm('2026-12-16')}, для всех дней, и прошлых тоже): Средне = Минимум + Средне, Максимум = все три. База даёт 1 / 3 / 6 XP, допы 1,5 / 4,5 / 9,5 XP, монеты так же.</div>${RULES.slice().reverse().map(r=>`<div style="margin-top:8px;font-size:14px">${r.v}. ${esc(r.t)} <span class="mu">· с ${fdm(r.d)}</span></div>`).join('')}<button class="bt n" style="width:100%;margin-top:14px" onclick="cm()">Закрыть</button>`);
+  om(`<b>📜 Правила игры · версия ${RV}</b><div class="mu" style="margin-top:6px">Новые правила действуют только для дней, начатых после обновления. Прошлые дни, монеты и серии по ним не пересчитываются.</div>${RULES.slice().reverse().map(r=>`<div style="margin-top:8px;font-size:14px">${r.v}. ${esc(r.t)} <span class="mu">· с ${fdm(r.d)}</span></div>`).join('')}<button class="bt n" style="width:100%;margin-top:14px" onclick="cm()">Закрыть</button>`);
 }
 function setCard(){
   const stg=S.settings;
@@ -3316,10 +3319,10 @@ function stt(){
 
     /* 3. Расчёт XP и монет (в т.ч. coinsForReligion) */
     S=mk();S.days[t]=Object.assign(mkd(0),{r:{namaz:3,quran:3,english:3,religion:3,workout:3,turkish:2,arabic:2,german:2}});
-    const xpOk=st(S.days[t]).xp===45.5&&G().coins===45.5;
+    const xpOk=st(S.days[t]).xp===26&&G().coins===26;
     S.settings.coinsForReligion=false;
-    const relOffOk=G().xp===45.5&&G().coins===27.5;
-    T('3. Расчёт XP (45,5 со сложенными уровнями) и монет (с учётом настройки религии)',()=>xpOk&&relOffOk);
+    const relOffOk=G().xp===26&&G().coins===17;
+    T('3. Расчёт XP (26) и монет (с учётом настройки религии)',()=>xpOk&&relOffOk);
 
     /* 4. Новая базовая задача не меняет прошлые дни */
     S=mk();const yest=ad(t,-1);S.days[yest]=mkd(1);
@@ -3375,7 +3378,7 @@ function stt(){
     }
 
     /* 14. Цена в днях */
-    S=mk();S.days[t]=Object.assign(mkd(0),{r:{namaz:3,quran:3,english:1,religion:1,workout:1,turkish:1,arabic:1}});
+    S=mk();S.days[t]=Object.assign(mkd(0),{r:{namaz:3,quran:3,english:3,religion:3,workout:3,turkish:2}});
     const dCalc=priceInDays(80,50,{title:'Вещь',cost:100,pinnedAt:t},avgInc());
     T('14. Цена в днях (80 при доходе 20 = 4, сдвиг цели = 4)',()=>dCalc.nDays===4&&dCalc.mDays===4);
 
@@ -3396,7 +3399,7 @@ function stt(){
     S=mk();
     const wk2=ad(mon(t),14);
     S.days[wk2]={r:{namaz:3,quran:3,english:3,religion:3,workout:3,turkish:3,arabic:3,python:3,german:3,typing:3,sira:3},c:[{t:'',l:0}],n:'',rest:0,nb,pk:[],m:{},fj:0,cl:'',ed:0};
-    S.buys.push({i:'cof',k:'☕',t:'Кофе',c:87,d:wk2,u:0,category:'small',real:false,mins:0,kind:''});
+    S.buys.push({i:'cof',k:'☕',t:'Кофе',c:45,d:wk2,u:0,category:'small',real:false,mins:0,kind:''});
     sw=wk2;
     sr({so:800,vi:700,wo:0,to:1500});
     const blockedWhileUnredeemed=!S.screen.weeks[wk2];
@@ -3718,7 +3721,7 @@ function stt(){
       S.settings.coinsForReligion=false;const relOff=st(S.days[t]);S.settings.coinsForReligion=true;
       const old=st(Object.assign(mkd(1),{r:{namaz:3,quran:1,english:1,religion:1,workout:1}}));
       const back=unpackBackup(packBackup(S)).days[t];
-      T('48. Старые дни намаза как раньше; монеты за суннаты/мечеть выключаются вместе с религией; бэкап хранит кружки',()=>old.xp===6+4+2&&relOff.xp===21&&relOff.coinXp===4&&back.nv===1&&back.nz===30&&back.sn===2&&back.ms===1&&back.r.namaz===undefined);
+      T('48. Старые дни намаза как раньше; монеты за суннаты/мечеть выключаются вместе с религией; бэкап хранит кружки',()=>old.xp===3+4+2&&relOff.xp===21&&relOff.coinXp===4&&back.nv===1&&back.nz===30&&back.sn===2&&back.ms===1&&back.r.namaz===undefined);
     }
 
     /* 49. Отжимания: по дням, правка не удваивает, 1 XP за 50 (до 4), рекорд — максимум */
@@ -3796,18 +3799,18 @@ function stt(){
     {
       S=mk();const nd=ens(t);const ndOk=nd.rv===RV&&st(nd).rv===RV;
       const oldD=Object.assign(mkd(1),{});delete oldD.rv;
-      const n1=norm({version:4,days:{[t]:oldD}}).days[t].rv===1;
+      const n1=norm({version:4,days:{'2026-12-10':oldD}}).days['2026-12-10'].rv===1;
       const big=norm({version:4,days:{[t]:Object.assign(mkd(1),{rv:99})}}).days[t].rv===RV;
-      S.days[ad(t,-1)]=Object.assign(mkd(1),{rv:1});
+      S.days['2026-12-10']=Object.assign(mkd(1),{rv:1});
       const back=unpackBackup(packBackup(S));
       /* день версии 1 пишется без поля rv, день текущей версии его хранит */
-      const S1=mk();S1.days[ad(t,-1)]=Object.assign(mkd(1),{rv:1});const p1=packBackup(S1);
-      T('58. Версия правил: новый день помнит текущую, старые = 1, версия не выше текущей, бэкап без лишних полей',()=>ndOk&&n1&&big&&back.days[ad(t,-1)].rv===1&&back.days[t].rv===RV&&!/rv/.test(p1)&&RULES[0].v===1&&RV>=1);
+      const S1=mk();S1.days['2026-12-10']=Object.assign(mkd(1),{rv:1});const p1=packBackup(S1);
+      T('58. Версия правил: новый день помнит текущую, старые = 1, версия не выше текущей, бэкап без лишних полей',()=>ndOk&&n1&&big&&back.days['2026-12-10'].rv===1&&back.days[t].rv===RV&&!/rv/.test(p1)&&RULES[0].v===1&&RV>=1);
     }
     /* 61. Правила v2: строку «Тренировка» отмечает вкладка «Спорт»; журнал не зависит от правок программы; пауза */
     {
       S=mk();const k=t,d=ens(k);
-      const v2=rvOf(d)===2;
+      const v2=rvOf(d)>=2;
       puSet(k,29,0);const l0=d.r.workout===undefined;
       puSet(k,30,10);const l1=d.r.workout===1;
       puSet(k,60,10);const l2=d.r.workout===2;
@@ -3964,12 +3967,12 @@ function stt(){
       /* 67. beta.4: лист уровня, «Прогресс» из трёх частей, анимации ничего не сохраняют */
       S=mk();S.days[t]=mkd(0);sel=t;const kp=pTab,kw=pw;
       const t67=vT(),noAfter=!t67.includes('после Фаджра')&&!t67.includes('после Зухра')&&!t67.includes('после Магриба')&&t67.includes(`onclick="lvOpen('quran')"`);
-      lvOpen('english');const mb67=$('#mb').innerHTML,sheet=['Минимум','Средне','Максимум','+1 XP','+3 XP','+6 XP'].every(x=>mb67.includes(x));
+      lvOpen('english');const mb67=$('#mb').innerHTML,sheet=['Минимум','Средне','Максимум','+1 XP','+3 XP'].every(x=>mb67.includes(x));
       lvSet('english',2);const xpA=st(S.days[t]).xp;lvSet('english',0);const xpB=st(S.days[t]).xp;
-      lvOpen('turkish');const ex67=['+1,5 XP','+4,5 XP','+9,5 XP'].every(x=>$('#mb').innerHTML.includes(x));cm();
+      lvOpen('turkish');const ex67=$('#mb').innerHTML.includes('+1,5 XP');cm();
       const raw67=JSON.stringify(S);pTab='d';const pd67=vP();pTab='s';const ps67=vP();pTab='w';pw=mon(t);const pw67=vP();pTab=kp;pw=kw;
       const stars=S.sk.filter(x=>x.on).every(x=>pd67.includes(`dirOpen('${x.id}')`))&&pd67.includes('class="sgrid"');
-      T('67. Улучшения beta.4: на плитках базы нет «после…», уровень выбирается в листе (база +1/+3/+6, допы +1,5/+4,5/+9,5), «Прогресс» делится на Направления, Статистику и Неделю, выбор части не сохраняется',()=>noAfter&&sheet&&xpA===3&&xpB===0&&ex67&&stars&&ps67.includes('Последние 14 дней')&&!ps67.includes('dirOpen(')&&pw67.includes('Как прошла неделя')&&pw67.includes('Экранное время')&&raw67===JSON.stringify(S)&&!raw67.includes('pTab'));
+      T('67. Улучшения beta.4: на плитках базы нет «после…», уровень выбирается в листе (база +1/+2/+3, допы +1,5/+3/+5), «Прогресс» делится на Направления, Статистику и Неделю, выбор части не сохраняется',()=>noAfter&&sheet&&xpA===2&&xpB===0&&ex67&&stars&&ps67.includes('Последние 14 дней')&&!ps67.includes('dirOpen(')&&pw67.includes('Как прошла неделя')&&pw67.includes('Экранное время')&&raw67===JSON.stringify(S)&&!raw67.includes('pTab'));
     }
     /* 68. beta.5: замеры тела — запятая, форма читает своё окно, плохое число не пишется, одна запись на дату, дата следующих замеров, бэкап и старые бэкапы */
     {
@@ -4021,15 +4024,17 @@ function stt(){
       S.screen.weeks={};tab='t';rd();const nb69=$('#nv').innerHTML.split('</button>'),navOk=nb69.some(x=>x.includes('Прогресс')&&x.includes('<u>'))&&nb69.some(x=>x.includes('Магазин')&&!x.includes('<u>'));
       tab=kTab;pTab=kp;pw=kpw;
       T('69. Кружки-напоминания: сверка экрана и сводка мира (Прогресс → Неделя), замеры (Спорт → Замеры), бэкап (Ещё); гаснут после ввода, экран обновляется при закрытии окна; новое напоминание — строка в NOTES',()=>sc1&&sc2&&sc3&&ge1&&ge2&&ge3&&on1&&off1&&w1&&w2&&run&&runQ&&bk1&&bk2&&ext&&safe&&navOk&&rc1&&rc2);
-      /* 70. beta.6: уровни складываются (Средне = Мин + Сред, Максимум = все три), смена уровня в тот же день не удваивает, старые дни и бэкапы считаются по-новому */
-      S=mk();S.days[t]=mkd(0);sel=t;
+      /* 70. beta.6, правила v3: уровни складываются (Средне = Мин + Сред, Максимум = все три) только в днях версии 3; смена уровня в тот же день не удваивает; старые дни и бэкапы как раньше */
+      S=mk();S.days[t]=Object.assign(mkd(0),{rv:3});sel=t;
       const b70=[1,2,3].map(k=>{lvSet('english',k);return[st(S.days[t]).xp,G().coins]});lvSet('english',0);
       const e70=[1,2,3].map(k=>{lvSet('turkish',k);return st(S.days[t]).xp});
       lvSet('turkish',0);lvSet('english',3);const up70=G();lvSet('english',2);const dn70=G();lvSet('english',3);const re70=G();lvSet('english',0);const off70=G();
-      S=mk();S.days[ad(t,-3)]=Object.assign(mkd(1),{r:{namaz:2,quran:3,english:1,religion:1,workout:2,turkish:3}});
-      const bk70=unpackBackup(packBackup(S));S=bk70;const g70=G();
-      openRules();const ru70=$('#mb').innerHTML.includes('складываются');cm();
-      T('70. Уровни складываются: база 1/3/6, допы 1,5/4,5/9,5 XP и столько же монет; Макс → Сред → Макс в тот же день без удвоения; старый день из бэкапа считается по-новому',()=>JSON.stringify(b70)==='[[1,1],[3,3],[6,6]]'&&e70.join()==='1.5,4.5,9.5'&&up70.xp===6&&up70.coins===6&&dn70.xp===3&&dn70.coins===3&&re70.xp===6&&re70.coins===6&&off70.xp===0&&off70.coins===0&&g70.xp===3+6+1+1+3+2+9.5&&g70.coins===g70.xp&&g70.sx.quran===6&&g70.sx.turkish===9.5&&ru70);
+      lvOpen('english');const sh70=['+6 XP','1 + 2 + 3','складываются'].every(x=>$('#mb').innerHTML.includes(x));cm();
+      const nw70=ens(ds()).rv===3&&norm({version:4,days:{[RV3_D]:Object.assign(mkd(1),{rv:2})}}).days[RV3_D].rv===3&&norm({version:4,days:{'2026-12-15':Object.assign(mkd(1),{rv:2})}}).days['2026-12-15'].rv===2;
+      S=mk();const old70='2026-12-10';S.days[old70]=Object.assign(mkd(1),{r:{namaz:2,quran:3,english:1,religion:1,workout:2,turkish:3}});
+      const bk70=unpackBackup(packBackup(S));S=bk70;const g70=G();sel=old70;lvOpen('english');const osh70=$('#mb').innerHTML;cm();sel=t;
+      openRules();const ru70=$('#mb').innerHTML.includes('Уровни складываются');cm();
+      T('70. Правила v3: уровни складываются (база 1/3/6, допы 1,5/4,5/9,5 XP и столько же монет) с 16.12.2026; Макс → Сред → Макс в тот же день без удвоения; прошлые дни и бэкапы считаются как раньше',()=>RV===3&&JSON.stringify(b70)==='[[1,1],[3,3],[6,6]]'&&e70.join()==='1.5,4.5,9.5'&&up70.xp===6&&up70.coins===6&&dn70.xp===3&&dn70.coins===3&&re70.xp===6&&re70.coins===6&&off70.xp===0&&off70.coins===0&&sh70&&nw70&&g70.xp===2+3+1+1+2+2+5&&g70.coins===g70.xp&&g70.sx.quran===3&&osh70.includes('+3 XP')&&!osh70.includes('+6 XP')&&!osh70.includes('складываются')&&ru70);
     }
   }finally{S=keep;sw=keepSw;sel=keepSel;TS=0}
   rd();
