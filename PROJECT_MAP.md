@@ -1,11 +1,13 @@
 # Карта проекта «Путь Дисциплины»
 
-Версия: `the-way-of-discipline_v0.0.23`. Здесь описано, как всё устроено **сейчас**. История изменений лежит в `CHANGELOG.md`, правила работы с ИИ в `CLAUDE.md`.
+Версия: `the-way-of-discipline_v0.0.24`. Здесь описано, как всё устроено **сейчас**. История изменений лежит в `CHANGELOG.md`, правила работы с ИИ в `CLAUDE.md`.
 
 ## 1. Что это
 Личный игровой трекер привычек для iPhone. Один файл `index.html` (HTML, CSS, JavaScript без библиотек), `manifest.json`, иконки `icon-180/192/512.png` и `sw.js` (офлайн-режим: сначала сеть, кэш запасной). Опубликован через GitHub Pages из ветки `main`, запускается с экрана «Домой».
 
-**Тестовая версия.** В папке `beta/` лежит копия с новым дизайном из Claude Design (адрес `.../beta/index.html`, версия `v0.0.23-beta.3`), со своими ключами хранения, кэшем и файлом бэкапа. Рабочую версию она не читает и не меняет. Вид беты: CSS-блок «Бета: новый дизайн» в конце `<style>`, помощники `med()` (медальон), `ico()`, `dmd()`, `segs()`, `pills()` рядом с `hd()`; раздел «Активные» и раскрытие разделов в `vA()` / `achTg()`. Смайлики при показе заменяются иконками: таблицы `EI_P` (рисунки), `EI_M` (смайлик → иконка), `eiText()` / `eiWalk()` и `MutationObserver` рядом с `dmd()`. Подробно в `beta/README.md`.
+**Вид (с v0.0.24).** Рабочий `index.html` в новом дизайне из Claude Design (перенесён из беты beta.3): CSS-блок «Бета: новый дизайн» в конце `<style>`, помощники `med()` (медальон), `ico()`, `dmd()`, `segs()`, `pills()` рядом с `hd()`; раздел «Активные» и раскрытие разделов в `vA()` / `achTg()`. Смайлики при показе заменяются иконками: таблицы `EI_P` (рисунки), `EI_M` (смайлик → иконка), `eiText()` / `eiWalk()` и `MutationObserver` рядом с `dmd()`; новый смайлик в коде без строки в `EI_M` роняет самопроверку № 66.
+
+**Тестовая версия.** В папке `beta/` лежит копия (адрес `.../beta/index.html`, версия `v0.0.23-beta.3`) со своими ключами хранения, кэшем и файлом бэкапа. Рабочую версию она не читает и не меняет. Подробно в `beta/README.md`.
 
 ## 2. Что где в приложении
 
@@ -93,7 +95,7 @@
 | Тренировки | `woPlan` (программы из плана), `woNorm, woPack`, логика `woBegin, woNext, woMark, woUndo, woMove, woFinish, woPause, woResume, woMins, woNextPlan`, правила v2 `woLevel, woSync, WO_PU_MIN, WO_PU_MID`, неделя плана `woWeek, woLight, woAdj, woAdjP, woAdGuess, woPlanCard, woCfgOpen`, результаты `woResSet, woLogRes, woResOpen, woPrev`, карта мышц `WO_MU, WO_MU_RULES, woMuGuess, woMuOf, woMuSets, woMuLv, WO_MU_FILL, woBest, woMuPlanned, WO_BODY` (контуры фигуры из react-native-body-highlighter, MIT; ключ '' — нейтральные части), `WO_FIG` (рамка и деление дельты), `woFig` (цвета `--mz --mn --m1..--m3` в CSS), ` woMuView, woMuDetail`, выбор мышц в редакторе `woMuChips, woMcTap, woEdName`, таймер и звук `woTick, woBeep, woUnlock, woWake`, экраны `vW, woPrView, woRun`, редактор `woEdit, woRead, woEdOp, woEdSave, woEdView` |
 | Бэкап в GitHub | `GH_KEY, GH_FILE, ghCfg, ghSet, ghApi, ghRead, ghBackup(mode), ghRestore, ghAuto, ghNeedAuto, ghCard, ghSetup, ghSave, b64e, b64d` |
 | Данные | `persist, save, dl, ap, wipe, undoRestore, openCopies`, запуск и регистрация `sw.js` в конце файла |
-| Тесты | `stt` — 63 проверки (№ 1–63). На GitHub их же запускает `.github/workflows/selfcheck.yml` через `tests/selfcheck.js` при каждом PR и изменении `main` |
+| Тесты | `stt` — 66 проверок (№ 1–66; № 64 — рабочие ключи хранения, № 65–66 — новый вид). На GitHub их же запускает `.github/workflows/selfcheck.yml` через `tests/selfcheck.js` при каждом PR и изменении `main` |
 
 ## 7. Ачивки сейчас
 102 линейки при настройках по умолчанию: 14 общих, 24 по направлениям, 47 профильных, 5 экранных, 12 тайных.
