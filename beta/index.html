@@ -199,7 +199,7 @@ h3 .mu,h3.row .mu{font-weight:600;font-size:12px}
 .msch{display:block;width:100%;height:90px;background:var(--bg);border-radius:12px}
 </style></head><body><div id="app"></div><nav id="nv"></nav><div id="ov" onclick="if(event.target===this)cm()"><div id="mb"></div></div><div id="ts"></div><script>
 /* ПУТЬ ДИСЦИПЛИНЫ: автономная сборка (GitHub Pages / iOS PWA), схема данных v4, миграция v1/v2/v3, IndexedDB-зеркало, метрики направлений, журнал достижений, аттестации 0–7, прогнозы, сверка Экранного времени и движок ачивок Этапа 3.1. */
-let TS=0;const APP_VER='the-way-of-discipline_v0.0.24-beta.9';
+let TS=0;const APP_VER='the-way-of-discipline_v0.0.24-beta.10';
 /* ТЕСТОВАЯ ВЕРСИЯ (папка beta): свои ключи хранения, рабочие ключи (pult_v3, pult_gh, put_discipliny_db) не читаются и не трогаются */
 const BETA=1,IDB_NAME='beta_put_discipliny_db';
 const LK='beta_pult_v3',OLD_KEYS=[],MAX_BK_BYTES=65536,LS_LIMIT_BYTES=5242880;
@@ -3912,7 +3912,9 @@ function stt(){
         const emptyNo=!ghNeedAuto(cfg,t);
         S.days[t]=mkd(1);S.up=Date.now();
         const yes=ghNeedAuto(cfg,t),doneToday=!ghNeedAuto(Object.assign({},cfg,{day:t}),t),off=!ghNeedAuto(Object.assign({},cfg,{auto:false}),t),old=!ghNeedAuto(Object.assign({},cfg,{at:S.up+1}),t);
-        T('59. Бэкап в GitHub: ключ не попадает в бэкап, русский текст не портится, автобэкап раз в день и не с пустого телефона',()=>rt&&cfg.repo==='me/backup'&&noLeak&&emptyNo&&yes&&doneToday&&off&&old&&ghRepoOk('m-vels/x_y.z')&&!ghRepoOk('bad repo'));
+        /* beta.10: файл больше 1 МБ приходит без content, тогда нужен второй запрос за сырым файлом */
+        const big=ghNeedRaw({sha:'x',size:1500000,content:'',encoding:'none'})&&!ghNeedRaw({sha:'x',size:10,content:b64e('DPV4:{}')})&&!ghNeedRaw(null)&&!ghNeedRaw({sha:'x',size:0,content:''});
+        T('59. Бэкап в GitHub: ключ не попадает в бэкап, русский текст не портится, автобэкап раз в день и не с пустого телефона, бэкап больше 1 МБ читается отдельным запросом',()=>rt&&cfg.repo==='me/backup'&&noLeak&&emptyNo&&yes&&doneToday&&off&&old&&big&&ghRepoOk('m-vels/x_y.z')&&!ghRepoOk('bad repo'));
       }finally{try{if(keepGh===null)localStorage.removeItem(GH_KEY);else localStorage.setItem(GH_KEY,keepGh)}catch(e){}}
     }
     /* 60. Тренировки: отдельный раздел, переживает бэкап, не влияет на XP и монеты; чередование пар, перестановка, досрочное завершение */
@@ -4717,18 +4719,25 @@ function b64d(b64){const s=atob(String(b64||'').replace(/\s/g,''));const b=new U
 /* Есть ли что беречь: пустой телефон не должен затирать бэкап в облаке */
 const ghLocalDays=()=>Object.keys(S.days).filter(k=>{const d=S.days[k];return d&&(st(d).xp>0||d.rest||(d.n||'').trim())}).length;
 /* Автосохранение: раз в день, если данные менялись после прошлой выгрузки и на телефоне есть что беречь */
+/* GitHub кладёт содержимое в ответ только для файлов до 1 МБ; у файла больше content пустой */
+const ghNeedRaw=j=>!!(j&&!j.content&&+j.size>0);
 function ghNeedAuto(cfg,today){return!!(cfg&&cfg.auto!==false&&cfg.day!==today&&(S.up||0)>(cfg.at||0)&&ghLocalDays()>0)}
-async function ghApi(cfg,path,opt){
+/* raw: ответ — сам файл текстом, а не JSON (нужно для бэкапа больше 1 МБ) */
+async function ghApi(cfg,path,opt,raw){
   const r=await fetch('https://api.github.com/repos/'+cfg.repo+path,Object.assign({cache:'no-store'},opt||{},{headers:Object.assign({'Accept':'application/vnd.github+json','Authorization':'Bearer '+cfg.tok,'X-GitHub-Api-Version':'2022-11-28'},(opt&&opt.headers)||{})}));
   if(r.status===404)return{status:404,j:null};
-  const j=await r.json().catch(()=>null);
+  const j=raw?await r.text().catch(()=>null):await r.json().catch(()=>null);
   if(!r.ok)throw new Error(r.status===401?'Ключ не подходит или истёк':r.status===403?'У ключа нет доступа к этому репозиторию':'GitHub ответил ошибкой '+r.status);
   return{status:r.status,j};
 }
 async function ghRead(cfg){
   const {j}=await ghApi(cfg,'/contents/'+GH_FILE);
   if(!j)return null;
-  return{sha:j.sha,text:b64d(j.content)};
+  if(!ghNeedRaw(j))return{sha:j.sha,text:b64d(j.content)};
+  /* beta.10: файл больше 1 МБ GitHub отдаёт без содержимого, поэтому скачиваем его вторым запросом целиком */
+  const {j:text}=await ghApi(cfg,'/contents/'+GH_FILE,{headers:{'Accept':'application/vnd.github.raw+json'}},1);
+  if(!text)throw new Error('GitHub не отдал файл бэкапа');
+  return{sha:j.sha,text};
 }
 let ghBusy=false;
 /* force: ручная кнопка (с вопросом, если в облаке больше дней); auto: тихо пропускает такие случаи */

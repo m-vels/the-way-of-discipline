@@ -16,7 +16,7 @@ jobs:
           node-version: 20
       - name: Браузер для проверки
         run: |
-          npm install --no-save --no-package-lock playwright@1
+          npm install --no-save --no-package-lock playwright@1.66.0
           npx playwright install --with-deps chromium
       - name: Запуск stt()
         run: node tests/selfcheck.js
