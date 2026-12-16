@@ -1565,7 +1565,7 @@ const EI_C={g:'#2FBF86',a:'#E3B75B',o:'#E08A3C',r:'#C2554D',m:'#A9B8AA',b3:'#C98
 const EI_P={
   chart:'<path d="M4 20h16M7 17v-5M12 17V7M17 17v-8"/>',
   down:'<path d="M4 5v14h16M8 9l4 4 3-3 5 6"/>',
-  coin:'<circle cx="12" cy="12" r="9"/><path d="M12 7v10M9.5 9.5h4a1.8 1.8 0 0 1 0 3.5h-3a1.8 1.8 0 0 0 0 3.5h4"/>',
+  coin:IC.coin,
   flask:'<path d="M9 3h6M10 3v6l-5.4 9.2A2 2 0 0 0 6.3 21h11.4a2 2 0 0 0 1.7-2.8L14 9V3M7.5 15h9"/>',
   pen:'<path d="M4 20l4.2-1L19 8.2 15.8 5 5 15.8zM13.5 7.3l3.2 3.2"/>',
   okc:'<circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.8 2.8L16.2 9.5"/>',
@@ -1629,7 +1629,7 @@ const EI_M={'🥤':['drink'],'🍬':['candy'],'😴':['moon'],'☕':['coffee'],'
 const EI_RE=/\p{Extended_Pictographic}[️︎]?(?:‍\p{Extended_Pictographic}[️︎]?)*/gu;
 function eiSvg(e){
   const k=e.replace(/[️︎]/g,'').split('‍')[0],m=EI_M[k]||['spark','a'];
-  return`<span class="ei" role="img" aria-label="${m[0]}"${m[1]?` style="color:${EI_C[m[1]]}"`:''}><svg viewBox="0 0 24 24" aria-hidden="true">${EI_P[m[0]]}</svg></span>`;
+  return`<span class="ei" aria-hidden="true"${m[1]?` style="color:${EI_C[m[1]]}"`:''}><svg viewBox="0 0 24 24" aria-hidden="true">${EI_P[m[0]]}</svg></span>`;
 }
 const EI_SKIP={SCRIPT:1,STYLE:1,TEXTAREA:1,TITLE:1,NOSCRIPT:1};
 function eiText(n){
