@@ -131,10 +131,11 @@ h3 .mu,h3.row .mu{font-weight:600;font-size:12px}
 .nb.a{background:#27301C;color:var(--a);font-weight:700}.nb u{top:6px;right:22%;background:var(--a)}
 #mb{background:var(--cd);border-radius:22px 22px 0 0}
 .woR.cur{border-color:var(--a);background:var(--gs)}.woR.ok{border-color:var(--g)}.woD i.on{background:var(--a)}
+.ei{display:inline-block;width:1.15em;height:1.15em;vertical-align:-.2em;line-height:1}.ei svg{display:block;width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .hm i{aspect-ratio:auto;height:26px}
 </style></head><body><div id="app"></div><nav id="nv"></nav><div id="ov" onclick="if(event.target===this)cm()"><div id="mb"></div></div><div id="ts"></div><script>
 /* ПУТЬ ДИСЦИПЛИНЫ: автономная сборка (GitHub Pages / iOS PWA), схема данных v4, миграция v1/v2/v3, IndexedDB-зеркало, метрики направлений, журнал достижений, аттестации 0–7, прогнозы, сверка Экранного времени и движок ачивок Этапа 3.1. */
-let TS=0;const APP_VER='the-way-of-discipline_v0.0.23-beta.2';
+let TS=0;const APP_VER='the-way-of-discipline_v0.0.23-beta.3';
 /* ТЕСТОВАЯ ВЕРСИЯ (папка beta): свои ключи хранения, рабочие ключи (pult_v3, pult_gh, put_discipliny_db) не читаются и не трогаются */
 const BETA=1,IDB_NAME='beta_put_discipliny_db';
 const LK='beta_pult_v3',OLD_KEYS=[],MAX_BK_BYTES=65536,LS_LIMIT_BYTES=5242880;
@@ -1455,11 +1456,9 @@ function om(h){$('#mb').innerHTML='<button class="mbx" aria-label="Закрыт�
 function nmRow(n,sub,d){
   const nz=d.nz||0,old=!d.nv&&(d.r.namaz||0),cnt=NZ_NAMES.filter((_,j)=>nz&(1<<j)).length,done=cnt===5;
   const circ=NZ_NAMES.map((nm,j)=>{const on=!!(nz&(1<<j));return`<button class="nzc${on?' on':''}" onclick="tgNz(${j})" aria-label="${nm}"><i></i><span>${nm}</span></button>`}).join('');
-  const rw=nmXp(d);
   let h=`<div class="nzbox${done?' on':''}"><div class="row"><b style="font-size:16px">${esc(n)}</b><span class="mu" style="font-weight:600">${done?'все 5 ✓':cnt+' из 5'}</span></div>${sub?`<div class="mu" style="font-size:12px">${esc(sub)}</div>`:''}<div class="nzrow">${circ}</div>`;
   if(old)h+=`<div class="mu" style="margin-top:2px">Старая отметка этого дня: ${LB[old]}. Тап по кружку переведёт день на новый вид.</div>`;
   h+=`<div class="nz2"><button class="bt ${d.sn?'g':'n'}" onclick="tgSn();snHint()">Суннаты${d.sn?': '+SN_LB[d.sn]:''}</button><button class="bt ${d.ms?'g':'n'}" onclick="tgMs()">${d.ms?'Мечеть ✓':'Мечеть'}</button></div>`;
-  h+=`<div class="mu" style="margin-top:8px;font-size:12px">Фарды не дают XP и не влияют на закрытие базы. Суннаты: минимум +${SN_XP[1]}, максимум +${SN_XP[2]}; мечеть +${MS_XP} за день.${rw?' Сегодня: +'+rw+' XP и 🪙.':''}</div>`;
   if(S.settings.fajrTrack)h+=`<button class="bt ${d.fj?'g':'n'} sm" style="width:100%;margin-top:8px" onclick="tgFajr()">${d.fj?'🌅 Фаджр вовремя ✓':'🌅 Фаджр вовремя?'}</button>`;
   return h+`</div>`;
 }
@@ -1540,7 +1539,7 @@ function tgFajr(){
   markEdit(d);save();rd();
 }
 
-function betaTag(){return'<div class="beta">🧪 Тестовая версия · данные отдельно от рабочей</div>'}
+function betaTag(){return'<div class="beta" style="margin-top:10px">🧪 Тестовая версия · данные отдельно от рабочей</div>'}
 /* Бета: иконки и медальон нового дизайна (только вид) */
 const IC={
   fire:'<path d="M12 3c1 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-3-.5-5 1-8z"/>',
@@ -1561,6 +1560,92 @@ function med(sz,txt,on=1,fs=40,lab=''){
   const inner=t.charAt(0)==='<'?t:lab?`<text x="60" y="47" text-anchor="middle" font-family="Manrope,Arial,sans-serif" font-weight="800" font-size="12" letter-spacing="1.5" fill="${tc}">${lab}</text><text x="60" y="82" text-anchor="middle" font-family="Unbounded,Arial,sans-serif" font-weight="700" font-size="${fs}" fill="${tc}">${esc(t)}</text>`:`<text x="60" y="61" text-anchor="middle" dominant-baseline="central" font-family="Unbounded,Arial,sans-serif" font-weight="700" font-size="${fs}" fill="${tc}">${esc(t)}</text>`;
   return`<svg class="med" width="${sz}" height="${sz}" viewBox="0 0 120 120" aria-hidden="true"><g fill="#0F211C" stroke="${s}" stroke-width="3" stroke-linejoin="round"><rect x="19" y="19" width="82" height="82" rx="6"/><rect x="19" y="19" width="82" height="82" rx="6" transform="rotate(45 60 60)"/></g><circle cx="60" cy="60" r="47" fill="#0F211C"/><circle cx="60" cy="60" r="41" fill="${f}"/>${inner}</svg>`;
 }
+/* Бета: смайлики телефона заменяются векторными иконками в цветах сайта (только вид; данные и тексты в памяти не меняются) */
+const EI_C={g:'#2FBF86',a:'#E3B75B',o:'#E08A3C',r:'#C2554D',m:'#A9B8AA',b3:'#C9895B',b2:'#C3CCD3',b1:'#E3B75B',dm:'#7FD3E6'};
+const EI_P={
+  chart:'<path d="M4 20h16M7 17v-5M12 17V7M17 17v-8"/>',
+  down:'<path d="M4 5v14h16M8 9l4 4 3-3 5 6"/>',
+  coin:'<circle cx="12" cy="12" r="9"/><path d="M12 7v10M9.5 9.5h4a1.8 1.8 0 0 1 0 3.5h-3a1.8 1.8 0 0 0 0 3.5h4"/>',
+  flask:'<path d="M9 3h6M10 3v6l-5.4 9.2A2 2 0 0 0 6.3 21h11.4a2 2 0 0 0 1.7-2.8L14 9V3M7.5 15h9"/>',
+  pen:'<path d="M4 20l4.2-1L19 8.2 15.8 5 5 15.8zM13.5 7.3l3.2 3.2"/>',
+  okc:'<circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.8 2.8L16.2 9.5"/>',
+  warn:'<path d="M12 4l9 16H3zM12 10v4M12 17.2v.1"/>',
+  lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+  rep:'<path d="M5 12a7 7 0 0 1 12-4.9M19 12a7 7 0 0 1-12 4.9M17.5 3.5v3.8h-3.8M6.5 20.5v-3.8h3.8"/>',
+  cloud:'<path d="M7 19h10.5a4 4 0 0 0 .4-8A6 6 0 0 0 6.3 12.2 3.4 3.4 0 0 0 7 19z"/>',
+  gem:'<path d="M7 4h10l4 5-9 11L3 9zM3 9h18M9.5 4L8 9l4 11 4-11-1.5-5"/>',
+  crown:'<path d="M4 18h16l1.5-10-5 4L12 5l-4.5 7-5-4zM4 21h16"/>',
+  medal:'<circle cx="12" cy="15" r="5.5"/><path d="M8.5 3l3.5 6.5L15.5 3M12 13v4"/>',
+  cup:'<path d="M8 4h8v6a4 4 0 0 1-8 0zM8 6H4.5c0 3 1.5 5 3.7 5M16 6h3.5c0 3-1.5 5-3.7 5M12 14v5M8 21h8"/>',
+  cap:'<path d="M2 9.5L12 5l10 4.5-10 4.5zM6 11.5V16c3.5 2.5 8.5 2.5 12 0v-4.5M21 10v5"/>',
+  globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.6 5.6 3.6 9s-1 6.4-3.6 9c-2.6-2.6-3.6-5.6-3.6-9S9.4 5.6 12 3z"/>',
+  orb:'<circle cx="12" cy="10.5" r="7"/><path d="M8 20h8M9.5 17l-1.2 3M14.5 17l1.2 3M9 8.5a3.5 3.5 0 0 1 3-2"/>',
+  bulb:'<path d="M9.5 18h5M10.5 21h3M12 3a6 6 0 0 0-3.8 10.6c.6.6.8 1.4.8 2.4h6c0-1 .2-1.8.8-2.4A6 6 0 0 0 12 3z"/>',
+  dumb:'<path d="M6 7v10M3 9v6M18 7v10M21 9v6M6 12h12"/>',
+  gear:'<circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/>',
+  play:'<path d="M7.5 5l11 7-11 7z" fill="currentColor"/>',
+  pause:'<path d="M8.5 5v14M15.5 5v14"/>',
+  stop:'<rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/>',
+  watch:'<circle cx="12" cy="14" r="7"/><path d="M12 14v-4M10 3h4M17.5 8l1.5-1.5"/>',
+  hour:'<path d="M7 3h10M7 21h10M8 3c0 5 8 5.5 8 9s-8 4-8 9M16 3c0 5-8 5.5-8 9s8 4 8 9"/>',
+  sq:'<rect x="5" y="5" width="14" height="14" rx="3" fill="currentColor" stroke="none"/>',
+  target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/>',
+  sun:'<path d="M3 18h18M6.5 18a5.5 5.5 0 0 1 11 0M12 7V4M5 11.2l1.6 1.4M19 11.2l-1.6 1.4M8 21h8"/>',
+  shield:'<path d="M12 3l8 3v6c0 4.8-3.4 8-8 9-4.6-1-8-4.2-8-9V6z"/>',
+  phone:'<rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 18h2"/>',
+  sig:'<path d="M5 20v-3M10 20v-7M15 20v-11M20 20V5"/>',
+  eye:'<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/>',
+  ruler:'<path d="M3.5 16.5L16.5 3.5l4 4-13 13zM7.5 12.5l2 2M10.5 9.5l2 2M13.5 6.5l2 2"/>',
+  cal:'<rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
+  plus:'<path d="M12 5v14M5 12h14"/>',
+  thumb:'<path d="M7 11v9H4v-9zM7 11l4-7.5c1.4 0 2.5 1.1 2.3 2.5L12.7 10H19a2 2 0 0 1 2 2.3l-1.2 6A2 2 0 0 1 17.8 20H7"/>',
+  undo:'<path d="M9 14L4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3"/>',
+  star:'<path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.9l-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z" fill="currentColor"/>',
+  doc:'<path d="M6 3h9l4 4v14H6zM14 3v5h5M9 12h7M9 16h7"/>',
+  clip:'<rect x="5" y="4.5" width="14" height="16.5" rx="2"/><path d="M9 3h6v3H9zM9 11h6M9 15h6"/>',
+  folder:'<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+  sync:'<path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/>',
+  dl:'<path d="M12 4v11M7 10l5 5 5-5M4 20h16"/>',
+  ul:'<path d="M12 16V5M7 10l5-5 5 5M4 20h16"/>',
+  x:'<path d="M6 6l12 12M18 6L6 18"/>',
+  brick:'<path d="M3 6h18v12H3zM3 12h18M9 6v6M15 12v6"/>',
+  mosque:'<path d="M3 21h18M6 21v-7a6 6 0 0 1 12 0v7M12 4v4M10 21v-3.5a2 2 0 0 1 4 0V21"/>',
+  calm:'<circle cx="12" cy="12" r="9"/><path d="M8.5 15c2 1.5 5 1.5 7 0M8 10.5c.8-.7 1.7-.7 2.5 0M13.5 10.5c.8-.7 1.7-.7 2.5 0"/>',
+  moon:'<path d="M20 14.5A8 8 0 1 1 9.5 4 6.5 6.5 0 0 0 20 14.5z"/>',
+  drink:'<path d="M6 8h12l-1.5 13h-9zM12 8l2-5h3"/>',
+  coffee:'<path d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM16 10.5h1.5a2.5 2.5 0 0 1 0 5H16M8 3v3M12 3v3"/>',
+  candy:'<circle cx="12" cy="12" r="4"/><path d="M8.6 9.6L4 7l1 5zM15.4 14.4L20 17l-1-5z"/>',
+  comp:'<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',
+  wrap:'<path d="M4.5 15.5L15.5 4.5a3.5 3.5 0 0 1 5 5L9.5 20.5a3.5 3.5 0 0 1-5-5zM9 11l4 4"/>',
+  plate:'<circle cx="12" cy="12" r="6"/><path d="M3 4v16M21 4v16"/>',
+  film:'<path d="M3 9h18v11H3zM3 9l2.5-5h14L21 9M9 4L7 9M15 4l-2 5"/>',
+  beach:'<path d="M3 12a9 9 0 0 1 18 0zM12 12v8M7 21h10"/>',
+  cash:'<rect x="3" y="7" width="18" height="10" rx="2"/><circle cx="12" cy="12" r="2.5"/>',
+  gift:'<path d="M4 11h16v10H4zM3 8h18v3H3zM12 8v13M12 8c-1-4-5.5-4-5.5-2S9.5 8 12 8c2.5 0 5.5 0 5.5-2S13 4 12 8"/>',
+  spark:'<path d="M12 3l2.3 6.7L21 12l-6.7 2.3L12 21l-2.3-6.7L3 12l6.7-2.3z"/>'
+};
+/* смайлик → [иконка, цвет] */
+const EI_M={'🥤':['drink'],'🍬':['candy'],'😴':['moon'],'☕':['coffee'],'🧭':['comp'],'🌯':['wrap'],'🍽':['plate'],'🎬':['film'],'🌙':['moon'],'🏖':['beach'],'💵':['cash'],'🎁':['gift','a'],'👍':['thumb'],'💪':['dumb'],'✏':['pen'],'✎':['pen'],'📏':['ruler'],'📅':['cal'],'🗓':['cal'],'✅':['okc','g'],'✔':['okc','g'],'⏹':['stop'],'⚙':['gear'],'▶':['play'],'⏱':['watch'],'⏸':['pause'],'💡':['bulb','a'],'➕':['plus'],'🏅':['medal','a'],'⚠':['warn','o'],'🪙':['coin','a'],'🌅':['sun','a'],'🏆':['cup','a'],'📊':['chart'],'📉':['down'],'🧪':['flask'],'👁':['eye'],'🔒':['lock'],'📱':['phone'],'🛡':['shield','g'],'🌍':['globe'],'🔮':['orb','a'],'↩':['undo'],'📶':['sig'],'🎓':['cap'],'🥉':['medal','b3'],'🥈':['medal','b2'],'🥇':['medal','b1'],'💎':['gem','dm'],'👑':['crown','a'],'🎯':['target','a'],'🌟':['star','a'],'⭐':['star','a'],'♻':['rep','g'],'🟥':['sq','r'],'⏳':['hour'],'📜':['doc'],'🕌':['mosque'],'❌':['x','r'],'🧱':['brick'],'🗂':['folder'],'📂':['folder'],'😌':['calm'],'📋':['clip'],'🔄':['sync'],'⬇':['dl'],'📥':['dl'],'📤':['ul'],'☁':['cloud']};
+const EI_RE=/\p{Extended_Pictographic}[️︎]?(?:‍\p{Extended_Pictographic}[️︎]?)*/gu;
+function eiSvg(e){
+  const k=e.replace(/[️︎]/g,'').split('‍')[0],m=EI_M[k]||['spark','a'];
+  return`<span class="ei" role="img" aria-label="${m[0]}"${m[1]?` style="color:${EI_C[m[1]]}"`:''}><svg viewBox="0 0 24 24" aria-hidden="true">${EI_P[m[0]]}</svg></span>`;
+}
+const EI_SKIP={SCRIPT:1,STYLE:1,TEXTAREA:1,TITLE:1,NOSCRIPT:1};
+function eiText(n){
+  const p=n.parentNode;if(!p||p.nodeType!==1)return;const t=n.nodeValue;EI_RE.lastIndex=0;if(!t||!EI_RE.test(t))return;EI_RE.lastIndex=0;
+  if(p.nodeName==='OPTION'){n.nodeValue=t.replace(EI_RE,'').replace(/^\s+/,'');return}
+  if(EI_SKIP[p.nodeName]||p.closest('svg,.ei'))return;
+  const sp=document.createElement('span');sp.innerHTML=esc(t).replace(EI_RE,eiSvg);
+  const fr=document.createDocumentFragment();while(sp.firstChild)fr.appendChild(sp.firstChild);p.replaceChild(fr,n);
+}
+function eiWalk(r){
+  if(!r)return;if(r.nodeType===3){eiText(r);return}
+  if(r.nodeType!==1||EI_SKIP[r.nodeName])return;
+  const w=document.createTreeWalker(r,4),a=[];let n;while(n=w.nextNode())a.push(n);a.forEach(eiText);
+}
+if(typeof MutationObserver!=='undefined')new MutationObserver(rs=>{rs.forEach(x=>{if(x.type==='characterData')eiText(x.target);else x.addedNodes.forEach(eiWalk)})}).observe(document.documentElement,{childList:true,subtree:true,characterData:true});
+document.addEventListener('DOMContentLoaded',()=>eiWalk(document.body));
 /* Ромбы ступеней ачивок: золотой взят, тёмный ещё нет */
 const dmd=on=>`<svg viewBox="0 0 20 20" aria-hidden="true"><g fill="${on?'#E3B75B':'#2A3D34'}"><rect x="5" y="5" width="10" height="10" rx="1.5"/><rect x="5" y="5" width="10" height="10" rx="1.5" transform="rotate(45 10 10)"/></g></svg>`;
 const segs=l=>`<span class="sg">${[1,2,3].map(x=>`<i class="${x<=l?'on':''}"></i>`).join('')}</span>`;
@@ -1576,10 +1661,10 @@ function hd(){
   /* «Осталось N дел» — только подсказка по базе сегодняшнего дня, на расчёт не влияет */
   const dT=S.days[t],sT=st(dT),left=dT?sT.nb-sT.bc:bids().filter(i=>i!=='namaz').length;
   const leftT=left>0?'Осталось '+left+' '+plu(left,['дело','дела','дел'])+' в базе':'База на сегодня закрыта';
-  return`<div class="topr"><span class="mu" id="ck"></span>${pills(g)}</div>
+  return`<div class="topr"><span id="ck" hidden></span><span></span>${pills(g)}</div>
   <div class="hero"><button class="lvh" onclick="openLv()">${med(100,g.ri+1,1,38,'РАНГ')}<span style="min-width:0"><h1>${esc(r[1])}</h1><span class="mu" style="display:block;margin-top:5px">${g.xp} XP${nx?' · до «'+esc(nx[1])+'» ещё '+r1(nx[0]-g.xp):''}</span><span style="display:block;margin-top:5px;color:var(--a);font-weight:700;font-size:14px">${leftT}</span></span></button><div class="s10">${[...Array(10)].map((_,i)=>`<i class="${i<Math.floor(pc/10)?'on':''}"></i>`).join('')}</div></div>
   <div style="padding:2px 4px 4px"><div class="wk" style="margin-top:0">${w.c.map((x,i)=>`<div>${names[i]}<i class="${x.c}${x.k===t?' td':''}"></i></div>`).join('')}</div>
-  <div class="mu" style="margin-top:8px;font-size:12px">Неделя: ${w.g}/5 зелёных дней · база ${w.b}/7 · ${w.x} XP · лучшая серия ${g.best}</div>${risk?'<div style="color:var(--o);font-size:13px;margin-top:6px">⚠️ Вчера пропущен. Закрой базу сегодня, иначе серия сгорит.</div>':''}</div>`;
+  ${risk?'<div style="color:var(--o);font-size:13px;margin-top:6px">⚠️ Вчера пропущен. Закрой базу сегодня, иначе серия сгорит.</div>':''}</div>`;
 }
 
 function vT(){
@@ -1590,7 +1675,7 @@ function vT(){
   if(d.ed)metaBadges.push(`<span class="bdg a">✏️ Правка задним числом</span>`);
   const focusTag=dayMetricTag(d,'custom');
   const fs=`<fieldset class="${locked?'ro':''}" style="border:0;min-width:0"${locked?' disabled':''}>`;
-  let h=`<div class="dnav"><button class="sq" aria-label="Предыдущий день" onclick="go(-1)">${ico('l')}</button><b>${fd(sel)}${isT?' · сегодня':''}<span class="mu" style="display:block;font-size:12px;font-weight:600;margin-top:2px">День: ${r1(s.xp)} XP · допов: ${s.e}</span></b><button class="sq" aria-label="Следующий день" onclick="go(1)"${isT?' disabled':''}>${ico('r')}</button></div>
+  let h=`<div class="dnav"><button class="sq" aria-label="Предыдущий день" onclick="go(-1)">${ico('l')}</button><b>${fd(sel)}${isT?' · сегодня':''}</b><button class="sq" aria-label="Следующий день" onclick="go(1)"${isT?' disabled':''}>${ico('r')}</button></div>
   ${metaBadges.length?`<div style="display:flex;justify-content:center;flex-wrap:wrap;gap:6px;margin:2px 0 8px">${metaBadges.join('')}</div>`:''}`+(scrDue()?`<button class="ban" onclick="openScrDue()">📱 Внеси экранное время за неделю<span>YouTube и Instagram, минуты из «Экранного времени» iPhone. Тап, чтобы открыть сверку.</span></button>`:'')+gb(G());
   h+=fs;
   const nbL=d.nb||[];
@@ -3701,6 +3786,11 @@ function stt(){
       const hh=hd(),tt=vT();
       const look=hh.includes('РАНГ')&&hh.includes('class="s10"')&&tt.includes('class="bgrid"')&&tt.includes('class="nzbox');
       T('65. Новый вид: «Активные» между испытанием месяца и анти-ачивками (копии, а не перенос), шапка с рангом и база плитками',()=>order&&twice&&lockedOut&&empty&&look);
+      /* 66. Поправки вида: без лишних подписей наверху «Сегодня», метка теста внизу «Ещё», у каждого смайлика есть своя иконка */
+      const h66=hd(),t66=vT(),s66=vS(),src=[...document.scripts].map(x=>x.textContent).join('');
+      const em66=[...new Set((src.match(/\p{Extended_Pictographic}/gu)||[]))].filter(e=>!EI_M[e]);
+      const ic66=eiSvg('📊').includes(EI_P.chart)&&eiSvg('🪙').includes(EI_P.coin)&&eiSvg('🥇').includes(EI_C.b1);
+      T('66. Вид: нет часов, строки недели, «День: … XP» и подсказки намаза; метка теста только внизу «Ещё»; все смайлики заменяются иконками'+(em66.length?' (без иконки: '+em66.join(' ')+')':''),()=>!/Неделя: \d/.test(h66)&&!/id="ck"[^>]*>[^<]/.test(h66)&&!t66.includes('День: ')&&!t66.includes('Фарды не дают')&&s66.indexOf('Тестовая версия')>s66.indexOf('Made with love')&&!h66.includes('Тестовая версия')&&!em66.length&&ic66);
     }
   }finally{S=keep;sw=keepSw;sel=keepSel;TS=0}
   rd();
@@ -3737,7 +3827,7 @@ function vS(){
   }
   h+=scrCard()+setCard()+rulesCard();
   h+=`<h3>Данные и резервные копии</h3><div class="cd"><div class="mu" style="${stInfo.bkWarn?'color:var(--r);font-weight:600':''}">${stInfo.bkText}</div><div class="mu" style="margin:4px 0 0">Память устройства: ${stInfo.kb} КБ / 5120 КБ (${stInfo.pct}%)</div>${ghCard()}<div class="row" style="gap:6px;margin-top:10px"><button class="bt" style="flex:1" onclick="dl()">Сохранить бэкап</button><button class="bt n" style="flex:1" onclick="openRestoreModal()">Восстановить</button></div>${hasPrev()?'<button class="bt n" style="width:100%;margin-top:6px" onclick="undoRestore()">↩️ Вернуть данные до замены или сброса</button>':''}${copyKeys().length?'<button class="bt n" style="width:100%;margin-top:6px" onclick="openCopies()">🗂 Служебные копии ('+copyKeys().length+')</button>':''}<div class="row" style="gap:6px;margin-top:6px"><button class="bt n" style="flex:1" onclick="stt()">Самопроверка</button><button class="bt n" style="flex:1" onclick="forceAppUpdate()">Обновить версию</button></div><div class="mu" style="margin-top:8px;font-size:12px">«Обновить версию» загружает свежий index.html без потери данных.</div></div>`;
-  h+=`<div class="dz"><b>Опасная зона</b><div class="mu" style="margin:4px 0 10px">Стирает всю историю, XP и награды этой (тестовой) версии. Рабочий трекер не трогает.</div><button class="bt r" style="width:100%" onclick="rz()">Сбросить всё</button></div><div class="mu" style="text-align:center;margin-top:16px;font-size:12px">${APP_VER}<br>Made with love by Max Vels and Claude</div>`;
+  h+=`<div class="dz"><b>Опасная зона</b><div class="mu" style="margin:4px 0 10px">Стирает всю историю, XP и награды этой (тестовой) версии. Рабочий трекер не трогает.</div><button class="bt r" style="width:100%" onclick="rz()">Сбросить всё</button></div><div class="mu" style="text-align:center;margin-top:16px;font-size:12px">${APP_VER}<br>Made with love by Max Vels and Claude</div>${betaTag()}`;
   return h;
 }
 
@@ -3748,7 +3838,7 @@ function rd(){
   /* Бета: полная шапка только на «Сегодня», на остальных одна строка (ранг, серия, монеты); на «Спорте» шапки нет */
   /* Бета: большая шапка на «Сегодня», компактная с заголовком на остальных; во время тренировки, в программе и редакторе шапки нет */
   const plain=tab==='w'&&(woEd||S.wo.cur||woSel);
-  $('#app').innerHTML=betaTag()+(tab==='t'?hd():plain?'':hd1()+`<h1 class="ptitle">${TABN[tab]}</h1>`)+v();
+  $('#app').innerHTML=(tab==='t'?hd():plain?'':hd1()+`<h1 class="ptitle">${TABN[tab]}</h1>`)+v();
   const stale=Object.keys(S.days).length>3&&(!S.bk||Date.now()-S.bk>6048e5);
   $('#nv').innerHTML=[['t','t','Сегодня'],['w','w','Спорт'],['p','p','Прогресс'],['r','rr','Магазин'],['a','a','Ачивки'],['s','s','Ещё']].map(q=>`<button class="nb${tab===q[0]?' a':''}" onclick="tb('${q[0]}')"><svg viewBox="0 0 24 24" aria-hidden="true">${IC[q[1]]}</svg>${q[2]}${(q[0]==='s'&&stale)||(q[0]==='w'&&S.wo.cur&&tab!=='w')?'<u></u>':''}</button>`).join('');
   tick();
