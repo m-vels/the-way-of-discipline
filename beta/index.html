@@ -1586,7 +1586,7 @@ function ask(msg,fn,back,btn='Удалить'){askFn=fn;askBack=back||null;om(`<
 function askYes(){const f=askFn;askFn=askBack=null;cm();if(f)f()}
 function askNo(){const b=askBack;askFn=askBack=null;if(b)b();else cm()}
 function toast(m){if(TS)return;const e=document.createElement('div');e.className='ti';e.textContent=m;$('#ts').appendChild(e);setTimeout(()=>e.remove(),3200)}
-function om(h){$('#mb').innerHTML='<button class="mbx" aria-label="Закрыть" onclick="cm()">✕</button>'+h;$('#ov').classList.add('o')}function cm(){$('#ov').classList.remove('o')}
+function om(h){$('#mb').innerHTML='<button class="mbx" aria-label="Закрыть" onclick="cm()">✕</button>'+h;$('#ov').classList.add('o')}let rdOnClose=0;function cm(){$('#ov').classList.remove('o');if(rdOnClose){rdOnClose=0;rd()}}
 
 /* Намаз: 5 кружков, под ними суннаты (по кругу) и мечеть */
 function nmRow(n,sub,d){
@@ -1889,7 +1889,7 @@ function geoWeeklySummaryCard(wk=sw){
 function saveGeoSummary(wk,val,el){
   if(!geoEditable(wk))return;
   S.geoSummaries[wk]=val;
-  save();
+  save();rdOnClose=1;
   if(el&&el.parentElement){
     const bdg=el.parentElement.querySelector('.bdg');
     if(bdg){
@@ -4014,9 +4014,10 @@ function stt(){
       for(let i=0;i<4;i++)S.days[ad(t,-i)]=mkd(1);S.bk=0;const bk1=noteTab('s')&&vS().includes('class="nd"');S.bk=Date.now();const bk2=!noteTab('s');
       NOTES.push({id:'t69',tab:'r',at:['r.x'],due:()=>true});const ext=noteTab('r')&&nDot('r.x').includes('nd');NOTES.pop();
       NOTES.push({id:'t69b',tab:'r',at:[],due:()=>{throw new Error('x')}});const safe=!noteTab('r');NOTES.pop();
+      rdOnClose=0;saveGeoSummary(m0,'x');const rc1=rdOnClose===1;cm();const rc2=rdOnClose===0;
       S.screen.weeks={};tab='t';rd();const nb69=$('#nv').innerHTML.split('</button>'),navOk=nb69.some(x=>x.includes('Прогресс')&&x.includes('<u>'))&&nb69.some(x=>x.includes('Магазин')&&!x.includes('<u>'));
       tab=kTab;pTab=kp;pw=kpw;
-      T('69. Кружки-напоминания: сверка экрана и сводка мира (Прогресс → Неделя), замеры (Спорт → Замеры), бэкап (Ещё); гаснут после ввода; новое напоминание — строка в NOTES',()=>sc1&&sc2&&sc3&&ge1&&ge2&&ge3&&on1&&off1&&w1&&w2&&run&&runQ&&bk1&&bk2&&ext&&safe&&navOk);
+      T('69. Кружки-напоминания: сверка экрана и сводка мира (Прогресс → Неделя), замеры (Спорт → Замеры), бэкап (Ещё); гаснут после ввода, экран обновляется при закрытии окна; новое напоминание — строка в NOTES',()=>sc1&&sc2&&sc3&&ge1&&ge2&&ge3&&on1&&off1&&w1&&w2&&run&&runQ&&bk1&&bk2&&ext&&safe&&navOk&&rc1&&rc2);
     }
   }finally{S=keep;sw=keepSw;sel=keepSel;TS=0}
   rd();
