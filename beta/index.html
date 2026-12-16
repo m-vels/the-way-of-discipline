@@ -133,9 +133,60 @@ h3 .mu,h3.row .mu{font-weight:600;font-size:12px}
 .woR.cur{border-color:var(--a);background:var(--gs)}.woR.ok{border-color:var(--g)}.woD i.on{background:var(--a)}
 .ei{display:inline-block;width:1.15em;height:1.15em;vertical-align:-.2em;line-height:1}.ei svg{display:block;width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .hm i{aspect-ratio:auto;height:26px}
+/* beta.4: улучшения из Claude Design (только вид): лист уровня, звёзды направлений, неделя, анимации */
+@keyframes up{from{transform:translateY(100%)}to{transform:translateY(0)}}
+#ov.o #mb{animation:up .35s cubic-bezier(.2,.9,.3,1)}
+.lvo{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:62px;padding:10px 16px;margin-top:8px;border-radius:16px;border:1px solid var(--ln);background:var(--s2);color:var(--tx);text-align:left;transition:background .2s,border-color .2s}
+.lvo b{font-size:15px;font-weight:800}.lvo span{font:600 13px var(--hf)}
+.lvo.on{background:var(--a);border-color:var(--a);color:var(--ad)}
+.lvx{width:100%;min-height:48px;margin-top:6px;background:none;color:var(--mu);font-size:13px;font-weight:700}
+.sgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:6px}
+.sgrid button{min-width:0;padding:8px 0;border-radius:16px;background:var(--cd);color:var(--tx);display:flex;flex-direction:column;align-items:center;gap:6px}
+.sgrid span{font-size:10px;font-weight:700;max-width:100%;padding:0 4px;box-sizing:border-box;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dsh{display:flex;align-items:center;gap:16px;margin:4px 0 12px}.dsh b{display:block;font:600 19px/1.2 var(--hf)}.dsh .t{display:block;color:var(--a);font-size:13px;font-weight:700;margin-top:6px}
+.wnav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}.wnav b{font-size:14px}
+.wd7{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:12px 0 14px}.wd7 span{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11px;color:var(--mu)}
+.wd7 i{width:100%;height:34px;box-sizing:border-box;border-radius:10px;background:var(--tr);border:2px solid var(--tr)}
+.wd7 .g{background:var(--g);border-color:var(--g)}.wd7 .a{background:var(--o);border-color:var(--o)}.wd7 .z{background:var(--b);border-color:var(--b)}.wd7 .r{background:var(--r);border-color:var(--r)}.wd7 .f{background:none;border-color:var(--tr)}.wd7 .td{background:none;border-color:var(--a)}.wd7 .td.g{background:var(--g)}.wd7 .td.a{background:var(--o)}.wd7 .td.z{background:var(--b)}
+.st3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.st3 div{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 6px;border-radius:14px;background:var(--s2);text-align:center}
+.st3 b{font:700 22px/1 var(--hf);color:var(--a)}.st3 span{font-size:10px;color:var(--mu);line-height:1.4}
+.tl,.tk{position:relative;overflow:hidden}
+.fxf::before{content:'';position:absolute;inset:0;background:rgba(227,183,91,.2);transform-origin:left;animation:fxFill 1.4s cubic-bezier(.3,.8,.3,1) both;pointer-events:none}
+@keyframes fxFill{0%{transform:scaleX(0);opacity:1}50%{transform:scaleX(1);opacity:1}100%{transform:scaleX(1);opacity:0}}
+.fxf .sg i.on{animation:fxDot .4s both}.fxf .sg i.on:nth-child(2){animation-delay:.12s}.fxf .sg i.on:nth-child(3){animation-delay:.24s}
+@keyframes fxDot{from{background:var(--tr)}}
+.fxp{position:fixed;z-index:60;padding:8px 14px;border-radius:99px;background:var(--a);color:var(--ad);font:700 14px var(--hf);box-shadow:0 0 24px rgba(227,183,91,.7);pointer-events:none;white-space:nowrap}
+.fxc{position:fixed;z-index:60;width:22px;height:22px;box-sizing:border-box;border-radius:50%;background:var(--a);border:3px solid #B98F35;pointer-events:none}
+.hero{position:relative;overflow:hidden}
+.fxs{position:absolute;top:-40px;bottom:-40px;left:0;width:90px;background:rgba(255,240,190,.28);filter:blur(10px);animation:fxShine 1.5s ease-in-out both;pointer-events:none}
+@keyframes fxShine{from{transform:translateX(-140px) rotate(15deg)}to{transform:translateX(620px) rotate(15deg)}}
+.fxspin{animation:fxSpin 1.6s cubic-bezier(.45,0,.2,1) both;filter:drop-shadow(0 0 14px rgba(227,183,91,.8))}
+@keyframes fxSpin{to{transform:rotate(360deg)}}
+#mini{position:fixed;top:0;left:0;right:0;z-index:20;pointer-events:none;opacity:0;transform:translateY(-110%);transition:transform .45s cubic-bezier(.3,.9,.3,1),opacity .3s}
+#mini.o{opacity:1;transform:none;pointer-events:auto}
+#mini>div{max-width:520px;margin:0 auto;box-sizing:border-box;padding:calc(env(safe-area-inset-top,0px) + 8px) 14px 8px;background:rgba(8,19,16,.94);border-bottom:1px solid var(--ln);display:flex;align-items:center;justify-content:space-between;gap:8px}
+#mini .lvh{width:auto;gap:10px;background:#122017;border:1px solid #6E5C2A;border-radius:16px;padding:6px 12px 6px 6px;flex:1;min-width:0;max-width:260px}
+#mini b{display:block;font:600 14px/1.2 var(--hf);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#mini .mu{font-size:11px;display:block}
+#rkfx{position:fixed;inset:0;z-index:70;background:rgba(3,9,7,.94);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;animation:fxDark .5s ease both}
+@keyframes fxDark{from{opacity:0}}
+#rkfx .st{position:relative;width:260px;height:260px}
+#rkfx .st>svg{width:260px;height:260px;overflow:visible;filter:drop-shadow(0 0 18px rgba(227,183,91,.55))}
+#rkfx .sA{transform-box:fill-box;transform-origin:center;animation:sqA 1.3s cubic-bezier(.2,.9,.25,1) both}
+#rkfx .sB{transform-box:fill-box;transform-origin:center;animation:sqB 1.3s cubic-bezier(.2,.9,.25,1) both}
+#rkfx .pp{transform-box:fill-box;transform-origin:center;animation:fxPop .7s 1.2s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes sqA{from{transform:translate(-170px,-60px) rotate(-240deg);opacity:0}to{transform:none;opacity:1}}
+@keyframes sqB{from{transform:translate(170px,60px) rotate(285deg);opacity:0}to{transform:rotate(45deg);opacity:1}}
+@keyframes fxPop{from{transform:scale(0);opacity:0}}
+#rkfx .sp{position:absolute;left:126px;top:126px;width:8px;height:8px;border-radius:50%;background:var(--a);animation:fxSpark 1.1s 1.25s ease-out both}
+@keyframes fxSpark{0%{transform:none;opacity:0}15%{opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(.2);opacity:0}}
+#rkfx .rs{animation:fxRise .8s 1.75s ease both;text-align:center}#rkfx .rb{animation:fxRise .8s 2.3s ease both;width:200px;min-height:50px;margin-top:24px;font-size:14px;font-weight:800}
+@keyframes fxRise{from{transform:translateY(16px);opacity:0}}
+#rkfx .l1{display:block;font-size:12px;font-weight:800;letter-spacing:3px;color:var(--mu)}#rkfx .l2{display:block;font:600 28px/1.2 var(--hf);margin-top:10px}
+@media (prefers-reduced-motion:reduce){#ov.o #mb,.fxf::before,.fxf .sg i.on,#rkfx,#rkfx *{animation:none!important}#mini{transition:none}}
+
 </style></head><body><div id="app"></div><nav id="nv"></nav><div id="ov" onclick="if(event.target===this)cm()"><div id="mb"></div></div><div id="ts"></div><script>
 /* ПУТЬ ДИСЦИПЛИНЫ: автономная сборка (GitHub Pages / iOS PWA), схема данных v4, миграция v1/v2/v3, IndexedDB-зеркало, метрики направлений, журнал достижений, аттестации 0–7, прогнозы, сверка Экранного времени и движок ачивок Этапа 3.1. */
-let TS=0;const APP_VER='the-way-of-discipline_v0.0.23-beta.3';
+let TS=0;const APP_VER='the-way-of-discipline_v0.0.24-beta.4';
 /* ТЕСТОВАЯ ВЕРСИЯ (папка beta): свои ключи хранения, рабочие ключи (pult_v3, pult_gh, put_discipliny_db) не читаются и не трогаются */
 const BETA=1,IDB_NAME='beta_put_discipliny_db';
 const LK='beta_pult_v3',OLD_KEYS=[],MAX_BK_BYTES=65536,LS_LIMIT_BYTES=5242880;
@@ -1470,7 +1521,13 @@ function tgNz(j){
   nmSync(d);markEdit(d);save();rd();
 }
 /* Бета: подсказка, что уровень меняется по кругу (только текст, расчёт не трогает) */
-function lvHint(i){if(TS||!canEdit(sel))return;const l=(peek(sel).r||{})[i]||0;toast(l?LB[l]+(l<3?' · нажми ещё раз — '+LB[l+1]:' · нажми ещё раз — снять отметку'):'Отметка снята')}
+/* beta.4: лист «Сколько сделал?» вместо перебора уровней по тапу. XP на кнопках: база BX, допы EX (как в st) */
+function lvOpen(i){
+  if(roDay())return;const d=ens(sel);if(i==='workout'&&rvOf(d)>=2)return tb('w');
+  const x=S.sk.find(q=>q.id===i)||{n:i},l=d.r[i]||0,base=(d.nb||bids()).includes(i),X=base?BX:EX;
+  om(`<div style="padding:4px 4px 6px"><b style="display:block;font:600 17px/1.25 var(--hf)">${esc(x.n)}</b><span class="mu" style="font-size:13px">${sel===ds()?'Сколько сделал сегодня?':'Сколько сделал в этот день?'}</span></div>`+[1,2,3].map(k=>`<button class="lvo${k===l?' on':''}" onclick="lvSet('${i}',${k})"><b>${['','Минимум','Средне','Максимум'][k]}</b><span>+${nf(X[k])} XP</span></button>`).join('')+`<button class="lvx" onclick="${l?`lvSet('${i}',0)`:'cm()'}">${l?'Снять отметку':'Закрыть'}</button>`);
+}
+function lvSet(i,l){if(roDay())return;const d=ens(sel);if(i==='workout'&&rvOf(d)>=2)return;d.r[i]=l;fxTile=l?i:'';markEdit(d);save();cm();rd()}
 function snHint(){if(TS||!canEdit(sel))return;const v=peek(sel).sn||0;toast(v?'Суннаты: '+SN_LB[v]+(v<2?' · ещё раз — '+SN_LB[v+1]:' · ещё раз — снять'):'Суннаты сняты')}
 function tgSn(){
   if(roDay())return;
@@ -1517,9 +1574,10 @@ function tk(i,l,n,sub,d,grid){
   if(grid){
     if(i==='workout'&&rvOf(d)>=2)return`<div class="tlw"><button class="tl${l?' on':''}" onclick="tb('w')"><span><b>${esc(n)}</b><span class="mu">${esc(subLine||'Отмечается тренировкой')}</span><span class="mu" style="color:var(--a)">На вкладке «Спорт» ›</span></span>${lvl}</button></div>`;
     if(i==='workout'||i==='namaz')return`<div class="full">${tk(i,l,n,sub,d)}</div>`;
-    return`<div class="tlw"><button class="tl${l?' on':''}" onclick="cy('${i}');lvHint('${i}')"><span><b>${esc(n)}</b>${subLine?`<span class="mu">${esc(subLine)}</span>`:''}</span>${lvl}</button>${hasDetail?`<button class="tlm${tag?' has':''}" title="Показатели и журнал" aria-label="Показатели и журнал" onclick="openDirDetail('${i}')">📊</button>`:''}</div>`;
+    /* beta.4: без подписи «после Фаджра» и т. п. (как в макете), тап открывает лист уровня */
+    return`<div class="tlw"><button class="tl${l?' on':''}" data-k="${i}" onclick="lvOpen('${i}')"><span><b>${esc(n)}</b>${tag?`<span class="mu">${esc(tag)}</span>`:''}</span>${lvl}</button>${hasDetail?`<button class="tlm${tag?' has':''}" title="Показатели и журнал" aria-label="Показатели и журнал" onclick="openDirDetail('${i}')">📊</button>`:''}</div>`;
   }
-  const btn=`<button class="tk${l?' on':''}" onclick="cy('${i}');lvHint('${i}')"><span><b>${esc(n)}</b><span class="mu">${esc(subLine)}</span></span>${lvl}</button>`;
+  const btn=`<button class="tk${l?' on':''}" data-k="${i}" onclick="lvOpen('${i}')"><span><b>${esc(n)}</b><span class="mu">${esc(subLine)}</span></span>${lvl}</button>`;
   if(i==='namaz'&&S.settings.fajrTrack){
     return`<div style="margin-bottom:8px">${btn}<button class="bt ${d&&d.fj?'g':'n'} sm" style="width:100%;margin-top:4px" onclick="tgFajr()">${d&&d.fj?'🌅 Фаджр вовремя ✓':'🌅 Фаджр вовремя?'}</button></div>`;
   }
@@ -1865,33 +1923,55 @@ function openLv(id){
   <button class="bt n" style="width:100%;margin-top:12px" onclick="cm()">Закрыть</button>`);
 }
 
+/* beta.4: «Прогресс» из трёх частей, как в макетах «Прогресс звёздами» и «Обзор недели». Выбор части и недели только в памяти */
+let pTab='d',pw=mon(ds());
+const SKS={english:'Английский',religion:'Религия',typing:'Печать',custom:'Фокус'};
+function pTabSet(k){pTab=k;if(k==='w')pw=mon(ds());rd()}
+function pwGo(n){const x=ad(pw,7*n);if(x<=mon(ds())){pw=x;rd()}}
+function dirLv(g,id){const xp=r1(g.sx[id]||0),li=TH.filter(v=>xp>=v).length-1,nx=TH[li+1];return{xp,li,nx,pc:nx?(xp-TH[li])/(nx-TH[li])*100:100}}
+function vPd(g){
+  const act=S.sk.filter(x=>x.on),grid=(L,tt)=>L.length?`<h3 class="row"><span>${tt}</span><span class="mu">${L.length}</span></h3><div class="sgrid">${L.map(x=>`<button onclick="dirOpen('${x.id}')" aria-label="${esc(x.n)}">${med(60,dirLv(g,x.id).li+1,1,42)}<span>${esc(SKS[x.id]||x.n)}</span></button>`).join('')}</div>`:'';
+  return grid(act.filter(x=>x.t==='b'),'База')+grid(act.filter(x=>x.t!=='b'),'Допы')+`<div class="mu" style="text-align:center;font-size:12px;margin:8px 0 12px">Нажми на любую звезду</div><button class="bt n" style="width:100%;margin-bottom:8px" onclick="openLv()">Все уровни: ранги и направления</button>`;
+}
+function dirOpen(id){
+  const g=G(),x=S.sk.find(q=>q.id===id);if(!x)return;
+  const v=dirLv(g,id),met=calcMetrics(ds()),mSum=dirMetricSummary(id,met),skAtts=S.att.filter(a=>a.skId===id),cnt=countedAttestations(S.att,id).length;
+  const grades=skAtts.slice(-4).map(a=>{const eg=attEffectiveGrade(a);return(eg===null?a.grade+'?':eg)+(a.isRetake?'↻':'')}).join(' → ');
+  om(`<div class="dsh">${med(92,v.li+1,1,64)}<span style="min-width:0"><b>${esc(x.n)}</b><span class="t">${esc((x.l||GEN).split('|')[v.li]||'')}</span></span></div>
+  <div class="bar"><i style="width:${v.pc}%"></i></div><div class="mu" style="margin-top:6px;font-size:12px">${v.xp}${v.nx?' / '+v.nx:''} XP · 7 дней: ${g.c7[id]||0} · Макс ×${g.mx[id]||0}</div>
+  ${mSum?`<div class="mu" style="margin-top:6px;color:var(--tx)">📊 ${esc(mSum)}</div>`:''}
+  ${LOG_TYPES[id]?`<button class="bt n" style="width:100%;margin-top:12px" onclick="openDirDetail('${id}')">Журнал достижений (${S.logs.filter(l=>l.skId===id).length})</button>`:''}
+  ${x.x?`<button class="bt n" style="width:100%;margin-top:8px" onclick="exm('${id}')">Аттестации (${skAtts.length})</button><div class="mu" style="margin-top:4px;font-size:12px">${skAtts.length?`Зачтено ${cnt}: ${grades}`:'Аттестаций пока нет'}</div>`:''}
+  <button class="bt n" style="width:100%;margin-top:8px" onclick="openLv('${id}')">Все уровни</button>
+  ${id==='geopolitics'?`<div class="cd" style="margin-top:10px">${geoWeeklySummaryCard(mon(ds()))+geoPredsBlock()}</div>`:''}
+  <button class="lvx" onclick="cm()">Закрыть</button>`);
+}
+function vPw(){
+  const t=ds(),W=WK(pw),cur=pw===mon(t),names=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'],e=ad(pw,6);
+  let bo=0;for(let i=0;i<7;i++)if(st(S.days[ad(pw,i)]).bo)bo++;
+  const wr=S.screen.weeks[pw]||{},due=!(wr&&wr.entered)&&!reconcileBlock(pw,t),hm=m=>{m=+m||0;return Math.floor(m/60)+' ч '+(m%60)+' м'};
+  const dm=k=>(+k.slice(8))+' '+MN[+k.slice(5,7)-1],rng=pw.slice(5,7)===e.slice(5,7)?(+pw.slice(8))+' – '+dm(e):dm(pw)+' – '+dm(e);
+  let h=`<div class="wnav"><button class="sq" aria-label="Прошлая неделя" onclick="pwGo(-1)">${ico('l')}</button><b>${rng}</b><button class="sq" aria-label="Следующая неделя" onclick="pwGo(1)"${cur?' disabled':''}>${ico('r')}</button></div>`;
+  h+=`<div class="cd"><b style="font-size:14px">Как прошла неделя</b><div class="wd7">${W.c.map((x,i)=>`<span>${names[i]}<i class="${x.k>t?'f':x.c}${x.k===t?' td':''}"></i></span>`).join('')}</div><div class="st3"><div><b>${W.g}</b><span>${plu(W.g,['зелёный день','зелёных дня','зелёных дней'])}</span></div><div><b>${nf(W.x)}</b><span>XP за неделю</span></div><div><b>${bo}/7</b><span>база закрыта</span></div></div></div>`;
+  h+=`<div class="cd"${due?' style="border-color:var(--a)"':''}><div class="row"><b style="font-size:14px">Экранное время</b>${due?'<span style="font-size:11px;font-weight:800;color:var(--a)">ПОРА СВЕРИТЬ</span>':wr.entered?'<span style="font-size:11px;font-weight:800;color:var(--g)">СВЕРЕНО</span>':''}</div><div class="mu" style="margin-top:6px;font-size:12px">Бесплатно ${nf(FREE_WEEK/60)} часов за неделю на каждое приложение</div>`+
+  (wr.entered?`<div class="st3" style="grid-template-columns:1fr 1fr;margin-top:10px"><div><b style="font-size:17px">${hm(wr.video)}</b><span>YouTube</span></div><div><b style="font-size:17px">${hm(wr.social)}</b><span>Instagram</span></div></div><div class="mu" style="margin-top:8px;font-size:12px">Списано ${wr.fee||0} монет</div>`:'')+
+  `<button class="bt${due?'':' n'}" style="width:100%;margin-top:10px" onclick="sw=pw;openSundayReview()">${wr.entered?'Открыть обзор недели':'Сверить неделю'}</button></div>`;
+  return h;
+}
 function vP(){
+  const g0=G(),seg=`<div class="segc">${[['d','Направления'],['s','Статистика'],['w','Неделя']].map(q=>`<button class="${pTab===q[0]?'on':''}" onclick="pTabSet('${q[0]}')">${q[1]}</button>`).join('')}</div>`;
+  if(pTab==='d')return seg+vPd(g0);
+  if(pTab==='w')return seg+vPw();
+  return seg+vPs();
+}
+function vPs(){
   const g=G(),t=ds(),met=calcMetrics(t),days=[...Array(14)].map((_,i)=>ad(t,i-13)),xs=days.map(k=>st(S.days[k]).xp),sum=xs.reduce((a,b)=>a+b,0),m=Math.max(1,...xs);
   let h=`<h3 class="row"><span>Последние 14 дней</span><span class="mu">в среднем ${nf(sum/14)} XP</span></h3><div class="cd"><div class="bars">${xs.map(v=>v?`<i style="height:${Math.max(4,v/m*100)}%"></i>`:`<i class="z"></i>`).join('')}</div><div class="row mu" style="margin-top:8px;font-size:12px"><span>${sdt(days[0])}</span><span>всего ${nf(sum)} XP</span><span>${sdt(t)}</span></div></div>`;
   const m0=ad(mon(t),-49);let hm=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'].map(x=>`<span style="font-size:11px">${x}</span>`).join('');
   for(let i=0;i<56;i++){const k=ad(m0,i),d=S.days[k],s=st(d);hm+=`<i style="background:${k>t?'transparent':s.rz?'var(--b)':s.gr?'var(--g)':s.ok?'var(--o)':d&&s.xp>0?'var(--r)':'var(--tr)'}"></i>`}
   {const W=met.workout,pc=Math.min(100,W.maxSet/PU_GOAL*100);
   h+=`<h3 class="row"><span>Отжимания</span><span class="mu">за месяц ${W.pushupsMonth}</span></h3><div class="cd"><div class="stt2"><div><b>${W.pushupsTotal}</b><span>за всё время</span></div><div><b>${W.maxSet} / ${PU_GOAL}</b><span>рекорд за подход</span></div></div><div class="bar" style="margin-top:12px"><i style="width:${pc}%"></i></div><div class="mu" style="margin-top:6px;font-size:12px">${W.maxSet>=PU_GOAL?'Цель 100 за подход достигнута 🏆':'До цели 100 за подход: '+(PU_GOAL-W.maxSet)}</div></div>`}
-  const act=S.sk.filter(x=>x.on);
-  h+=`<h3>8 недель</h3><div class="cd"><div class="hm">${hm}</div><div class="lg"><span><i style="background:var(--g)"></i>база + 3 допа</span><span><i style="background:var(--o)"></i>только база</span><span><i style="background:var(--b)"></i>отдых</span><span><i style="background:var(--r)"></i>база не закрыта</span><span><i style="background:var(--tr)"></i>пусто</span></div></div><h3 class="row"><span>Направления</span><span class="mu">${act.length} активно</span></h3>`;
-  act.forEach(x=>{
-    const xp=r1(g.sx[x.id]||0),li=TH.filter(v=>xp>=v).length-1,nx=TH[li+1],pc=nx?(xp-TH[li])/(nx-TH[li])*100:100;
-    const mSum=dirMetricSummary(x.id,met);
-    const logsCount=S.logs.filter(l=>l.skId===x.id).length;
-    const skAtts=S.att.filter(a=>a.skId===x.id);
-    const countedCnt=countedAttestations(S.att,x.id).length;
-    const recentGrades=skAtts.slice(-4).map(a=>{
-      const eg=attEffectiveGrade(a);
-      return(eg===null?a.grade+'?':eg)+(a.isRetake?'↻':'');
-    }).join(' → ');
-    h+=`<div class="cd"><button class="drw" onclick="openLv('${x.id}')">${med(48,li+1,1,46)}<span style="flex:1;min-width:0"><b style="font-size:14px;display:block">${esc(x.n)}</b><span class="mu" style="font-size:12px">${esc((x.l||GEN).split('|')[li]||'')} · ${xp}${nx?' / '+nx:''} XP</span><span class="bar" style="display:block"><i style="width:${pc}%"></i></span></span>${chev()}</button>
-    <div class="mu" style="margin-top:8px;font-size:12px">7 дней: ${g.c7[x.id]||0} · Макс ×${g.mx[x.id]||0}</div>
-    ${mSum?`<div class="mu" style="margin-top:4px;color:var(--tx)">📊 ${esc(mSum)}</div>`:''}
-    ${LOG_TYPES[x.id]?`<div class="row" style="margin-top:6px"><span class="mu">Достижений в журнале: ${logsCount}</span><button class="bt n sm" onclick="openDirDetail('${x.id}')">🏅 Журнал</button></div>`:''}
-    ${x.x?`<div class="row" style="margin-top:8px"><span class="mu">${skAtts.length?`Аттестации (зачтено ${countedCnt}): ${recentGrades}`:'Аттестаций пока нет'}</span><button class="bt n sm" onclick="exm('${x.id}')">🎓 Аттестации (${skAtts.length})</button></div>`:''}
-    ${x.id==='geopolitics'?geoWeeklySummaryCard(mon(ds()))+geoPredsBlock():''}</div>`;
-  });
-  h+=`<button class="bt n" style="width:100%;margin-bottom:8px" onclick="openLv()">Все уровни: ранги и направления</button>`;
+  h+=`<h3>8 недель</h3><div class="cd"><div class="hm">${hm}</div><div class="lg"><span><i style="background:var(--g)"></i>база + 3 допа</span><span><i style="background:var(--o)"></i>только база</span><span><i style="background:var(--b)"></i>отдых</span><span><i style="background:var(--r)"></i>база не закрыта</span><span><i style="background:var(--tr)"></i>пусто</span></div></div>`;
   const M=[['7 дней серии',g.best>=7],['30 дней серии',g.best>=30],['Неделя в плане (5 зелёных)',g.gwk>=1],['4 недели в плане',g.gwk>=4],['Идеальная база: всё на Макс',g.pf],['День на 25+ XP',g.mxd>=25]];
   return h+`<h3 class="row"><span>Вехи</span><span class="mu">${M.filter(q=>q[1]).length} из ${M.length}</span></h3><div class="cd">${M.map(q=>`<div class="chk${q[1]?' ok':''}"><i>${q[1]?ico('ok','','width:15px;height:15px;stroke-width:2.6'):''}</i>${q[0]}</div>`).join('')}</div>`;
 }
@@ -3791,6 +3871,15 @@ function stt(){
       const em66=[...new Set((src.match(/\p{Extended_Pictographic}/gu)||[]))].filter(e=>!EI_M[e]);
       const ic66=eiSvg('📊').includes(EI_P.chart)&&eiSvg('🪙').includes(EI_P.coin)&&eiSvg('🥇').includes(EI_C.b1);
       T('66. Вид: нет часов, строки недели, «День: … XP» и подсказки намаза; метка теста только внизу «Ещё»; все смайлики заменяются иконками'+(em66.length?' (без иконки: '+em66.join(' ')+')':''),()=>!/Неделя: \d/.test(h66)&&!/id="ck"[^>]*>[^<]/.test(h66)&&!t66.includes('День: ')&&!t66.includes('Фарды не дают')&&s66.indexOf('Тестовая версия')>s66.indexOf('Made with love')&&!h66.includes('Тестовая версия')&&!em66.length&&ic66);
+      /* 67. beta.4: лист уровня, «Прогресс» из трёх частей, анимации ничего не сохраняют */
+      S=mk();S.days[t]=mkd(0);sel=t;const kp=pTab,kw=pw;
+      const t67=vT(),noAfter=!t67.includes('после Фаджра')&&!t67.includes('после Зухра')&&!t67.includes('после Магриба')&&t67.includes(`onclick="lvOpen('quran')"`);
+      lvOpen('english');const mb67=$('#mb').innerHTML,sheet=['Минимум','Средне','Максимум','+1 XP','+3 XP'].every(x=>mb67.includes(x));
+      lvSet('english',2);const xpA=st(S.days[t]).xp;lvSet('english',0);const xpB=st(S.days[t]).xp;
+      lvOpen('turkish');const ex67=$('#mb').innerHTML.includes('+1,5 XP');cm();
+      const raw67=JSON.stringify(S);pTab='d';const pd67=vP();pTab='s';const ps67=vP();pTab='w';pw=mon(t);const pw67=vP();pTab=kp;pw=kw;
+      const stars=S.sk.filter(x=>x.on).every(x=>pd67.includes(`dirOpen('${x.id}')`))&&pd67.includes('class="sgrid"');
+      T('67. Улучшения beta.4: на плитках базы нет «после…», уровень выбирается в листе (база +1/+2/+3, допы +1,5/+3/+5), «Прогресс» делится на Направления, Статистику и Неделю, выбор части не сохраняется',()=>noAfter&&sheet&&xpA===2&&xpB===0&&ex67&&stars&&ps67.includes('Последние 14 дней')&&!ps67.includes('dirOpen(')&&pw67.includes('Как прошла неделя')&&pw67.includes('Экранное время')&&raw67===JSON.stringify(S)&&!raw67.includes('pTab'));
     }
   }finally{S=keep;sw=keepSw;sel=keepSel;TS=0}
   rd();
@@ -3842,8 +3931,46 @@ function rd(){
   const stale=Object.keys(S.days).length>3&&(!S.bk||Date.now()-S.bk>6048e5);
   $('#nv').innerHTML=[['t','t','Сегодня'],['w','w','Спорт'],['p','p','Прогресс'],['r','rr','Магазин'],['a','a','Ачивки'],['s','s','Ещё']].map(q=>`<button class="nb${tab===q[0]?' a':''}" onclick="tb('${q[0]}')"><svg viewBox="0 0 24 24" aria-hidden="true">${IC[q[1]]}</svg>${q[2]}${(q[0]==='s'&&stale)||(q[0]==='w'&&S.wo.cur&&tab!=='w')?'<u></u>':''}</button>`).join('');
   tick();
+  if(!TS){miniRd();fxRun()}
 }
 let skOpen=false;
+/* beta.4: анимации (только вид). Сравнивается снимок до и после действия: ранг, монеты, XP и база выбранного дня. Ничего не сохраняется */
+let fxSnap=null,fxTile='',fxPt=null;
+const fxOK=()=>!TS&&typeof window!=='undefined'&&!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+document.addEventListener('pointerdown',e=>{fxPt=[e.clientX,e.clientY]},true);
+function fxTake(){const g=G(),s=st(S.days[sel]);return{ri:g.ri,coins:g.coins,nb:S.buys.length,sel,xp:s.xp,bo:s.bo}}
+function fxFly(el,from,to,ms,kf){document.body.appendChild(el);if(!el.animate){el.remove();return}const a=el.animate(kf||[{transform:`translate(${from[0]}px,${from[1]}px) scale(.3)`,opacity:0},{transform:`translate(${from[0]}px,${from[1]-30}px) scale(1.15)`,opacity:1,offset:.25},{opacity:1,offset:.85},{transform:`translate(${to[0]}px,${to[1]}px) scale(.35)`,opacity:0}],{duration:ms,easing:'cubic-bezier(.55,-0.2,.3,1)',fill:'both'});a.onfinish=()=>el.remove()}
+function fxRun(){
+  if(TS)return;
+  const now=fxTake(),p=fxSnap,tile=fxTile;fxSnap=now;fxTile='';
+  if(!p||!fxOK())return;
+  if(now.ri>p.ri)return fxRank(now.ri);
+  if(tab==='t'&&now.sel===p.sel){
+    const el=tile&&document.querySelector(`[data-k="${tile}"]`);
+    if(el)el.classList.add('fxf');
+    const dx=r1(now.xp-p.xp),hm=document.querySelector('#mini.o .med')||document.querySelector('.hero .med');
+    if(dx>0&&hm){const r=el?el.getBoundingClientRect():null,from=r?[r.left+r.width/2-30,r.top+r.height/2-16]:fxPt?[fxPt[0]-30,fxPt[1]-16]:[innerWidth/2,innerHeight/2],h=hm.getBoundingClientRect();
+      const pl=document.createElement('span');pl.className='fxp';pl.style.left='0';pl.style.top='0';pl.textContent='+'+nf(dx)+' XP';fxFly(pl,from,[h.left+h.width/2-30,h.top+h.height/2-16],1250)}
+    if(now.bo&&!p.bo){const hr=document.querySelector('.hero');if(hr){const m=hr.querySelector('.med');if(m)m.classList.add('fxspin');const sh=document.createElement('div');sh.className='fxs';hr.appendChild(sh);setTimeout(()=>{sh.remove();m&&m.classList.remove('fxspin')},1800)}}
+  }
+  if(now.coins<p.coins&&now.nb>p.nb){const pil=[...document.querySelectorAll('.pill')].filter(e=>e.getBoundingClientRect().height)[1];if(pil){const r=pil.getBoundingClientRect();for(let k=0;k<8;k++){const c=document.createElement('span');c.className='fxc';c.style.left='0';c.style.top='0';const x=r.left+8+(k%3)*12;setTimeout(()=>fxFly(c,[x,r.top],[x-30,r.top+295],950,[{transform:`translate(${x}px,${r.top}px) rotateY(0)`,opacity:0},{opacity:1,offset:.12},{opacity:1,offset:.85},{transform:`translate(${x-30}px,${r.top+295}px) rotateY(720deg)`,opacity:0}]),k*90)}}}
+}
+function fxRank(ri){
+  const o=document.createElement('div');o.id='rkfx';
+  const sp=[[0,-190],[135,-135],[190,0],[135,135],[0,190],[-135,135],[-190,0],[-135,-135],[75,-175],[175,75],[-75,175],[-175,-75]].map(q=>`<i class="sp" style="--dx:${q[0]}px;--dy:${q[1]}px"></i>`).join('');
+  o.innerHTML=`<div class="st">${sp}<svg viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="#E3B75B" stroke-width="2.5" stroke-linejoin="round"><rect class="sA" x="19" y="19" width="82" height="82" rx="6"/><rect class="sB" x="19" y="19" width="82" height="82" rx="6"/></g><g class="pp"><circle cx="60" cy="60" r="41" fill="#E3B75B"/><text x="60" y="78" text-anchor="middle" font-family="Unbounded,Arial,sans-serif" font-size="50" font-weight="700" fill="#171103">${ri+1}</text></g></svg></div><div class="rs"><span class="l1">НОВЫЙ РАНГ</span><span class="l2">${esc(RK[ri][1])}</span></div><button class="bt rb" onclick="this.parentNode.remove()">Продолжить</button>`;
+  document.body.appendChild(o);
+}
+function miniRd(){
+  let m=document.getElementById('mini');if(!m){m=document.createElement('div');m.id='mini';document.body.appendChild(m)}
+  if(tab!=='t'){m.classList.remove('o');m.innerHTML='';return}
+  const g=G(),r=RK[g.ri];
+  m.innerHTML=`<div><button class="lvh" onclick="openLv()">${med(44,g.ri+1,1,50)}<span style="min-width:0;flex:1"><b>${esc(r[1])}</b><span class="mu">${g.xp} XP</span><span class="bar" style="display:block;margin-top:4px"><i style="width:${rkPc(g)}%"></i></span></span></button>${pills(g)}</div>`;
+  miniSc();
+}
+function miniSc(){const m=document.getElementById('mini'),h=document.querySelector('.hero');if(!m)return;m.classList.toggle('o',tab==='t'&&!!h&&h.getBoundingClientRect().bottom<0)}
+window.addEventListener('scroll',miniSc,{passive:true});
+
 const TABN={w:'Спорт',p:'Прогресс',r:'Магазин',a:'Ачивки',s:'Ещё'};
 function tb(t){
   tab=t;
@@ -4257,10 +4384,11 @@ async function copyText(){
   try{await navigator.clipboard.writeText(ta.value);toast('Скопировано')}catch(e){ta.focus();ta.select();toast('Выдели текст и скопируй вручную')}
 }
 function restoreCopy(sfx){const p=copyParse(sfx);if(p)confirmRestore(p);else toast('Копия не читается')}
-function wipe(){savePrev();S=mk();sw=defWeek();save();cm();rd()}
+function wipe(){savePrev();fxSnap=null;S=mk();sw=defWeek();save();cm();rd()}
 function ap(){
   if(!pend)return;
   savePrev();
+  fxSnap=null;
   S=pend;
   pend=null;
   save();
