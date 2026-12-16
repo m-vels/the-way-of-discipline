@@ -77,6 +77,8 @@ h3 .mu,h3.row .mu{font-weight:600;font-size:12px}
 .med{flex:none;display:block}
 .s10{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin-top:12px}.s10 i{height:10px;border-radius:3px;background:var(--tr)}.s10 i.on{background:var(--a)}
 .hd2{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:2px 0 2px}
+/* beta.8: на «Прогрессе», «Магазине» и «Ачивках» узкая шапка остаётся наверху при прокрутке */
+.hd2.stk{position:sticky;top:0;z-index:15;background:var(--bg);margin:-12px -14px 2px;padding:calc(env(safe-area-inset-top,0px) + 12px) 14px 8px;border-bottom:1px solid transparent;transition:border-color .2s}.hd2.stk.sc{border-bottom-color:var(--ln)}
 .hd2 .lvh{width:auto;gap:10px}.hd2 .bar{display:block}.hd2 b{font-size:13px;display:block}.hd2 .bar{width:104px;margin-top:5px}
 .wk{gap:6px}.wk div{font-size:11px}.wk i{height:8px;border-radius:8px;background:var(--tr);margin-top:5px}
 .wk .g{background:var(--a)}.wk .a{background:var(--o)}.wk .r{background:var(--r);opacity:1}.wk .z{background:var(--b)}.wk .td{outline:2px solid var(--a);outline-offset:2px}
@@ -131,9 +133,71 @@ h3 .mu,h3.row .mu{font-weight:600;font-size:12px}
 .woR.cur{border-color:var(--a);background:var(--gs)}.woR.ok{border-color:var(--g)}.woD i.on{background:var(--a)}
 .ei{display:inline-block;width:1.15em;height:1.15em;vertical-align:-.2em;line-height:1}.ei svg{display:block;width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .hm i{aspect-ratio:auto;height:26px}
+/* beta.4: улучшения из Claude Design (только вид): лист уровня, звёзды направлений, неделя, анимации */
+@keyframes up{from{transform:translateY(100%)}to{transform:translateY(0)}}
+#ov.o #mb{animation:up .35s cubic-bezier(.2,.9,.3,1)}
+.lvo{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:62px;padding:10px 16px;margin-top:8px;border-radius:16px;border:1px solid var(--ln);background:var(--s2);color:var(--tx);text-align:left;transition:background .2s,border-color .2s}
+.lvo b{font-size:15px;font-weight:800}.lvo span{font:600 13px var(--hf)}.lvo b small{display:block;margin-top:2px;font-size:12px;font-weight:600;color:var(--mu)}.lvo.on b small{color:inherit;opacity:.75}
+.lvo.on{background:var(--a);border-color:var(--a);color:var(--ad)}
+.lvx{width:100%;min-height:48px;margin-top:6px;background:none;color:var(--mu);font-size:13px;font-weight:700}
+.sgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:6px}
+.sgrid button{min-width:0;padding:8px 0;border-radius:16px;background:var(--cd);color:var(--tx);display:flex;flex-direction:column;align-items:center;gap:6px}
+.sgrid span{font-size:10px;font-weight:700;max-width:100%;padding:0 4px;box-sizing:border-box;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dsh{display:flex;align-items:center;gap:16px;margin:4px 0 12px}.dsh b{display:block;font:600 19px/1.2 var(--hf)}.dsh .t{display:block;color:var(--a);font-size:13px;font-weight:700;margin-top:6px}
+.wnav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}.wnav b{font-size:14px}
+.wd7{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:12px 0 14px}.wd7 span{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11px;color:var(--mu)}
+.wd7 i{width:100%;height:34px;box-sizing:border-box;border-radius:10px;background:var(--tr);border:2px solid var(--tr)}
+.wd7 .g{background:var(--g);border-color:var(--g)}.wd7 .a{background:var(--o);border-color:var(--o)}.wd7 .z{background:var(--b);border-color:var(--b)}.wd7 .r{background:var(--r);border-color:var(--r)}.wd7 .f{background:none;border-color:var(--tr)}.wd7 .td{background:none;border-color:var(--a)}.wd7 .td.g{background:var(--g)}.wd7 .td.a{background:var(--o)}.wd7 .td.z{background:var(--b)}
+.st3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.st3 div{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 6px;border-radius:14px;background:var(--s2);text-align:center}
+.st3 b{font:700 22px/1 var(--hf);color:var(--a)}.st3 span{font-size:10px;color:var(--mu);line-height:1.4}
+.tl,.tk{position:relative;overflow:hidden}
+.fxf::before{content:'';position:absolute;inset:0;background:rgba(227,183,91,.2);transform-origin:left;animation:fxFill 1.4s cubic-bezier(.3,.8,.3,1) both;pointer-events:none}
+@keyframes fxFill{0%{transform:scaleX(0);opacity:1}50%{transform:scaleX(1);opacity:1}100%{transform:scaleX(1);opacity:0}}
+.fxf .sg i.on{animation:fxDot .4s both}.fxf .sg i.on:nth-child(2){animation-delay:.12s}.fxf .sg i.on:nth-child(3){animation-delay:.24s}
+@keyframes fxDot{from{background:var(--tr)}}
+.fxp{position:fixed;left:0;top:0;will-change:transform,opacity;z-index:60;padding:8px 14px;border-radius:99px;background:var(--a);color:var(--ad);font:700 14px var(--hf);box-shadow:0 0 24px rgba(227,183,91,.7);pointer-events:none;white-space:nowrap}
+.fxk{position:fixed;left:0;top:0;z-index:61;pointer-events:none;will-change:transform,opacity}.fxk svg{display:block}
+.fxc{position:fixed;left:0;top:0;will-change:transform,opacity;z-index:60;width:22px;height:22px;box-sizing:border-box;border-radius:50%;background:var(--a);border:3px solid #B98F35;pointer-events:none}
+.hero{position:relative;overflow:hidden}
+.fxs{position:absolute;top:-40px;bottom:-40px;left:0;width:90px;background:rgba(255,240,190,.28);filter:blur(10px);animation:fxShine 1.5s ease-in-out both;pointer-events:none}
+@keyframes fxShine{from{transform:translateX(-140px) rotate(15deg)}to{transform:translateX(620px) rotate(15deg)}}
+.fxspin{animation:fxSpin 1.6s cubic-bezier(.45,0,.2,1) both;filter:drop-shadow(0 0 14px rgba(227,183,91,.8))}
+@keyframes fxSpin{to{transform:rotate(360deg)}}
+#mini{position:fixed;top:0;left:0;right:0;z-index:20;pointer-events:none;visibility:hidden}
+#mini.o{visibility:visible;pointer-events:auto}
+/* beta.8: сжатие шапки по макету — призрак карточки едет от большой шапки к узкой */
+.mgh{position:fixed;z-index:0;box-sizing:border-box;background:#122017;border:1px solid #6E5C2A;border-radius:20px;pointer-events:none}
+#mini.mg .lvh{background:transparent;border-color:transparent}#mini .lvh,#mini .pill{position:relative;z-index:1}
+#mini .med{transform-origin:0 0}
+#mini>div{max-width:520px;margin:0 auto;box-sizing:border-box;padding:calc(env(safe-area-inset-top,0px) + 8px) 14px 8px;background:var(--bg);border-bottom:1px solid var(--ln);display:flex;align-items:center;justify-content:space-between;gap:8px}
+#mini .lvh{width:auto;gap:10px;background:#122017;border:1px solid #6E5C2A;border-radius:16px;padding:6px 12px 6px 6px;flex:1;min-width:0;max-width:260px}
+#mini b{display:block;font:600 14px/1.2 var(--hf);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#mini .mu{font-size:11px;display:block}
+#rkfx{position:fixed;inset:0;z-index:70;background:rgba(3,9,7,.94);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;animation:fxDark .5s ease both}
+@keyframes fxDark{from{opacity:0}}
+#rkfx .st{position:relative;width:260px;height:260px}
+#rkfx .st>svg{width:260px;height:260px;overflow:visible;filter:drop-shadow(0 0 18px rgba(227,183,91,.55))}
+#rkfx .sA{transform-box:fill-box;transform-origin:center;animation:sqA 1.3s cubic-bezier(.2,.9,.25,1) both}
+#rkfx .sB{transform-box:fill-box;transform-origin:center;animation:sqB 1.3s cubic-bezier(.2,.9,.25,1) both}
+#rkfx .pp{transform-box:fill-box;transform-origin:center;animation:fxPop .7s 1.2s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes sqA{from{transform:translate(-170px,-60px) rotate(-240deg);opacity:0}to{transform:none;opacity:1}}
+@keyframes sqB{from{transform:translate(170px,60px) rotate(285deg);opacity:0}to{transform:rotate(45deg);opacity:1}}
+@keyframes fxPop{from{transform:scale(0);opacity:0}}
+#rkfx .sp{position:absolute;left:126px;top:126px;width:8px;height:8px;border-radius:50%;background:var(--a);animation:fxSpark 1.1s 1.25s ease-out both}
+@keyframes fxSpark{0%{transform:none;opacity:0}15%{opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(.2);opacity:0}}
+#rkfx .rs{animation:fxRise .8s 1.75s ease both;text-align:center}#rkfx .rb{animation:fxRise .8s 2.3s ease both;width:200px;min-height:50px;margin-top:24px;font-size:14px;font-weight:800}
+@keyframes fxRise{from{transform:translateY(16px);opacity:0}}
+#rkfx .l1{display:block;font-size:12px;font-weight:800;letter-spacing:3px;color:var(--mu)}#rkfx .l2{display:block;font:600 28px/1.2 var(--hf);margin-top:10px}
+@media (prefers-reduced-motion:reduce){#ov.o #mb,.fxf::before,.fxf .sg i.on,#rkfx,#rkfx *{animation:none!important}.hd2.stk{transition:none}}
+
+/* beta.5: кружки-напоминания и замеры тела */
+.nd{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--a);margin-left:6px;vertical-align:middle;text-decoration:none;box-shadow:0 0 0 2px rgba(227,183,91,.25)}
+.segc button{position:relative}.segc .nd{position:absolute;top:5px;right:8px;margin:0}.segc button.on .nd{background:var(--ad);box-shadow:none}
+.msr{display:grid;grid-template-columns:1fr auto 54px 54px;gap:8px;align-items:center;width:100%;background:none;padding:9px 0;border-bottom:1px solid var(--ln);text-align:left;color:var(--tx);font-size:15px}.msr b{font:600 16px var(--hf);white-space:nowrap}.msr .msn{min-width:0}.msd{text-align:right;font-size:13px;color:var(--mu);white-space:nowrap}
+.msg{display:grid;grid-template-columns:1fr 1fr;gap:8px 10px;margin-top:10px}.msg label{font-size:12px;color:var(--mu);font-weight:600}.msg .in{margin-top:4px;padding:9px 10px;font-size:17px}
+.msch{display:block;width:100%;height:90px;background:var(--bg);border-radius:12px}
 </style></head><body><div id="app"></div><nav id="nv"></nav><div id="ov" onclick="if(event.target===this)cm()"><div id="mb"></div></div><div id="ts"></div><script>
 /* ПУТЬ ДИСЦИПЛИНЫ: автономная сборка (GitHub Pages / iOS PWA), схема данных v4, миграция v1/v2/v3, IndexedDB-зеркало, метрики направлений, журнал достижений, аттестации 0–7, прогнозы, сверка Экранного времени и движок ачивок Этапа 3.1. */
-let TS=0;const APP_VER='the-way-of-discipline_v0.0.24';
+let TS=0;const APP_VER='the-way-of-discipline_v0.0.25';
 /* Рабочая версия: ключи хранения pult_v3, pult_gh и база put_discipliny_db (не менять) */
 const IDB_NAME='put_discipliny_db';
 const LK='pult_v3',OLD_KEYS=['pult_v2','pult_v1','pult','put_discipliny_v2'],MAX_BK_BYTES=65536,LS_LIMIT_BYTES=5242880;
@@ -151,8 +215,15 @@ const RR={tired:'Очень устал',busy:'Был занят',sick:'Забо�
    Новое правило: добавь сюда версию и в расчёте пиши «если rv дня >= N, то по-новому». Старые дни так и считаются по старым правилам.
    Версия 1 — правила на 14.12.2026 (v0.0.15): все дни до v0.0.16 считаются по ним. */
 const RULES=[{v:1,d:'2026-12-14',t:'Правила на 14.12.2026: база закрывается без намаза, бонус +2 за базу, суннаты и мечеть платят'},
-  {v:2,d:'2026-12-15',t:'Строка «Тренировка» отмечается сама по вкладке «Спорт»: 30+ отжиманий за день = Мин, 60+ = Сред, завершённая тренировка (даже досрочно) = Макс'}];
+  {v:2,d:'2026-12-15',t:'Строка «Тренировка» отмечается сама по вкладке «Спорт»: 30+ отжиманий за день = Мин, 60+ = Сред, завершённая тренировка (даже досрочно) = Макс'},
+  {v:3,d:'2026-12-16',t:'Уровни складываются: Средне = Минимум + Средне, Максимум = все три. База 1 / 3 / 6 XP, допы 1,5 / 4,5 / 9,5 XP, монеты так же'}];
 const RV=RULES[RULES.length-1].v;
+/* beta.6, правила версии 3: уровни складываются. Средне = Минимум + Средне, Максимум = все три (база 1/3/6, допы 1,5/4,5/9,5). Выбирается по-прежнему один уровень.
+   Только дни с rv >= 3 (с 16.12.2026, решение владельца); старые дни считаются как раньше: XP только выбранного уровня */
+const lvX=(X,l,d)=>{if(rvOf(d)<3)return X[l]||0;let a=0;for(let k=1;k<=l&&k<X.length;k++)a+=X[k];return a};
+/* Сегодняшний день, начатый до обновления, при открытии считается по новым правилам (владелец: «с сегодняшнего дня»).
+   Прошлые дни остаются на своей версии, даже если обновление пришло позже, чем вышла версия правил */
+const rvToday=k=>k===ds()?RV:1;
 const rvOf=d=>Math.max(1,(d&&+d.rv)||1);
 const GEN='Новичок|Ученик|Практик|Уверенный|Мастер|Эксперт|Легенда';
 const WD=['Воскресенье','Понедельник','Вторник','Среда','Четверг','Пятница','Суббота'],MN=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
@@ -301,7 +372,7 @@ const mk=()=>({
   anti:{since:'',got:{},seen:[]},
   chal:{},
   wo:woBlank(),
-  settings:{coinsForReligion:true,realCap:2,strict:false,allowanceTarget:60,fajrTrack:false,quranMem:false,antiEmbellish:false}
+  settings:{coinsForReligion:true,realCap:2,strict:false,allowanceTarget:60,fajrTrack:false,quranMem:false,antiEmbellish:false,coinFx:2}
 });
 
 const CAT_MAP={'Мелочи':'small','Выход':'out','Вечер и день':'rest','Желания':'wish'};
@@ -381,7 +452,7 @@ function norm(r){
         rr:RR[d.rr]?d.rr:'',
         rt:String(d.rt||'').slice(0,RT_MAX),
         /* Версия правил дня: у дней до v0.0.16 её нет, это версия 1 */
-        rv:Math.min(RV,Math.max(1,(+d.rv||1)|0))
+        rv:Math.min(RV,Math.max(rvToday(k),(+d.rv||1)|0))
       };
     }
   }
@@ -412,7 +483,9 @@ function norm(r){
     allowanceTarget:Math.min(180,Math.max(20,rawTgt||60)),
     fajrTrack:!!rs.fajrTrack,
     quranMem:!!rs.quranMem,
-    antiEmbellish:!!rs.antiEmbellish
+    antiEmbellish:!!rs.antiEmbellish,
+    /* beta.7: вид анимации монет (1 Россыпь, 2 Как опыт, 3 Чеканка, 4 Струя), только вид */
+    coinFx:[1,2,3,4].includes(+rs.coinFx)?+rs.coinFx:2
   };
   o.screen.allowance.target=o.settings.allowanceTarget;
   const ks=Object.keys(o.days).sort();
@@ -516,7 +589,20 @@ function woPlan0(src){
 }
 function woDefault(){return['A','B','C'].map(woPlan)}
 const WO_START='2026-12-15',WO_MEAS='2027-01-10';
-function woBlank(){return{pr:woDefault(),log:[],cur:null,cfg:{start:WO_START,meas:WO_MEAS,light:[]}}}
+function woBlank(){return{pr:woDefault(),log:[],cur:null,cfg:{start:WO_START,meas:WO_MEAS,light:[]},ms:[]}}
+/* Замеры тела (beta.5): S.wo.ms = [{id, d дата, v {мерка: число}}], новые сверху. Пустые мерки не хранятся.
+   В старых данных и бэкапах поля нет, тогда пустой список */
+const WO_MS=[['neck','Шея','см'],['biceps','Бицепс','см'],['forearm','Предплечья','см'],['leg','Нога','см'],['calf','Голень','см'],['hips','Таз','см'],['chest','Грудь','см'],['shoulders','Плечи','см'],['waist','Талия','см'],['weight','Вес','кг']];
+const WO_MS_N=Object.fromEntries(WO_MS.map(q=>[q[0],q]));
+/* Число из поля: «33,5» и «33.5» одинаково; пусто = null; не число или вне 0–999 = NaN */
+function woMsNum(v){const x=String(v==null?'':v).replace(/\s/g,'').replace(',','.');if(!x)return null;const n=+x;return isFinite(n)&&n>0&&n<1000?Math.round(n*100)/100:NaN}
+const woMsF=n=>String(n).replace('.',',');
+function woMsNorm(a){
+  if(!Array.isArray(a))return[];
+  const out=[];
+  a.forEach(e=>{if(!e||typeof e!=='object'||typeof e.d!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(e.d))return;const v={};if(e.v&&typeof e.v==='object')for(const k in e.v){const n=woMsNum(e.v[k]);if(WO_MS_N[k]&&n)v[k]=n}if(Object.keys(v).length)out.push({id:sid(e.id,'ms'),d:e.d,v})});
+  return out.sort((x,y)=>x.d<y.d?1:x.d>y.d?-1:0).slice(0,500);
+}
 
 const woStr=(v,n)=>String(v==null?'':v).slice(0,n);
 const woInt=(v,a,b,d)=>{v=Math.round(+v);return isFinite(v)?Math.min(b,Math.max(a,v)):d};
@@ -529,12 +615,13 @@ function woNormPr(p){
   return{id:sid(p.id,'p'),src:WO_ORDER.includes(p.src)?p.src:'',n:woStr(p.n,60)||'Тренировка',sub:woStr(p.sub,120),dur:woStr(p.dur,30),ex:Array.isArray(p.ex)?p.ex.map(x=>{const y=woNormX(x);if(y&&x.ad===undefined&&WO_ORDER.includes(p.src))y.ad=woAdGuess(p.src,y.n);return y}).filter(Boolean):[]};
 }
 function woNorm(w){
-  const o={pr:[],log:[],cur:null,cfg:null};
+  const o={pr:[],log:[],cur:null,cfg:null,ms:[]};
   if(!w||typeof w!=='object')return woBlank();
   const cf=w.cfg&&typeof w.cfg==='object'?w.cfg:{},okd=v=>typeof v==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(v);
   o.cfg={start:okd(cf.start)?cf.start:WO_START,meas:okd(cf.meas)?cf.meas:WO_MEAS,light:Array.isArray(cf.light)?[...new Set(cf.light.map(v=>woInt(v,1,999,0)).filter(Boolean))].sort((a,b)=>a-b):[]};
   /* {src, def:1} — программа как в плане без правок (так её пишет бэкап) */
   o.pr=Array.isArray(w.pr)?w.pr.map(p=>p&&p.def&&WO_ORDER.includes(p.src)?Object.assign(woPlan(p.src),{id:sid(p.id,'p')}):woNormPr(p)).filter(Boolean):woDefault();
+  o.ms=woMsNorm(w.ms);
   if(Array.isArray(w.log))o.log=w.log.filter(l=>l&&typeof l==='object').map(l=>({id:sid(l.id,'wl'),p:woStr(l.p,40),n:woStr(l.n,60),d:/^\d{4}-\d{2}-\d{2}$/.test(l.d)?l.d:ds(),s:+l.s||0,e:+l.e||0,pz:Math.max(0,+l.pz||0),ok:l.ok?1:0,x:Array.isArray(l.x)?l.x.filter(Array.isArray).map(r=>[woStr(r[0],80),woInt(r[1],0,30,0),woInt(r[2],1,30,1),woStr(r[3],80),woStr(r[4],160)]):[]}));
   const c=w.cur;
   if(c&&typeof c==='object'&&Array.isArray(c.ex)){
@@ -610,7 +697,7 @@ function woFig(side,sets,days){
 function woMuPick(k){woMuSel=woMuSel===k?'':k;rd()}
 function woMuPer(d){woMuDays=d;rd()}
 function woTabSet(t){woTab=t;rd();window.scrollTo(0,0)}
-function woTabs(){return`<div class="segc"><button class="${woTab==='t'?'on':''}" onclick="woTabSet('t')">Тренировки</button><button class="${woTab==='m'?'on':''}" onclick="woTabSet('m')">Мышцы</button></div>`}
+function woTabs(){return`<div class="segc">${[['t','Тренировки'],['m','Мышцы'],['z','Замеры']].map(q=>`<button class="${woTab===q[0]?'on':''}" onclick="woTabSet('${q[0]}')">${q[1]}${nDot('w.'+q[0])}</button>`).join('')}</div>`}
 function woMuView(){
   const t=ds(),days=woMuDays,from=ad(t,-(days-1)),sets=woMuSets(from,t),plan=woMuPlanned();
   let h=woTabs()+`<div class="cd"><div class="row"><b>Карта мышц</b><span class="row" style="gap:4px"><button class="bt ${days===7?'sel':'n'} sm" onclick="woMuPer(7)">Неделя</button><button class="bt ${days===30?'sel':'n'} sm" onclick="woMuPer(30)">Месяц</button></span></div><div class="mu" style="margin-top:4px">Рабочие подходы за ${days===7?'последние 7 дней':'последние 30 дней'}: основная мышца упражнения = 1 подход, вспомогательная = 0,5. Тап по мышце — подробности.</div>`;
@@ -883,12 +970,76 @@ function woPlanCard(){
   const dd=Math.round((pd(cf.meas)-pd(t))/864e5);
   let h=`<div class="cd"><div class="row"><b style="font-size:16px">Неделя ${wn} плана${lt?' · лёгкая':''}</b><button class="sq" style="width:36px;height:36px;min-width:36px" aria-label="Изменить даты плана" onclick="woCfgOpen()">✏️</button></div><div class="mu" style="margin-top:4px">Начало: ${fd(cf.start)}.${dd>3?' Следующие замеры: '+fd(cf.meas)+'.':''} Кардио, Герман и прыжки подстраиваются под неделю сами.</div>`;
   if(!lt&&since>=6)h+=`<div style="margin-top:6px;color:var(--o);font-size:13px">Пора лёгкой неделе: прошло ${since} нед. (раз в 6–8 недель; если сон меньше 6 часов, раньше).</div>`;
-  if(dd<=3)h+=`<div class="row" style="margin-top:8px;gap:6px"><span style="font-size:13px;${dd<0?'color:var(--r)':''}">📏 Замеры, фото и тесты: ${dd<0?'просрочены с '+fd(cf.meas):dd===0?'сегодня':fd(cf.meas)}</span><button class="bt sm" onclick="woMeasDone()">Сделал ✓</button></div>`;
+  if(dd<=3)h+=`<div class="row" style="margin-top:8px;gap:6px"><span style="font-size:13px;${dd<0?'color:var(--r)':''}">📏 Замеры, фото и тесты: ${dd<0?'просрочены с '+fd(cf.meas):dd===0?'сегодня':fd(cf.meas)}</span><button class="bt sm" onclick="woMsOpen('')">Записать</button></div>`;
   h+=`<button class="bt ${lt?'g':'n'}" style="width:100%;margin-top:10px" onclick="woLightTg()">${lt?'✓ Эта неделя лёгкая (вдвое меньше подходов)':'Сделать эту неделю лёгкой'}</button>`;
   return h+`</div>`;
 }
 function woLightTg(){const wn=woWeek(),l=S.wo.cfg.light;S.wo.cfg.light=l.includes(wn)?l.filter(v=>v!==wn):l.concat(wn).sort((a,b)=>a-b);save();rd()}
-function woMeasDone(){S.wo.cfg.meas=ad(ds(),28);save();rd();toast('Следующие замеры: '+fd(S.wo.cfg.meas))}
+function woMeasDone(){S.wo.cfg.meas=ad(ds(),28);save();cm();rd();toast('Следующие замеры: '+fd(S.wo.cfg.meas))}
+/* ---- Замеры тела (beta.5) ---- */
+/* Пора записать: дата следующих замеров сегодня или прошла */
+const woMsDue=(t=ds())=>S.wo.cfg.meas<=t;
+/* Записать замеры за дату d. Если за эту дату запись уже есть, новые цифры добавляются в неё (пустые поля старое не стирают).
+   id — правка конкретной записи (тогда её цифры заменяются целиком). Дата следующих замеров сдвигается на 4 недели вперёд,
+   только если запись сделана не раньше чем за неделю до назначенной даты (лишнее взвешивание посреди месяца её не двигает) */
+function woMsPut(d,v,id){
+  const L=S.wo.ms,cf=S.wo.cfg;let e=id&&L.find(q=>q.id===id);
+  if(e){e.d=d;e.v=Object.assign({},v)}
+  else if((e=L.find(q=>q.d===d)))Object.assign(e.v,v);
+  else L.push(e={id:uid('ms'),d,v:Object.assign({},v)});
+  const dup=L.find(q=>q!==e&&q.d===e.d);if(dup){e.v=Object.assign({},dup.v,e.v);L.splice(L.indexOf(dup),1)}
+  L.sort((x,y)=>x.d<y.d?1:x.d>y.d?-1:0);
+  if(d>=ad(cf.meas,-7)&&ad(d,28)>cf.meas)cf.meas=ad(d,28);
+  return e;
+}
+/* Прошлое значение мерки до даты d и самое первое */
+function woMsPrev(k,d){const e=S.wo.ms.find(q=>q.d<d&&q.v[k]!=null);return e?e.v[k]:null}
+function woMsFirst(k){const L=S.wo.ms.filter(q=>q.v[k]!=null);return L.length?L[L.length-1]:null}
+function woMsLast(k){return S.wo.ms.find(q=>q.v[k]!=null)||null}
+const woMsDx=(a,b)=>{if(a==null||b==null)return'';const x=Math.round((a-b)*100)/100;return x>0?'+'+woMsF(x):x<0?'−'+woMsF(-x):'0'};
+function woMsView(){
+  const cf=S.wo.cfg,t=ds(),due=woMsDue(t),L=S.wo.ms;
+  let h=woTabs()+`<div class="cd${due?' gcard':''}"><div class="row"><b style="font-size:16px">Замеры тела${nDot('w.z.next')}</b><button class="sq" style="width:36px;height:36px;min-width:36px" aria-label="Изменить дату замеров" onclick="woCfgOpen()">📅</button></div>`;
+  h+=`<div class="mu" style="margin-top:4px">${due?(cf.meas<t?'Пора записать: замеры были назначены на '+fd(cf.meas)+'.':'Сегодня день замеров.'):'Следующие замеры: '+fd(cf.meas)+'.'} Раз в 4 недели, утром, до еды.</div>`;
+  h+=`<button class="bt${due?'':' n'}" style="width:100%;margin-top:10px" onclick="woMsOpen('')">Записать замеры</button></div>`;
+  if(!L.length)return h+`<div class="cd mu">Записей пока нет. После первой здесь будет видно, как меняется каждая мерка.</div>`;
+  const last=L[0];
+  h+=`<h3 class="row"><span>Изменения</span><span class="mu">к прошлым · к первым</span></h3><div class="cd">`+WO_MS.filter(q=>woMsLast(q[0])).map(([k,n,u])=>{
+    const e=woMsLast(k),v=e.v[k],p=woMsPrev(k,e.d),f=woMsFirst(k),df=f&&f.d<e.d?woMsDx(v,f.v[k]):'';
+    return`<button class="msr" onclick="woMsDetail('${k}')"><span class="msn">${n}${e.d!==last.d?'<span class="mu"> · '+sdt(e.d)+'</span>':''}</span><b>${woMsF(v)}<span class="mu"> ${u}</span></b><span class="msd">${p!=null?woMsDx(v,p):'—'}</span><span class="msd">${df||'—'}</span></button>`;
+  }).join('')+`<div class="mu" style="margin-top:8px;font-size:12px">Последняя запись: ${fd(last.d)}. Тап по мерке — вся история.</div></div>`;
+  h+=`<h3 class="row"><span>История</span><span class="mu">${L.length} ${plu(L.length,['запись','записи','записей'])}</span></h3><div class="cd">`+L.slice(0,30).map(e=>{
+    const ks=WO_MS.filter(q=>e.v[q[0]]!=null);
+    return`<button class="row" style="width:100%;background:none;padding:8px 0;border-bottom:1px solid var(--ln);text-align:left" onclick="woMsOpen('${e.id}')"><span>${fd(e.d)}<span class="mu" style="display:block;font-size:12px">${ks.slice(0,4).map(q=>q[1]+' '+woMsF(e.v[q[0]])).join(' · ')}${ks.length>4?' · ещё '+(ks.length-4):''}</span></span>${chev()}</button>`;
+  }).join('')+`</div><div class="mu" style="margin:6px 4px 0;font-size:12px">Замеры входят в бэкап. Тап по записи — правка или удаление.</div>`;
+  return h;
+}
+/* Окно записи: id = '' новая, иначе правка. Поля читаются только из этого окна (data-f) */
+function woMsOpen(id){
+  const e=id&&S.wo.ms.find(q=>q.id===id),t=ds(),d=e?e.d:t;
+  om(`<div class="woMz"><b>${e?'Замеры за '+fd(e.d):'Записать замеры'}</b><label class="mu" style="display:block;margin-top:10px">Дата<input class="in" type="date" data-f="d" max="${t}" value="${d}"></label>
+  <div class="msg">${WO_MS.map(([k,n,u])=>{const l=woMsLast(k);return`<label><span>${n}, ${u}</span><input class="in" data-f="${k}" inputmode="decimal" autocomplete="off" placeholder="${l&&!e?woMsF(l.v[k]):''}" value="${e&&e.v[k]!=null?woMsF(e.v[k]):''}"></label>`}).join('')}</div>
+  <div class="mu" style="margin-top:8px;font-size:12px">Можно через запятую: 33,5. Пустое поле = не мерил. Серым — прошлые цифры.</div>
+  <div class="row" style="gap:8px;margin-top:12px"><button class="bt n" style="flex:1" onclick="cm()">Отмена</button><button class="bt" style="flex:1" onclick="woMsSaveUI(this,'${e?e.id:''}')">Сохранить</button></div>
+  ${e?`<button class="bt r" style="width:100%;margin-top:8px" onclick="woMsDel('${e.id}')">Удалить запись</button>`:woMsDue()?`<button class="ghost" style="margin-top:8px" onclick="woMeasDone()">Отметить замеры без цифр</button>`:''}</div>`);
+}
+function woMsSaveUI(btn,id){
+  const box=btn.closest('.woMz'),g=f=>box.querySelector('[data-f="'+f+'"]'),d=g('d').value,v={};
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(d)||d>ds())return toast('Выбери дату не позже сегодня');
+  for(const[k,n]of WO_MS){const el=g(k),x=woMsNum(el.value);el.style.borderColor='';if(Number.isNaN(x)){el.style.borderColor='var(--r)';el.focus();return toast('«'+n+'»: нужно число, например 33,5')}if(x)v[k]=x}
+  if(!Object.keys(v).length)return toast('Впиши хотя бы одну мерку');
+  const was=S.wo.cfg.meas;woMsPut(d,v,id);save();cm();rd();
+  toast(S.wo.cfg.meas!==was?'Записано. Следующие замеры: '+fd(S.wo.cfg.meas):'Записано');
+}
+function woMsDel(id){const e=S.wo.ms.find(q=>q.id===id);if(!e)return;ask('Удалить замеры за '+fd(e.d)+'?',()=>{S.wo.ms=S.wo.ms.filter(q=>q.id!==id);save();rd()},()=>woMsOpen(id))}
+/* История одной мерки: линия по датам и список */
+function woMsDetail(k){
+  const q=WO_MS_N[k];if(!q)return;const L=S.wo.ms.filter(e=>e.v[k]!=null),pts=L.slice().reverse();
+  let ch='';
+  if(pts.length>1){const vs=pts.map(e=>e.v[k]),mn=Math.min(...vs),mx=Math.max(...vs),sp=mx-mn||1,W=300,H=90,x=i=>8+i*(W-16)/(pts.length-1),y=v=>H-10-(v-mn)/sp*(H-20);
+    ch=`<svg class="msch" viewBox="0 0 ${W} ${H}" aria-hidden="true"><polyline fill="none" stroke="var(--a)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="${pts.map((e,i)=>x(i).toFixed(1)+','+y(e.v[k]).toFixed(1)).join(' ')}"/>${pts.map((e,i)=>`<circle cx="${x(i).toFixed(1)}" cy="${y(e.v[k]).toFixed(1)}" r="3.5" fill="var(--a)"/>`).join('')}</svg><div class="row mu" style="font-size:12px"><span>${sdt(pts[0].d)}</span><span>от ${woMsF(mn)} до ${woMsF(mx)} ${q[2]}</span><span>${sdt(pts[pts.length-1].d)}</span></div>`}
+  om(`<b>${q[1]}</b><div class="mu" style="margin-top:2px">${L.length} ${plu(L.length,['запись','записи','записей'])}${L.length>1?' · с первой: '+woMsDx(L[0].v[k],L[L.length-1].v[k])+' '+q[2]:''}</div>${ch?'<div style="margin-top:10px">'+ch+'</div>':''}<div style="margin-top:10px">${L.map((e,i)=>{const p=L[i+1];return`<div class="row" style="padding:7px 0;border-top:1px solid var(--ln)"><span>${fd(e.d)}</span><span><b>${woMsF(e.v[k])}</b> <span class="mu">${q[2]}${p?' · '+woMsDx(e.v[k],p.v[k]):''}</span></span></div>`}).join('')}</div><button class="lvx" onclick="cm()">Закрыть</button>`);
+}
 function woCfgOpen(){om(`<div class="woCf"><b>📅 Неделя плана</b><label class="mu" style="display:block;margin-top:8px">Начало плана (неделя 1)<input class="in" type="date" data-f="start" value="${S.wo.cfg.start}"></label><label class="mu" style="display:block;margin-top:6px">Следующие замеры<input class="in" type="date" data-f="meas" value="${S.wo.cfg.meas}"></label><div class="row" style="gap:8px;margin-top:12px"><button class="bt n" style="flex:1" onclick="cm()">Отмена</button><button class="bt" style="flex:1" onclick="woCfgSave(this)">Сохранить</button></div></div>`)}
 function woCfgSave(btn){const box=btn.closest('.woCf'),v=f=>box.querySelector('[data-f="'+f+'"]').value,ok=x=>/^\d{4}-\d{2}-\d{2}$/.test(x);if(ok(v('start')))S.wo.cfg.start=v('start');if(ok(v('meas')))S.wo.cfg.meas=v('meas');save();cm();rd()}
 /* Отжимания за день (те же данные, что раньше были под строкой «Тренировка» на главной) */
@@ -905,6 +1056,7 @@ function vW(){
   if(c)return woRun(c);
   if(woSel){const p=S.wo.pr.find(x=>x.id===woSel);if(p)return woPrView(p);woSel=''}
   if(woTab==='m')return woMuView();
+  if(woTab==='z')return woMsView();
   /* Бета: если тренировок ещё не было, «Следующей» показываем первую по плану (только вид) */
   const nx=woNextPlan()||(S.wo.pr.find(q=>q.src===WO_ORDER[0])||S.wo.pr[0]||{}).id;
   let h=woTabs()+woPlanCard()+`<h3>Выбери тренировку</h3>`;
@@ -1166,10 +1318,10 @@ function st(d){
   const nbc=nv?nb.filter(i=>i!=='namaz'):nb;
   nb.forEach(i=>{
     const l=R[i]||0,free=nv&&i==='namaz';
-    if(l&&!free){bc++;bx+=BX[l];if(REL_IDS.includes(i))relBx+=BX[l]}
+    if(l&&!free){bc++;const v=lvX(BX,l,d);bx+=v;if(REL_IDS.includes(i))relBx+=v}
   });
   for(const k in R){
-    if(!nb.includes(k)&&R[k]){e++;ex+=EX[R[k]]}
+    if(!nb.includes(k)&&R[k]){e++;ex+=lvX(EX,R[k],d)}
   }
   (d.c||[]).forEach(c=>{if(c.l){e++;ex+=CX[c.l]||0}});
   const bo=nbc.length>0&&bc===nbc.length;
@@ -1212,7 +1364,7 @@ function G(){
     const d=S.days[k],s=st(d);
     xp+=s.xp;coinXp+=s.coinXp;mxd=Math.max(mxd,s.xp);
     if(s.bo&&s.nbl.every(i=>d.r[i]===3))pf=1;
-    for(const i in d.r){const l=d.r[i];if(l)add(i,i==='namaz'&&d.nv?0:(s.nbl.includes(i)?BX:EX)[l],l,k)}
+    for(const i in d.r){const l=d.r[i];if(l)add(i,i==='namaz'&&d.nv?0:lvX(s.nbl.includes(i)?BX:EX,l,d),l,k)}
     (d.c||[]).forEach(c=>{if(c.l)add('custom',CX[c.l]||0,c.l,k)});
     if(s.nmx)sx.namaz=(sx.namaz||0)+s.nmx;
     if(s.pux)sx.workout=(sx.workout||0)+s.pux;
@@ -1448,7 +1600,7 @@ function ask(msg,fn,back,btn='Удалить'){askFn=fn;askBack=back||null;om(`<
 function askYes(){const f=askFn;askFn=askBack=null;cm();if(f)f()}
 function askNo(){const b=askBack;askFn=askBack=null;if(b)b();else cm()}
 function toast(m){if(TS)return;const e=document.createElement('div');e.className='ti';e.textContent=m;$('#ts').appendChild(e);setTimeout(()=>e.remove(),3200)}
-function om(h){$('#mb').innerHTML='<button class="mbx" aria-label="Закрыть" onclick="cm()">✕</button>'+h;$('#ov').classList.add('o')}function cm(){$('#ov').classList.remove('o')}
+function om(h){$('#mb').innerHTML='<button class="mbx" aria-label="Закрыть" onclick="cm()">✕</button>'+h;$('#ov').classList.add('o')}let rdOnClose=0;function cm(){$('#ov').classList.remove('o');if(rdOnClose){rdOnClose=0;rd()}}
 
 /* Намаз: 5 кружков, под ними суннаты (по кругу) и мечеть */
 function nmRow(n,sub,d){
@@ -1468,7 +1620,13 @@ function tgNz(j){
   nmSync(d);markEdit(d);save();rd();
 }
 /* Бета: подсказка, что уровень меняется по кругу (только текст, расчёт не трогает) */
-function lvHint(i){if(TS||!canEdit(sel))return;const l=(peek(sel).r||{})[i]||0;toast(l?LB[l]+(l<3?' · нажми ещё раз — '+LB[l+1]:' · нажми ещё раз — снять отметку'):'Отметка снята')}
+/* beta.4: лист «Сколько сделал?» вместо перебора уровней по тапу. XP на кнопках: база BX, допы EX, с beta.6 сумма уровней (lvX, как в st) */
+function lvOpen(i){
+  if(roDay())return;const d=ens(sel);if(i==='workout'&&rvOf(d)>=2)return tb('w');
+  const x=S.sk.find(q=>q.id===i)||{n:i},l=d.r[i]||0,base=(d.nb||bids()).includes(i),X=base?BX:EX;
+  om(`<div style="padding:4px 4px 6px"><b style="display:block;font:600 17px/1.25 var(--hf)">${esc(x.n)}</b><span class="mu" style="font-size:13px">${sel===ds()?'Сколько сделал сегодня?':'Сколько сделал в этот день?'}${rvOf(d)>=3?' · награды уровней складываются':''}</span></div>`+[1,2,3].map(k=>`<button class="lvo${k===l?' on':''}" onclick="lvSet('${i}',${k})"><b>${['','Минимум','Средне','Максимум'][k]}${k>1&&rvOf(d)>=3?`<small>${X.slice(1,k+1).map(nf).join(' + ')}</small>`:''}</b><span>+${nf(lvX(X,k,d))} XP</span></button>`).join('')+`<button class="lvx" onclick="${l?`lvSet('${i}',0)`:'cm()'}">${l?'Снять отметку':'Закрыть'}</button>`);
+}
+function lvSet(i,l){if(roDay())return;const d=ens(sel);if(i==='workout'&&rvOf(d)>=2)return;d.r[i]=l;fxTile=l?i:'';markEdit(d);save();cm();rd()}
 function snHint(){if(TS||!canEdit(sel))return;const v=peek(sel).sn||0;toast(v?'Суннаты: '+SN_LB[v]+(v<2?' · ещё раз — '+SN_LB[v+1]:' · ещё раз — снять'):'Суннаты сняты')}
 function tgSn(){
   if(roDay())return;
@@ -1515,9 +1673,10 @@ function tk(i,l,n,sub,d,grid){
   if(grid){
     if(i==='workout'&&rvOf(d)>=2)return`<div class="tlw"><button class="tl${l?' on':''}" onclick="tb('w')"><span><b>${esc(n)}</b><span class="mu">${esc(subLine||'Отмечается тренировкой')}</span><span class="mu" style="color:var(--a)">На вкладке «Спорт» ›</span></span>${lvl}</button></div>`;
     if(i==='workout'||i==='namaz')return`<div class="full">${tk(i,l,n,sub,d)}</div>`;
-    return`<div class="tlw"><button class="tl${l?' on':''}" onclick="cy('${i}');lvHint('${i}')"><span><b>${esc(n)}</b>${subLine?`<span class="mu">${esc(subLine)}</span>`:''}</span>${lvl}</button>${hasDetail?`<button class="tlm${tag?' has':''}" title="Показатели и журнал" aria-label="Показатели и журнал" onclick="openDirDetail('${i}')">📊</button>`:''}</div>`;
+    /* beta.4: без подписи «после Фаджра» и т. п. (как в макете), тап открывает лист уровня */
+    return`<div class="tlw"><button class="tl${l?' on':''}" data-k="${i}" onclick="lvOpen('${i}')"><span><b>${esc(n)}</b>${tag?`<span class="mu">${esc(tag)}</span>`:''}</span>${lvl}</button>${hasDetail?`<button class="tlm${tag?' has':''}" title="Показатели и журнал" aria-label="Показатели и журнал" onclick="openDirDetail('${i}')">📊</button>`:''}</div>`;
   }
-  const btn=`<button class="tk${l?' on':''}" onclick="cy('${i}');lvHint('${i}')"><span><b>${esc(n)}</b><span class="mu">${esc(subLine)}</span></span>${lvl}</button>`;
+  const btn=`<button class="tk${l?' on':''}" data-k="${i}" onclick="lvOpen('${i}')"><span><b>${esc(n)}</b><span class="mu">${esc(subLine)}</span></span>${lvl}</button>`;
   if(i==='namaz'&&S.settings.fajrTrack){
     return`<div style="margin-bottom:8px">${btn}<button class="bt ${d&&d.fj?'g':'n'} sm" style="width:100%;margin-top:4px" onclick="tgFajr()">${d&&d.fj?'🌅 Фаджр вовремя ✓':'🌅 Фаджр вовремя?'}</button></div>`;
   }
@@ -1646,11 +1805,11 @@ document.addEventListener('DOMContentLoaded',()=>eiWalk(document.body));
 /* Ромбы ступеней ачивок: золотой взят, тёмный ещё нет */
 const dmd=on=>`<svg viewBox="0 0 20 20" aria-hidden="true"><g fill="${on?'#E3B75B':'#2A3D34'}"><rect x="5" y="5" width="10" height="10" rx="1.5"/><rect x="5" y="5" width="10" height="10" rx="1.5" transform="rotate(45 10 10)"/></g></svg>`;
 const segs=l=>`<span class="sg">${[1,2,3].map(x=>`<i class="${x<=l?'on':''}"></i>`).join('')}</span>`;
-function pills(g){return`<span class="row" style="gap:6px"><span class="pill"><svg viewBox="0 0 24 24" stroke="#FF9B54">${IC.fire}</svg>${g.run}</span><span class="pill"><svg viewBox="0 0 24 24" stroke="#E3B75B">${IC.coin}</svg>${g.coins}</span></span>`}
+function pills(g){return`<span class="row" style="gap:6px"><span class="pill"><svg viewBox="0 0 24 24" stroke="#FF9B54">${IC.fire}</svg>${g.run}</span><span class="pill pc"><svg viewBox="0 0 24 24" stroke="#E3B75B">${IC.coin}</svg><b class="pcn" style="font-weight:inherit">${g.coins}</b></span></span>`}
 function rkPc(g){const r=RK[g.ri],nx=RK[g.ri+1];return nx?Math.min(100,(g.xp-r[0])/(nx[0]-r[0])*100):100}
 function hd1(){
   const g=G(),r=RK[g.ri];
-  return`<div class="hd2"><button class="lvh" onclick="openLv()">${med(52,g.ri+1,1,44)}<span><b>${esc(r[1])}</b><span class="bar"><i style="width:${rkPc(g)}%"></i></span></span></button>${pills(g)}</div>`;
+  return`<div class="hd2${['p','r','a'].includes(tab)?' stk':''}"><button class="lvh" onclick="openLv()">${med(52,g.ri+1,1,44)}<span><b>${esc(r[1])}</b><span class="bar"><i style="width:${rkPc(g)}%"></i></span></span></button>${pills(g)}</div>`;
 }
 function hd(){
   const g=G(),w=WK(),r=RK[g.ri],nx=RK[g.ri+1],pc=rkPc(g),t=ds();
@@ -1743,7 +1902,7 @@ function geoWeeklySummaryCard(wk=sw){
 function saveGeoSummary(wk,val,el){
   if(!geoEditable(wk))return;
   S.geoSummaries[wk]=val;
-  save();
+  save();rdOnClose=1;
   if(el&&el.parentElement){
     const bdg=el.parentElement.querySelector('.bdg');
     if(bdg){
@@ -1862,33 +2021,57 @@ function openLv(id){
   <button class="bt n" style="width:100%;margin-top:12px" onclick="cm()">Закрыть</button>`);
 }
 
+/* beta.4: «Прогресс» из трёх частей, как в макетах «Прогресс звёздами» и «Обзор недели». Выбор части и недели только в памяти */
+let pTab='d',pw=mon(ds());
+const SKS={english:'Английский',religion:'Религия',typing:'Печать',custom:'Фокус'};
+function pTabSet(k){pTab=k;if(k==='w')pw=scrNeedWk()||geoNeedWk()||mon(ds());rd()}
+function pwGo(n){const x=ad(pw,7*n);if(x<=mon(ds())){pw=x;rd()}}
+function dirLv(g,id){const xp=r1(g.sx[id]||0),li=TH.filter(v=>xp>=v).length-1,nx=TH[li+1];return{xp,li,nx,pc:nx?(xp-TH[li])/(nx-TH[li])*100:100}}
+function vPd(g){
+  const act=S.sk.filter(x=>x.on),grid=(L,tt)=>L.length?`<h3 class="row"><span>${tt}</span><span class="mu">${L.length}</span></h3><div class="sgrid">${L.map(x=>`<button onclick="dirOpen('${x.id}')" aria-label="${esc(x.n)}">${med(60,dirLv(g,x.id).li+1,1,42)}<span>${esc(SKS[x.id]||x.n)}</span></button>`).join('')}</div>`:'';
+  return grid(act.filter(x=>x.t==='b'),'База')+grid(act.filter(x=>x.t!=='b'),'Допы')+`<div class="mu" style="text-align:center;font-size:12px;margin:8px 0 12px">Нажми на любую звезду</div><button class="bt n" style="width:100%;margin-bottom:8px" onclick="openLv()">Все уровни: ранги и направления</button>`;
+}
+function dirOpen(id){
+  const g=G(),x=S.sk.find(q=>q.id===id);if(!x)return;
+  const v=dirLv(g,id),met=calcMetrics(ds()),mSum=dirMetricSummary(id,met),skAtts=S.att.filter(a=>a.skId===id),cnt=countedAttestations(S.att,id).length;
+  const grades=skAtts.slice(-4).map(a=>{const eg=attEffectiveGrade(a);return(eg===null?a.grade+'?':eg)+(a.isRetake?'↻':'')}).join(' → ');
+  om(`<div class="dsh">${med(92,v.li+1,1,64)}<span style="min-width:0"><b>${esc(x.n)}</b><span class="t">${esc((x.l||GEN).split('|')[v.li]||'')}</span></span></div>
+  <div class="bar"><i style="width:${v.pc}%"></i></div><div class="mu" style="margin-top:6px;font-size:12px">${v.xp}${v.nx?' / '+v.nx:''} XP · 7 дней: ${g.c7[id]||0} · Макс ×${g.mx[id]||0}</div>
+  ${mSum?`<div class="mu" style="margin-top:6px;color:var(--tx)">📊 ${esc(mSum)}</div>`:''}
+  ${LOG_TYPES[id]?`<button class="bt n" style="width:100%;margin-top:12px" onclick="openDirDetail('${id}')">Журнал достижений (${S.logs.filter(l=>l.skId===id).length})</button>`:''}
+  ${x.x?`<button class="bt n" style="width:100%;margin-top:8px" onclick="exm('${id}')">Аттестации (${skAtts.length})</button><div class="mu" style="margin-top:4px;font-size:12px">${skAtts.length?`Зачтено ${cnt}: ${grades}`:'Аттестаций пока нет'}</div>`:''}
+  <button class="bt n" style="width:100%;margin-top:8px" onclick="openLv('${id}')">Все уровни</button>
+  ${id==='geopolitics'?`<div class="cd" style="margin-top:10px">${geoWeeklySummaryCard(mon(ds()))+geoPredsBlock()}</div>`:''}
+  <button class="lvx" onclick="cm()">Закрыть</button>`);
+}
+function vPw(){
+  const t=ds(),W=WK(pw),cur=pw===mon(t),names=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'],e=ad(pw,6);
+  let bo=0;for(let i=0;i<7;i++)if(st(S.days[ad(pw,i)]).bo)bo++;
+  const wr=S.screen.weeks[pw]||{},due=!(wr&&wr.entered)&&!reconcileBlock(pw,t),hm=m=>{m=+m||0;return Math.floor(m/60)+' ч '+(m%60)+' м'};
+  const dm=k=>(+k.slice(8))+' '+MN[+k.slice(5,7)-1],rng=pw.slice(5,7)===e.slice(5,7)?(+pw.slice(8))+' – '+dm(e):dm(pw)+' – '+dm(e);
+  let h=`<div class="wnav"><button class="sq" aria-label="Прошлая неделя" onclick="pwGo(-1)">${ico('l')}</button><b>${rng}</b><button class="sq" aria-label="Следующая неделя" onclick="pwGo(1)"${cur?' disabled':''}>${ico('r')}</button></div>`;
+  h+=`<div class="cd"><b style="font-size:14px">Как прошла неделя</b><div class="wd7">${W.c.map((x,i)=>`<span>${names[i]}<i class="${x.k>t?'f':x.c}${x.k===t?' td':''}"></i></span>`).join('')}</div><div class="st3"><div><b>${W.g}</b><span>${plu(W.g,['зелёный день','зелёных дня','зелёных дней'])}</span></div><div><b>${nf(W.x)}</b><span>XP за неделю</span></div><div><b>${bo}/7</b><span>база закрыта</span></div></div></div>`;
+  h+=`<div class="cd"${due?' style="border-color:var(--a)"':''}><div class="row"><b style="font-size:14px">Экранное время${scrNeedWk()===pw?nDot('p.w.scr'):''}</b>${due?'<span style="font-size:11px;font-weight:800;color:var(--a)">ПОРА СВЕРИТЬ</span>':wr.entered?'<span style="font-size:11px;font-weight:800;color:var(--g)">СВЕРЕНО</span>':''}</div><div class="mu" style="margin-top:6px;font-size:12px">Бесплатно ${nf(FREE_WEEK/60)} часов за неделю на каждое приложение</div>`+
+  (wr.entered?`<div class="st3" style="grid-template-columns:1fr 1fr;margin-top:10px"><div><b style="font-size:17px">${hm(wr.video)}</b><span>YouTube</span></div><div><b style="font-size:17px">${hm(wr.social)}</b><span>Instagram</span></div></div><div class="mu" style="margin-top:8px;font-size:12px">Списано ${wr.fee||0} монет</div>`:'')+
+  `<button class="bt${due?'':' n'}" style="width:100%;margin-top:10px" onclick="sw=pw;openSundayReview()">${wr.entered?'Открыть обзор недели':'Сверить неделю'}</button></div>`;
+  if(skOn('geopolitics')){const gt=String(S.geoSummaries[pw]||''),gd=geoNeedWk()===pw;
+    h+=`<div class="cd"${gd?' style="border-color:var(--a)"':''}><div class="row"><b style="font-size:14px">Сводка мира${gd?nDot('p.w.geo'):''}</b>${gt.trim()?`<span style="font-size:11px;font-weight:800;color:${gt.length>=300?'var(--g)':'var(--mu)'}">${gt.length} / 300</span>`:gd?'<span style="font-size:11px;font-weight:800;color:var(--a)">ПОРА НАПИСАТЬ</span>':''}</div><div class="mu" style="margin-top:6px;font-size:12px">Недельная сводка событий для «Геополитики», цель от 300 знаков. Пишется в воскресном обзоре.</div><button class="bt${gd?'':' n'}" style="width:100%;margin-top:10px" onclick="sw=pw;openSundayReview()">Открыть обзор недели</button></div>`}
+  return h;
+}
 function vP(){
+  const g0=G(),seg=`<div class="segc">${[['d','Направления'],['s','Статистика'],['w','Неделя']].map(q=>`<button class="${pTab===q[0]?'on':''}" onclick="pTabSet('${q[0]}')">${q[1]}${nDot('p.'+q[0])}</button>`).join('')}</div>`;
+  if(pTab==='d')return seg+vPd(g0);
+  if(pTab==='w')return seg+vPw();
+  return seg+vPs();
+}
+function vPs(){
   const g=G(),t=ds(),met=calcMetrics(t),days=[...Array(14)].map((_,i)=>ad(t,i-13)),xs=days.map(k=>st(S.days[k]).xp),sum=xs.reduce((a,b)=>a+b,0),m=Math.max(1,...xs);
   let h=`<h3 class="row"><span>Последние 14 дней</span><span class="mu">в среднем ${nf(sum/14)} XP</span></h3><div class="cd"><div class="bars">${xs.map(v=>v?`<i style="height:${Math.max(4,v/m*100)}%"></i>`:`<i class="z"></i>`).join('')}</div><div class="row mu" style="margin-top:8px;font-size:12px"><span>${sdt(days[0])}</span><span>всего ${nf(sum)} XP</span><span>${sdt(t)}</span></div></div>`;
   const m0=ad(mon(t),-49);let hm=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'].map(x=>`<span style="font-size:11px">${x}</span>`).join('');
   for(let i=0;i<56;i++){const k=ad(m0,i),d=S.days[k],s=st(d);hm+=`<i style="background:${k>t?'transparent':s.rz?'var(--b)':s.gr?'var(--g)':s.ok?'var(--o)':d&&s.xp>0?'var(--r)':'var(--tr)'}"></i>`}
   {const W=met.workout,pc=Math.min(100,W.maxSet/PU_GOAL*100);
   h+=`<h3 class="row"><span>Отжимания</span><span class="mu">за месяц ${W.pushupsMonth}</span></h3><div class="cd"><div class="stt2"><div><b>${W.pushupsTotal}</b><span>за всё время</span></div><div><b>${W.maxSet} / ${PU_GOAL}</b><span>рекорд за подход</span></div></div><div class="bar" style="margin-top:12px"><i style="width:${pc}%"></i></div><div class="mu" style="margin-top:6px;font-size:12px">${W.maxSet>=PU_GOAL?'Цель 100 за подход достигнута 🏆':'До цели 100 за подход: '+(PU_GOAL-W.maxSet)}</div></div>`}
-  const act=S.sk.filter(x=>x.on);
-  h+=`<h3>8 недель</h3><div class="cd"><div class="hm">${hm}</div><div class="lg"><span><i style="background:var(--g)"></i>база + 3 допа</span><span><i style="background:var(--o)"></i>только база</span><span><i style="background:var(--b)"></i>отдых</span><span><i style="background:var(--r)"></i>база не закрыта</span><span><i style="background:var(--tr)"></i>пусто</span></div></div><h3 class="row"><span>Направления</span><span class="mu">${act.length} активно</span></h3>`;
-  act.forEach(x=>{
-    const xp=r1(g.sx[x.id]||0),li=TH.filter(v=>xp>=v).length-1,nx=TH[li+1],pc=nx?(xp-TH[li])/(nx-TH[li])*100:100;
-    const mSum=dirMetricSummary(x.id,met);
-    const logsCount=S.logs.filter(l=>l.skId===x.id).length;
-    const skAtts=S.att.filter(a=>a.skId===x.id);
-    const countedCnt=countedAttestations(S.att,x.id).length;
-    const recentGrades=skAtts.slice(-4).map(a=>{
-      const eg=attEffectiveGrade(a);
-      return(eg===null?a.grade+'?':eg)+(a.isRetake?'↻':'');
-    }).join(' → ');
-    h+=`<div class="cd"><button class="drw" onclick="openLv('${x.id}')">${med(48,li+1,1,46)}<span style="flex:1;min-width:0"><b style="font-size:14px;display:block">${esc(x.n)}</b><span class="mu" style="font-size:12px">${esc((x.l||GEN).split('|')[li]||'')} · ${xp}${nx?' / '+nx:''} XP</span><span class="bar" style="display:block"><i style="width:${pc}%"></i></span></span>${chev()}</button>
-    <div class="mu" style="margin-top:8px;font-size:12px">7 дней: ${g.c7[x.id]||0} · Макс ×${g.mx[x.id]||0}</div>
-    ${mSum?`<div class="mu" style="margin-top:4px;color:var(--tx)">📊 ${esc(mSum)}</div>`:''}
-    ${LOG_TYPES[x.id]?`<div class="row" style="margin-top:6px"><span class="mu">Достижений в журнале: ${logsCount}</span><button class="bt n sm" onclick="openDirDetail('${x.id}')">🏅 Журнал</button></div>`:''}
-    ${x.x?`<div class="row" style="margin-top:8px"><span class="mu">${skAtts.length?`Аттестации (зачтено ${countedCnt}): ${recentGrades}`:'Аттестаций пока нет'}</span><button class="bt n sm" onclick="exm('${x.id}')">🎓 Аттестации (${skAtts.length})</button></div>`:''}
-    ${x.id==='geopolitics'?geoWeeklySummaryCard(mon(ds()))+geoPredsBlock():''}</div>`;
-  });
-  h+=`<button class="bt n" style="width:100%;margin-bottom:8px" onclick="openLv()">Все уровни: ранги и направления</button>`;
+  h+=`<h3>8 недель</h3><div class="cd"><div class="hm">${hm}</div><div class="lg"><span><i style="background:var(--g)"></i>база + 3 допа</span><span><i style="background:var(--o)"></i>только база</span><span><i style="background:var(--b)"></i>отдых</span><span><i style="background:var(--r)"></i>база не закрыта</span><span><i style="background:var(--tr)"></i>пусто</span></div></div>`;
   const M=[['7 дней серии',g.best>=7],['30 дней серии',g.best>=30],['Неделя в плане (5 зелёных)',g.gwk>=1],['4 недели в плане',g.gwk>=4],['Идеальная база: всё на Макс',g.pf],['День на 25+ XP',g.mxd>=25]];
   return h+`<h3 class="row"><span>Вехи</span><span class="mu">${M.filter(q=>q[1]).length} из ${M.length}</span></h3><div class="cd">${M.map(q=>`<div class="chk${q[1]?' ok':''}"><i>${q[1]?ico('ok','','width:15px;height:15px;stroke-width:2.6'):''}</i>${q[0]}</div>`).join('')}</div>`;
 }
@@ -3093,9 +3276,12 @@ function setCard(){
   ${tgr('coinsForReligion','Монеты за религиозную базу')}${tgr('fajrTrack','Учёт Фаджра вовремя')}${tgr('quranMem','Режим заучивания Курана')}${tgr('strict','Режим строгости')}
   ${stp('realCap','Реальных трат в неделю',stg.realCap)}${stp('allowanceTarget','Цель лимита экрана, мин/день',stg.allowanceTarget)}
   <div class="strow"><span class="mu">Анти-ачивка «Приукраситель»</span><span class="mu">не используется</span></div>
+  <div style="padding:12px 0 14px;border-top:1px solid var(--ln)"><span style="display:block;margin-bottom:8px">Анимация монет</span><div class="segc">${CFX.map((q,k)=>`<button class="${stg.coinFx===k+1?'on':''}" onclick="cfxSet(${k+1},this)">${q[0]}</button>`).join('')}</div><div class="mu" style="font-size:13px;margin-top:8px">${CFX[stg.coinFx-1][1]}</div></div>
   </div>`;
 }
 function tgSet(k){S.settings[k]=!S.settings[k];save();rd()}
+/* beta.7: выбор анимации монет; после выбора она проигрывается от кнопки к счётчику монет */
+function cfxSet(v,btn){if(![1,2,3,4].includes(v))return;const r=btn&&btn.getBoundingClientRect?btn.getBoundingClientRect():null;S.settings.coinFx=v;save();rd();if(r&&r.height)cfxPlay(v,[r.left+r.width/2,r.top+r.height/2],3,null,null)}
 async function forceAppUpdate(){
   try{
     const u=new URL(window.location.href);
@@ -3622,18 +3808,18 @@ function stt(){
     {
       S=mk();const nd=ens(t);const ndOk=nd.rv===RV&&st(nd).rv===RV;
       const oldD=Object.assign(mkd(1),{});delete oldD.rv;
-      const n1=norm({version:4,days:{[t]:oldD}}).days[t].rv===1;
+      const n1=norm({version:4,days:{'2026-12-10':oldD}}).days['2026-12-10'].rv===1;
       const big=norm({version:4,days:{[t]:Object.assign(mkd(1),{rv:99})}}).days[t].rv===RV;
-      S.days[ad(t,-1)]=Object.assign(mkd(1),{rv:1});
+      S.days['2026-12-10']=Object.assign(mkd(1),{rv:1});
       const back=unpackBackup(packBackup(S));
       /* день версии 1 пишется без поля rv, день текущей версии его хранит */
-      const S1=mk();S1.days[ad(t,-1)]=Object.assign(mkd(1),{rv:1});const p1=packBackup(S1);
-      T('58. Версия правил: новый день помнит текущую, старые = 1, версия не выше текущей, бэкап без лишних полей',()=>ndOk&&n1&&big&&back.days[ad(t,-1)].rv===1&&back.days[t].rv===RV&&!/rv/.test(p1)&&RULES[0].v===1&&RV>=1);
+      const S1=mk();S1.days['2026-12-10']=Object.assign(mkd(1),{rv:1});const p1=packBackup(S1);
+      T('58. Версия правил: новый день помнит текущую, старые = 1, версия не выше текущей, бэкап без лишних полей',()=>ndOk&&n1&&big&&back.days['2026-12-10'].rv===1&&back.days[t].rv===RV&&!/rv/.test(p1)&&RULES[0].v===1&&RV>=1);
     }
     /* 61. Правила v2: строку «Тренировка» отмечает вкладка «Спорт»; журнал не зависит от правок программы; пауза */
     {
       S=mk();const k=t,d=ens(k);
-      const v2=rvOf(d)===2;
+      const v2=rvOf(d)>=2;
       puSet(k,29,0);const l0=d.r.workout===undefined;
       puSet(k,30,10);const l1=d.r.workout===1;
       puSet(k,60,10);const l2=d.r.workout===2;
@@ -3786,6 +3972,91 @@ function stt(){
       const em66=[...new Set((src.match(/\p{Extended_Pictographic}/gu)||[]))].filter(e=>!EI_M[e]);
       const ic66=eiSvg('📊').includes(EI_P.chart)&&eiSvg('🪙').includes(EI_P.coin)&&eiSvg('🥇').includes(EI_C.b1);
       T('66. Вид: нет часов, строки недели, «День: … XP» и подсказки намаза; нет метки тестовой версии; все смайлики заменяются иконками'+(em66.length?' (без иконки: '+em66.join(' ')+')':''),()=>!/Неделя: \d/.test(h66)&&!/id="ck"[^>]*>[^<]/.test(h66)&&!t66.includes('День: ')&&!t66.includes('Фарды не дают')&&!s66.includes('Тестовая версия')&&!h66.includes('Тестовая версия')&&!em66.length&&ic66);
+      /* 67. beta.4: лист уровня, «Прогресс» из трёх частей, анимации ничего не сохраняют */
+      S=mk();S.days[t]=mkd(0);sel=t;const kp=pTab,kw=pw;
+      const t67=vT(),noAfter=!t67.includes('после Фаджра')&&!t67.includes('после Зухра')&&!t67.includes('после Магриба')&&t67.includes(`onclick="lvOpen('quran')"`);
+      lvOpen('english');const mb67=$('#mb').innerHTML,sheet=['Минимум','Средне','Максимум','+1 XP','+3 XP'].every(x=>mb67.includes(x));
+      lvSet('english',2);const xpA=st(S.days[t]).xp;lvSet('english',0);const xpB=st(S.days[t]).xp;
+      lvOpen('turkish');const ex67=$('#mb').innerHTML.includes('+1,5 XP');cm();
+      const raw67=JSON.stringify(S);pTab='d';const pd67=vP();pTab='s';const ps67=vP();pTab='w';pw=mon(t);const pw67=vP();pTab=kp;pw=kw;
+      const stars=S.sk.filter(x=>x.on).every(x=>pd67.includes(`dirOpen('${x.id}')`))&&pd67.includes('class="sgrid"');
+      T('67. Улучшения beta.4: на плитках базы нет «после…», уровень выбирается в листе (база +1/+2/+3, допы +1,5/+3/+5), «Прогресс» делится на Направления, Статистику и Неделю, выбор части не сохраняется',()=>noAfter&&sheet&&xpA===2&&xpB===0&&ex67&&stars&&ps67.includes('Последние 14 дней')&&!ps67.includes('dirOpen(')&&pw67.includes('Как прошла неделя')&&pw67.includes('Экранное время')&&raw67===JSON.stringify(S)&&!raw67.includes('pTab'));
+    }
+    /* 68. beta.5: замеры тела — запятая, форма читает своё окно, плохое число не пишется, одна запись на дату, дата следующих замеров, бэкап и старые бэкапы */
+    {
+      S=mk();const kTab=woTab;
+      const num=woMsNum('33,5')===33.5&&woMsNum(' 74 ')===74&&woMsNum('')===null&&Number.isNaN(woMsNum('abc'))&&Number.isNaN(woMsNum('-3'));
+      S.wo.cfg.meas=t;
+      const sv68=()=>[...$('#mb .woMz').querySelectorAll('button')].find(b=>b.textContent==='Сохранить');
+      woMsOpen('');let box=$('#mb .woMz'),f=k=>box.querySelector('[data-f="'+k+'"]');
+      f('neck').value='37';f('biceps').value='33,5';f('weight').value='74';woMsSaveUI(sv68(),'');
+      const e0=S.wo.ms[0]||{v:{}};
+      const saved=S.wo.ms.length===1&&e0.d===t&&e0.v.biceps===33.5&&e0.v.neck===37&&e0.v.weight===74&&!('waist' in e0.v);
+      const moved=S.wo.cfg.meas===ad(t,28);
+      woMsOpen('');box=$('#mb .woMz');f('waist').value='8x';woMsSaveUI(sv68(),'');
+      const bad=S.wo.ms.length===1&&!('waist' in S.wo.ms[0].v);cm();
+      woMsPut(t,{waist:82});const merged=S.wo.ms.length===1&&S.wo.ms[0].v.waist===82&&S.wo.ms[0].v.neck===37;
+      const m1=S.wo.cfg.meas;woMsPut(ad(t,-30),{neck:36.5,weight:75});woMsPut(ad(t,-3),{weight:73.8});
+      const keepMeas=S.wo.cfg.meas===m1&&S.wo.ms.map(e=>e.d).join()===[t,ad(t,-3),ad(t,-30)].join();
+      const dx=woMsDx(37,36.5)==='+0,5'&&woMsDx(73.8,75)==='−1,2'&&woMsPrev('neck',t)===36.5&&woMsFirst('neck').d===ad(t,-30);
+      const id1=S.wo.ms[1].id;woMsOpen(id1);box=$('#mb .woMz');const edPre=f('weight').value==='73,8';f('weight').value='73,6';woMsSaveUI(sv68(),id1);
+      const edit=edPre&&S.wo.ms[1].v.weight===73.6&&S.wo.ms.length===3;
+      const back=unpackBackup(packBackup(S)),rt=JSON.stringify(back.wo.ms)===JSON.stringify(S.wo.ms);
+      const pk=JSON.parse(packBackup(S).slice(5));delete pk.wo.ms;const old=unpackBackup('DPV4:'+JSON.stringify(pk));
+      const oldOk=Array.isArray(old.wo.ms)&&!old.wo.ms.length&&old.wo.cfg.meas===S.wo.cfg.meas&&old.wo.pr.length===S.wo.pr.length;
+      delete pk.wo;const older=unpackBackup('DPV4:'+JSON.stringify(pk)),olderOk=Array.isArray(older.wo.ms)&&!older.wo.ms.length;
+      const junk=woMsNorm([{d:'x',v:{neck:1}},{d:t,v:{foo:3,neck:'abc'}},{d:t,v:{neck:'37,5'}},null]),junkOk=junk.length===1&&junk[0].v.neck===37.5;
+      woTab='z';const v68=vW();woTab=kTab;
+      const view=v68.includes('Замеры тела')&&v68.includes('Шея')&&v68.includes('+0,5')&&v68.includes("woMsDetail('neck')");
+      T('68. Замеры тела: запятая в числах, запись из окна, одна запись на дату, правка, следующая дата через 4 недели, в бэкапе; старые бэкапы без замеров читаются',()=>num&&saved&&moved&&bad&&merged&&keepMeas&&dx&&edit&&rt&&oldOk&&olderOk&&junkOk&&view);
+    }
+    /* 69. beta.5: кружки-напоминания считаются из данных и гаснут, когда вписано; новое напоминание — строка в NOTES */
+    {
+      S=mk();const kTab=tab,kp=pTab,kpw=pw,m0=mon(t),pv=ad(m0,-7),sun=ad(m0,6);
+      S.screen.startMon=ad(m0,-14);S.geoSummaries={};
+      const sc1=scrNeedWk(sun)===m0&&scrNeedWk(ad(m0,7))===m0;
+      S.screen.weeks[m0]={entered:true};const sc2=scrNeedWk(sun)===pv;S.screen.weeks[pv]={entered:true};const sc3=scrNeedWk(sun)===''&&scrNeedWk(ad(m0,1))==='';
+      const ge1=geoNeedWk(sun)===m0;S.geoSummaries[m0]='текст';S.geoSummaries[pv]='текст';const ge2=geoNeedWk(sun)==='';
+      S.geoSummaries={};S.sk.find(x=>x.id==='geopolitics').on=0;const ge3=geoNeedWk(sun)==='';S.sk.find(x=>x.id==='geopolitics').on=1;
+      delete S.screen.weeks[m0];delete S.screen.weeks[pv];
+      pTab='d';const p1=vP(),on1=noteTab('p')&&p1.includes('class="nd"');
+      S.screen.weeks[m0]={entered:true};S.screen.weeks[pv]={entered:true};S.geoSummaries[m0]='а';S.geoSummaries[pv]='б';
+      const p2=vP(),off1=!noteTab('p')&&!p2.includes('class="nd"');
+      S.wo.cfg.meas=t;tab='p';const w1=noteTab('w')&&noteAt('w.z')&&woTabs().includes('class="nd"');
+      woMsPut(t,{weight:74});const w2=!noteTab('w')&&!noteAt('w.z');
+      S.wo.cur={ex:[]};const run=noteTab('w');tab='w';const runQ=!noteTab('w');S.wo.cur=null;
+      for(let i=0;i<4;i++)S.days[ad(t,-i)]=mkd(1);S.bk=0;const bk1=noteTab('s')&&vS().includes('class="nd"');S.bk=Date.now();const bk2=!noteTab('s');
+      NOTES.push({id:'t69',tab:'r',at:['r.x'],due:()=>true});const ext=noteTab('r')&&nDot('r.x').includes('nd');NOTES.pop();
+      NOTES.push({id:'t69b',tab:'r',at:[],due:()=>{throw new Error('x')}});const safe=!noteTab('r');NOTES.pop();
+      rdOnClose=0;saveGeoSummary(m0,'x');const rc1=rdOnClose===1;cm();const rc2=rdOnClose===0;
+      S.screen.weeks={};tab='t';rd();const nb69=$('#nv').innerHTML.split('</button>'),navOk=nb69.some(x=>x.includes('Прогресс')&&x.includes('<u>'))&&nb69.some(x=>x.includes('Магазин')&&!x.includes('<u>'));
+      tab=kTab;pTab=kp;pw=kpw;
+      T('69. Кружки-напоминания: сверка экрана и сводка мира (Прогресс → Неделя), замеры (Спорт → Замеры), бэкап (Ещё); гаснут после ввода, экран обновляется при закрытии окна; новое напоминание — строка в NOTES',()=>sc1&&sc2&&sc3&&ge1&&ge2&&ge3&&on1&&off1&&w1&&w2&&run&&runQ&&bk1&&bk2&&ext&&safe&&navOk&&rc1&&rc2);
+      /* 70. beta.6, правила v3: уровни складываются (Средне = Мин + Сред, Максимум = все три) только в днях версии 3; смена уровня в тот же день не удваивает; старые дни и бэкапы как раньше */
+      S=mk();S.days[t]=Object.assign(mkd(0),{rv:3});sel=t;
+      const b70=[1,2,3].map(k=>{lvSet('english',k);return[st(S.days[t]).xp,G().coins]});lvSet('english',0);
+      const e70=[1,2,3].map(k=>{lvSet('turkish',k);return st(S.days[t]).xp});
+      lvSet('turkish',0);lvSet('english',3);const up70=G();lvSet('english',2);const dn70=G();lvSet('english',3);const re70=G();lvSet('english',0);const off70=G();
+      lvOpen('english');const sh70=['+6 XP','1 + 2 + 3','складываются'].every(x=>$('#mb').innerHTML.includes(x));cm();
+      const nw70=ens(ds()).rv===3&&norm({version:4,days:{[t]:Object.assign(mkd(1),{rv:2})}}).days[t].rv===3&&norm({version:4,days:{[ad(t,-1)]:Object.assign(mkd(1),{rv:2})}}).days[ad(t,-1)].rv===2;
+      S=mk();const old70='2026-12-10';S.days[old70]=Object.assign(mkd(1),{r:{namaz:2,quran:3,english:1,religion:1,workout:2,turkish:3}});
+      const bk70=unpackBackup(packBackup(S));S=bk70;const g70=G();sel=old70;lvOpen('english');const osh70=$('#mb').innerHTML;cm();sel=t;
+      openRules();const ru70=$('#mb').innerHTML.includes('Уровни складываются');cm();
+      T('70. Правила v3: уровни складываются (база 1/3/6, допы 1,5/4,5/9,5 XP и столько же монет) с 16.12.2026; Макс → Сред → Макс в тот же день без удвоения; прошлые дни и бэкапы считаются как раньше',()=>RV===3&&JSON.stringify(b70)==='[[1,1],[3,3],[6,6]]'&&e70.join()==='1.5,4.5,9.5'&&up70.xp===6&&up70.coins===6&&dn70.xp===3&&dn70.coins===3&&re70.xp===6&&re70.coins===6&&off70.xp===0&&off70.coins===0&&sh70&&nw70&&g70.xp===2+3+1+1+2+2+5&&g70.coins===g70.xp&&g70.sx.quran===3&&osh70.includes('+3 XP')&&!osh70.includes('+6 XP')&&!osh70.includes('складываются')&&ru70);
+      /* 71. beta.7: анимация монет — выбор в настройках (4 варианта), переживает norm и бэкап, при росте монет на «Сегодня» запускается выбранная, при покупке нет */
+      S=mk();const df71=S.settings.coinFx===2&&norm({version:4,settings:{coinFx:9}}).settings.coinFx===2&&norm({version:4,settings:{}}).settings.coinFx===2;
+      S.settings.coinFx=3;const bk71=unpackBackup(packBackup(S)).settings.coinFx===3;
+      const sv71=vS(),ui71=CFX.every(q=>sv71.includes(q[0]))&&sv71.includes('cfxSet(4,');cfxSet(4,null);const set71=S.settings.coinFx===4;cfxSet(7,null);const bad71=S.settings.coinFx===4;
+      const keepPlay=cfxPlay,keepTab=tab,calls=[];cfxPlay=(...a)=>calls.push(a);
+      S.days[t]=Object.assign(mkd(0),{rv:3});sel=t;tab='t';
+      try{TS=0;fxSnap=fxTake();S.days[t].r.english=2;fxTile='english';fxRun();
+        fxSnap=fxTake();S.buys.push({i:'dr',k:'🥤',t:'Напиток',c:1,d:t,u:0,category:'small',real:false,mins:0,kind:''});fxRun()}finally{TS=1;cfxPlay=keepPlay;tab=keepTab;fxSnap=null;fxTile=''}
+      T('71. Анимация монет: 4 варианта в настройках, по умолчанию «Как опыт», выбор хранится и в бэкапе; при отметке летят монеты выбранного вида с суммой и старым/новым счётом, при покупке нет',()=>df71&&bk71&&ui71&&set71&&bad71&&calls.length===1&&calls[0][0]===4&&calls[0][2]===3&&calls[0][3]===0&&calls[0][4]===3);
+      /* 72. beta.8: плавность и шапка — у полётов «+XP» и монет в каждом кадре и сдвиг, и прозрачность; узкая шапка закреплена на «Прогрессе», «Магазине», «Ачивках», но не на «Спорте» и «Ещё» */
+      const kf72=fxKf([10,300],[40,20]),kOk72=kf72.length===4&&kf72.every(k=>k.transform&&k.opacity!==undefined)&&kf72[2].offset===.85;
+      const keepTab72=tab,stk72={};['p','r','a','w','s'].forEach(x=>{tab=x;stk72[x]=hd1().includes('hd2 stk')});tab=keepTab72;
+      const src72=[...document.scripts].map(x=>x.textContent).join(''),noShadowBump=!/bump=\(\)=>[^;]*boxShadow/.test(src72);
+      T('72. Плавность и шапка: полёты опыта и монет без «пустых» кадров, звон счётчика без тени; узкая шапка закреплена на «Прогрессе», «Магазине», «Ачивках», на «Спорте» и «Ещё» нет',()=>kOk72&&stk72.p&&stk72.r&&stk72.a&&!stk72.w&&!stk72.s&&noShadowBump&&typeof miniMorph==='function');
     }
   }finally{S=keep;sw=keepSw;sel=keepSel;TS=0}
   rd();
@@ -3821,7 +4092,7 @@ function vS(){
     h+=`<div class="cd"><input class="in" data-f="nn" placeholder="Новое направление, например Испанский"><div class="row" style="gap:6px;margin-top:8px"><button class="bt n" style="flex:1" onclick="addSk('e',this)">В допы</button><button class="bt n" style="flex:1" onclick="addSk('b',this)">В базу</button></div><div class="mu" style="margin-top:4px">Включено = активно, выключено = архив. Архив не стирает XP и историю. Новая база действует со следующего дня.</div></div></div>`;
   }
   h+=scrCard()+setCard()+rulesCard();
-  h+=`<h3>Данные и резервные копии</h3><div class="cd"><div class="mu" style="${stInfo.bkWarn?'color:var(--r);font-weight:600':''}">${stInfo.bkText}</div><div class="mu" style="margin:4px 0 0">Память устройства: ${stInfo.kb} КБ / 5120 КБ (${stInfo.pct}%)</div>${ghCard()}<div class="row" style="gap:6px;margin-top:10px"><button class="bt" style="flex:1" onclick="dl()">Сохранить бэкап</button><button class="bt n" style="flex:1" onclick="openRestoreModal()">Восстановить</button></div>${hasPrev()?'<button class="bt n" style="width:100%;margin-top:6px" onclick="undoRestore()">↩️ Вернуть данные до замены или сброса</button>':''}${copyKeys().length?'<button class="bt n" style="width:100%;margin-top:6px" onclick="openCopies()">🗂 Служебные копии ('+copyKeys().length+')</button>':''}<div class="row" style="gap:6px;margin-top:6px"><button class="bt n" style="flex:1" onclick="stt()">Самопроверка</button><button class="bt n" style="flex:1" onclick="forceAppUpdate()">Обновить версию</button></div><div class="mu" style="margin-top:8px;font-size:12px">«Обновить версию» загружает свежий index.html без потери данных.</div></div>`;
+  h+=`<h3>Данные и резервные копии${nDot('s.data')}</h3><div class="cd"><div class="mu" style="${stInfo.bkWarn?'color:var(--r);font-weight:600':''}">${stInfo.bkText}</div><div class="mu" style="margin:4px 0 0">Память устройства: ${stInfo.kb} КБ / 5120 КБ (${stInfo.pct}%)</div>${ghCard()}<div class="row" style="gap:6px;margin-top:10px"><button class="bt" style="flex:1" onclick="dl()">Сохранить бэкап</button><button class="bt n" style="flex:1" onclick="openRestoreModal()">Восстановить</button></div>${hasPrev()?'<button class="bt n" style="width:100%;margin-top:6px" onclick="undoRestore()">↩️ Вернуть данные до замены или сброса</button>':''}${copyKeys().length?'<button class="bt n" style="width:100%;margin-top:6px" onclick="openCopies()">🗂 Служебные копии ('+copyKeys().length+')</button>':''}<div class="row" style="gap:6px;margin-top:6px"><button class="bt n" style="flex:1" onclick="stt()">Самопроверка</button><button class="bt n" style="flex:1" onclick="forceAppUpdate()">Обновить версию</button></div><div class="mu" style="margin-top:8px;font-size:12px">«Обновить версию» загружает свежий index.html без потери данных.</div></div>`;
   h+=`<div class="dz"><b>Опасная зона</b><div class="mu" style="margin:4px 0 10px">Стирает всю историю, XP и награды.</div><button class="bt r" style="width:100%" onclick="rz()">Сбросить всё</button></div><div class="mu" style="text-align:center;margin-top:16px;font-size:12px">${APP_VER}<br>Made with love by Max Vels and Claude</div>`;
   return h;
 }
@@ -3834,16 +4105,179 @@ function rd(){
   /* Бета: большая шапка на «Сегодня», компактная с заголовком на остальных; во время тренировки, в программе и редакторе шапки нет */
   const plain=tab==='w'&&(woEd||S.wo.cur||woSel);
   $('#app').innerHTML=(tab==='t'?hd():plain?'':hd1()+`<h1 class="ptitle">${TABN[tab]}</h1>`)+v();
-  const stale=Object.keys(S.days).length>3&&(!S.bk||Date.now()-S.bk>6048e5);
-  $('#nv').innerHTML=[['t','t','Сегодня'],['w','w','Спорт'],['p','p','Прогресс'],['r','rr','Магазин'],['a','a','Ачивки'],['s','s','Ещё']].map(q=>`<button class="nb${tab===q[0]?' a':''}" onclick="tb('${q[0]}')"><svg viewBox="0 0 24 24" aria-hidden="true">${IC[q[1]]}</svg>${q[2]}${(q[0]==='s'&&stale)||(q[0]==='w'&&S.wo.cur&&tab!=='w')?'<u></u>':''}</button>`).join('');
+  $('#nv').innerHTML=[['t','t','Сегодня'],['w','w','Спорт'],['p','p','Прогресс'],['r','rr','Магазин'],['a','a','Ачивки'],['s','s','Ещё']].map(q=>`<button class="nb${tab===q[0]?' a':''}" onclick="tb('${q[0]}')"><svg viewBox="0 0 24 24" aria-hidden="true">${IC[q[1]]}</svg>${q[2]}${noteTab(q[0])?'<u></u>':''}</button>`).join('');
   tick();
+  if(!TS){miniRd();fxRun()}
 }
 let skOpen=false;
+/* beta.4: анимации (только вид). Сравнивается снимок до и после действия: ранг, монеты, XP и база выбранного дня. Ничего не сохраняется */
+let fxSnap=null,fxTile='',fxPt=null;
+const fxOK=()=>!TS&&typeof window!=='undefined'&&!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+document.addEventListener('pointerdown',e=>{fxPt=[e.clientX,e.clientY]},true);
+function fxTake(){const g=G(),s=st(S.days[sel]);return{ri:g.ri,coins:g.coins,nb:S.buys.length,sel,xp:s.xp,bo:s.bo}}
+/* beta.8: в каждом кадре и сдвиг, и прозрачность — тогда iPhone (Safari) ведёт анимацию отдельно от страницы, плавно. Кадр 85% посчитан так же, как его считал бы браузер */
+function fxKf(from,to){const a=[from[0],from[1]-30],k=.8,x=a[0]+(to[0]-a[0])*k,y=a[1]+(to[1]-a[1])*k,sc=1.15+(.35-1.15)*k;
+  return[{transform:`translate(${from[0]}px,${from[1]}px) scale(.3)`,opacity:0},{transform:`translate(${a[0]}px,${a[1]}px) scale(1.15)`,opacity:1,offset:.25},{transform:`translate(${x.toFixed(1)}px,${y.toFixed(1)}px) scale(${sc.toFixed(3)})`,opacity:1,offset:.85},{transform:`translate(${to[0]}px,${to[1]}px) scale(.35)`,opacity:0}]}
+function fxFly(el,from,to,ms,kf){document.body.appendChild(el);if(!el.animate){el.remove();return}const a=el.animate(kf||fxKf(from,to),{duration:ms,easing:'cubic-bezier(.55,-0.2,.3,1)',fill:'both'});a.onfinish=()=>el.remove()}
+function fxRun(){
+  if(TS)return;
+  const now=fxTake(),p=fxSnap,tile=fxTile;fxSnap=now;fxTile='';
+  if(!p||!fxOK())return;
+  if(now.ri>p.ri)return fxRank(now.ri);
+  if(tab==='t'&&now.sel===p.sel){
+    const el=tile&&document.querySelector(`[data-k="${tile}"]`);
+    if(el)el.classList.add('fxf');
+    const dx=r1(now.xp-p.xp),hm=document.querySelector('#mini.o .med')||document.querySelector('.hero .med');
+    if(dx>0&&hm){const r=el?el.getBoundingClientRect():null,from=r?[r.left+r.width/2-30,r.top+r.height/2-16]:fxPt?[fxPt[0]-30,fxPt[1]-16]:[innerWidth/2,innerHeight/2],h=hm.getBoundingClientRect();
+      const pl=document.createElement('span');pl.className='fxp';pl.style.left='0';pl.style.top='0';pl.textContent='+'+nf(dx)+' XP';fxFly(pl,from,[h.left+h.width/2-30,h.top+h.height/2-16],1250)}
+    const dc=r1(now.coins-p.coins);
+    if(dc>0&&now.nb===p.nb){const r=el?el.getBoundingClientRect():null;cfxPlay(S.settings.coinFx,r?[r.left+r.width/2,r.top+r.height/2]:fxPt?[fxPt[0],fxPt[1]]:[innerWidth/2,innerHeight/2],dc,p.coins,now.coins)}
+    if(now.bo&&!p.bo){const hr=document.querySelector('.hero');if(hr){const m=hr.querySelector('.med');if(m)m.classList.add('fxspin');const sh=document.createElement('div');sh.className='fxs';hr.appendChild(sh);setTimeout(()=>{sh.remove();m&&m.classList.remove('fxspin')},1800)}}
+  }
+  if(now.coins<p.coins&&now.nb>p.nb){const pil=[...document.querySelectorAll('.pill')].filter(e=>e.getBoundingClientRect().height)[1];if(pil){const r=pil.getBoundingClientRect();for(let k=0;k<8;k++){const c=document.createElement('span');c.className='fxc';c.style.left='0';c.style.top='0';const x=r.left+8+(k%3)*12;setTimeout(()=>fxFly(c,[x,r.top],[x-30,r.top+295],950,[{transform:`translate(${x}px,${r.top}px) rotateY(0)`,opacity:0},{transform:`translate(${x-3.6}px,${r.top+35.4}px) rotateY(86deg)`,opacity:1,offset:.12},{transform:`translate(${x-25.5}px,${r.top+250.8}px) rotateY(612deg)`,opacity:1,offset:.85},{transform:`translate(${x-30}px,${r.top+295}px) rotateY(720deg)`,opacity:0}]),k*90)}}}
+}
+/* ---- beta.7: анимация монет при отметке (макет Claude Design «Монеты», 4 варианта). Только вид, ничего не сохраняет ----
+   1 Россыпь: монеты разлетаются, падают вниз и их затягивает в счётчик. 2 Как опыт: значок «+N» улетает в счётчик.
+   3 Чеканка: большая монета крутится в центре и ныряет в счётчик. 4 Струя: цепочка монет по дуге, счётчик звенит от каждой.
+   Счётчик монет (.pc) во время полёта считает от старого числа к новому */
+const CFX=[['Россыпь','Монеты разлетаются, падают и собираются внизу, потом их затягивает в счётчик'],['Как опыт','Значок с монетой выпрыгивает из строчки и улетает в счётчик, как опыт'],['Чеканка','Большая монета поднимается, крутится, показывает сколько заработано и ныряет в счётчик'],['Струя','Монеты летят цепочкой по дуге, счётчик звенит от каждой']];
+function cfxCoin(s,label){
+  const face=label?`<text x="20" y="27" text-anchor="middle" font-family="Unbounded,Arial,sans-serif" font-size="${label.length>3?13:17}" font-weight="700" fill="#171103">${esc(label)}</text>`:'<g fill="#B98F35"><rect x="12.5" y="12.5" width="15" height="15" rx="1.5"/><rect x="12.5" y="12.5" width="15" height="15" rx="1.5" transform="rotate(45 20 20)"/></g>';
+  return`<svg width="${s}" height="${s}" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#B98F35"/><circle cx="20" cy="19" r="17.5" fill="#F0C96E"/><circle cx="20" cy="19" r="14.5" fill="#E3B75B"/>${face}</svg>`;
+}
+function cfxPill(){return[...document.querySelectorAll('.pc')].find(e=>{if(e.closest('#mini:not(.o)'))return false;const r=e.getBoundingClientRect();return r.height&&r.bottom>0&&r.top<innerHeight})||null}
+function cfxEl(css,html){const e=document.createElement('div');e.className='fxk';if(css)e.style.cssText+=css;e.innerHTML=html||'';document.body.appendChild(e);return e}
+function cfxPlay(v,from,amt,c0,c1){
+  if(!fxOK()||!document.body.animate)return;
+  /* beta.8: монеты стартуют кадром позже, чтобы полёт опыта успел начаться плавно */
+  const num0=cfxPill(),n0=num0&&num0.querySelector('.pcn');if(n0&&c0!=null&&c1!=null)n0.textContent=String(r1(c0));
+  requestAnimationFrame(()=>cfxGo(v,from,amt,c0,c1));
+}
+function cfxGo(v,from,amt,c0,c1){const pil=cfxPill(),W=innerWidth,H=innerHeight;
+  /* счётчика не видно (например, «Ещё» прокручено к настройкам): монеты улетают в правый верхний угол */
+  const pr=pil?pil.querySelector('svg').getBoundingClientRect():{left:W-56,top:24,width:24,height:24},TX=pr.left+pr.width/2,TY=pr.top+pr.height/2;
+  const num=pil&&pil.querySelector('.pcn'),cnt=c0!=null&&c1!=null&&num;
+  if(cnt)num.textContent=String(r1(c0));
+  const k=Math.min(5,Math.max(1,Math.ceil(amt/2)));let got=0;
+  const bump=()=>pil&&pil.isConnected&&pil.animate([{transform:'scale(1)'},{transform:'scale(1.14)'},{transform:'scale(1)'}],{duration:260,easing:'ease-out'});
+  const arrive=n=>{got++;if(cnt&&num.isConnected)num.textContent=String(got>=n?r1(c1):r1(c0+(c1-c0)*got/n));bump()};
+  const rnd=(a,b)=>a+Math.random()*(b-a),[fx,fy]=from,lbl='+'+nf(amt);
+  const go=(e,kf,o)=>{const a=e.animate(kf,Object.assign({fill:'both'},o));a.onfinish=()=>{e.remove();o.n&&arrive(o.n)};return a};
+  if(v===1){
+    const n=10+k*7,dt=1/60,FALL=100,HOLD=16,SUCK=34;
+    for(let i=0;i<n;i++){
+      const s=rnd(20,28),h=s/2;let x=fx+rnd(-75,75),y=fy,vx=rnd(-290,290),vy=rnd(-760,-250);
+      const floor=H-68-h-rnd(0,34),spin=rnd(7,15),pts=[];let a=rnd(0,6);
+      for(let f=0;f<FALL;f++){pts.push([x,y,Math.cos(a),1]);vy+=2100*dt;x+=vx*dt;y+=vy*dt;a+=spin*dt;
+        if(x<h+4){x=h+4;vx=Math.abs(vx)*.6}if(x>W-4-h){x=W-4-h;vx=-Math.abs(vx)*.6}
+        if(y>floor){y=floor;vx*=.6;if(vy>260)vy=-vy*.32;else{vy=0;vx*=.85;a+=(0-(a%6.283))*.2}}}
+      const wait=HOLD+i*1.5|0;for(let f=0;f<wait;f++)pts.push([x,y,1,1]);
+      const x0=x,y0=y,mx=x0*.6+rnd(-70,70),my=rnd(H*.39,H*.59);
+      for(let f=1;f<=SUCK;f++){const t=Math.pow(f/SUCK,2.1),u=1-t;pts.push([u*u*x0+2*u*t*mx+t*t*TX,u*u*y0+2*u*t*my+t*t*TY,1,1-.4*t])}
+      go(cfxEl('',cfxCoin(s)),pts.filter((q,j)=>j%2===0||j===pts.length-1).map(q=>({transform:`translate(${(q[0]-h).toFixed(1)}px,${(q[1]-h).toFixed(1)}px) scale(${(Math.max(.12,Math.abs(q[2]))*q[3]).toFixed(3)},${q[3].toFixed(3)})`})),{duration:pts.length*1000/60,n});
+    }
+  }else if(v===3){
+    const S2=112,h=S2/2,cx=W/2,cy=Math.round(H*.39);
+    const gl=cfxEl('width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,rgba(227,183,91,.38),rgba(227,183,91,0) 68%)');
+    go(gl,[{opacity:0,transform:`translate(${cx-140}px,${cy-140}px) scale(.4)`},{opacity:1,transform:`translate(${cx-140}px,${cy-140}px) scale(1)`,offset:.45},{opacity:1,transform:`translate(${cx-140}px,${cy-140}px) scale(1.08)`,offset:.7},{opacity:0,transform:`translate(${cx-140}px,${cy-140}px) scale(.6)`}],{duration:2000});
+    const e=cfxEl('',cfxCoin(S2,lbl));
+    const at=(x,y,sc,rot)=>`translate(${x-h}px,${y-h}px) perspective(700px) scale(${sc}) rotateY(${rot}deg)`;
+    const a=e.animate([{transform:at(fx,fy,.2,0),easing:'cubic-bezier(.2,.8,.25,1)'},{transform:at(cx,cy,1,720),offset:.48,easing:'ease-in-out'},{transform:at(cx,cy-12,1.08,720),offset:.72,easing:'cubic-bezier(.6,-0.25,.8,.6)'},{transform:at(TX,TY,.18,720)}],{duration:1900,fill:'both'});
+    a.onfinish=()=>{e.remove();arrive(1);
+      for(let j=0;j<2;j++)go(cfxEl('width:48px;height:48px;box-sizing:border-box;border-radius:50%;border:3px solid #E3B75B'),[{transform:`translate(${TX-24}px,${TY-24}px) scale(.3)`,opacity:1},{transform:`translate(${TX-24}px,${TY-24}px) scale(${2.2+j})`,opacity:0}],{duration:650,delay:j*120,easing:'ease-out'});
+      for(let j=0;j<8;j++){const ang=j*Math.PI/4;go(cfxEl('width:8px;height:8px;border-radius:50%;background:#F0C96E'),[{transform:`translate(${TX-4}px,${TY-4}px)`,opacity:1},{transform:`translate(${TX-4+Math.cos(ang)*70}px,${TY-4+Math.sin(ang)*70}px) scale(.2)`,opacity:0}],{duration:600,easing:'ease-out'})}};
+  }else if(v===4){
+    const n=6+k*4,s=26,h=s/2,P=[[Math.min(W-30,fx+120),fy],[-90,fy+230],[10,-70],[TX,TY]],kf=[];
+    for(let f=0;f<=48;f++){let t=f/48;t=t*t*(3-2*t);const u=1-t,b=[u*u*u,3*u*u*t,3*u*t*t,t*t*t];
+      const x=b.reduce((a,w,j)=>a+w*P[j][0],0),y=b.reduce((a,w,j)=>a+w*P[j][1],0),sc=f<6?.3+f/6*.7:f>40?1-(f-40)/8*.45:1;
+      kf.push({transform:`translate(${(x-h).toFixed(1)}px,${(y-h).toFixed(1)}px) scale(${(sc*Math.max(.15,Math.abs(Math.cos(f*.28)))).toFixed(3)},${sc.toFixed(3)})`,opacity:f===0?0:1})}
+    for(let i=0;i<n;i++)go(cfxEl('',cfxCoin(s)),kf,{duration:1050,delay:i*70,n});
+  }else{
+    const e=cfxEl('display:flex;align-items:center;gap:7px;padding:7px 12px 7px 8px;border-radius:99px;background:#E3B75B;color:#171103;font:700 14px var(--hf);box-shadow:0 0 24px rgba(227,183,91,.7);white-space:nowrap',cfxCoin(24)+esc(lbl));
+    const x0=Math.min(W-90,fx+40),y0=fy-19;
+    go(e,fxKf([x0,y0],[TX-30,TY-19]),{duration:1250,easing:'cubic-bezier(.55,-0.2,.3,1)',n:1});
+  }
+}
+function fxRank(ri){
+  const o=document.createElement('div');o.id='rkfx';
+  const sp=[[0,-190],[135,-135],[190,0],[135,135],[0,190],[-135,135],[-190,0],[-135,-135],[75,-175],[175,75],[-75,175],[-175,-75]].map(q=>`<i class="sp" style="--dx:${q[0]}px;--dy:${q[1]}px"></i>`).join('');
+  o.innerHTML=`<div class="st">${sp}<svg viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="#E3B75B" stroke-width="2.5" stroke-linejoin="round"><rect class="sA" x="19" y="19" width="82" height="82" rx="6"/><rect class="sB" x="19" y="19" width="82" height="82" rx="6"/></g><g class="pp"><circle cx="60" cy="60" r="41" fill="#E3B75B"/><text x="60" y="78" text-anchor="middle" font-family="Unbounded,Arial,sans-serif" font-size="50" font-weight="700" fill="#171103">${ri+1}</text></g></svg></div><div class="rs"><span class="l1">НОВЫЙ РАНГ</span><span class="l2">${esc(RK[ri][1])}</span></div><button class="bt rb" onclick="this.parentNode.remove()">Продолжить</button>`;
+  document.body.appendChild(o);
+}
+function miniRd(){
+  let m=document.getElementById('mini');if(!m){m=document.createElement('div');m.id='mini';document.body.appendChild(m)}
+  if(tab!=='t'){miniAn.forEach(a=>a.cancel());miniAn=[];document.querySelectorAll('.mgh').forEach(e=>e.remove());miniOn=false;m.classList.remove('o','mg');m.innerHTML='';return}
+  const g=G(),r=RK[g.ri];
+  m.innerHTML=`<div><button class="lvh" onclick="openLv()">${med(44,g.ri+1,1,50)}<span style="min-width:0;flex:1"><b>${esc(r[1])}</b><span class="mu">${g.xp} XP</span><span class="bar" style="display:block;margin-top:4px"><i style="width:${rkPc(g)}%"></i></span></span></button>${pills(g)}</div>`;
+  miniSc();
+}
+/* beta.8: при прокрутке «Сегодня» большая карточка ранга плавно сжимается в узкую шапку наверху (как в макете «Анимации»), при возврате наверх разворачивается обратно.
+   Настоящая карточка в странице прячется, а «призрак» карточки едет от её места к узкой шапке; медаль уменьшается, текст проявляется. Ничего не сохраняет */
+let miniOn=false,miniAn=[];
+const MINI_IN=40,MINI_OUT=16;
+function miniSc(){
+  const m=document.getElementById('mini'),h=document.querySelector('.hero');if(!m)return;
+  const want=tab==='t'&&!!h&&(miniOn?scrollY>MINI_OUT:scrollY>MINI_IN);
+  if(want!==miniOn){miniOn=want;return miniMorph(want)}
+  if(!miniAn.length){m.classList.toggle('o',miniOn);if(h)h.style.visibility=miniOn?'hidden':''}
+}
+function miniMorph(open){
+  const m=document.getElementById('mini'),h=document.querySelector('.hero');
+  miniAn.forEach(a=>a.cancel());miniAn=[];document.querySelectorAll('.mgh').forEach(e=>e.remove());m.classList.remove('mg');
+  const done=()=>{miniAn=[];document.querySelectorAll('.mgh').forEach(e=>e.remove());m.classList.remove('mg');m.classList.toggle('o',miniOn);const hh=document.querySelector('.hero');if(hh)hh.style.visibility=miniOn?'hidden':''};
+  const card=m.querySelector('.lvh'),mm=card&&card.querySelector('.med'),hm=h&&h.querySelector('.med');
+  if(!fxOK()||!h||!card||!mm||!hm||!document.body.animate)return done();
+  m.classList.add('o','mg');h.style.visibility='hidden';
+  const hr=h.getBoundingClientRect(),cr=card.getBoundingClientRect(),hmr=hm.getBoundingClientRect(),mmr=mm.getBoundingClientRect();
+  const g=document.createElement('div');g.className='mgh';m.firstElementChild.prepend(g);
+  const box=(r,rad)=>({left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px',borderRadius:rad+'px'});
+  const medT=`translate(${hmr.left-mmr.left}px,${hmr.top-mmr.top}px) scale(${hmr.width/mmr.width})`;
+  const o={duration:550,easing:'cubic-bezier(.3,.9,.3,1)',fill:'both'},ks=open?[box(hr,20),box(cr,16)]:[box(cr,16),box(hr,20)];
+  const fade=[...card.children].filter(e=>e!==mm).concat([...m.querySelectorAll('.pill')]),strip=m.firstElementChild;
+  miniAn=[g.animate(ks,o),mm.animate(open?[{transform:medT},{transform:'none'}]:[{transform:'none'},{transform:medT}],o),
+    ...fade.map(e=>e.animate(open?[{opacity:0},{opacity:0,offset:.35},{opacity:1}]:[{opacity:1},{opacity:0,offset:.4},{opacity:0}],{duration:550,fill:'both'})),
+    strip.animate(open?[{backgroundColor:'rgba(8,19,16,0)'},{backgroundColor:'rgba(8,19,16,1)'}]:[{backgroundColor:'rgba(8,19,16,1)'},{backgroundColor:'rgba(8,19,16,0)'}],{duration:350,fill:'both'})];
+  /* фон полосы проявляется, карточка без фона, пока призрак не доедет */
+  miniAn[0].onfinish=()=>{const keep=miniAn;keep.forEach(a=>a.cancel());done()};
+}
+window.addEventListener('scroll',miniSc,{passive:true});
+/* beta.8: у закреплённой узкой шапки появляется линия снизу, когда под ней прокручен контент */
+window.addEventListener('scroll',()=>{const h=document.querySelector('.hd2.stk');if(h)h.classList.toggle('sc',scrollY>4)},{passive:true});
+
+/* ---- Напоминания внутри приложения (beta.5) ----
+   Кружок на вкладке внизу и на разделе внутри неё, где ждёт ввод. Кружки ничего не хранят: они считаются из данных
+   и гаснут сами, когда нужное вписано. Новое напоминание = строка в NOTES:
+   tab — вкладка внизу, at — разделы с кружком ('вкладка.раздел'), due() — нужно ли сейчас, quiet — не показывать на вкладке, пока она открыта */
+const NOTES=[
+  {id:'scr',tab:'p',at:['p.w','p.w.scr'],due:()=>!!scrNeedWk()},
+  {id:'geo',tab:'p',at:['p.w','p.w.geo'],due:()=>!!geoNeedWk()},
+  {id:'meas',tab:'w',at:['w.z','w.z.next'],due:()=>woMsDue()},
+  {id:'run',tab:'w',at:[],quiet:1,due:()=>!!S.wo.cur},
+  {id:'bk',tab:'s',at:['s.data'],due:()=>Object.keys(S.days).length>3&&(!S.bk||Date.now()-S.bk>6048e5)}
+];
+const noteOn=n=>{try{return!!n.due()}catch(e){return false}};
+const noteTab=k=>NOTES.some(n=>n.tab===k&&!(n.quiet&&tab===k)&&noteOn(n));
+const noteAt=k=>NOTES.some(n=>n.at.includes(k)&&noteOn(n));
+const nDot=k=>noteAt(k)?'<u class="nd" aria-label="Нужно заполнить"></u>':'';
+/* Неделя, которую пора сверить: в воскресенье текущая, в другие дни прошлая, пока её ещё можно сверить */
+function scrNeedWk(t=ds()){
+  if(scrDue(t))return mon(t);
+  const p=ad(mon(t),-7),w=S.screen.weeks[p];
+  return!(w&&w.entered)&&!reconcileBlock(p,t)?p:'';
+}
+/* Недельная сводка мира (если «Геополитика» включена): пустая за текущую неделю в воскресенье или за прошлую, пока её можно вписать */
+function geoNeedWk(t=ds()){
+  if(!skOn('geopolitics'))return'';
+  const e=wk=>!String(S.geoSummaries[wk]||'').trim()&&geoEditable(wk)&&wk>=S.screen.startMon;
+  if(pd(t).getDay()===0&&e(mon(t)))return mon(t);
+  const p=ad(mon(t),-7);return e(p)?p:'';
+}
 const TABN={w:'Спорт',p:'Прогресс',r:'Магазин',a:'Ачивки',s:'Ещё'};
 function tb(t){
   tab=t;
   if(t==='s')skOpen=false;
   if(t==='a'){S.achLastOpened=ds();save()}
+  if(t==='p'&&pTab==='w')pw=scrNeedWk()||geoNeedWk()||mon(ds());
   rd();
   window.scrollTo(0,0);
 }
@@ -4252,10 +4686,11 @@ async function copyText(){
   try{await navigator.clipboard.writeText(ta.value);toast('Скопировано')}catch(e){ta.focus();ta.select();toast('Выдели текст и скопируй вручную')}
 }
 function restoreCopy(sfx){const p=copyParse(sfx);if(p)confirmRestore(p);else toast('Копия не читается')}
-function wipe(){savePrev();S=mk();sw=defWeek();save();cm();rd()}
+function wipe(){savePrev();fxSnap=null;S=mk();sw=defWeek();save();cm();rd()}
 function ap(){
   if(!pend)return;
   savePrev();
+  fxSnap=null;
   S=pend;
   pend=null;
   save();
