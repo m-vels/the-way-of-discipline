@@ -12,5 +12,13 @@ self.addEventListener('fetch',e=>{
   e.respondWith(fetch(req).then(res=>{
     if(res&&res.ok){const copy=res.clone();const u=new URL(req.url);u.search='';caches.open(CACHE).then(c=>c.put(u.pathname.endsWith('/')?'./':u.toString(),copy)).catch(()=>{})}
     return res;
-  }).catch(()=>{const u=new URL(req.url);u.search='';return caches.match(u.toString(),{cacheName:CACHE}).then(r=>r||caches.match('./',{cacheName:CACHE})).then(r=>r||caches.match('./index.html',{cacheName:CACHE}))}));
+  }).catch(()=>{
+    const u=new URL(req.url);u.search='';const o={cacheName:CACHE};
+    return caches.match(u.toString(),o).then(r=>{
+      if(r)return r;
+      /* Страницу без сети заменяем последней сохранённой; иконку или манифест нет: для них просто «нет сети» */
+      if(req.mode==='navigate')return caches.match('./',o).then(x=>x||caches.match('./index.html',o)).then(x=>x||Response.error());
+      return Response.error();
+    });
+  }));
 });
