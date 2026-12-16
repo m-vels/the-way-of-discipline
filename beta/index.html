@@ -184,9 +184,15 @@ h3 .mu,h3.row .mu{font-weight:600;font-size:12px}
 #rkfx .l1{display:block;font-size:12px;font-weight:800;letter-spacing:3px;color:var(--mu)}#rkfx .l2{display:block;font:600 28px/1.2 var(--hf);margin-top:10px}
 @media (prefers-reduced-motion:reduce){#ov.o #mb,.fxf::before,.fxf .sg i.on,#rkfx,#rkfx *{animation:none!important}#mini{transition:none}}
 
+/* beta.5: кружки-напоминания и замеры тела */
+.nd{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--a);margin-left:6px;vertical-align:middle;text-decoration:none;box-shadow:0 0 0 2px rgba(227,183,91,.25)}
+.segc button{position:relative}.segc .nd{position:absolute;top:5px;right:8px;margin:0}.segc button.on .nd{background:var(--ad);box-shadow:none}
+.msr{display:grid;grid-template-columns:1fr auto 54px 54px;gap:8px;align-items:center;width:100%;background:none;padding:9px 0;border-bottom:1px solid var(--ln);text-align:left;color:var(--tx);font-size:15px}.msr b{font:600 16px var(--hf);white-space:nowrap}.msr .msn{min-width:0}.msd{text-align:right;font-size:13px;color:var(--mu);white-space:nowrap}
+.msg{display:grid;grid-template-columns:1fr 1fr;gap:8px 10px;margin-top:10px}.msg label{font-size:12px;color:var(--mu);font-weight:600}.msg .in{margin-top:4px;padding:9px 10px;font-size:17px}
+.msch{display:block;width:100%;height:90px;background:var(--bg);border-radius:12px}
 </style></head><body><div id="app"></div><nav id="nv"></nav><div id="ov" onclick="if(event.target===this)cm()"><div id="mb"></div></div><div id="ts"></div><script>
 /* ПУТЬ ДИСЦИПЛИНЫ: автономная сборка (GitHub Pages / iOS PWA), схема данных v4, миграция v1/v2/v3, IndexedDB-зеркало, метрики направлений, журнал достижений, аттестации 0–7, прогнозы, сверка Экранного времени и движок ачивок Этапа 3.1. */
-let TS=0;const APP_VER='the-way-of-discipline_v0.0.24-beta.4';
+let TS=0;const APP_VER='the-way-of-discipline_v0.0.24-beta.5';
 /* ТЕСТОВАЯ ВЕРСИЯ (папка beta): свои ключи хранения, рабочие ключи (pult_v3, pult_gh, put_discipliny_db) не читаются и не трогаются */
 const BETA=1,IDB_NAME='beta_put_discipliny_db';
 const LK='beta_pult_v3',OLD_KEYS=[],MAX_BK_BYTES=65536,LS_LIMIT_BYTES=5242880;
@@ -569,7 +575,20 @@ function woPlan0(src){
 }
 function woDefault(){return['A','B','C'].map(woPlan)}
 const WO_START='2026-12-15',WO_MEAS='2027-01-10';
-function woBlank(){return{pr:woDefault(),log:[],cur:null,cfg:{start:WO_START,meas:WO_MEAS,light:[]}}}
+function woBlank(){return{pr:woDefault(),log:[],cur:null,cfg:{start:WO_START,meas:WO_MEAS,light:[]},ms:[]}}
+/* Замеры тела (beta.5): S.wo.ms = [{id, d дата, v {мерка: число}}], новые сверху. Пустые мерки не хранятся.
+   В старых данных и бэкапах поля нет, тогда пустой список */
+const WO_MS=[['neck','Шея','см'],['biceps','Бицепс','см'],['forearm','Предплечья','см'],['leg','Нога','см'],['calf','Голень','см'],['hips','Таз','см'],['chest','Грудь','см'],['shoulders','Плечи','см'],['waist','Талия','см'],['weight','Вес','кг']];
+const WO_MS_N=Object.fromEntries(WO_MS.map(q=>[q[0],q]));
+/* Число из поля: «33,5» и «33.5» одинаково; пусто = null; не число или вне 0–999 = NaN */
+function woMsNum(v){const x=String(v==null?'':v).replace(/\s/g,'').replace(',','.');if(!x)return null;const n=+x;return isFinite(n)&&n>0&&n<1000?Math.round(n*100)/100:NaN}
+const woMsF=n=>String(n).replace('.',',');
+function woMsNorm(a){
+  if(!Array.isArray(a))return[];
+  const out=[];
+  a.forEach(e=>{if(!e||typeof e!=='object'||typeof e.d!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(e.d))return;const v={};if(e.v&&typeof e.v==='object')for(const k in e.v){const n=woMsNum(e.v[k]);if(WO_MS_N[k]&&n)v[k]=n}if(Object.keys(v).length)out.push({id:sid(e.id,'ms'),d:e.d,v})});
+  return out.sort((x,y)=>x.d<y.d?1:x.d>y.d?-1:0).slice(0,500);
+}
 
 const woStr=(v,n)=>String(v==null?'':v).slice(0,n);
 const woInt=(v,a,b,d)=>{v=Math.round(+v);return isFinite(v)?Math.min(b,Math.max(a,v)):d};
@@ -582,12 +601,13 @@ function woNormPr(p){
   return{id:sid(p.id,'p'),src:WO_ORDER.includes(p.src)?p.src:'',n:woStr(p.n,60)||'Тренировка',sub:woStr(p.sub,120),dur:woStr(p.dur,30),ex:Array.isArray(p.ex)?p.ex.map(x=>{const y=woNormX(x);if(y&&x.ad===undefined&&WO_ORDER.includes(p.src))y.ad=woAdGuess(p.src,y.n);return y}).filter(Boolean):[]};
 }
 function woNorm(w){
-  const o={pr:[],log:[],cur:null,cfg:null};
+  const o={pr:[],log:[],cur:null,cfg:null,ms:[]};
   if(!w||typeof w!=='object')return woBlank();
   const cf=w.cfg&&typeof w.cfg==='object'?w.cfg:{},okd=v=>typeof v==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(v);
   o.cfg={start:okd(cf.start)?cf.start:WO_START,meas:okd(cf.meas)?cf.meas:WO_MEAS,light:Array.isArray(cf.light)?[...new Set(cf.light.map(v=>woInt(v,1,999,0)).filter(Boolean))].sort((a,b)=>a-b):[]};
   /* {src, def:1} — программа как в плане без правок (так её пишет бэкап) */
   o.pr=Array.isArray(w.pr)?w.pr.map(p=>p&&p.def&&WO_ORDER.includes(p.src)?Object.assign(woPlan(p.src),{id:sid(p.id,'p')}):woNormPr(p)).filter(Boolean):woDefault();
+  o.ms=woMsNorm(w.ms);
   if(Array.isArray(w.log))o.log=w.log.filter(l=>l&&typeof l==='object').map(l=>({id:sid(l.id,'wl'),p:woStr(l.p,40),n:woStr(l.n,60),d:/^\d{4}-\d{2}-\d{2}$/.test(l.d)?l.d:ds(),s:+l.s||0,e:+l.e||0,pz:Math.max(0,+l.pz||0),ok:l.ok?1:0,x:Array.isArray(l.x)?l.x.filter(Array.isArray).map(r=>[woStr(r[0],80),woInt(r[1],0,30,0),woInt(r[2],1,30,1),woStr(r[3],80),woStr(r[4],160)]):[]}));
   const c=w.cur;
   if(c&&typeof c==='object'&&Array.isArray(c.ex)){
@@ -663,7 +683,7 @@ function woFig(side,sets,days){
 function woMuPick(k){woMuSel=woMuSel===k?'':k;rd()}
 function woMuPer(d){woMuDays=d;rd()}
 function woTabSet(t){woTab=t;rd();window.scrollTo(0,0)}
-function woTabs(){return`<div class="segc"><button class="${woTab==='t'?'on':''}" onclick="woTabSet('t')">Тренировки</button><button class="${woTab==='m'?'on':''}" onclick="woTabSet('m')">Мышцы</button></div>`}
+function woTabs(){return`<div class="segc">${[['t','Тренировки'],['m','Мышцы'],['z','Замеры']].map(q=>`<button class="${woTab===q[0]?'on':''}" onclick="woTabSet('${q[0]}')">${q[1]}${nDot('w.'+q[0])}</button>`).join('')}</div>`}
 function woMuView(){
   const t=ds(),days=woMuDays,from=ad(t,-(days-1)),sets=woMuSets(from,t),plan=woMuPlanned();
   let h=woTabs()+`<div class="cd"><div class="row"><b>Карта мышц</b><span class="row" style="gap:4px"><button class="bt ${days===7?'sel':'n'} sm" onclick="woMuPer(7)">Неделя</button><button class="bt ${days===30?'sel':'n'} sm" onclick="woMuPer(30)">Месяц</button></span></div><div class="mu" style="margin-top:4px">Рабочие подходы за ${days===7?'последние 7 дней':'последние 30 дней'}: основная мышца упражнения = 1 подход, вспомогательная = 0,5. Тап по мышце — подробности.</div>`;
@@ -936,12 +956,76 @@ function woPlanCard(){
   const dd=Math.round((pd(cf.meas)-pd(t))/864e5);
   let h=`<div class="cd"><div class="row"><b style="font-size:16px">Неделя ${wn} плана${lt?' · лёгкая':''}</b><button class="sq" style="width:36px;height:36px;min-width:36px" aria-label="Изменить даты плана" onclick="woCfgOpen()">✏️</button></div><div class="mu" style="margin-top:4px">Начало: ${fd(cf.start)}.${dd>3?' Следующие замеры: '+fd(cf.meas)+'.':''} Кардио, Герман и прыжки подстраиваются под неделю сами.</div>`;
   if(!lt&&since>=6)h+=`<div style="margin-top:6px;color:var(--o);font-size:13px">Пора лёгкой неделе: прошло ${since} нед. (раз в 6–8 недель; если сон меньше 6 часов, раньше).</div>`;
-  if(dd<=3)h+=`<div class="row" style="margin-top:8px;gap:6px"><span style="font-size:13px;${dd<0?'color:var(--r)':''}">📏 Замеры, фото и тесты: ${dd<0?'просрочены с '+fd(cf.meas):dd===0?'сегодня':fd(cf.meas)}</span><button class="bt sm" onclick="woMeasDone()">Сделал ✓</button></div>`;
+  if(dd<=3)h+=`<div class="row" style="margin-top:8px;gap:6px"><span style="font-size:13px;${dd<0?'color:var(--r)':''}">📏 Замеры, фото и тесты: ${dd<0?'просрочены с '+fd(cf.meas):dd===0?'сегодня':fd(cf.meas)}</span><button class="bt sm" onclick="woMsOpen('')">Записать</button></div>`;
   h+=`<button class="bt ${lt?'g':'n'}" style="width:100%;margin-top:10px" onclick="woLightTg()">${lt?'✓ Эта неделя лёгкая (вдвое меньше подходов)':'Сделать эту неделю лёгкой'}</button>`;
   return h+`</div>`;
 }
 function woLightTg(){const wn=woWeek(),l=S.wo.cfg.light;S.wo.cfg.light=l.includes(wn)?l.filter(v=>v!==wn):l.concat(wn).sort((a,b)=>a-b);save();rd()}
-function woMeasDone(){S.wo.cfg.meas=ad(ds(),28);save();rd();toast('Следующие замеры: '+fd(S.wo.cfg.meas))}
+function woMeasDone(){S.wo.cfg.meas=ad(ds(),28);save();cm();rd();toast('Следующие замеры: '+fd(S.wo.cfg.meas))}
+/* ---- Замеры тела (beta.5) ---- */
+/* Пора записать: дата следующих замеров сегодня или прошла */
+const woMsDue=(t=ds())=>S.wo.cfg.meas<=t;
+/* Записать замеры за дату d. Если за эту дату запись уже есть, новые цифры добавляются в неё (пустые поля старое не стирают).
+   id — правка конкретной записи (тогда её цифры заменяются целиком). Дата следующих замеров сдвигается на 4 недели вперёд,
+   только если запись сделана не раньше чем за неделю до назначенной даты (лишнее взвешивание посреди месяца её не двигает) */
+function woMsPut(d,v,id){
+  const L=S.wo.ms,cf=S.wo.cfg;let e=id&&L.find(q=>q.id===id);
+  if(e){e.d=d;e.v=Object.assign({},v)}
+  else if((e=L.find(q=>q.d===d)))Object.assign(e.v,v);
+  else L.push(e={id:uid('ms'),d,v:Object.assign({},v)});
+  const dup=L.find(q=>q!==e&&q.d===e.d);if(dup){e.v=Object.assign({},dup.v,e.v);L.splice(L.indexOf(dup),1)}
+  L.sort((x,y)=>x.d<y.d?1:x.d>y.d?-1:0);
+  if(d>=ad(cf.meas,-7)&&ad(d,28)>cf.meas)cf.meas=ad(d,28);
+  return e;
+}
+/* Прошлое значение мерки до даты d и самое первое */
+function woMsPrev(k,d){const e=S.wo.ms.find(q=>q.d<d&&q.v[k]!=null);return e?e.v[k]:null}
+function woMsFirst(k){const L=S.wo.ms.filter(q=>q.v[k]!=null);return L.length?L[L.length-1]:null}
+function woMsLast(k){return S.wo.ms.find(q=>q.v[k]!=null)||null}
+const woMsDx=(a,b)=>{if(a==null||b==null)return'';const x=Math.round((a-b)*100)/100;return x>0?'+'+woMsF(x):x<0?'−'+woMsF(-x):'0'};
+function woMsView(){
+  const cf=S.wo.cfg,t=ds(),due=woMsDue(t),L=S.wo.ms;
+  let h=woTabs()+`<div class="cd${due?' gcard':''}"><div class="row"><b style="font-size:16px">Замеры тела${nDot('w.z.next')}</b><button class="sq" style="width:36px;height:36px;min-width:36px" aria-label="Изменить дату замеров" onclick="woCfgOpen()">📅</button></div>`;
+  h+=`<div class="mu" style="margin-top:4px">${due?(cf.meas<t?'Пора записать: замеры были назначены на '+fd(cf.meas)+'.':'Сегодня день замеров.'):'Следующие замеры: '+fd(cf.meas)+'.'} Раз в 4 недели, утром, до еды.</div>`;
+  h+=`<button class="bt${due?'':' n'}" style="width:100%;margin-top:10px" onclick="woMsOpen('')">Записать замеры</button></div>`;
+  if(!L.length)return h+`<div class="cd mu">Записей пока нет. После первой здесь будет видно, как меняется каждая мерка.</div>`;
+  const last=L[0];
+  h+=`<h3 class="row"><span>Изменения</span><span class="mu">к прошлым · к первым</span></h3><div class="cd">`+WO_MS.filter(q=>woMsLast(q[0])).map(([k,n,u])=>{
+    const e=woMsLast(k),v=e.v[k],p=woMsPrev(k,e.d),f=woMsFirst(k),df=f&&f.d<e.d?woMsDx(v,f.v[k]):'';
+    return`<button class="msr" onclick="woMsDetail('${k}')"><span class="msn">${n}${e.d!==last.d?'<span class="mu"> · '+sdt(e.d)+'</span>':''}</span><b>${woMsF(v)}<span class="mu"> ${u}</span></b><span class="msd">${p!=null?woMsDx(v,p):'—'}</span><span class="msd">${df||'—'}</span></button>`;
+  }).join('')+`<div class="mu" style="margin-top:8px;font-size:12px">Последняя запись: ${fd(last.d)}. Тап по мерке — вся история.</div></div>`;
+  h+=`<h3 class="row"><span>История</span><span class="mu">${L.length} ${plu(L.length,['запись','записи','записей'])}</span></h3><div class="cd">`+L.slice(0,30).map(e=>{
+    const ks=WO_MS.filter(q=>e.v[q[0]]!=null);
+    return`<button class="row" style="width:100%;background:none;padding:8px 0;border-bottom:1px solid var(--ln);text-align:left" onclick="woMsOpen('${e.id}')"><span>${fd(e.d)}<span class="mu" style="display:block;font-size:12px">${ks.slice(0,4).map(q=>q[1]+' '+woMsF(e.v[q[0]])).join(' · ')}${ks.length>4?' · ещё '+(ks.length-4):''}</span></span>${chev()}</button>`;
+  }).join('')+`</div><div class="mu" style="margin:6px 4px 0;font-size:12px">Замеры входят в бэкап. Тап по записи — правка или удаление.</div>`;
+  return h;
+}
+/* Окно записи: id = '' новая, иначе правка. Поля читаются только из этого окна (data-f) */
+function woMsOpen(id){
+  const e=id&&S.wo.ms.find(q=>q.id===id),t=ds(),d=e?e.d:t;
+  om(`<div class="woMz"><b>${e?'Замеры за '+fd(e.d):'Записать замеры'}</b><label class="mu" style="display:block;margin-top:10px">Дата<input class="in" type="date" data-f="d" max="${t}" value="${d}"></label>
+  <div class="msg">${WO_MS.map(([k,n,u])=>{const l=woMsLast(k);return`<label><span>${n}, ${u}</span><input class="in" data-f="${k}" inputmode="decimal" autocomplete="off" placeholder="${l&&!e?woMsF(l.v[k]):''}" value="${e&&e.v[k]!=null?woMsF(e.v[k]):''}"></label>`}).join('')}</div>
+  <div class="mu" style="margin-top:8px;font-size:12px">Можно через запятую: 33,5. Пустое поле = не мерил. Серым — прошлые цифры.</div>
+  <div class="row" style="gap:8px;margin-top:12px"><button class="bt n" style="flex:1" onclick="cm()">Отмена</button><button class="bt" style="flex:1" onclick="woMsSaveUI(this,'${e?e.id:''}')">Сохранить</button></div>
+  ${e?`<button class="bt r" style="width:100%;margin-top:8px" onclick="woMsDel('${e.id}')">Удалить запись</button>`:woMsDue()?`<button class="ghost" style="margin-top:8px" onclick="woMeasDone()">Отметить замеры без цифр</button>`:''}</div>`);
+}
+function woMsSaveUI(btn,id){
+  const box=btn.closest('.woMz'),g=f=>box.querySelector('[data-f="'+f+'"]'),d=g('d').value,v={};
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(d)||d>ds())return toast('Выбери дату не позже сегодня');
+  for(const[k,n]of WO_MS){const el=g(k),x=woMsNum(el.value);el.style.borderColor='';if(Number.isNaN(x)){el.style.borderColor='var(--r)';el.focus();return toast('«'+n+'»: нужно число, например 33,5')}if(x)v[k]=x}
+  if(!Object.keys(v).length)return toast('Впиши хотя бы одну мерку');
+  const was=S.wo.cfg.meas;woMsPut(d,v,id);save();cm();rd();
+  toast(S.wo.cfg.meas!==was?'Записано. Следующие замеры: '+fd(S.wo.cfg.meas):'Записано');
+}
+function woMsDel(id){const e=S.wo.ms.find(q=>q.id===id);if(!e)return;ask('Удалить замеры за '+fd(e.d)+'?',()=>{S.wo.ms=S.wo.ms.filter(q=>q.id!==id);save();rd()},()=>woMsOpen(id))}
+/* История одной мерки: линия по датам и список */
+function woMsDetail(k){
+  const q=WO_MS_N[k];if(!q)return;const L=S.wo.ms.filter(e=>e.v[k]!=null),pts=L.slice().reverse();
+  let ch='';
+  if(pts.length>1){const vs=pts.map(e=>e.v[k]),mn=Math.min(...vs),mx=Math.max(...vs),sp=mx-mn||1,W=300,H=90,x=i=>8+i*(W-16)/(pts.length-1),y=v=>H-10-(v-mn)/sp*(H-20);
+    ch=`<svg class="msch" viewBox="0 0 ${W} ${H}" aria-hidden="true"><polyline fill="none" stroke="var(--a)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="${pts.map((e,i)=>x(i).toFixed(1)+','+y(e.v[k]).toFixed(1)).join(' ')}"/>${pts.map((e,i)=>`<circle cx="${x(i).toFixed(1)}" cy="${y(e.v[k]).toFixed(1)}" r="3.5" fill="var(--a)"/>`).join('')}</svg><div class="row mu" style="font-size:12px"><span>${sdt(pts[0].d)}</span><span>от ${woMsF(mn)} до ${woMsF(mx)} ${q[2]}</span><span>${sdt(pts[pts.length-1].d)}</span></div>`}
+  om(`<b>${q[1]}</b><div class="mu" style="margin-top:2px">${L.length} ${plu(L.length,['запись','записи','записей'])}${L.length>1?' · с первой: '+woMsDx(L[0].v[k],L[L.length-1].v[k])+' '+q[2]:''}</div>${ch?'<div style="margin-top:10px">'+ch+'</div>':''}<div style="margin-top:10px">${L.map((e,i)=>{const p=L[i+1];return`<div class="row" style="padding:7px 0;border-top:1px solid var(--ln)"><span>${fd(e.d)}</span><span><b>${woMsF(e.v[k])}</b> <span class="mu">${q[2]}${p?' · '+woMsDx(e.v[k],p.v[k]):''}</span></span></div>`}).join('')}</div><button class="lvx" onclick="cm()">Закрыть</button>`);
+}
 function woCfgOpen(){om(`<div class="woCf"><b>📅 Неделя плана</b><label class="mu" style="display:block;margin-top:8px">Начало плана (неделя 1)<input class="in" type="date" data-f="start" value="${S.wo.cfg.start}"></label><label class="mu" style="display:block;margin-top:6px">Следующие замеры<input class="in" type="date" data-f="meas" value="${S.wo.cfg.meas}"></label><div class="row" style="gap:8px;margin-top:12px"><button class="bt n" style="flex:1" onclick="cm()">Отмена</button><button class="bt" style="flex:1" onclick="woCfgSave(this)">Сохранить</button></div></div>`)}
 function woCfgSave(btn){const box=btn.closest('.woCf'),v=f=>box.querySelector('[data-f="'+f+'"]').value,ok=x=>/^\d{4}-\d{2}-\d{2}$/.test(x);if(ok(v('start')))S.wo.cfg.start=v('start');if(ok(v('meas')))S.wo.cfg.meas=v('meas');save();cm();rd()}
 /* Отжимания за день (те же данные, что раньше были под строкой «Тренировка» на главной) */
@@ -958,6 +1042,7 @@ function vW(){
   if(c)return woRun(c);
   if(woSel){const p=S.wo.pr.find(x=>x.id===woSel);if(p)return woPrView(p);woSel=''}
   if(woTab==='m')return woMuView();
+  if(woTab==='z')return woMsView();
   /* Бета: если тренировок ещё не было, «Следующей» показываем первую по плану (только вид) */
   const nx=woNextPlan()||(S.wo.pr.find(q=>q.src===WO_ORDER[0])||S.wo.pr[0]||{}).id;
   let h=woTabs()+woPlanCard()+`<h3>Выбери тренировку</h3>`;
@@ -1501,7 +1586,7 @@ function ask(msg,fn,back,btn='Удалить'){askFn=fn;askBack=back||null;om(`<
 function askYes(){const f=askFn;askFn=askBack=null;cm();if(f)f()}
 function askNo(){const b=askBack;askFn=askBack=null;if(b)b();else cm()}
 function toast(m){if(TS)return;const e=document.createElement('div');e.className='ti';e.textContent=m;$('#ts').appendChild(e);setTimeout(()=>e.remove(),3200)}
-function om(h){$('#mb').innerHTML='<button class="mbx" aria-label="Закрыть" onclick="cm()">✕</button>'+h;$('#ov').classList.add('o')}function cm(){$('#ov').classList.remove('o')}
+function om(h){$('#mb').innerHTML='<button class="mbx" aria-label="Закрыть" onclick="cm()">✕</button>'+h;$('#ov').classList.add('o')}let rdOnClose=0;function cm(){$('#ov').classList.remove('o');if(rdOnClose){rdOnClose=0;rd()}}
 
 /* Намаз: 5 кружков, под ними суннаты (по кругу) и мечеть */
 function nmRow(n,sub,d){
@@ -1804,7 +1889,7 @@ function geoWeeklySummaryCard(wk=sw){
 function saveGeoSummary(wk,val,el){
   if(!geoEditable(wk))return;
   S.geoSummaries[wk]=val;
-  save();
+  save();rdOnClose=1;
   if(el&&el.parentElement){
     const bdg=el.parentElement.querySelector('.bdg');
     if(bdg){
@@ -1926,7 +2011,7 @@ function openLv(id){
 /* beta.4: «Прогресс» из трёх частей, как в макетах «Прогресс звёздами» и «Обзор недели». Выбор части и недели только в памяти */
 let pTab='d',pw=mon(ds());
 const SKS={english:'Английский',religion:'Религия',typing:'Печать',custom:'Фокус'};
-function pTabSet(k){pTab=k;if(k==='w')pw=mon(ds());rd()}
+function pTabSet(k){pTab=k;if(k==='w')pw=scrNeedWk()||geoNeedWk()||mon(ds());rd()}
 function pwGo(n){const x=ad(pw,7*n);if(x<=mon(ds())){pw=x;rd()}}
 function dirLv(g,id){const xp=r1(g.sx[id]||0),li=TH.filter(v=>xp>=v).length-1,nx=TH[li+1];return{xp,li,nx,pc:nx?(xp-TH[li])/(nx-TH[li])*100:100}}
 function vPd(g){
@@ -1953,13 +2038,15 @@ function vPw(){
   const dm=k=>(+k.slice(8))+' '+MN[+k.slice(5,7)-1],rng=pw.slice(5,7)===e.slice(5,7)?(+pw.slice(8))+' – '+dm(e):dm(pw)+' – '+dm(e);
   let h=`<div class="wnav"><button class="sq" aria-label="Прошлая неделя" onclick="pwGo(-1)">${ico('l')}</button><b>${rng}</b><button class="sq" aria-label="Следующая неделя" onclick="pwGo(1)"${cur?' disabled':''}>${ico('r')}</button></div>`;
   h+=`<div class="cd"><b style="font-size:14px">Как прошла неделя</b><div class="wd7">${W.c.map((x,i)=>`<span>${names[i]}<i class="${x.k>t?'f':x.c}${x.k===t?' td':''}"></i></span>`).join('')}</div><div class="st3"><div><b>${W.g}</b><span>${plu(W.g,['зелёный день','зелёных дня','зелёных дней'])}</span></div><div><b>${nf(W.x)}</b><span>XP за неделю</span></div><div><b>${bo}/7</b><span>база закрыта</span></div></div></div>`;
-  h+=`<div class="cd"${due?' style="border-color:var(--a)"':''}><div class="row"><b style="font-size:14px">Экранное время</b>${due?'<span style="font-size:11px;font-weight:800;color:var(--a)">ПОРА СВЕРИТЬ</span>':wr.entered?'<span style="font-size:11px;font-weight:800;color:var(--g)">СВЕРЕНО</span>':''}</div><div class="mu" style="margin-top:6px;font-size:12px">Бесплатно ${nf(FREE_WEEK/60)} часов за неделю на каждое приложение</div>`+
+  h+=`<div class="cd"${due?' style="border-color:var(--a)"':''}><div class="row"><b style="font-size:14px">Экранное время${scrNeedWk()===pw?nDot('p.w.scr'):''}</b>${due?'<span style="font-size:11px;font-weight:800;color:var(--a)">ПОРА СВЕРИТЬ</span>':wr.entered?'<span style="font-size:11px;font-weight:800;color:var(--g)">СВЕРЕНО</span>':''}</div><div class="mu" style="margin-top:6px;font-size:12px">Бесплатно ${nf(FREE_WEEK/60)} часов за неделю на каждое приложение</div>`+
   (wr.entered?`<div class="st3" style="grid-template-columns:1fr 1fr;margin-top:10px"><div><b style="font-size:17px">${hm(wr.video)}</b><span>YouTube</span></div><div><b style="font-size:17px">${hm(wr.social)}</b><span>Instagram</span></div></div><div class="mu" style="margin-top:8px;font-size:12px">Списано ${wr.fee||0} монет</div>`:'')+
   `<button class="bt${due?'':' n'}" style="width:100%;margin-top:10px" onclick="sw=pw;openSundayReview()">${wr.entered?'Открыть обзор недели':'Сверить неделю'}</button></div>`;
+  if(skOn('geopolitics')){const gt=String(S.geoSummaries[pw]||''),gd=geoNeedWk()===pw;
+    h+=`<div class="cd"${gd?' style="border-color:var(--a)"':''}><div class="row"><b style="font-size:14px">Сводка мира${gd?nDot('p.w.geo'):''}</b>${gt.trim()?`<span style="font-size:11px;font-weight:800;color:${gt.length>=300?'var(--g)':'var(--mu)'}">${gt.length} / 300</span>`:gd?'<span style="font-size:11px;font-weight:800;color:var(--a)">ПОРА НАПИСАТЬ</span>':''}</div><div class="mu" style="margin-top:6px;font-size:12px">Недельная сводка событий для «Геополитики», цель от 300 знаков. Пишется в воскресном обзоре.</div><button class="bt${gd?'':' n'}" style="width:100%;margin-top:10px" onclick="sw=pw;openSundayReview()">Открыть обзор недели</button></div>`}
   return h;
 }
 function vP(){
-  const g0=G(),seg=`<div class="segc">${[['d','Направления'],['s','Статистика'],['w','Неделя']].map(q=>`<button class="${pTab===q[0]?'on':''}" onclick="pTabSet('${q[0]}')">${q[1]}</button>`).join('')}</div>`;
+  const g0=G(),seg=`<div class="segc">${[['d','Направления'],['s','Статистика'],['w','Неделя']].map(q=>`<button class="${pTab===q[0]?'on':''}" onclick="pTabSet('${q[0]}')">${q[1]}${nDot('p.'+q[0])}</button>`).join('')}</div>`;
   if(pTab==='d')return seg+vPd(g0);
   if(pTab==='w')return seg+vPw();
   return seg+vPs();
@@ -3881,6 +3968,57 @@ function stt(){
       const stars=S.sk.filter(x=>x.on).every(x=>pd67.includes(`dirOpen('${x.id}')`))&&pd67.includes('class="sgrid"');
       T('67. Улучшения beta.4: на плитках базы нет «после…», уровень выбирается в листе (база +1/+2/+3, допы +1,5/+3/+5), «Прогресс» делится на Направления, Статистику и Неделю, выбор части не сохраняется',()=>noAfter&&sheet&&xpA===2&&xpB===0&&ex67&&stars&&ps67.includes('Последние 14 дней')&&!ps67.includes('dirOpen(')&&pw67.includes('Как прошла неделя')&&pw67.includes('Экранное время')&&raw67===JSON.stringify(S)&&!raw67.includes('pTab'));
     }
+    /* 68. beta.5: замеры тела — запятая, форма читает своё окно, плохое число не пишется, одна запись на дату, дата следующих замеров, бэкап и старые бэкапы */
+    {
+      S=mk();const kTab=woTab;
+      const num=woMsNum('33,5')===33.5&&woMsNum(' 74 ')===74&&woMsNum('')===null&&Number.isNaN(woMsNum('abc'))&&Number.isNaN(woMsNum('-3'));
+      S.wo.cfg.meas=t;
+      const sv68=()=>[...$('#mb .woMz').querySelectorAll('button')].find(b=>b.textContent==='Сохранить');
+      woMsOpen('');let box=$('#mb .woMz'),f=k=>box.querySelector('[data-f="'+k+'"]');
+      f('neck').value='37';f('biceps').value='33,5';f('weight').value='74';woMsSaveUI(sv68(),'');
+      const e0=S.wo.ms[0]||{v:{}};
+      const saved=S.wo.ms.length===1&&e0.d===t&&e0.v.biceps===33.5&&e0.v.neck===37&&e0.v.weight===74&&!('waist' in e0.v);
+      const moved=S.wo.cfg.meas===ad(t,28);
+      woMsOpen('');box=$('#mb .woMz');f('waist').value='8x';woMsSaveUI(sv68(),'');
+      const bad=S.wo.ms.length===1&&!('waist' in S.wo.ms[0].v);cm();
+      woMsPut(t,{waist:82});const merged=S.wo.ms.length===1&&S.wo.ms[0].v.waist===82&&S.wo.ms[0].v.neck===37;
+      const m1=S.wo.cfg.meas;woMsPut(ad(t,-30),{neck:36.5,weight:75});woMsPut(ad(t,-3),{weight:73.8});
+      const keepMeas=S.wo.cfg.meas===m1&&S.wo.ms.map(e=>e.d).join()===[t,ad(t,-3),ad(t,-30)].join();
+      const dx=woMsDx(37,36.5)==='+0,5'&&woMsDx(73.8,75)==='−1,2'&&woMsPrev('neck',t)===36.5&&woMsFirst('neck').d===ad(t,-30);
+      const id1=S.wo.ms[1].id;woMsOpen(id1);box=$('#mb .woMz');const edPre=f('weight').value==='73,8';f('weight').value='73,6';woMsSaveUI(sv68(),id1);
+      const edit=edPre&&S.wo.ms[1].v.weight===73.6&&S.wo.ms.length===3;
+      const back=unpackBackup(packBackup(S)),rt=JSON.stringify(back.wo.ms)===JSON.stringify(S.wo.ms);
+      const pk=JSON.parse(packBackup(S).slice(5));delete pk.wo.ms;const old=unpackBackup('DPV4:'+JSON.stringify(pk));
+      const oldOk=Array.isArray(old.wo.ms)&&!old.wo.ms.length&&old.wo.cfg.meas===S.wo.cfg.meas&&old.wo.pr.length===S.wo.pr.length;
+      delete pk.wo;const older=unpackBackup('DPV4:'+JSON.stringify(pk)),olderOk=Array.isArray(older.wo.ms)&&!older.wo.ms.length;
+      const junk=woMsNorm([{d:'x',v:{neck:1}},{d:t,v:{foo:3,neck:'abc'}},{d:t,v:{neck:'37,5'}},null]),junkOk=junk.length===1&&junk[0].v.neck===37.5;
+      woTab='z';const v68=vW();woTab=kTab;
+      const view=v68.includes('Замеры тела')&&v68.includes('Шея')&&v68.includes('+0,5')&&v68.includes("woMsDetail('neck')");
+      T('68. Замеры тела: запятая в числах, запись из окна, одна запись на дату, правка, следующая дата через 4 недели, в бэкапе; старые бэкапы без замеров читаются',()=>num&&saved&&moved&&bad&&merged&&keepMeas&&dx&&edit&&rt&&oldOk&&olderOk&&junkOk&&view);
+    }
+    /* 69. beta.5: кружки-напоминания считаются из данных и гаснут, когда вписано; новое напоминание — строка в NOTES */
+    {
+      S=mk();const kTab=tab,kp=pTab,kpw=pw,m0=mon(t),pv=ad(m0,-7),sun=ad(m0,6);
+      S.screen.startMon=ad(m0,-14);S.geoSummaries={};
+      const sc1=scrNeedWk(sun)===m0&&scrNeedWk(ad(m0,7))===m0;
+      S.screen.weeks[m0]={entered:true};const sc2=scrNeedWk(sun)===pv;S.screen.weeks[pv]={entered:true};const sc3=scrNeedWk(sun)===''&&scrNeedWk(ad(m0,1))==='';
+      const ge1=geoNeedWk(sun)===m0;S.geoSummaries[m0]='текст';S.geoSummaries[pv]='текст';const ge2=geoNeedWk(sun)==='';
+      S.geoSummaries={};S.sk.find(x=>x.id==='geopolitics').on=0;const ge3=geoNeedWk(sun)==='';S.sk.find(x=>x.id==='geopolitics').on=1;
+      delete S.screen.weeks[m0];delete S.screen.weeks[pv];
+      pTab='d';const p1=vP(),on1=noteTab('p')&&p1.includes('class="nd"');
+      S.screen.weeks[m0]={entered:true};S.screen.weeks[pv]={entered:true};S.geoSummaries[m0]='а';S.geoSummaries[pv]='б';
+      const p2=vP(),off1=!noteTab('p')&&!p2.includes('class="nd"');
+      S.wo.cfg.meas=t;tab='p';const w1=noteTab('w')&&noteAt('w.z')&&woTabs().includes('class="nd"');
+      woMsPut(t,{weight:74});const w2=!noteTab('w')&&!noteAt('w.z');
+      S.wo.cur={ex:[]};const run=noteTab('w');tab='w';const runQ=!noteTab('w');S.wo.cur=null;
+      for(let i=0;i<4;i++)S.days[ad(t,-i)]=mkd(1);S.bk=0;const bk1=noteTab('s')&&vS().includes('class="nd"');S.bk=Date.now();const bk2=!noteTab('s');
+      NOTES.push({id:'t69',tab:'r',at:['r.x'],due:()=>true});const ext=noteTab('r')&&nDot('r.x').includes('nd');NOTES.pop();
+      NOTES.push({id:'t69b',tab:'r',at:[],due:()=>{throw new Error('x')}});const safe=!noteTab('r');NOTES.pop();
+      rdOnClose=0;saveGeoSummary(m0,'x');const rc1=rdOnClose===1;cm();const rc2=rdOnClose===0;
+      S.screen.weeks={};tab='t';rd();const nb69=$('#nv').innerHTML.split('</button>'),navOk=nb69.some(x=>x.includes('Прогресс')&&x.includes('<u>'))&&nb69.some(x=>x.includes('Магазин')&&!x.includes('<u>'));
+      tab=kTab;pTab=kp;pw=kpw;
+      T('69. Кружки-напоминания: сверка экрана и сводка мира (Прогресс → Неделя), замеры (Спорт → Замеры), бэкап (Ещё); гаснут после ввода, экран обновляется при закрытии окна; новое напоминание — строка в NOTES',()=>sc1&&sc2&&sc3&&ge1&&ge2&&ge3&&on1&&off1&&w1&&w2&&run&&runQ&&bk1&&bk2&&ext&&safe&&navOk&&rc1&&rc2);
+    }
   }finally{S=keep;sw=keepSw;sel=keepSel;TS=0}
   rd();
   const ok=R.filter(r=>r[1]).length;
@@ -3915,7 +4053,7 @@ function vS(){
     h+=`<div class="cd"><input class="in" data-f="nn" placeholder="Новое направление, например Испанский"><div class="row" style="gap:6px;margin-top:8px"><button class="bt n" style="flex:1" onclick="addSk('e',this)">В допы</button><button class="bt n" style="flex:1" onclick="addSk('b',this)">В базу</button></div><div class="mu" style="margin-top:4px">Включено = активно, выключено = архив. Архив не стирает XP и историю. Новая база действует со следующего дня.</div></div></div>`;
   }
   h+=scrCard()+setCard()+rulesCard();
-  h+=`<h3>Данные и резервные копии</h3><div class="cd"><div class="mu" style="${stInfo.bkWarn?'color:var(--r);font-weight:600':''}">${stInfo.bkText}</div><div class="mu" style="margin:4px 0 0">Память устройства: ${stInfo.kb} КБ / 5120 КБ (${stInfo.pct}%)</div>${ghCard()}<div class="row" style="gap:6px;margin-top:10px"><button class="bt" style="flex:1" onclick="dl()">Сохранить бэкап</button><button class="bt n" style="flex:1" onclick="openRestoreModal()">Восстановить</button></div>${hasPrev()?'<button class="bt n" style="width:100%;margin-top:6px" onclick="undoRestore()">↩️ Вернуть данные до замены или сброса</button>':''}${copyKeys().length?'<button class="bt n" style="width:100%;margin-top:6px" onclick="openCopies()">🗂 Служебные копии ('+copyKeys().length+')</button>':''}<div class="row" style="gap:6px;margin-top:6px"><button class="bt n" style="flex:1" onclick="stt()">Самопроверка</button><button class="bt n" style="flex:1" onclick="forceAppUpdate()">Обновить версию</button></div><div class="mu" style="margin-top:8px;font-size:12px">«Обновить версию» загружает свежий index.html без потери данных.</div></div>`;
+  h+=`<h3>Данные и резервные копии${nDot('s.data')}</h3><div class="cd"><div class="mu" style="${stInfo.bkWarn?'color:var(--r);font-weight:600':''}">${stInfo.bkText}</div><div class="mu" style="margin:4px 0 0">Память устройства: ${stInfo.kb} КБ / 5120 КБ (${stInfo.pct}%)</div>${ghCard()}<div class="row" style="gap:6px;margin-top:10px"><button class="bt" style="flex:1" onclick="dl()">Сохранить бэкап</button><button class="bt n" style="flex:1" onclick="openRestoreModal()">Восстановить</button></div>${hasPrev()?'<button class="bt n" style="width:100%;margin-top:6px" onclick="undoRestore()">↩️ Вернуть данные до замены или сброса</button>':''}${copyKeys().length?'<button class="bt n" style="width:100%;margin-top:6px" onclick="openCopies()">🗂 Служебные копии ('+copyKeys().length+')</button>':''}<div class="row" style="gap:6px;margin-top:6px"><button class="bt n" style="flex:1" onclick="stt()">Самопроверка</button><button class="bt n" style="flex:1" onclick="forceAppUpdate()">Обновить версию</button></div><div class="mu" style="margin-top:8px;font-size:12px">«Обновить версию» загружает свежий index.html без потери данных.</div></div>`;
   h+=`<div class="dz"><b>Опасная зона</b><div class="mu" style="margin:4px 0 10px">Стирает всю историю, XP и награды этой (тестовой) версии. Рабочий трекер не трогает.</div><button class="bt r" style="width:100%" onclick="rz()">Сбросить всё</button></div><div class="mu" style="text-align:center;margin-top:16px;font-size:12px">${APP_VER}<br>Made with love by Max Vels and Claude</div>${betaTag()}`;
   return h;
 }
@@ -3928,8 +4066,7 @@ function rd(){
   /* Бета: большая шапка на «Сегодня», компактная с заголовком на остальных; во время тренировки, в программе и редакторе шапки нет */
   const plain=tab==='w'&&(woEd||S.wo.cur||woSel);
   $('#app').innerHTML=(tab==='t'?hd():plain?'':hd1()+`<h1 class="ptitle">${TABN[tab]}</h1>`)+v();
-  const stale=Object.keys(S.days).length>3&&(!S.bk||Date.now()-S.bk>6048e5);
-  $('#nv').innerHTML=[['t','t','Сегодня'],['w','w','Спорт'],['p','p','Прогресс'],['r','rr','Магазин'],['a','a','Ачивки'],['s','s','Ещё']].map(q=>`<button class="nb${tab===q[0]?' a':''}" onclick="tb('${q[0]}')"><svg viewBox="0 0 24 24" aria-hidden="true">${IC[q[1]]}</svg>${q[2]}${(q[0]==='s'&&stale)||(q[0]==='w'&&S.wo.cur&&tab!=='w')?'<u></u>':''}</button>`).join('');
+  $('#nv').innerHTML=[['t','t','Сегодня'],['w','w','Спорт'],['p','p','Прогресс'],['r','rr','Магазин'],['a','a','Ачивки'],['s','s','Ещё']].map(q=>`<button class="nb${tab===q[0]?' a':''}" onclick="tb('${q[0]}')"><svg viewBox="0 0 24 24" aria-hidden="true">${IC[q[1]]}</svg>${q[2]}${noteTab(q[0])?'<u></u>':''}</button>`).join('');
   tick();
   if(!TS){miniRd();fxRun()}
 }
@@ -3971,11 +4108,40 @@ function miniRd(){
 function miniSc(){const m=document.getElementById('mini'),h=document.querySelector('.hero');if(!m)return;m.classList.toggle('o',tab==='t'&&!!h&&h.getBoundingClientRect().bottom<0)}
 window.addEventListener('scroll',miniSc,{passive:true});
 
+/* ---- Напоминания внутри приложения (beta.5) ----
+   Кружок на вкладке внизу и на разделе внутри неё, где ждёт ввод. Кружки ничего не хранят: они считаются из данных
+   и гаснут сами, когда нужное вписано. Новое напоминание = строка в NOTES:
+   tab — вкладка внизу, at — разделы с кружком ('вкладка.раздел'), due() — нужно ли сейчас, quiet — не показывать на вкладке, пока она открыта */
+const NOTES=[
+  {id:'scr',tab:'p',at:['p.w','p.w.scr'],due:()=>!!scrNeedWk()},
+  {id:'geo',tab:'p',at:['p.w','p.w.geo'],due:()=>!!geoNeedWk()},
+  {id:'meas',tab:'w',at:['w.z','w.z.next'],due:()=>woMsDue()},
+  {id:'run',tab:'w',at:[],quiet:1,due:()=>!!S.wo.cur},
+  {id:'bk',tab:'s',at:['s.data'],due:()=>Object.keys(S.days).length>3&&(!S.bk||Date.now()-S.bk>6048e5)}
+];
+const noteOn=n=>{try{return!!n.due()}catch(e){return false}};
+const noteTab=k=>NOTES.some(n=>n.tab===k&&!(n.quiet&&tab===k)&&noteOn(n));
+const noteAt=k=>NOTES.some(n=>n.at.includes(k)&&noteOn(n));
+const nDot=k=>noteAt(k)?'<u class="nd" aria-label="Нужно заполнить"></u>':'';
+/* Неделя, которую пора сверить: в воскресенье текущая, в другие дни прошлая, пока её ещё можно сверить */
+function scrNeedWk(t=ds()){
+  if(scrDue(t))return mon(t);
+  const p=ad(mon(t),-7),w=S.screen.weeks[p];
+  return!(w&&w.entered)&&!reconcileBlock(p,t)?p:'';
+}
+/* Недельная сводка мира (если «Геополитика» включена): пустая за текущую неделю в воскресенье или за прошлую, пока её можно вписать */
+function geoNeedWk(t=ds()){
+  if(!skOn('geopolitics'))return'';
+  const e=wk=>!String(S.geoSummaries[wk]||'').trim()&&geoEditable(wk)&&wk>=S.screen.startMon;
+  if(pd(t).getDay()===0&&e(mon(t)))return mon(t);
+  const p=ad(mon(t),-7);return e(p)?p:'';
+}
 const TABN={w:'Спорт',p:'Прогресс',r:'Магазин',a:'Ачивки',s:'Ещё'};
 function tb(t){
   tab=t;
   if(t==='s')skOpen=false;
   if(t==='a'){S.achLastOpened=ds();save()}
+  if(t==='p'&&pTab==='w')pw=scrNeedWk()||geoNeedWk()||mon(ds());
   rd();
   window.scrollTo(0,0);
 }
