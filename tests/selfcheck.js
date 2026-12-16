@@ -1,11 +1,11 @@
-/* Самопроверка для GitHub: открывает index.html в браузере без экрана, запускает stt() и падает, если хоть одна проверка не прошла */
+/* Самопроверка для GitHub: открывает index.html (или файл из аргумента, например beta/index.html) в браузере без экрана, запускает stt() и падает, если хоть одна проверка не прошла */
 const path=require('path');
 const {chromium}=require('playwright');
 (async()=>{
   const b=await chromium.launch();
   const p=await b.newPage({viewport:{width:390,height:844}});
   const errs=[];p.on('pageerror',e=>errs.push(e.message));
-  await p.goto('file://'+path.resolve(__dirname,'..','index.html'));
+  await p.goto('file://'+path.resolve(__dirname,'..',process.argv[2]||'index.html'));
   await p.waitForTimeout(1000);
   const text=await p.evaluate(()=>{stt();return document.querySelector('#mb').innerText});
   await b.close();
