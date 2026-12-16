@@ -199,7 +199,7 @@ h3 .mu,h3.row .mu{font-weight:600;font-size:12px}
 .msch{display:block;width:100%;height:90px;background:var(--bg);border-radius:12px}
 </style></head><body><div id="app"></div><nav id="nv"></nav><div id="ov" onclick="if(event.target===this)cm()"><div id="mb"></div></div><div id="ts"></div><script>
 /* ПУТЬ ДИСЦИПЛИНЫ: автономная сборка (GitHub Pages / iOS PWA), схема данных v4, миграция v1/v2/v3, IndexedDB-зеркало, метрики направлений, журнал достижений, аттестации 0–7, прогнозы, сверка Экранного времени и движок ачивок Этапа 3.1. */
-let TS=0;const APP_VER='the-way-of-discipline_v0.0.24-beta.8';
+let TS=0;const APP_VER='the-way-of-discipline_v0.0.24-beta.9';
 /* ТЕСТОВАЯ ВЕРСИЯ (папка beta): свои ключи хранения, рабочие ключи (pult_v3, pult_gh, put_discipliny_db) не читаются и не трогаются */
 const BETA=1,IDB_NAME='beta_put_discipliny_db';
 const LK='beta_pult_v3',OLD_KEYS=[],MAX_BK_BYTES=65536,LS_LIMIT_BYTES=5242880;
@@ -223,8 +223,9 @@ const RV=RULES[RULES.length-1].v;
 /* beta.6, правила версии 3: уровни складываются. Средне = Минимум + Средне, Максимум = все три (база 1/3/6, допы 1,5/4,5/9,5). Выбирается по-прежнему один уровень.
    Только дни с rv >= 3 (с 16.12.2026, решение владельца); старые дни считаются как раньше: XP только выбранного уровня */
 const lvX=(X,l,d)=>{if(rvOf(d)<3)return X[l]||0;let a=0;for(let k=1;k<=l&&k<X.length;k++)a+=X[k];return a};
-/* День с датой не раньше начала версии 3 считается по ней, даже если создан до обновления (сегодняшний день в бете) */
-const RV3_D='2026-12-16';
+/* Сегодняшний день, начатый до обновления, при открытии считается по новым правилам (владелец: «с сегодняшнего дня»).
+   Прошлые дни остаются на своей версии, даже если обновление пришло позже, чем вышла версия правил */
+const rvToday=k=>k===ds()?RV:1;
 const rvOf=d=>Math.max(1,(d&&+d.rv)||1);
 const GEN='Новичок|Ученик|Практик|Уверенный|Мастер|Эксперт|Легенда';
 const WD=['Воскресенье','Понедельник','Вторник','Среда','Четверг','Пятница','Суббота'],MN=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
@@ -453,7 +454,7 @@ function norm(r){
         rr:RR[d.rr]?d.rr:'',
         rt:String(d.rt||'').slice(0,RT_MAX),
         /* Версия правил дня: у дней до v0.0.16 её нет, это версия 1 */
-        rv:Math.min(RV,Math.max(k>=RV3_D&&/^\d{4}-\d\d-\d\d$/.test(k)?3:1,(+d.rv||1)|0))
+        rv:Math.min(RV,Math.max(rvToday(k),(+d.rv||1)|0))
       };
     }
   }
@@ -4042,7 +4043,7 @@ function stt(){
       const e70=[1,2,3].map(k=>{lvSet('turkish',k);return st(S.days[t]).xp});
       lvSet('turkish',0);lvSet('english',3);const up70=G();lvSet('english',2);const dn70=G();lvSet('english',3);const re70=G();lvSet('english',0);const off70=G();
       lvOpen('english');const sh70=['+6 XP','1 + 2 + 3','складываются'].every(x=>$('#mb').innerHTML.includes(x));cm();
-      const nw70=ens(ds()).rv===3&&norm({version:4,days:{[RV3_D]:Object.assign(mkd(1),{rv:2})}}).days[RV3_D].rv===3&&norm({version:4,days:{'2026-12-15':Object.assign(mkd(1),{rv:2})}}).days['2026-12-15'].rv===2;
+      const nw70=ens(ds()).rv===3&&norm({version:4,days:{[t]:Object.assign(mkd(1),{rv:2})}}).days[t].rv===3&&norm({version:4,days:{[ad(t,-1)]:Object.assign(mkd(1),{rv:2})}}).days[ad(t,-1)].rv===2;
       S=mk();const old70='2026-12-10';S.days[old70]=Object.assign(mkd(1),{r:{namaz:2,quran:3,english:1,religion:1,workout:2,turkish:3}});
       const bk70=unpackBackup(packBackup(S));S=bk70;const g70=G();sel=old70;lvOpen('english');const osh70=$('#mb').innerHTML;cm();sel=t;
       openRules();const ru70=$('#mb').innerHTML.includes('Уровни складываются');cm();
