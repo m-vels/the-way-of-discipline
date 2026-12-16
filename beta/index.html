@@ -79,6 +79,8 @@ h3 .mu,h3.row .mu{font-weight:600;font-size:12px}
 .med{flex:none;display:block}
 .s10{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin-top:12px}.s10 i{height:10px;border-radius:3px;background:var(--tr)}.s10 i.on{background:var(--a)}
 .hd2{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:2px 0 2px}
+/* beta.8: на «Прогрессе», «Магазине» и «Ачивках» узкая шапка остаётся наверху при прокрутке */
+.hd2.stk{position:sticky;top:0;z-index:15;background:var(--bg);margin:-12px -14px 2px;padding:calc(env(safe-area-inset-top,0px) + 12px) 14px 8px;border-bottom:1px solid transparent;transition:border-color .2s}.hd2.stk.sc{border-bottom-color:var(--ln)}
 .hd2 .lvh{width:auto;gap:10px}.hd2 .bar{display:block}.hd2 b{font-size:13px;display:block}.hd2 .bar{width:104px;margin-top:5px}
 .wk{gap:6px}.wk div{font-size:11px}.wk i{height:8px;border-radius:8px;background:var(--tr);margin-top:5px}
 .wk .g{background:var(--a)}.wk .a{background:var(--o)}.wk .r{background:var(--r);opacity:1}.wk .z{background:var(--b)}.wk .td{outline:2px solid var(--a);outline-offset:2px}
@@ -155,16 +157,20 @@ h3 .mu,h3.row .mu{font-weight:600;font-size:12px}
 @keyframes fxFill{0%{transform:scaleX(0);opacity:1}50%{transform:scaleX(1);opacity:1}100%{transform:scaleX(1);opacity:0}}
 .fxf .sg i.on{animation:fxDot .4s both}.fxf .sg i.on:nth-child(2){animation-delay:.12s}.fxf .sg i.on:nth-child(3){animation-delay:.24s}
 @keyframes fxDot{from{background:var(--tr)}}
-.fxp{position:fixed;z-index:60;padding:8px 14px;border-radius:99px;background:var(--a);color:var(--ad);font:700 14px var(--hf);box-shadow:0 0 24px rgba(227,183,91,.7);pointer-events:none;white-space:nowrap}
+.fxp{position:fixed;left:0;top:0;will-change:transform,opacity;z-index:60;padding:8px 14px;border-radius:99px;background:var(--a);color:var(--ad);font:700 14px var(--hf);box-shadow:0 0 24px rgba(227,183,91,.7);pointer-events:none;white-space:nowrap}
 .fxk{position:fixed;left:0;top:0;z-index:61;pointer-events:none;will-change:transform,opacity}.fxk svg{display:block}
-.fxc{position:fixed;z-index:60;width:22px;height:22px;box-sizing:border-box;border-radius:50%;background:var(--a);border:3px solid #B98F35;pointer-events:none}
+.fxc{position:fixed;left:0;top:0;will-change:transform,opacity;z-index:60;width:22px;height:22px;box-sizing:border-box;border-radius:50%;background:var(--a);border:3px solid #B98F35;pointer-events:none}
 .hero{position:relative;overflow:hidden}
 .fxs{position:absolute;top:-40px;bottom:-40px;left:0;width:90px;background:rgba(255,240,190,.28);filter:blur(10px);animation:fxShine 1.5s ease-in-out both;pointer-events:none}
 @keyframes fxShine{from{transform:translateX(-140px) rotate(15deg)}to{transform:translateX(620px) rotate(15deg)}}
 .fxspin{animation:fxSpin 1.6s cubic-bezier(.45,0,.2,1) both;filter:drop-shadow(0 0 14px rgba(227,183,91,.8))}
 @keyframes fxSpin{to{transform:rotate(360deg)}}
-#mini{position:fixed;top:0;left:0;right:0;z-index:20;pointer-events:none;opacity:0;transform:translateY(-110%);transition:transform .45s cubic-bezier(.3,.9,.3,1),opacity .3s}
-#mini.o{opacity:1;transform:none;pointer-events:auto}
+#mini{position:fixed;top:0;left:0;right:0;z-index:20;pointer-events:none;visibility:hidden}
+#mini.o{visibility:visible;pointer-events:auto}
+/* beta.8: сжатие шапки по макету — призрак карточки едет от большой шапки к узкой */
+.mgh{position:fixed;z-index:0;box-sizing:border-box;background:#122017;border:1px solid #6E5C2A;border-radius:20px;pointer-events:none}
+#mini.mg .lvh{background:transparent;border-color:transparent}#mini .lvh,#mini .pill{position:relative;z-index:1}
+#mini .med{transform-origin:0 0}
 #mini>div{max-width:520px;margin:0 auto;box-sizing:border-box;padding:calc(env(safe-area-inset-top,0px) + 8px) 14px 8px;background:var(--bg);border-bottom:1px solid var(--ln);display:flex;align-items:center;justify-content:space-between;gap:8px}
 #mini .lvh{width:auto;gap:10px;background:#122017;border:1px solid #6E5C2A;border-radius:16px;padding:6px 12px 6px 6px;flex:1;min-width:0;max-width:260px}
 #mini b{display:block;font:600 14px/1.2 var(--hf);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#mini .mu{font-size:11px;display:block}
@@ -183,7 +189,7 @@ h3 .mu,h3.row .mu{font-weight:600;font-size:12px}
 #rkfx .rs{animation:fxRise .8s 1.75s ease both;text-align:center}#rkfx .rb{animation:fxRise .8s 2.3s ease both;width:200px;min-height:50px;margin-top:24px;font-size:14px;font-weight:800}
 @keyframes fxRise{from{transform:translateY(16px);opacity:0}}
 #rkfx .l1{display:block;font-size:12px;font-weight:800;letter-spacing:3px;color:var(--mu)}#rkfx .l2{display:block;font:600 28px/1.2 var(--hf);margin-top:10px}
-@media (prefers-reduced-motion:reduce){#ov.o #mb,.fxf::before,.fxf .sg i.on,#rkfx,#rkfx *{animation:none!important}#mini{transition:none}}
+@media (prefers-reduced-motion:reduce){#ov.o #mb,.fxf::before,.fxf .sg i.on,#rkfx,#rkfx *{animation:none!important}.hd2.stk{transition:none}}
 
 /* beta.5: кружки-напоминания и замеры тела */
 .nd{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--a);margin-left:6px;vertical-align:middle;text-decoration:none;box-shadow:0 0 0 2px rgba(227,183,91,.25)}
@@ -193,7 +199,7 @@ h3 .mu,h3.row .mu{font-weight:600;font-size:12px}
 .msch{display:block;width:100%;height:90px;background:var(--bg);border-radius:12px}
 </style></head><body><div id="app"></div><nav id="nv"></nav><div id="ov" onclick="if(event.target===this)cm()"><div id="mb"></div></div><div id="ts"></div><script>
 /* ПУТЬ ДИСЦИПЛИНЫ: автономная сборка (GitHub Pages / iOS PWA), схема данных v4, миграция v1/v2/v3, IndexedDB-зеркало, метрики направлений, журнал достижений, аттестации 0–7, прогнозы, сверка Экранного времени и движок ачивок Этапа 3.1. */
-let TS=0;const APP_VER='the-way-of-discipline_v0.0.24-beta.7';
+let TS=0;const APP_VER='the-way-of-discipline_v0.0.24-beta.8';
 /* ТЕСТОВАЯ ВЕРСИЯ (папка beta): свои ключи хранения, рабочие ключи (pult_v3, pult_gh, put_discipliny_db) не читаются и не трогаются */
 const BETA=1,IDB_NAME='beta_put_discipliny_db';
 const LK='beta_pult_v3',OLD_KEYS=[],MAX_BK_BYTES=65536,LS_LIMIT_BYTES=5242880;
@@ -1805,7 +1811,7 @@ function pills(g){return`<span class="row" style="gap:6px"><span class="pill"><s
 function rkPc(g){const r=RK[g.ri],nx=RK[g.ri+1];return nx?Math.min(100,(g.xp-r[0])/(nx[0]-r[0])*100):100}
 function hd1(){
   const g=G(),r=RK[g.ri];
-  return`<div class="hd2"><button class="lvh" onclick="openLv()">${med(52,g.ri+1,1,44)}<span><b>${esc(r[1])}</b><span class="bar"><i style="width:${rkPc(g)}%"></i></span></span></button>${pills(g)}</div>`;
+  return`<div class="hd2${['p','r','a'].includes(tab)?' stk':''}"><button class="lvh" onclick="openLv()">${med(52,g.ri+1,1,44)}<span><b>${esc(r[1])}</b><span class="bar"><i style="width:${rkPc(g)}%"></i></span></span></button>${pills(g)}</div>`;
 }
 function hd(){
   const g=G(),w=WK(),r=RK[g.ri],nx=RK[g.ri+1],pc=rkPc(g),t=ds();
@@ -4050,6 +4056,11 @@ function stt(){
       try{TS=0;fxSnap=fxTake();S.days[t].r.english=2;fxTile='english';fxRun();
         fxSnap=fxTake();S.buys.push({i:'dr',k:'🥤',t:'Напиток',c:1,d:t,u:0,category:'small',real:false,mins:0,kind:''});fxRun()}finally{TS=1;cfxPlay=keepPlay;tab=keepTab;fxSnap=null;fxTile=''}
       T('71. Анимация монет: 4 варианта в настройках, по умолчанию «Как опыт», выбор хранится и в бэкапе; при отметке летят монеты выбранного вида с суммой и старым/новым счётом, при покупке нет',()=>df71&&bk71&&ui71&&set71&&bad71&&calls.length===1&&calls[0][0]===4&&calls[0][2]===3&&calls[0][3]===0&&calls[0][4]===3);
+      /* 72. beta.8: плавность и шапка — у полётов «+XP» и монет в каждом кадре и сдвиг, и прозрачность; узкая шапка закреплена на «Прогрессе», «Магазине», «Ачивках», но не на «Спорте» и «Ещё» */
+      const kf72=fxKf([10,300],[40,20]),kOk72=kf72.length===4&&kf72.every(k=>k.transform&&k.opacity!==undefined)&&kf72[2].offset===.85;
+      const keepTab72=tab,stk72={};['p','r','a','w','s'].forEach(x=>{tab=x;stk72[x]=hd1().includes('hd2 stk')});tab=keepTab72;
+      const src72=[...document.scripts].map(x=>x.textContent).join(''),noShadowBump=!/bump=\(\)=>[^;]*boxShadow/.test(src72);
+      T('72. Плавность и шапка: полёты опыта и монет без «пустых» кадров, звон счётчика без тени; узкая шапка закреплена на «Прогрессе», «Магазине», «Ачивках», на «Спорте» и «Ещё» нет',()=>kOk72&&stk72.p&&stk72.r&&stk72.a&&!stk72.w&&!stk72.s&&noShadowBump&&typeof miniMorph==='function');
     }
   }finally{S=keep;sw=keepSw;sel=keepSel;TS=0}
   rd();
@@ -4108,7 +4119,10 @@ let fxSnap=null,fxTile='',fxPt=null;
 const fxOK=()=>!TS&&typeof window!=='undefined'&&!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 document.addEventListener('pointerdown',e=>{fxPt=[e.clientX,e.clientY]},true);
 function fxTake(){const g=G(),s=st(S.days[sel]);return{ri:g.ri,coins:g.coins,nb:S.buys.length,sel,xp:s.xp,bo:s.bo}}
-function fxFly(el,from,to,ms,kf){document.body.appendChild(el);if(!el.animate){el.remove();return}const a=el.animate(kf||[{transform:`translate(${from[0]}px,${from[1]}px) scale(.3)`,opacity:0},{transform:`translate(${from[0]}px,${from[1]-30}px) scale(1.15)`,opacity:1,offset:.25},{opacity:1,offset:.85},{transform:`translate(${to[0]}px,${to[1]}px) scale(.35)`,opacity:0}],{duration:ms,easing:'cubic-bezier(.55,-0.2,.3,1)',fill:'both'});a.onfinish=()=>el.remove()}
+/* beta.8: в каждом кадре и сдвиг, и прозрачность — тогда iPhone (Safari) ведёт анимацию отдельно от страницы, плавно. Кадр 85% посчитан так же, как его считал бы браузер */
+function fxKf(from,to){const a=[from[0],from[1]-30],k=.8,x=a[0]+(to[0]-a[0])*k,y=a[1]+(to[1]-a[1])*k,sc=1.15+(.35-1.15)*k;
+  return[{transform:`translate(${from[0]}px,${from[1]}px) scale(.3)`,opacity:0},{transform:`translate(${a[0]}px,${a[1]}px) scale(1.15)`,opacity:1,offset:.25},{transform:`translate(${x.toFixed(1)}px,${y.toFixed(1)}px) scale(${sc.toFixed(3)})`,opacity:1,offset:.85},{transform:`translate(${to[0]}px,${to[1]}px) scale(.35)`,opacity:0}]}
+function fxFly(el,from,to,ms,kf){document.body.appendChild(el);if(!el.animate){el.remove();return}const a=el.animate(kf||fxKf(from,to),{duration:ms,easing:'cubic-bezier(.55,-0.2,.3,1)',fill:'both'});a.onfinish=()=>el.remove()}
 function fxRun(){
   if(TS)return;
   const now=fxTake(),p=fxSnap,tile=fxTile;fxSnap=now;fxTile='';
@@ -4124,7 +4138,7 @@ function fxRun(){
     if(dc>0&&now.nb===p.nb){const r=el?el.getBoundingClientRect():null;cfxPlay(S.settings.coinFx,r?[r.left+r.width/2,r.top+r.height/2]:fxPt?[fxPt[0],fxPt[1]]:[innerWidth/2,innerHeight/2],dc,p.coins,now.coins)}
     if(now.bo&&!p.bo){const hr=document.querySelector('.hero');if(hr){const m=hr.querySelector('.med');if(m)m.classList.add('fxspin');const sh=document.createElement('div');sh.className='fxs';hr.appendChild(sh);setTimeout(()=>{sh.remove();m&&m.classList.remove('fxspin')},1800)}}
   }
-  if(now.coins<p.coins&&now.nb>p.nb){const pil=[...document.querySelectorAll('.pill')].filter(e=>e.getBoundingClientRect().height)[1];if(pil){const r=pil.getBoundingClientRect();for(let k=0;k<8;k++){const c=document.createElement('span');c.className='fxc';c.style.left='0';c.style.top='0';const x=r.left+8+(k%3)*12;setTimeout(()=>fxFly(c,[x,r.top],[x-30,r.top+295],950,[{transform:`translate(${x}px,${r.top}px) rotateY(0)`,opacity:0},{opacity:1,offset:.12},{opacity:1,offset:.85},{transform:`translate(${x-30}px,${r.top+295}px) rotateY(720deg)`,opacity:0}]),k*90)}}}
+  if(now.coins<p.coins&&now.nb>p.nb){const pil=[...document.querySelectorAll('.pill')].filter(e=>e.getBoundingClientRect().height)[1];if(pil){const r=pil.getBoundingClientRect();for(let k=0;k<8;k++){const c=document.createElement('span');c.className='fxc';c.style.left='0';c.style.top='0';const x=r.left+8+(k%3)*12;setTimeout(()=>fxFly(c,[x,r.top],[x-30,r.top+295],950,[{transform:`translate(${x}px,${r.top}px) rotateY(0)`,opacity:0},{transform:`translate(${x-3.6}px,${r.top+35.4}px) rotateY(86deg)`,opacity:1,offset:.12},{transform:`translate(${x-25.5}px,${r.top+250.8}px) rotateY(612deg)`,opacity:1,offset:.85},{transform:`translate(${x-30}px,${r.top+295}px) rotateY(720deg)`,opacity:0}]),k*90)}}}
 }
 /* ---- beta.7: анимация монет при отметке (макет Claude Design «Монеты», 4 варианта). Только вид, ничего не сохраняет ----
    1 Россыпь: монеты разлетаются, падают вниз и их затягивает в счётчик. 2 Как опыт: значок «+N» улетает в счётчик.
@@ -4138,13 +4152,18 @@ function cfxCoin(s,label){
 function cfxPill(){return[...document.querySelectorAll('.pc')].find(e=>{if(e.closest('#mini:not(.o)'))return false;const r=e.getBoundingClientRect();return r.height&&r.bottom>0&&r.top<innerHeight})||null}
 function cfxEl(css,html){const e=document.createElement('div');e.className='fxk';if(css)e.style.cssText+=css;e.innerHTML=html||'';document.body.appendChild(e);return e}
 function cfxPlay(v,from,amt,c0,c1){
-  if(!fxOK()||!document.body.animate)return;const pil=cfxPill(),W=innerWidth,H=innerHeight;
+  if(!fxOK()||!document.body.animate)return;
+  /* beta.8: монеты стартуют кадром позже, чтобы полёт опыта успел начаться плавно */
+  const num0=cfxPill(),n0=num0&&num0.querySelector('.pcn');if(n0&&c0!=null&&c1!=null)n0.textContent=String(r1(c0));
+  requestAnimationFrame(()=>cfxGo(v,from,amt,c0,c1));
+}
+function cfxGo(v,from,amt,c0,c1){const pil=cfxPill(),W=innerWidth,H=innerHeight;
   /* счётчика не видно (например, «Ещё» прокручено к настройкам): монеты улетают в правый верхний угол */
   const pr=pil?pil.querySelector('svg').getBoundingClientRect():{left:W-56,top:24,width:24,height:24},TX=pr.left+pr.width/2,TY=pr.top+pr.height/2;
   const num=pil&&pil.querySelector('.pcn'),cnt=c0!=null&&c1!=null&&num;
   if(cnt)num.textContent=String(r1(c0));
   const k=Math.min(5,Math.max(1,Math.ceil(amt/2)));let got=0;
-  const bump=()=>pil&&pil.animate([{transform:'scale(1)',boxShadow:'0 0 0 rgba(227,183,91,0)'},{transform:'scale(1.14)',boxShadow:'0 0 22px rgba(227,183,91,.75)'},{transform:'scale(1)',boxShadow:'0 0 0 rgba(227,183,91,0)'}],{duration:260,easing:'ease-out'});
+  const bump=()=>pil&&pil.isConnected&&pil.animate([{transform:'scale(1)'},{transform:'scale(1.14)'},{transform:'scale(1)'}],{duration:260,easing:'ease-out'});
   const arrive=n=>{got++;if(cnt&&num.isConnected)num.textContent=String(got>=n?r1(c1):r1(c0+(c1-c0)*got/n));bump()};
   const rnd=(a,b)=>a+Math.random()*(b-a),[fx,fy]=from,lbl='+'+nf(amt);
   const go=(e,kf,o)=>{const a=e.animate(kf,Object.assign({fill:'both'},o));a.onfinish=()=>{e.remove();o.n&&arrive(o.n)};return a};
@@ -4159,13 +4178,13 @@ function cfxPlay(v,from,amt,c0,c1){
       const wait=HOLD+i*1.5|0;for(let f=0;f<wait;f++)pts.push([x,y,1,1]);
       const x0=x,y0=y,mx=x0*.6+rnd(-70,70),my=rnd(H*.39,H*.59);
       for(let f=1;f<=SUCK;f++){const t=Math.pow(f/SUCK,2.1),u=1-t;pts.push([u*u*x0+2*u*t*mx+t*t*TX,u*u*y0+2*u*t*my+t*t*TY,1,1-.4*t])}
-      go(cfxEl('',cfxCoin(s)),pts.map(q=>({transform:`translate(${(q[0]-h).toFixed(1)}px,${(q[1]-h).toFixed(1)}px) scale(${(Math.max(.12,Math.abs(q[2]))*q[3]).toFixed(3)},${q[3].toFixed(3)})`})),{duration:pts.length*1000/60,n});
+      go(cfxEl('',cfxCoin(s)),pts.filter((q,j)=>j%2===0||j===pts.length-1).map(q=>({transform:`translate(${(q[0]-h).toFixed(1)}px,${(q[1]-h).toFixed(1)}px) scale(${(Math.max(.12,Math.abs(q[2]))*q[3]).toFixed(3)},${q[3].toFixed(3)})`})),{duration:pts.length*1000/60,n});
     }
   }else if(v===3){
     const S2=112,h=S2/2,cx=W/2,cy=Math.round(H*.39);
     const gl=cfxEl('width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,rgba(227,183,91,.38),rgba(227,183,91,0) 68%)');
     go(gl,[{opacity:0,transform:`translate(${cx-140}px,${cy-140}px) scale(.4)`},{opacity:1,transform:`translate(${cx-140}px,${cy-140}px) scale(1)`,offset:.45},{opacity:1,transform:`translate(${cx-140}px,${cy-140}px) scale(1.08)`,offset:.7},{opacity:0,transform:`translate(${cx-140}px,${cy-140}px) scale(.6)`}],{duration:2000});
-    const e=cfxEl('filter:drop-shadow(0 8px 18px rgba(0,0,0,.55))',cfxCoin(S2,lbl));
+    const e=cfxEl('',cfxCoin(S2,lbl));
     const at=(x,y,sc,rot)=>`translate(${x-h}px,${y-h}px) perspective(700px) scale(${sc}) rotateY(${rot}deg)`;
     const a=e.animate([{transform:at(fx,fy,.2,0),easing:'cubic-bezier(.2,.8,.25,1)'},{transform:at(cx,cy,1,720),offset:.48,easing:'ease-in-out'},{transform:at(cx,cy-12,1.08,720),offset:.72,easing:'cubic-bezier(.6,-0.25,.8,.6)'},{transform:at(TX,TY,.18,720)}],{duration:1900,fill:'both'});
     a.onfinish=()=>{e.remove();arrive(1);
@@ -4180,7 +4199,7 @@ function cfxPlay(v,from,amt,c0,c1){
   }else{
     const e=cfxEl('display:flex;align-items:center;gap:7px;padding:7px 12px 7px 8px;border-radius:99px;background:#E3B75B;color:#171103;font:700 14px var(--hf);box-shadow:0 0 24px rgba(227,183,91,.7);white-space:nowrap',cfxCoin(24)+esc(lbl));
     const x0=Math.min(W-90,fx+40),y0=fy-19;
-    go(e,[{transform:`translate(${x0}px,${y0}px) scale(.3)`,opacity:0},{transform:`translate(${x0}px,${y0-30}px) scale(1.15)`,opacity:1,offset:.25},{opacity:1,offset:.85},{transform:`translate(${TX-30}px,${TY-19}px) scale(.35)`,opacity:0}],{duration:1250,easing:'cubic-bezier(.55,-0.2,.3,1)',n:1});
+    go(e,fxKf([x0,y0],[TX-30,TY-19]),{duration:1250,easing:'cubic-bezier(.55,-0.2,.3,1)',n:1});
   }
 }
 function fxRank(ri){
@@ -4191,13 +4210,43 @@ function fxRank(ri){
 }
 function miniRd(){
   let m=document.getElementById('mini');if(!m){m=document.createElement('div');m.id='mini';document.body.appendChild(m)}
-  if(tab!=='t'){m.classList.remove('o');m.innerHTML='';return}
+  if(tab!=='t'){miniAn.forEach(a=>a.cancel());miniAn=[];document.querySelectorAll('.mgh').forEach(e=>e.remove());miniOn=false;m.classList.remove('o','mg');m.innerHTML='';return}
   const g=G(),r=RK[g.ri];
   m.innerHTML=`<div><button class="lvh" onclick="openLv()">${med(44,g.ri+1,1,50)}<span style="min-width:0;flex:1"><b>${esc(r[1])}</b><span class="mu">${g.xp} XP</span><span class="bar" style="display:block;margin-top:4px"><i style="width:${rkPc(g)}%"></i></span></span></button>${pills(g)}</div>`;
   miniSc();
 }
-function miniSc(){const m=document.getElementById('mini'),h=document.querySelector('.hero');if(!m)return;m.classList.toggle('o',tab==='t'&&!!h&&h.getBoundingClientRect().bottom<0)}
+/* beta.8: при прокрутке «Сегодня» большая карточка ранга плавно сжимается в узкую шапку наверху (как в макете «Анимации»), при возврате наверх разворачивается обратно.
+   Настоящая карточка в странице прячется, а «призрак» карточки едет от её места к узкой шапке; медаль уменьшается, текст проявляется. Ничего не сохраняет */
+let miniOn=false,miniAn=[];
+const MINI_IN=40,MINI_OUT=16;
+function miniSc(){
+  const m=document.getElementById('mini'),h=document.querySelector('.hero');if(!m)return;
+  const want=tab==='t'&&!!h&&(miniOn?scrollY>MINI_OUT:scrollY>MINI_IN);
+  if(want!==miniOn){miniOn=want;return miniMorph(want)}
+  if(!miniAn.length){m.classList.toggle('o',miniOn);if(h)h.style.visibility=miniOn?'hidden':''}
+}
+function miniMorph(open){
+  const m=document.getElementById('mini'),h=document.querySelector('.hero');
+  miniAn.forEach(a=>a.cancel());miniAn=[];document.querySelectorAll('.mgh').forEach(e=>e.remove());m.classList.remove('mg');
+  const done=()=>{miniAn=[];document.querySelectorAll('.mgh').forEach(e=>e.remove());m.classList.remove('mg');m.classList.toggle('o',miniOn);const hh=document.querySelector('.hero');if(hh)hh.style.visibility=miniOn?'hidden':''};
+  const card=m.querySelector('.lvh'),mm=card&&card.querySelector('.med'),hm=h&&h.querySelector('.med');
+  if(!fxOK()||!h||!card||!mm||!hm||!document.body.animate)return done();
+  m.classList.add('o','mg');h.style.visibility='hidden';
+  const hr=h.getBoundingClientRect(),cr=card.getBoundingClientRect(),hmr=hm.getBoundingClientRect(),mmr=mm.getBoundingClientRect();
+  const g=document.createElement('div');g.className='mgh';m.firstElementChild.prepend(g);
+  const box=(r,rad)=>({left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px',borderRadius:rad+'px'});
+  const medT=`translate(${hmr.left-mmr.left}px,${hmr.top-mmr.top}px) scale(${hmr.width/mmr.width})`;
+  const o={duration:550,easing:'cubic-bezier(.3,.9,.3,1)',fill:'both'},ks=open?[box(hr,20),box(cr,16)]:[box(cr,16),box(hr,20)];
+  const fade=[...card.children].filter(e=>e!==mm).concat([...m.querySelectorAll('.pill')]),strip=m.firstElementChild;
+  miniAn=[g.animate(ks,o),mm.animate(open?[{transform:medT},{transform:'none'}]:[{transform:'none'},{transform:medT}],o),
+    ...fade.map(e=>e.animate(open?[{opacity:0},{opacity:0,offset:.35},{opacity:1}]:[{opacity:1},{opacity:0,offset:.4},{opacity:0}],{duration:550,fill:'both'})),
+    strip.animate(open?[{backgroundColor:'rgba(8,19,16,0)'},{backgroundColor:'rgba(8,19,16,1)'}]:[{backgroundColor:'rgba(8,19,16,1)'},{backgroundColor:'rgba(8,19,16,0)'}],{duration:350,fill:'both'})];
+  /* фон полосы проявляется, карточка без фона, пока призрак не доедет */
+  miniAn[0].onfinish=()=>{const keep=miniAn;keep.forEach(a=>a.cancel());done()};
+}
 window.addEventListener('scroll',miniSc,{passive:true});
+/* beta.8: у закреплённой узкой шапки появляется линия снизу, когда под ней прокручен контент */
+window.addEventListener('scroll',()=>{const h=document.querySelector('.hd2.stk');if(h)h.classList.toggle('sc',scrollY>4)},{passive:true});
 
 /* ---- Напоминания внутри приложения (beta.5) ----
    Кружок на вкладке внизу и на разделе внутри неё, где ждёт ввод. Кружки ничего не хранят: они считаются из данных
