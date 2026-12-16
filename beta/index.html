@@ -131,6 +131,7 @@ h3 .mu,h3.row .mu{font-weight:600;font-size:12px}
 .nb.a{background:#27301C;color:var(--a);font-weight:700}.nb u{top:6px;right:22%;background:var(--a)}
 #mb{background:var(--cd);border-radius:22px 22px 0 0}
 .woR.cur{border-color:var(--a);background:var(--gs)}.woR.ok{border-color:var(--g)}.woD i.on{background:var(--a)}
+.hm i{aspect-ratio:auto;height:26px}
 </style></head><body><div id="app"></div><nav id="nv"></nav><div id="ov" onclick="if(event.target===this)cm()"><div id="mb"></div></div><div id="ts"></div><script>
 /* ПУТЬ ДИСЦИПЛИНЫ: автономная сборка (GitHub Pages / iOS PWA), схема данных v4, миграция v1/v2/v3, IndexedDB-зеркало, метрики направлений, журнал достижений, аттестации 0–7, прогнозы, сверка Экранного времени и движок ачивок Этапа 3.1. */
 let TS=0;const APP_VER='the-way-of-discipline_v0.0.23-beta.2';
@@ -905,7 +906,8 @@ function vW(){
   if(c)return woRun(c);
   if(woSel){const p=S.wo.pr.find(x=>x.id===woSel);if(p)return woPrView(p);woSel=''}
   if(woTab==='m')return woMuView();
-  const nx=woNextPlan();
+  /* Бета: если тренировок ещё не было, «Следующей» показываем первую по плану (только вид) */
+  const nx=woNextPlan()||(S.wo.pr.find(q=>q.src===WO_ORDER[0])||S.wo.pr[0]||{}).id;
   let h=woTabs()+woPlanCard()+`<h3>Выбери тренировку</h3>`;
   const pr=S.wo.pr.slice().sort((a,b)=>(b.id===nx)-(a.id===nx));
   h+=pr.map(p=>{
@@ -2917,7 +2919,7 @@ function openSundayReview(){
 }
 
 function scrCard(){
-  return`<h3>Воскресный обзор и экран</h3><div class="cd"><b style="font-size:15px">Неделя с ${fdm(sw)}</b><div style="margin-top:6px">${scrInner(sw)}</div><div class="mu" style="margin-top:8px;border-top:1px solid var(--ln);padding-top:8px">${esc(weekSummaryLine(sw))}</div><button class="bt" style="width:100%;margin-top:10px" onclick="openSundayReview()">Открыть воскресный обзор</button></div>`;
+  return`<h3>Воскресный обзор и экран</h3><div class="cd"><div>${scrInner(sw)}</div><div class="mu" style="margin-top:8px;border-top:1px solid var(--ln);padding-top:8px">${esc(weekSummaryLine(sw))}</div><button class="bt" style="width:100%;margin-top:10px" onclick="openSundayReview()">Открыть воскресный обзор</button></div>`;
 }
 
 function sx(n){
