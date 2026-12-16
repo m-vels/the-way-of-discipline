@@ -156,6 +156,7 @@ h3 .mu,h3.row .mu{font-weight:600;font-size:12px}
 .fxf .sg i.on{animation:fxDot .4s both}.fxf .sg i.on:nth-child(2){animation-delay:.12s}.fxf .sg i.on:nth-child(3){animation-delay:.24s}
 @keyframes fxDot{from{background:var(--tr)}}
 .fxp{position:fixed;z-index:60;padding:8px 14px;border-radius:99px;background:var(--a);color:var(--ad);font:700 14px var(--hf);box-shadow:0 0 24px rgba(227,183,91,.7);pointer-events:none;white-space:nowrap}
+.fxk{position:fixed;left:0;top:0;z-index:61;pointer-events:none;will-change:transform,opacity}.fxk svg{display:block}
 .fxc{position:fixed;z-index:60;width:22px;height:22px;box-sizing:border-box;border-radius:50%;background:var(--a);border:3px solid #B98F35;pointer-events:none}
 .hero{position:relative;overflow:hidden}
 .fxs{position:absolute;top:-40px;bottom:-40px;left:0;width:90px;background:rgba(255,240,190,.28);filter:blur(10px);animation:fxShine 1.5s ease-in-out both;pointer-events:none}
@@ -192,7 +193,7 @@ h3 .mu,h3.row .mu{font-weight:600;font-size:12px}
 .msch{display:block;width:100%;height:90px;background:var(--bg);border-radius:12px}
 </style></head><body><div id="app"></div><nav id="nv"></nav><div id="ov" onclick="if(event.target===this)cm()"><div id="mb"></div></div><div id="ts"></div><script>
 /* ПУТЬ ДИСЦИПЛИНЫ: автономная сборка (GitHub Pages / iOS PWA), схема данных v4, миграция v1/v2/v3, IndexedDB-зеркало, метрики направлений, журнал достижений, аттестации 0–7, прогнозы, сверка Экранного времени и движок ачивок Этапа 3.1. */
-let TS=0;const APP_VER='the-way-of-discipline_v0.0.24-beta.6';
+let TS=0;const APP_VER='the-way-of-discipline_v0.0.24-beta.7';
 /* ТЕСТОВАЯ ВЕРСИЯ (папка beta): свои ключи хранения, рабочие ключи (pult_v3, pult_gh, put_discipliny_db) не читаются и не трогаются */
 const BETA=1,IDB_NAME='beta_put_discipliny_db';
 const LK='beta_pult_v3',OLD_KEYS=[],MAX_BK_BYTES=65536,LS_LIMIT_BYTES=5242880;
@@ -366,7 +367,7 @@ const mk=()=>({
   anti:{since:'',got:{},seen:[]},
   chal:{},
   wo:woBlank(),
-  settings:{coinsForReligion:true,realCap:2,strict:false,allowanceTarget:60,fajrTrack:false,quranMem:false,antiEmbellish:false}
+  settings:{coinsForReligion:true,realCap:2,strict:false,allowanceTarget:60,fajrTrack:false,quranMem:false,antiEmbellish:false,coinFx:2}
 });
 
 const CAT_MAP={'Мелочи':'small','Выход':'out','Вечер и день':'rest','Желания':'wish'};
@@ -477,7 +478,9 @@ function norm(r){
     allowanceTarget:Math.min(180,Math.max(20,rawTgt||60)),
     fajrTrack:!!rs.fajrTrack,
     quranMem:!!rs.quranMem,
-    antiEmbellish:!!rs.antiEmbellish
+    antiEmbellish:!!rs.antiEmbellish,
+    /* beta.7: вид анимации монет (1 Россыпь, 2 Как опыт, 3 Чеканка, 4 Струя), только вид */
+    coinFx:[1,2,3,4].includes(+rs.coinFx)?+rs.coinFx:2
   };
   o.screen.allowance.target=o.settings.allowanceTarget;
   const ks=Object.keys(o.days).sort();
@@ -1798,7 +1801,7 @@ document.addEventListener('DOMContentLoaded',()=>eiWalk(document.body));
 /* Ромбы ступеней ачивок: золотой взят, тёмный ещё нет */
 const dmd=on=>`<svg viewBox="0 0 20 20" aria-hidden="true"><g fill="${on?'#E3B75B':'#2A3D34'}"><rect x="5" y="5" width="10" height="10" rx="1.5"/><rect x="5" y="5" width="10" height="10" rx="1.5" transform="rotate(45 10 10)"/></g></svg>`;
 const segs=l=>`<span class="sg">${[1,2,3].map(x=>`<i class="${x<=l?'on':''}"></i>`).join('')}</span>`;
-function pills(g){return`<span class="row" style="gap:6px"><span class="pill"><svg viewBox="0 0 24 24" stroke="#FF9B54">${IC.fire}</svg>${g.run}</span><span class="pill"><svg viewBox="0 0 24 24" stroke="#E3B75B">${IC.coin}</svg>${g.coins}</span></span>`}
+function pills(g){return`<span class="row" style="gap:6px"><span class="pill"><svg viewBox="0 0 24 24" stroke="#FF9B54">${IC.fire}</svg>${g.run}</span><span class="pill pc"><svg viewBox="0 0 24 24" stroke="#E3B75B">${IC.coin}</svg><b class="pcn" style="font-weight:inherit">${g.coins}</b></span></span>`}
 function rkPc(g){const r=RK[g.ri],nx=RK[g.ri+1];return nx?Math.min(100,(g.xp-r[0])/(nx[0]-r[0])*100):100}
 function hd1(){
   const g=G(),r=RK[g.ri];
@@ -3269,9 +3272,12 @@ function setCard(){
   ${tgr('coinsForReligion','Монеты за религиозную базу')}${tgr('fajrTrack','Учёт Фаджра вовремя')}${tgr('quranMem','Режим заучивания Курана')}${tgr('strict','Режим строгости')}
   ${stp('realCap','Реальных трат в неделю',stg.realCap)}${stp('allowanceTarget','Цель лимита экрана, мин/день',stg.allowanceTarget)}
   <div class="strow"><span class="mu">Анти-ачивка «Приукраситель»</span><span class="mu">не используется</span></div>
+  <div style="padding:12px 0 14px;border-top:1px solid var(--ln)"><span style="display:block;margin-bottom:8px">Анимация монет</span><div class="segc">${CFX.map((q,k)=>`<button class="${stg.coinFx===k+1?'on':''}" onclick="cfxSet(${k+1},this)">${q[0]}</button>`).join('')}</div><div class="mu" style="font-size:13px;margin-top:8px">${CFX[stg.coinFx-1][1]}</div></div>
   </div>`;
 }
 function tgSet(k){S.settings[k]=!S.settings[k];save();rd()}
+/* beta.7: выбор анимации монет; после выбора она проигрывается от кнопки к счётчику монет */
+function cfxSet(v,btn){if(![1,2,3,4].includes(v))return;const r=btn&&btn.getBoundingClientRect?btn.getBoundingClientRect():null;S.settings.coinFx=v;save();rd();if(r&&r.height)cfxPlay(v,[r.left+r.width/2,r.top+r.height/2],3,null,null)}
 async function forceAppUpdate(){
   try{
     const u=new URL(window.location.href);
@@ -4035,6 +4041,15 @@ function stt(){
       const bk70=unpackBackup(packBackup(S));S=bk70;const g70=G();sel=old70;lvOpen('english');const osh70=$('#mb').innerHTML;cm();sel=t;
       openRules();const ru70=$('#mb').innerHTML.includes('Уровни складываются');cm();
       T('70. Правила v3: уровни складываются (база 1/3/6, допы 1,5/4,5/9,5 XP и столько же монет) с 16.12.2026; Макс → Сред → Макс в тот же день без удвоения; прошлые дни и бэкапы считаются как раньше',()=>RV===3&&JSON.stringify(b70)==='[[1,1],[3,3],[6,6]]'&&e70.join()==='1.5,4.5,9.5'&&up70.xp===6&&up70.coins===6&&dn70.xp===3&&dn70.coins===3&&re70.xp===6&&re70.coins===6&&off70.xp===0&&off70.coins===0&&sh70&&nw70&&g70.xp===2+3+1+1+2+2+5&&g70.coins===g70.xp&&g70.sx.quran===3&&osh70.includes('+3 XP')&&!osh70.includes('+6 XP')&&!osh70.includes('складываются')&&ru70);
+      /* 71. beta.7: анимация монет — выбор в настройках (4 варианта), переживает norm и бэкап, при росте монет на «Сегодня» запускается выбранная, при покупке нет */
+      S=mk();const df71=S.settings.coinFx===2&&norm({version:4,settings:{coinFx:9}}).settings.coinFx===2&&norm({version:4,settings:{}}).settings.coinFx===2;
+      S.settings.coinFx=3;const bk71=unpackBackup(packBackup(S)).settings.coinFx===3;
+      const sv71=vS(),ui71=CFX.every(q=>sv71.includes(q[0]))&&sv71.includes('cfxSet(4,');cfxSet(4,null);const set71=S.settings.coinFx===4;cfxSet(7,null);const bad71=S.settings.coinFx===4;
+      const keepPlay=cfxPlay,keepTab=tab,calls=[];cfxPlay=(...a)=>calls.push(a);
+      S.days[t]=Object.assign(mkd(0),{rv:3});sel=t;tab='t';
+      try{TS=0;fxSnap=fxTake();S.days[t].r.english=2;fxTile='english';fxRun();
+        fxSnap=fxTake();S.buys.push({i:'dr',k:'🥤',t:'Напиток',c:1,d:t,u:0,category:'small',real:false,mins:0,kind:''});fxRun()}finally{TS=1;cfxPlay=keepPlay;tab=keepTab;fxSnap=null;fxTile=''}
+      T('71. Анимация монет: 4 варианта в настройках, по умолчанию «Как опыт», выбор хранится и в бэкапе; при отметке летят монеты выбранного вида с суммой и старым/новым счётом, при покупке нет',()=>df71&&bk71&&ui71&&set71&&bad71&&calls.length===1&&calls[0][0]===4&&calls[0][2]===3&&calls[0][3]===0&&calls[0][4]===3);
     }
   }finally{S=keep;sw=keepSw;sel=keepSel;TS=0}
   rd();
@@ -4105,9 +4120,68 @@ function fxRun(){
     const dx=r1(now.xp-p.xp),hm=document.querySelector('#mini.o .med')||document.querySelector('.hero .med');
     if(dx>0&&hm){const r=el?el.getBoundingClientRect():null,from=r?[r.left+r.width/2-30,r.top+r.height/2-16]:fxPt?[fxPt[0]-30,fxPt[1]-16]:[innerWidth/2,innerHeight/2],h=hm.getBoundingClientRect();
       const pl=document.createElement('span');pl.className='fxp';pl.style.left='0';pl.style.top='0';pl.textContent='+'+nf(dx)+' XP';fxFly(pl,from,[h.left+h.width/2-30,h.top+h.height/2-16],1250)}
+    const dc=r1(now.coins-p.coins);
+    if(dc>0&&now.nb===p.nb){const r=el?el.getBoundingClientRect():null;cfxPlay(S.settings.coinFx,r?[r.left+r.width/2,r.top+r.height/2]:fxPt?[fxPt[0],fxPt[1]]:[innerWidth/2,innerHeight/2],dc,p.coins,now.coins)}
     if(now.bo&&!p.bo){const hr=document.querySelector('.hero');if(hr){const m=hr.querySelector('.med');if(m)m.classList.add('fxspin');const sh=document.createElement('div');sh.className='fxs';hr.appendChild(sh);setTimeout(()=>{sh.remove();m&&m.classList.remove('fxspin')},1800)}}
   }
   if(now.coins<p.coins&&now.nb>p.nb){const pil=[...document.querySelectorAll('.pill')].filter(e=>e.getBoundingClientRect().height)[1];if(pil){const r=pil.getBoundingClientRect();for(let k=0;k<8;k++){const c=document.createElement('span');c.className='fxc';c.style.left='0';c.style.top='0';const x=r.left+8+(k%3)*12;setTimeout(()=>fxFly(c,[x,r.top],[x-30,r.top+295],950,[{transform:`translate(${x}px,${r.top}px) rotateY(0)`,opacity:0},{opacity:1,offset:.12},{opacity:1,offset:.85},{transform:`translate(${x-30}px,${r.top+295}px) rotateY(720deg)`,opacity:0}]),k*90)}}}
+}
+/* ---- beta.7: анимация монет при отметке (макет Claude Design «Монеты», 4 варианта). Только вид, ничего не сохраняет ----
+   1 Россыпь: монеты разлетаются, падают вниз и их затягивает в счётчик. 2 Как опыт: значок «+N» улетает в счётчик.
+   3 Чеканка: большая монета крутится в центре и ныряет в счётчик. 4 Струя: цепочка монет по дуге, счётчик звенит от каждой.
+   Счётчик монет (.pc) во время полёта считает от старого числа к новому */
+const CFX=[['Россыпь','Монеты разлетаются, падают и собираются внизу, потом их затягивает в счётчик'],['Как опыт','Значок с монетой выпрыгивает из строчки и улетает в счётчик, как опыт'],['Чеканка','Большая монета поднимается, крутится, показывает сколько заработано и ныряет в счётчик'],['Струя','Монеты летят цепочкой по дуге, счётчик звенит от каждой']];
+function cfxCoin(s,label){
+  const face=label?`<text x="20" y="27" text-anchor="middle" font-family="Unbounded,Arial,sans-serif" font-size="${label.length>3?13:17}" font-weight="700" fill="#171103">${esc(label)}</text>`:'<g fill="#B98F35"><rect x="12.5" y="12.5" width="15" height="15" rx="1.5"/><rect x="12.5" y="12.5" width="15" height="15" rx="1.5" transform="rotate(45 20 20)"/></g>';
+  return`<svg width="${s}" height="${s}" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#B98F35"/><circle cx="20" cy="19" r="17.5" fill="#F0C96E"/><circle cx="20" cy="19" r="14.5" fill="#E3B75B"/>${face}</svg>`;
+}
+function cfxPill(){return[...document.querySelectorAll('.pc')].find(e=>{if(e.closest('#mini:not(.o)'))return false;const r=e.getBoundingClientRect();return r.height&&r.bottom>0&&r.top<innerHeight})||null}
+function cfxEl(css,html){const e=document.createElement('div');e.className='fxk';if(css)e.style.cssText+=css;e.innerHTML=html||'';document.body.appendChild(e);return e}
+function cfxPlay(v,from,amt,c0,c1){
+  if(!fxOK()||!document.body.animate)return;const pil=cfxPill(),W=innerWidth,H=innerHeight;
+  /* счётчика не видно (например, «Ещё» прокручено к настройкам): монеты улетают в правый верхний угол */
+  const pr=pil?pil.querySelector('svg').getBoundingClientRect():{left:W-56,top:24,width:24,height:24},TX=pr.left+pr.width/2,TY=pr.top+pr.height/2;
+  const num=pil&&pil.querySelector('.pcn'),cnt=c0!=null&&c1!=null&&num;
+  if(cnt)num.textContent=String(r1(c0));
+  const k=Math.min(5,Math.max(1,Math.ceil(amt/2)));let got=0;
+  const bump=()=>pil&&pil.animate([{transform:'scale(1)',boxShadow:'0 0 0 rgba(227,183,91,0)'},{transform:'scale(1.14)',boxShadow:'0 0 22px rgba(227,183,91,.75)'},{transform:'scale(1)',boxShadow:'0 0 0 rgba(227,183,91,0)'}],{duration:260,easing:'ease-out'});
+  const arrive=n=>{got++;if(cnt&&num.isConnected)num.textContent=String(got>=n?r1(c1):r1(c0+(c1-c0)*got/n));bump()};
+  const rnd=(a,b)=>a+Math.random()*(b-a),[fx,fy]=from,lbl='+'+nf(amt);
+  const go=(e,kf,o)=>{const a=e.animate(kf,Object.assign({fill:'both'},o));a.onfinish=()=>{e.remove();o.n&&arrive(o.n)};return a};
+  if(v===1){
+    const n=10+k*7,dt=1/60,FALL=100,HOLD=16,SUCK=34;
+    for(let i=0;i<n;i++){
+      const s=rnd(20,28),h=s/2;let x=fx+rnd(-75,75),y=fy,vx=rnd(-290,290),vy=rnd(-760,-250);
+      const floor=H-68-h-rnd(0,34),spin=rnd(7,15),pts=[];let a=rnd(0,6);
+      for(let f=0;f<FALL;f++){pts.push([x,y,Math.cos(a),1]);vy+=2100*dt;x+=vx*dt;y+=vy*dt;a+=spin*dt;
+        if(x<h+4){x=h+4;vx=Math.abs(vx)*.6}if(x>W-4-h){x=W-4-h;vx=-Math.abs(vx)*.6}
+        if(y>floor){y=floor;vx*=.6;if(vy>260)vy=-vy*.32;else{vy=0;vx*=.85;a+=(0-(a%6.283))*.2}}}
+      const wait=HOLD+i*1.5|0;for(let f=0;f<wait;f++)pts.push([x,y,1,1]);
+      const x0=x,y0=y,mx=x0*.6+rnd(-70,70),my=rnd(H*.39,H*.59);
+      for(let f=1;f<=SUCK;f++){const t=Math.pow(f/SUCK,2.1),u=1-t;pts.push([u*u*x0+2*u*t*mx+t*t*TX,u*u*y0+2*u*t*my+t*t*TY,1,1-.4*t])}
+      go(cfxEl('',cfxCoin(s)),pts.map(q=>({transform:`translate(${(q[0]-h).toFixed(1)}px,${(q[1]-h).toFixed(1)}px) scale(${(Math.max(.12,Math.abs(q[2]))*q[3]).toFixed(3)},${q[3].toFixed(3)})`})),{duration:pts.length*1000/60,n});
+    }
+  }else if(v===3){
+    const S2=112,h=S2/2,cx=W/2,cy=Math.round(H*.39);
+    const gl=cfxEl('width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,rgba(227,183,91,.38),rgba(227,183,91,0) 68%)');
+    go(gl,[{opacity:0,transform:`translate(${cx-140}px,${cy-140}px) scale(.4)`},{opacity:1,transform:`translate(${cx-140}px,${cy-140}px) scale(1)`,offset:.45},{opacity:1,transform:`translate(${cx-140}px,${cy-140}px) scale(1.08)`,offset:.7},{opacity:0,transform:`translate(${cx-140}px,${cy-140}px) scale(.6)`}],{duration:2000});
+    const e=cfxEl('filter:drop-shadow(0 8px 18px rgba(0,0,0,.55))',cfxCoin(S2,lbl));
+    const at=(x,y,sc,rot)=>`translate(${x-h}px,${y-h}px) perspective(700px) scale(${sc}) rotateY(${rot}deg)`;
+    const a=e.animate([{transform:at(fx,fy,.2,0),easing:'cubic-bezier(.2,.8,.25,1)'},{transform:at(cx,cy,1,720),offset:.48,easing:'ease-in-out'},{transform:at(cx,cy-12,1.08,720),offset:.72,easing:'cubic-bezier(.6,-0.25,.8,.6)'},{transform:at(TX,TY,.18,720)}],{duration:1900,fill:'both'});
+    a.onfinish=()=>{e.remove();arrive(1);
+      for(let j=0;j<2;j++)go(cfxEl('width:48px;height:48px;box-sizing:border-box;border-radius:50%;border:3px solid #E3B75B'),[{transform:`translate(${TX-24}px,${TY-24}px) scale(.3)`,opacity:1},{transform:`translate(${TX-24}px,${TY-24}px) scale(${2.2+j})`,opacity:0}],{duration:650,delay:j*120,easing:'ease-out'});
+      for(let j=0;j<8;j++){const ang=j*Math.PI/4;go(cfxEl('width:8px;height:8px;border-radius:50%;background:#F0C96E'),[{transform:`translate(${TX-4}px,${TY-4}px)`,opacity:1},{transform:`translate(${TX-4+Math.cos(ang)*70}px,${TY-4+Math.sin(ang)*70}px) scale(.2)`,opacity:0}],{duration:600,easing:'ease-out'})}};
+  }else if(v===4){
+    const n=6+k*4,s=26,h=s/2,P=[[Math.min(W-30,fx+120),fy],[-90,fy+230],[10,-70],[TX,TY]],kf=[];
+    for(let f=0;f<=48;f++){let t=f/48;t=t*t*(3-2*t);const u=1-t,b=[u*u*u,3*u*u*t,3*u*t*t,t*t*t];
+      const x=b.reduce((a,w,j)=>a+w*P[j][0],0),y=b.reduce((a,w,j)=>a+w*P[j][1],0),sc=f<6?.3+f/6*.7:f>40?1-(f-40)/8*.45:1;
+      kf.push({transform:`translate(${(x-h).toFixed(1)}px,${(y-h).toFixed(1)}px) scale(${(sc*Math.max(.15,Math.abs(Math.cos(f*.28)))).toFixed(3)},${sc.toFixed(3)})`,opacity:f===0?0:1})}
+    for(let i=0;i<n;i++)go(cfxEl('',cfxCoin(s)),kf,{duration:1050,delay:i*70,n});
+  }else{
+    const e=cfxEl('display:flex;align-items:center;gap:7px;padding:7px 12px 7px 8px;border-radius:99px;background:#E3B75B;color:#171103;font:700 14px var(--hf);box-shadow:0 0 24px rgba(227,183,91,.7);white-space:nowrap',cfxCoin(24)+esc(lbl));
+    const x0=Math.min(W-90,fx+40),y0=fy-19;
+    go(e,[{transform:`translate(${x0}px,${y0}px) scale(.3)`,opacity:0},{transform:`translate(${x0}px,${y0-30}px) scale(1.15)`,opacity:1,offset:.25},{opacity:1,offset:.85},{transform:`translate(${TX-30}px,${TY-19}px) scale(.35)`,opacity:0}],{duration:1250,easing:'cubic-bezier(.55,-0.2,.3,1)',n:1});
+  }
 }
 function fxRank(ri){
   const o=document.createElement('div');o.id='rkfx';
