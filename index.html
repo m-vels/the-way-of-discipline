@@ -4297,8 +4297,12 @@ function miniMorph(open){
   if(!fxOK()||!h||!card||!mm||!hm||!document.body.animate)return done();
   m.classList.add('o','mg');h.style.visibility='hidden';
   const hr=h.getBoundingClientRect(),cr=card.getBoundingClientRect(),hmr=hm.getBoundingClientRect(),mmr=mm.getBoundingClientRect();
-  const g=document.createElement('div');g.className='mgh';m.firstElementChild.prepend(g);
-  const box=(r,rad)=>({left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px',borderRadius:rad+'px'});
+  const g=document.createElement('div');g.className='mgh';
+  // При раскрытии рамка движется со страницей, даже если прокрутка ещё не закончилась.
+  const offsetY=open?0:window.scrollY;
+  if(open)m.firstElementChild.prepend(g);
+  else{g.style.position='absolute';g.style.zIndex='19';document.body.appendChild(g)}
+  const box=(r,rad)=>({left:r.left+'px',top:(r.top+offsetY)+'px',width:r.width+'px',height:r.height+'px',borderRadius:rad+'px'});
   const medT=`translate(${hmr.left-mmr.left}px,${hmr.top-mmr.top}px) scale(${hmr.width/mmr.width})`;
   const o={duration:open?190:210,easing:'cubic-bezier(.3,.9,.3,1)',fill:'both'},ks=open?[box(hr,20),box(cr,16)]:[box(cr,16),box(hr,20)];
   const fade=[...card.children].filter(e=>e!==mm).concat([...m.querySelectorAll('.pill')]),strip=m.firstElementChild;
