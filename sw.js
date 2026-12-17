@@ -1,9 +1,10 @@
 /* Офлайн-режим «Путь Дисциплины».
    Сначала сеть, кэш только запасной: обновления приходят сразу, без интернета открывается последняя версия.
    Адрес m-vels.github.io общий для всех сайтов на GitHub Pages и для беты, поэтому этот файл
-   трогает только свой кэш (put-discipliny-v1) и не обслуживает папку beta. */
-const CACHE='put-discipliny-v1';
-const FILES=['./','./index.html','./manifest.json','./icon-180.png','./icon-192.png','./icon-512.png'];
+   трогает только свой кэш (put-discipliny-v2) и не обслуживает папку beta. */
+/* v0.0.26: новый кэш (v2), потому что добавлены шрифты; старый put-discipliny-v1 удалится при активации */
+const CACHE='put-discipliny-v2';
+const FILES=['./','./index.html','./manifest.json','./icon-180.png','./icon-192.png','./icon-512.png','./fonts/manrope-cyrillic.woff2','./fonts/manrope-latin.woff2','./fonts/unbounded-cyrillic.woff2','./fonts/unbounded-latin.woff2'];
 /* Если первая загрузка не удалась, кэш дозаполнится при следующих открытиях с интернетом */
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).catch(()=>{}));self.skipWaiting()});
 /* Удаляем только свои старые кэши: кэш беты и других сайтов не трогаем */
