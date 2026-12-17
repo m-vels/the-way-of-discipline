@@ -1,7 +1,8 @@
 /* Офлайн-режим ТЕСТОВОЙ версии (папка beta). Свой кэш с приставкой beta:
    этот файл не читает и не удаляет кэш рабочей версии (put-discipliny-v1). */
-const CACHE='put-discipliny-beta-v1';
-const FILES=['./','./index.html','./manifest.json'];
+const CACHE='put-discipliny-beta-v2';
+/* beta.11: шрифты лежат рядом, чтобы вид не зависел от сети */
+const FILES=['./','./index.html','./manifest.json','./fonts/manrope-cyrillic.woff2','./fonts/manrope-latin.woff2','./fonts/unbounded-cyrillic.woff2','./fonts/unbounded-latin.woff2'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).catch(()=>{}));self.skipWaiting()});
 /* Удаляем только свои старые кэши беты, рабочие не трогаем */
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('put-discipliny-beta')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
