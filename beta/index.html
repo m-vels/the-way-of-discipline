@@ -257,6 +257,8 @@ h3.row{margin:24px 4px 8px}
 
 .fxPage{position:fixed;inset:0;overflow:hidden;z-index:12;pointer-events:none;background:var(--bg)}
 html{overflow-x:clip}
+/* beta.14: обрезка на body, а не только на html: у html она уходит в окно, и iPhone всё равно видит страницу шире экрана, пока новый экран въезжает сбоку, и на миг уменьшает масштаб */
+body{overflow-x:clip}
 #nv{z-index:30}
 .nzbox,.nzc i{position:relative}
 .nzc i .ink{position:absolute;inset:-1px;border-radius:50%;background:var(--a);display:grid;place-items:center}
@@ -264,7 +266,7 @@ html{overflow-x:clip}
 #mini .med{overflow:visible}
 </style></head><body><div id="app"></div><nav id="nv"></nav><div id="ov" onclick="if(event.target===this)cm()"><div id="mb"></div></div><div id="ts"></div><script>
 /* ПУТЬ ДИСЦИПЛИНЫ: автономная сборка (GitHub Pages / iOS PWA), схема данных v4, миграция v1/v2/v3, IndexedDB-зеркало, метрики направлений, журнал достижений, аттестации 0–7, прогнозы, сверка Экранного времени и движок ачивок Этапа 3.1. */
-let TS=0;const APP_VER='the-way-of-discipline_v0.0.24-beta.13';
+let TS=0;const APP_VER='the-way-of-discipline_v0.0.24-beta.14';
 /* ТЕСТОВАЯ ВЕРСИЯ (папка beta): свои ключи хранения, рабочие ключи (pult_v3, pult_gh, put_discipliny_db) не читаются и не трогаются */
 const BETA=1,IDB_NAME='beta_put_discipliny_db';
 const LK='beta_pult_v3',OLD_KEYS=[],MAX_BK_BYTES=65536,LS_LIMIT_BYTES=5242880;
