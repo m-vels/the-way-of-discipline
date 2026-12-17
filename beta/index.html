@@ -4166,6 +4166,12 @@ function stt(){
       if(had)el.setAttribute('data-th',had);else el.removeAttribute('data-th');S=k74;
       T('74. Тема: по умолчанию тёмная, выбор «Тёмная / Светлая / Как в iPhone» в «Ещё» хранится и в бэкапе; светлая меняет фон и текст',()=>df74&&bk74&&ui74&&set74&&bad74&&of74&&dBg==='#08120F'&&lBg==='#F3EFE4'&&lTx==='#1B2821');
     }
+    {
+      /* 75. beta.14: при смене вкладки новый экран въезжает сбоку (translateX на 100vw) и не должен делать страницу шире экрана — иначе iPhone на миг уменьшает масштаб и экран «уезжает» */
+      const pr75=document.createElement('div');pr75.style.cssText='height:1px;transform:translateX(100vw)';document.body.append(pr75);
+      const se75=document.scrollingElement||document.documentElement,w75=se75.scrollWidth<=se75.clientWidth+1;pr75.remove();
+      T('75. Смена вкладки не расширяет страницу: сдвинутый за край экран обрезается, iPhone не уменьшает масштаб',()=>w75);
+    }
     T('73. Медальон: шаг за новое дело, без поворота при смене уровня, отмене, смене дня и открытой карточке',()=>
       fxWheelStep(45,true,true,1,2)===90&&fxWheelStep(45,true,true,2,2)===45&&
       fxWheelStep(45,true,true,2,1)===45&&fxWheelStep(45,true,false,1,2)===45&&
