@@ -23,6 +23,16 @@
   --hf:"Unbounded","Manrope",-apple-system,Roboto,Arial,sans-serif;
   --e:cubic-bezier(.2,.8,.2,1);
   box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+/* beta.13: медальон «выкл» и иконки — тоже через цвета темы */
+:root{--mdS:#2A3D34;--mdF:#15261F;--mdT:#F2EEE3;--br2:#BFC7C2;--br3:#C08A5E;--ovl:rgba(3,8,6,.64);--rkb:rgba(3,8,6,.94);--sh:rgba(0,0,0,.3)}
+/* beta.13: светлая тема «пергамент» (макеты Claude Design, холст «Путь Дисциплины: новый дизайн»): то же золото, только темнее, чтобы читалось на светлом */
+:root[data-th="l"]{color-scheme:light;
+  --bg:#F3EFE4;--cd:#FFFDF8;--s2:#EBE5D5;--tr:#E3DCC8;--ln:#E6DFCD;--hl:rgba(27,40,33,.09);
+  --tx:#1B2821;--mu:#5B6157;--mu2:#767364;
+  --a:#966B18;--a2:#D8C08C;--ad:#FFFCF3;--al:rgba(150,107,24,.42);--gs:rgba(150,107,24,.10);--gt:#966B18;
+  --g:#3D7F58;--gb:#D8C08C;--o:#A9622A;--r:#A4473B;--rb:#A4473B;--b:#5E7F72;--bl:#5E7F72;
+  --mz:#E3DCC8;--mn:#EBE5D5;--m1:#E6D3A6;--m2:#C9A158;--m3:#966B18;
+  --mdS:#D6C49C;--mdF:#F0EADB;--mdT:#1B2821;--br2:#8C948F;--br3:#A9622A;--ovl:rgba(27,40,33,.38);--rkb:rgba(243,239,228,.96);--sh:rgba(60,48,20,.14)}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{background:var(--bg);color:var(--tx);font:500 16px/1.45 "Manrope",-apple-system,"SF Pro Text",Roboto,Arial,sans-serif;font-variant-numeric:tabular-nums}
 b,strong{font-weight:600}
@@ -149,7 +159,7 @@ h3.row{margin:24px 4px 8px}
 .spot{display:inline-flex;align-items:center;gap:4px;background:var(--bg);border:1px solid var(--hl);border-radius:8px;padding:4px 8px;font-size:13px;margin:2px 4px 2px 0;cursor:pointer}
 .spot.ok{border-color:rgba(109,179,140,.5);color:var(--g);text-decoration:line-through;opacity:.8}
 .lvb{background:none;padding:0;font-size:18px;font-weight:600;text-align:left}
-.stk{position:sticky;bottom:calc(env(safe-area-inset-bottom,0px) + 72px);z-index:4;box-shadow:0 8px 16px rgba(0,0,0,.3)}
+.stk{position:sticky;bottom:calc(env(safe-area-inset-bottom,0px) + 72px);z-index:4;box-shadow:0 8px 16px var(--sh)}
 .stkr{position:sticky;bottom:calc(env(safe-area-inset-bottom,0px) + 64px);z-index:4;background:var(--bg);padding:8px 0}
 
 /* ---------- «Прогресс» ---------- */
@@ -181,7 +191,7 @@ h3.row{margin:24px 4px 8px}
 .lvx{width:100%;min-height:48px;margin-top:8px;background:none;color:var(--mu);font-size:13px;font-weight:600}
 
 /* ---------- «Спорт» ---------- */
-.woT{position:sticky;top:calc(env(safe-area-inset-top,0px) + 4px);z-index:5;box-shadow:0 8px 16px rgba(0,0,0,.25)}
+.woT{position:sticky;top:calc(env(safe-area-inset-top,0px) + 4px);z-index:5;box-shadow:0 8px 16px var(--sh)}
 .woT.fl{animation:woFl .5s 2 alternate}@keyframes woFl{to{background:var(--a2);color:var(--tx)}}
 .woS{margin-top:8px;font-size:13px;color:var(--mu);text-transform:none;letter-spacing:0}
 .woC{font-size:52px;font-weight:600;line-height:1.1;font-variant-numeric:tabular-nums}
@@ -207,7 +217,7 @@ h3.row{margin:24px 4px 8px}
 .nb u{position:absolute;top:4px;right:22%;width:8px;height:8px;border-radius:50%;background:var(--a)}
 
 /* ---------- листы, тосты ---------- */
-#ov{position:fixed;inset:0;background:rgba(3,8,6,.64);display:none;align-items:flex-end;justify-content:center;z-index:50}#ov.o{display:flex}
+#ov{position:fixed;inset:0;background:var(--ovl);display:none;align-items:flex-end;justify-content:center;z-index:50}#ov.o{display:flex}
 #mb{background:var(--cd);width:100%;max-width:520px;border-radius:20px 20px 0 0;border-top:1px solid var(--hl);padding:8px 16px calc(16px + env(safe-area-inset-bottom,0px));max-height:88%;overflow:auto;position:relative}
 #mb::before{content:'';display:block;width:40px;height:4px;border-radius:2px;background:var(--tr);margin:0 auto 12px}
 .mbx{position:sticky;top:0;float:right;z-index:3;width:36px;height:36px;margin:-4px -4px 4px 8px;border-radius:50%;background:var(--s2);color:var(--tx);font-size:16px;font-weight:600;line-height:36px;text-align:center;padding:0}
@@ -227,7 +237,7 @@ h3.row{margin:24px 4px 8px}
 .fxs{display:none}
 .fxspin{animation:fxSpin 1.4s var(--e) both}
 @keyframes fxSpin{to{transform:rotate(360deg)}}
-#rkfx{position:fixed;inset:0;z-index:70;background:rgba(3,8,6,.94);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;animation:fxDark .5s ease both}
+#rkfx{position:fixed;inset:0;z-index:70;background:var(--rkb);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;animation:fxDark .5s ease both}
 @keyframes fxDark{from{opacity:0}}
 #rkfx .st{position:relative;width:260px;height:260px}
 #rkfx .st>svg{width:260px;height:260px;overflow:visible}
@@ -253,7 +263,7 @@ html{overflow-x:clip}
 #mini .med{overflow:visible}
 </style></head><body><div id="app"></div><nav id="nv"></nav><div id="ov" onclick="if(event.target===this)cm()"><div id="mb"></div></div><div id="ts"></div><script>
 /* ПУТЬ ДИСЦИПЛИНЫ: автономная сборка (GitHub Pages / iOS PWA), схема данных v4, миграция v1/v2/v3, IndexedDB-зеркало, метрики направлений, журнал достижений, аттестации 0–7, прогнозы, сверка Экранного времени и движок ачивок Этапа 3.1. */
-let TS=0;const APP_VER='the-way-of-discipline_v0.0.24-beta.12';
+let TS=0;const APP_VER='the-way-of-discipline_v0.0.24-beta.13';
 /* ТЕСТОВАЯ ВЕРСИЯ (папка beta): свои ключи хранения, рабочие ключи (pult_v3, pult_gh, put_discipliny_db) не читаются и не трогаются */
 const BETA=1,IDB_NAME='beta_put_discipliny_db';
 const LK='beta_pult_v3',OLD_KEYS=[],MAX_BK_BYTES=65536,LS_LIMIT_BYTES=5242880;
@@ -428,7 +438,7 @@ const mk=()=>({
   anti:{since:'',got:{},seen:[]},
   chal:{},
   wo:woBlank(),
-  settings:{coinsForReligion:true,realCap:2,strict:false,allowanceTarget:60,fajrTrack:false,quranMem:false,antiEmbellish:false,coinFx:2}
+  settings:{coinsForReligion:true,realCap:2,strict:false,allowanceTarget:60,fajrTrack:false,quranMem:false,antiEmbellish:false,coinFx:2,theme:'d'}
 });
 
 const CAT_MAP={'Мелочи':'small','Выход':'out','Вечер и день':'rest','Желания':'wish'};
@@ -541,7 +551,9 @@ function norm(r){
     quranMem:!!rs.quranMem,
     antiEmbellish:!!rs.antiEmbellish,
     /* beta.7: вид анимации монет (1 Россыпь, 2 Как опыт, 3 Чеканка, 4 Струя), только вид */
-    coinFx:[1,2,3,4].includes(+rs.coinFx)?+rs.coinFx:2
+    coinFx:[1,2,3,4].includes(+rs.coinFx)?+rs.coinFx:2,
+    /* beta.13: тема оформления ('d' тёмная, 'l' светлая, 's' как в системе телефона), только вид */
+    theme:['d','l','s'].includes(rs.theme)?rs.theme:'d'
   };
   o.screen.allowance.target=o.settings.allowanceTarget;
   const ks=Object.keys(o.days).sort();
@@ -1773,12 +1785,12 @@ const COIN_G='<g transform="translate(36 36) scale(2)" fill="none" stroke="#1410
 /* beta.11: восьмиконечная звезда — подпись приложения. Латунь (тон внутри одного золота) у ранга, монеты и листа уровня; у сетки направлений тихий контур */
 const MED_DEF='<defs><linearGradient id="brs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F0D088"/><stop offset=".55" stop-color="#E0B65C"/><stop offset="1" stop-color="#B8903F"/></linearGradient><linearGradient id="brs2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C9A04E"/><stop offset="1" stop-color="#8E6E2E"/></linearGradient></defs>';
 function med(sz,txt,on=1,fs=40,lab=''){
-  const s=on?'url(#brs2)':'#2A3D34',f=on?'url(#brs)':'#15261F',tc=on?'#14100A':'#F2EEE3',t=String(txt);
-  const inner=t.charAt(0)==='<'?t:lab?`<text x="60" y="47" text-anchor="middle" font-family="Manrope,Arial,sans-serif" font-weight="600" font-size="11" letter-spacing=".6" fill="${tc}" opacity=".7">${lab}</text><text x="60" y="82" text-anchor="middle" font-family="Unbounded,Arial,sans-serif" font-weight="600" font-size="${fs}" fill="${tc}">${esc(t)}</text>`:`<text x="60" y="61" text-anchor="middle" dominant-baseline="central" font-family="Unbounded,Arial,sans-serif" font-weight="600" font-size="${fs}" fill="${tc}">${esc(t)}</text>`;
-  return`<svg class="med" width="${sz}" height="${sz}" viewBox="0 0 120 120" aria-hidden="true">${on?MED_DEF:''}<g fill="#0E1C18" stroke="${s}" stroke-width="${on?3:2}" stroke-linejoin="round"><rect x="19" y="19" width="82" height="82" rx="6"/><rect x="19" y="19" width="82" height="82" rx="6" transform="rotate(45 60 60)"/></g><circle cx="60" cy="60" r="47" fill="#0E1C18"/><circle cx="60" cy="60" r="41" fill="${f}"/>${on?'<circle cx="60" cy="60" r="40" fill="none" stroke="#FFF3CF" stroke-opacity=".35" stroke-width="1"/>':''}${inner}</svg>`;
+  const s=on?'url(#brs2)':'var(--mdS)',f=on?'url(#brs)':'var(--mdF)',tc=on?'#14100A':'var(--mdT)',t=String(txt);
+  const inner=t.charAt(0)==='<'?t:lab?`<text x="60" y="47" text-anchor="middle" font-family="Manrope,Arial,sans-serif" font-weight="600" font-size="11" letter-spacing=".6" style="fill:${tc}" opacity=".7">${lab}</text><text x="60" y="82" text-anchor="middle" font-family="Unbounded,Arial,sans-serif" font-weight="600" font-size="${fs}" style="fill:${tc}">${esc(t)}</text>`:`<text x="60" y="61" text-anchor="middle" dominant-baseline="central" font-family="Unbounded,Arial,sans-serif" font-weight="600" font-size="${fs}" style="fill:${tc}">${esc(t)}</text>`;
+  return`<svg class="med" width="${sz}" height="${sz}" viewBox="0 0 120 120" aria-hidden="true">${on?MED_DEF:''}<g style="fill:var(--cd);stroke:${s}" stroke-width="${on?3:2}" stroke-linejoin="round"><rect x="19" y="19" width="82" height="82" rx="6"/><rect x="19" y="19" width="82" height="82" rx="6" transform="rotate(45 60 60)"/></g><circle cx="60" cy="60" r="47" style="fill:var(--cd)"/><circle cx="60" cy="60" r="41" style="fill:${f}"/>${on?'<circle cx="60" cy="60" r="40" fill="none" stroke="#FFF3CF" stroke-opacity=".35" stroke-width="1"/>':''}${inner}</svg>`;
 }
 /* Бета: смайлики телефона заменяются векторными иконками в цветах сайта (только вид; данные и тексты в памяти не меняются) */
-const EI_C={g:'#6DB38C',a:'#E0B65C',o:'#C98A4B',r:'#B85C52',m:'#A3B1A6',b3:'#C08A5E',b2:'#BFC7C2',b1:'#E0B65C',dm:'#A3B1A6'};
+const EI_C={g:'var(--g)',a:'var(--a)',o:'var(--o)',r:'var(--r)',m:'var(--mu)',b3:'var(--br3)',b2:'var(--br2)',b1:'var(--a)',dm:'var(--mu)'};
 const EI_P={
   chart:'<path d="M4 20h16M7 17v-5M12 17V7M17 17v-8"/>',
   down:'<path d="M4 5v14h16M8 9l4 4 3-3 5 6"/>',
@@ -1866,7 +1878,7 @@ function eiWalk(r){
 if(typeof MutationObserver!=='undefined')new MutationObserver(rs=>{rs.forEach(x=>{if(x.type==='characterData')eiText(x.target);else x.addedNodes.forEach(eiWalk)})}).observe(document.documentElement,{childList:true,subtree:true,characterData:true});
 document.addEventListener('DOMContentLoaded',()=>eiWalk(document.body));
 /* Ромбы ступеней ачивок: золотой взят, тёмный ещё нет */
-const dmd=on=>`<svg viewBox="0 0 20 20" aria-hidden="true"><g fill="${on?'#E0B65C':'#2A3D34'}"><rect x="5" y="5" width="10" height="10" rx="1.5"/><rect x="5" y="5" width="10" height="10" rx="1.5" transform="rotate(45 10 10)"/></g></svg>`;
+const dmd=on=>`<svg viewBox="0 0 20 20" aria-hidden="true"><g style="fill:${on?'var(--a)':'var(--mdS)'}"><rect x="5" y="5" width="10" height="10" rx="1.5"/><rect x="5" y="5" width="10" height="10" rx="1.5" transform="rotate(45 10 10)"/></g></svg>`;
 const segs=l=>`<span class="sg">${[1,2,3].map(x=>`<i class="${x<=l?'on':''}"></i>`).join('')}</span>`;
 function pills(g){return`<span class="row" style="gap:6px"><span class="pill"><svg viewBox="0 0 24 24" stroke="currentColor" aria-label="серия">${IC.fire}</svg>${g.run}</span><span class="pill pc"><svg viewBox="0 0 24 24" stroke="currentColor" aria-label="монеты">${IC.coin}</svg><b class="pcn" style="font-weight:inherit">${g.coins}</b></span></span>`}
 function rkPc(g){const r=RK[g.ri],nx=RK[g.ri+1];return nx?Math.min(100,(g.xp-r[0])/(nx[0]-r[0])*100):100}
@@ -3341,9 +3353,24 @@ function setCard(){
   ${stp('realCap','Реальных трат в неделю',stg.realCap)}${stp('allowanceTarget','Цель лимита экрана, мин/день',stg.allowanceTarget)}
   <div class="strow"><span class="mu">Анти-ачивка «Приукраситель»</span><span class="mu">не используется</span></div>
   <div style="padding:12px 0 14px;border-top:1px solid var(--ln)"><span style="display:block;margin-bottom:8px">Анимация монет</span><div class="segc">${CFX.map((q,k)=>`<button class="${stg.coinFx===k+1?'on':''}" onclick="cfxSet(${k+1},this)">${q[0]}</button>`).join('')}</div><div class="mu" style="font-size:13px;margin-top:8px">${CFX[stg.coinFx-1][1]}</div></div>
+  <div style="padding:12px 0 14px;border-top:1px solid var(--ln)"><span style="display:block;margin-bottom:8px">Тема</span><div class="segc">${THM.map(q=>`<button class="${stg.theme===q[0]?'on':''}" aria-pressed="${stg.theme===q[0]?'true':'false'}" onclick="thSet('${q[0]}')">${q[1]}</button>`).join('')}</div><div class="mu" style="font-size:13px;margin-top:8px">${THM.find(q=>q[0]===stg.theme)[2]}</div></div>
   </div>`;
 }
 function tgSet(k){S.settings[k]=!S.settings[k];save();rd()}
+/* beta.13: тема. Хранится в S.settings.theme (переживает norm и бэкап), на экран ставится атрибутом data-th у <html> */
+const THM=[['d','Тёмная','Ночной изумруд с золотом'],['l','Светлая','Тёплый пергамент с тем же золотом'],['s','Как в iPhone','Светлая днём и тёмная ночью, как выбрано в настройках телефона']];
+const thMQ=typeof window!=='undefined'&&window.matchMedia?window.matchMedia('(prefers-color-scheme: light)'):null;
+const thOf=v=>v==='l'?'l':v==='s'?(thMQ&&thMQ.matches?'l':'d'):'d';
+function thApply(){
+  const v=thOf(S&&S.settings&&S.settings.theme),el=document.documentElement;
+  if(v==='l')el.setAttribute('data-th','l');else el.removeAttribute('data-th');
+  const m=document.querySelector('meta[name="theme-color"]'),c=getComputedStyle(el).getPropertyValue('--bg').trim();
+  if(m&&c)m.setAttribute('content',c);
+}
+/* цвет фона темы для анимации узкой шапки: a=0 прозрачный, a=1 сплошной */
+function thBg(a){const c=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim()||'#08120F';if(a)return c;const h=c.replace('#','');return h.length===6?`rgba(${parseInt(h.slice(0,2),16)},${parseInt(h.slice(2,4),16)},${parseInt(h.slice(4,6),16)},0)`:'transparent'}
+function thSet(v){if(!THM.some(q=>q[0]===v))return;S.settings.theme=v;save();rd()}
+if(thMQ){const f=()=>{if(!TS&&S&&S.settings&&S.settings.theme==='s')thApply()};thMQ.addEventListener?thMQ.addEventListener('change',f):thMQ.addListener&&thMQ.addListener(f)}
 /* beta.7: выбор анимации монет; после выбора она проигрывается от кнопки к счётчику монет */
 function cfxSet(v,btn){if(![1,2,3,4].includes(v))return;const r=btn&&btn.getBoundingClientRect?btn.getBoundingClientRect():null;S.settings.coinFx=v;save();rd();if(r&&r.height)cfxPlay(v,[r.left+r.width/2,r.top+r.height/2],3,null,null)}
 async function forceAppUpdate(){
@@ -4126,6 +4153,18 @@ function stt(){
       const src72=[...document.scripts].map(x=>x.textContent).join(''),noShadowBump=!/bump=\(\)=>[^;]*boxShadow/.test(src72);
       T('72. Плавность и шапка: полёты опыта и монет без «пустых» кадров, звон счётчика без тени; узкая шапка закреплена на «Прогрессе», «Магазине», «Ачивках», на «Спорте» и «Ещё» нет',()=>kOk72&&stk72.p&&stk72.r&&stk72.a&&!stk72.w&&!stk72.s&&noShadowBump&&typeof miniMorph==='function');
     }
+    {
+      /* 74. beta.13: тема — по умолчанию тёмная, мусор в norm даёт тёмную, выбор переживает бэкап, кнопки в «Ещё», в светлой другие цвета фона и текста */
+      const df74=mk().settings.theme==='d'&&norm({version:4,settings:{theme:'x'}}).settings.theme==='d'&&norm({version:4,settings:{}}).settings.theme==='d'&&norm({version:4,settings:{theme:'l'}}).settings.theme==='l';
+      const k74=S;S=mk();S.settings.theme='s';const bk74=unpackBackup(packBackup(S)).settings.theme==='s';
+      const sv74=vS(),ui74=THM.every(q=>sv74.includes(q[1]))&&sv74.includes("thSet('l')");
+      thSet('l');const set74=S.settings.theme==='l';thSet('z');const bad74=S.settings.theme==='l';
+      const of74=thOf('d')==='d'&&thOf('l')==='l'&&['d','l'].includes(thOf('s'));
+      const el=document.documentElement,had=el.getAttribute('data-th'),cs=()=>getComputedStyle(el).getPropertyValue('--bg').trim();
+      el.removeAttribute('data-th');const dBg=cs();el.setAttribute('data-th','l');const lBg=cs(),lTx=getComputedStyle(el).getPropertyValue('--tx').trim();
+      if(had)el.setAttribute('data-th',had);else el.removeAttribute('data-th');S=k74;
+      T('74. Тема: по умолчанию тёмная, выбор «Тёмная / Светлая / Как в iPhone» в «Ещё» хранится и в бэкапе; светлая меняет фон и текст',()=>df74&&bk74&&ui74&&set74&&bad74&&of74&&dBg==='#08120F'&&lBg==='#F3EFE4'&&lTx==='#1B2821');
+    }
     T('73. Медальон: шаг за новое дело, без поворота при смене уровня, отмене, смене дня и открытой карточке',()=>
       fxWheelStep(45,true,true,1,2)===90&&fxWheelStep(45,true,true,2,2)===45&&
       fxWheelStep(45,true,true,2,1)===45&&fxWheelStep(45,true,false,1,2)===45&&
@@ -4170,6 +4209,7 @@ function vS(){
 }
 
 function rd(){
+  if(!TS)thApply();
   ev();
   const v={t:vT,w:vW,p:vP,r:vR,a:vA,s:vS}[tab];
   /* На вкладке тренировок шапки трекера нет: она ни на что там не влияет */
@@ -4317,7 +4357,7 @@ function miniMorph(open){
     ...[h.querySelector('.lvh > span'),h.querySelector('.s10')].filter(Boolean).map(el=>el.animate(reveal,{duration:o.duration,fill:'both'})),
     hm.animate(pathFor(full).map(k=>({...k,transformOrigin:'0 0'})),o),mm.animate(pathFor(tiny),o),
     ...fade.map(e=>e.animate(open?[{opacity:0},{opacity:0,offset:.14},{opacity:1}]:[{opacity:1},{opacity:0,offset:.52},{opacity:0}],{duration:o.duration,fill:'both'})),
-    strip.animate(open?[{backgroundColor:'rgba(8,19,16,0)'},{backgroundColor:'rgba(8,19,16,1)'}]:[{backgroundColor:'rgba(8,19,16,1)'},{backgroundColor:'rgba(8,19,16,0)'}],{duration:o.duration,fill:'both'})];
+    strip.animate(open?[{backgroundColor:thBg(0)},{backgroundColor:thBg(1)}]:[{backgroundColor:thBg(1)},{backgroundColor:thBg(0)}],{duration:o.duration,fill:'both'})];
   /* фон полосы проявляется, карточка без фона, пока призрак не доедет */
   miniAn[0].onfinish=()=>{const keep=miniAn;keep.forEach(a=>a.cancel());done()};
 }
