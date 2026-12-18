@@ -252,7 +252,7 @@ html{overflow-x:clip}
 #mini .med{overflow:visible}
 </style></head><body><div id="app"></div><nav id="nv"></nav><div id="ov" onclick="if(event.target===this)cm()"><div id="mb"></div></div><div id="ts"></div><script>
 /* ПУТЬ ДИСЦИПЛИНЫ: автономная сборка (GitHub Pages / iOS PWA), схема данных v4, миграция v1/v2/v3, IndexedDB-зеркало, метрики направлений, журнал достижений, аттестации 0–7, прогнозы, сверка Экранного времени и движок ачивок Этапа 3.1. */
-let TS=0;const APP_VER='the-way-of-discipline_v0.0.27';
+let TS=0;const APP_VER='the-way-of-discipline_v0.0.28';
 /* Рабочая версия: ключи хранения pult_v3, pult_gh и база put_discipliny_db (не менять) */
 const IDB_NAME='put_discipliny_db';
 const LK='pult_v3',OLD_KEYS=['pult_v2','pult_v1','pult','put_discipliny_v2'],MAX_BK_BYTES=65536,LS_LIMIT_BYTES=5242880;
@@ -1670,9 +1670,11 @@ function nmRow(n,sub,d){
 function tgNz(j){
   if(roDay())return;
   const d=ens(sel);
+  const wasNew=!!d.nv;
   if(!d.nv){d.nv=1;delete d.r.namaz}
   d.nz=(d.nz||0)^(1<<j);
-  nmSync(d);markEdit(d);save();rd();
+  /* Кружки намаза ничего не дают, а иша бывает в 23:58: отметка за прошлый день не ставит «правку задним числом». Перевод старого дня на новый вид — ставит */
+  nmSync(d);if(!(wasNew&&sel<ds()))markEdit(d);save();rd();
   fxPrayer(j,d.nz);
 }
 /* Бета: подсказка, что уровень меняется по кругу (только текст, расчёт не трогает) */
@@ -4121,6 +4123,19 @@ function stt(){
       const keepTab72=tab,stk72={};['p','r','a','w','s'].forEach(x=>{tab=x;stk72[x]=hd1().includes('hd2 stk')});tab=keepTab72;
       const src72=[...document.scripts].map(x=>x.textContent).join(''),noShadowBump=!/bump=\(\)=>[^;]*boxShadow/.test(src72);
       T('72. Плавность и шапка: полёты опыта и монет без «пустых» кадров, звон счётчика без тени; узкая шапка закреплена на «Прогрессе», «Магазине», «Ачивках», на «Спорте» и «Ещё» нет',()=>kOk72&&stk72.p&&stk72.r&&stk72.a&&!stk72.w&&!stk72.s&&noShadowBump&&typeof miniMorph==='function');
+    }
+    {
+      /* 74. Кружок намаза за прошлый день без пометки правки; суннаты, мечеть, база и старый вид дня — с пометкой */
+      const y=ad(t,-1);S=mk();sel=y;
+      S.days[y]=Object.assign(mkd(0),{nv:1,nz:15,rv:RV});
+      tgNz(4);const nz1=S.days[y].nz===31&&!S.days[y].ed;tgNz(4);const nz2=S.days[y].nz===15&&!S.days[y].ed;
+      tgSn();const sn1=S.days[y].ed===1;
+      S.days[y].ed=0;tgMs();const ms1=S.days[y].ed===1;
+      S.days[y].ed=0;lvSet('quran',2);const lv1=S.days[y].ed===1;
+      S.days[y]=Object.assign(mkd(0),{r:{namaz:2}});tgNz(0);const old1=S.days[y].ed===1&&S.days[y].nv===1;
+      sel=t;S.days[t]=Object.assign(mkd(0),{nv:1,rv:RV});tgNz(4);const td1=S.days[t].nz===16&&!S.days[t].ed;
+      sel=keepSel;
+      T('74. Намаз за прошлый день: отметка кружка не ставит «правку задним числом»; суннаты, мечеть, база и перевод старого дня ставят',()=>nz1&&nz2&&sn1&&ms1&&lv1&&old1&&td1);
     }
     T('73. Медальон: шаг за новое дело, без поворота при смене уровня, отмене, смене дня и открытой карточке',()=>
       fxWheelStep(45,true,true,1,2)===90&&fxWheelStep(45,true,true,2,2)===45&&
