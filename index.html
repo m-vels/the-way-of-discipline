@@ -245,6 +245,8 @@ h3.row{margin:24px 4px 8px}
 
 .fxPage{position:fixed;inset:0;overflow:hidden;z-index:12;pointer-events:none;background:var(--bg)}
 html{overflow-x:clip}
+/* v0.0.29 (из beta.14): обрезка на body, а не только на html: у html она уходит в окно, и iPhone всё равно видит страницу шире экрана, пока новый экран въезжает сбоку, и на миг уменьшает масштаб */
+body{overflow-x:clip}
 #nv{z-index:30}
 .nzbox,.nzc i{position:relative}
 .nzc i .ink{position:absolute;inset:-1px;border-radius:50%;background:var(--a);display:grid;place-items:center}
@@ -252,7 +254,7 @@ html{overflow-x:clip}
 #mini .med{overflow:visible}
 </style></head><body><div id="app"></div><nav id="nv"></nav><div id="ov" onclick="if(event.target===this)cm()"><div id="mb"></div></div><div id="ts"></div><script>
 /* ПУТЬ ДИСЦИПЛИНЫ: автономная сборка (GitHub Pages / iOS PWA), схема данных v4, миграция v1/v2/v3, IndexedDB-зеркало, метрики направлений, журнал достижений, аттестации 0–7, прогнозы, сверка Экранного времени и движок ачивок Этапа 3.1. */
-let TS=0;const APP_VER='the-way-of-discipline_v0.0.28';
+let TS=0;const APP_VER='the-way-of-discipline_v0.0.29';
 /* Рабочая версия: ключи хранения pult_v3, pult_gh и база put_discipliny_db (не менять) */
 const IDB_NAME='put_discipliny_db';
 const LK='pult_v3',OLD_KEYS=['pult_v2','pult_v1','pult','put_discipliny_v2'],MAX_BK_BYTES=65536,LS_LIMIT_BYTES=5242880;
@@ -4136,6 +4138,12 @@ function stt(){
       sel=t;S.days[t]=Object.assign(mkd(0),{nv:1,rv:RV});tgNz(4);const td1=S.days[t].nz===16&&!S.days[t].ed;
       sel=keepSel;
       T('74. Намаз за прошлый день: отметка кружка не ставит «правку задним числом»; суннаты, мечеть, база и перевод старого дня ставят',()=>nz1&&nz2&&sn1&&ms1&&lv1&&old1&&td1);
+    }
+    {
+      /* 75. v0.0.29 (из beta.14): при смене вкладки новый экран въезжает сбоку (translateX на 100vw) и не должен делать страницу шире экрана — иначе iPhone на миг уменьшает масштаб и экран «уезжает» */
+      const pr75=document.createElement('div');pr75.style.cssText='height:1px;transform:translateX(100vw)';document.body.append(pr75);
+      const se75=document.scrollingElement||document.documentElement,w75=se75.scrollWidth<=se75.clientWidth+1;pr75.remove();
+      T('75. Смена вкладки не расширяет страницу: сдвинутый за край экран обрезается, iPhone не уменьшает масштаб',()=>w75);
     }
     T('73. Медальон: шаг за новое дело, без поворота при смене уровня, отмене, смене дня и открытой карточке',()=>
       fxWheelStep(45,true,true,1,2)===90&&fxWheelStep(45,true,true,2,2)===45&&
