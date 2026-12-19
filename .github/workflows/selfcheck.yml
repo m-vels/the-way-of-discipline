@@ -23,4 +23,4 @@ jobs:
       - name: Запуск stt() в тестовой версии (beta)
         run: node tests/selfcheck.js beta/index.html
       - name: Запуск stt() в V2 (расширенный режим)
-        run: node tests/selfcheck.js v2/app.html
+        run: node tests/selfcheck.js v2/index.html
