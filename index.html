@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Путь Дисциплины"><meta name="theme-color" content="#08120F"><link rel="preload" href="fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" type="image/png" href="icon-192.png"><title>Путь Дисциплины</title><style>
-/* ===== Путь Дисциплины · вид beta.11 (unslop) =====
+/* ===== Путь Дисциплины · вид beta.11 (unslop), в рабочей версии с v0.0.26 =====
    Один слой стилей вместо трёх (старый + «Бета» + правки).
    Мир: утро после Фаджра, тетрадь и латунь. Нейтральный изумрудный ряд, одно золото.
    Золото = «закрыто, заработано, следующий шаг, выбрано». Главная кнопка кремовая.
@@ -23,6 +23,17 @@
   --hf:"Unbounded","Manrope",-apple-system,Roboto,Arial,sans-serif;
   --e:cubic-bezier(.2,.8,.2,1);
   box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+/* beta.13: медальон «выкл» и иконки — тоже через цвета темы */
+:root{--mdS:#2A3D34;--mdF:#15261F;--mdT:#F2EEE3;--br2:#BFC7C2;--br3:#C08A5E;--ovl:rgba(3,8,6,.64);--rkb:rgba(3,8,6,.94);--sh:rgba(0,0,0,.3)}
+/* beta.13: светлая тема «пергамент» (макеты Claude Design, холст «Путь Дисциплины: новый дизайн»): то же золото, только темнее, чтобы читалось на светлом */
+:root[data-th="l"]{color-scheme:light;
+  --bg:#F3EFE4;--cd:#FFFDF8;--s2:#EBE5D5;--tr:#E3DCC8;--ln:#E6DFCD;--hl:rgba(27,40,33,.09);
+  --tx:#1B2821;--mu:#5B6157;--mu2:#767364;
+  --a:#966B18;--a2:#D8C08C;--ad:#FFFCF3;--al:rgba(150,107,24,.42);--gs:rgba(150,107,24,.10);--gt:#966B18;
+  --g:#3D7F58;--gb:#D8C08C;--o:#A9622A;--r:#A4473B;--rb:#A4473B;--b:#5E7F72;--bl:#5E7F72;
+  --mz:#E3DCC8;--mn:#EBE5D5;--m1:#E6D3A6;--m2:#C9A158;--m3:#966B18;
+  --mdS:#D6C49C;--mdF:#F0EADB;--mdT:#1B2821;--br2:#8C948F;--br3:#A9622A;--ovl:rgba(27,40,33,.38);--rkb:rgba(243,239,228,.96);--sh:rgba(60,48,20,.14)}
+:root[data-th="l"] .tgl::after{background:#FFFDF8;box-shadow:0 1px 3px rgba(60,48,20,.3)}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{background:var(--bg);color:var(--tx);font:500 16px/1.45 "Manrope",-apple-system,"SF Pro Text",Roboto,Arial,sans-serif;font-variant-numeric:tabular-nums}
 b,strong{font-weight:600}
@@ -75,6 +86,12 @@ h3.row{margin:24px 4px 8px}
 .tgl.on{background:var(--a)}.tgl.on::after{transform:translateX(20px);background:var(--ad)}
 .strow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid var(--hl);font-size:14px}.strow:first-of-type{border-top:0}
 .stp{display:flex;align-items:center;gap:8px}.stp .sq{font-size:20px;font-weight:600}.stp b{min-width:36px;text-align:center;font:600 16px var(--hf)}
+.setl{background:var(--cd);border:1px solid var(--hl);border-radius:16px;margin-bottom:14px;overflow:hidden}
+.setr{width:100%;display:flex;align-items:center;gap:12px;background:none;padding:11px 14px;min-height:58px;text-align:left;border-top:1px solid var(--hl)}.setr:first-child{border-top:0}
+.setr>span:nth-child(2){flex:1;min-width:0}.setr b{display:block;font-size:15px}.setr .mu{display:block;font-size:12px;margin-top:2px}
+.sti{flex:0 0 34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--a);color:#14100A}.sti svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.rul p{margin:0 0 8px;font-size:14px;line-height:1.45}.rul p:last-child{margin-bottom:0}
+.figw{display:grid;place-items:center;min-height:calc(100vh - 330px);padding:10px 0}.fig{display:block;width:min(92vw,380px);height:auto}
 .dz{margin-top:24px;border:1px solid rgba(184,92,82,.5);border-radius:16px;padding:16px}.dz b{color:var(--r)}
 
 /* ---------- шапка «Сегодня» и узкая шапка ---------- */
@@ -148,7 +165,7 @@ h3.row{margin:24px 4px 8px}
 .spot{display:inline-flex;align-items:center;gap:4px;background:var(--bg);border:1px solid var(--hl);border-radius:8px;padding:4px 8px;font-size:13px;margin:2px 4px 2px 0;cursor:pointer}
 .spot.ok{border-color:rgba(109,179,140,.5);color:var(--g);text-decoration:line-through;opacity:.8}
 .lvb{background:none;padding:0;font-size:18px;font-weight:600;text-align:left}
-.stk{position:sticky;bottom:calc(env(safe-area-inset-bottom,0px) + 72px);z-index:4;box-shadow:0 8px 16px rgba(0,0,0,.3)}
+.stk{position:sticky;bottom:calc(env(safe-area-inset-bottom,0px) + 72px);z-index:4;box-shadow:0 8px 16px var(--sh)}
 .stkr{position:sticky;bottom:calc(env(safe-area-inset-bottom,0px) + 64px);z-index:4;background:var(--bg);padding:8px 0}
 
 /* ---------- «Прогресс» ---------- */
@@ -180,7 +197,7 @@ h3.row{margin:24px 4px 8px}
 .lvx{width:100%;min-height:48px;margin-top:8px;background:none;color:var(--mu);font-size:13px;font-weight:600}
 
 /* ---------- «Спорт» ---------- */
-.woT{position:sticky;top:calc(env(safe-area-inset-top,0px) + 4px);z-index:5;box-shadow:0 8px 16px rgba(0,0,0,.25)}
+.woT{position:sticky;top:calc(env(safe-area-inset-top,0px) + 4px);z-index:5;box-shadow:0 8px 16px var(--sh)}
 .woT.fl{animation:woFl .5s 2 alternate}@keyframes woFl{to{background:var(--a2);color:var(--tx)}}
 .woS{margin-top:8px;font-size:13px;color:var(--mu);text-transform:none;letter-spacing:0}
 .woC{font-size:52px;font-weight:600;line-height:1.1;font-variant-numeric:tabular-nums}
@@ -206,7 +223,7 @@ h3.row{margin:24px 4px 8px}
 .nb u{position:absolute;top:4px;right:22%;width:8px;height:8px;border-radius:50%;background:var(--a)}
 
 /* ---------- листы, тосты ---------- */
-#ov{position:fixed;inset:0;background:rgba(3,8,6,.64);display:none;align-items:flex-end;justify-content:center;z-index:50}#ov.o{display:flex}
+#ov{position:fixed;inset:0;background:var(--ovl);display:none;align-items:flex-end;justify-content:center;z-index:50}#ov.o{display:flex}
 #mb{background:var(--cd);width:100%;max-width:520px;border-radius:20px 20px 0 0;border-top:1px solid var(--hl);padding:8px 16px calc(16px + env(safe-area-inset-bottom,0px));max-height:88%;overflow:auto;position:relative}
 #mb::before{content:'';display:block;width:40px;height:4px;border-radius:2px;background:var(--tr);margin:0 auto 12px}
 .mbx{position:sticky;top:0;float:right;z-index:3;width:36px;height:36px;margin:-4px -4px 4px 8px;border-radius:50%;background:var(--s2);color:var(--tx);font-size:16px;font-weight:600;line-height:36px;text-align:center;padding:0}
@@ -226,7 +243,7 @@ h3.row{margin:24px 4px 8px}
 .fxs{display:none}
 .fxspin{animation:fxSpin 1.4s var(--e) both}
 @keyframes fxSpin{to{transform:rotate(360deg)}}
-#rkfx{position:fixed;inset:0;z-index:70;background:rgba(3,8,6,.94);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;animation:fxDark .5s ease both}
+#rkfx{position:fixed;inset:0;z-index:70;background:var(--rkb);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;animation:fxDark .5s ease both}
 @keyframes fxDark{from{opacity:0}}
 #rkfx .st{position:relative;width:260px;height:260px}
 #rkfx .st>svg{width:260px;height:260px;overflow:visible}
@@ -245,7 +262,7 @@ h3.row{margin:24px 4px 8px}
 
 .fxPage{position:fixed;inset:0;overflow:hidden;z-index:12;pointer-events:none;background:var(--bg)}
 html{overflow-x:clip}
-/* v0.0.29 (из beta.14): обрезка на body, а не только на html: у html она уходит в окно, и iPhone всё равно видит страницу шире экрана, пока новый экран въезжает сбоку, и на миг уменьшает масштаб */
+/* beta.14: обрезка на body, а не только на html: у html она уходит в окно, и iPhone всё равно видит страницу шире экрана, пока новый экран въезжает сбоку, и на миг уменьшает масштаб */
 body{overflow-x:clip}
 #nv{z-index:30}
 .nzbox,.nzc i{position:relative}
@@ -254,7 +271,7 @@ body{overflow-x:clip}
 #mini .med{overflow:visible}
 </style></head><body><div id="app"></div><nav id="nv"></nav><div id="ov" onclick="if(event.target===this)cm()"><div id="mb"></div></div><div id="ts"></div><script>
 /* ПУТЬ ДИСЦИПЛИНЫ: автономная сборка (GitHub Pages / iOS PWA), схема данных v4, миграция v1/v2/v3, IndexedDB-зеркало, метрики направлений, журнал достижений, аттестации 0–7, прогнозы, сверка Экранного времени и движок ачивок Этапа 3.1. */
-let TS=0;const APP_VER='the-way-of-discipline_v0.0.29';
+let TS=0;const APP_VER='the-way-of-discipline_v0.0.30';
 /* Рабочая версия: ключи хранения pult_v3, pult_gh и база put_discipliny_db (не менять) */
 const IDB_NAME='put_discipliny_db';
 const LK='pult_v3',OLD_KEYS=['pult_v2','pult_v1','pult','put_discipliny_v2'],MAX_BK_BYTES=65536,LS_LIMIT_BYTES=5242880;
@@ -273,7 +290,8 @@ const RR={tired:'Очень устал',busy:'Был занят',sick:'Забо�
    Версия 1 — правила на 14.12.2026 (v0.0.15): все дни до v0.0.16 считаются по ним. */
 const RULES=[{v:1,d:'2026-12-14',t:'Правила на 14.12.2026: база закрывается без намаза, бонус +2 за базу, суннаты и мечеть платят'},
   {v:2,d:'2026-12-15',t:'Строка «Тренировка» отмечается сама по вкладке «Спорт»: 30+ отжиманий за день = Мин, 60+ = Сред, завершённая тренировка (даже досрочно) = Макс'},
-  {v:3,d:'2026-12-16',t:'Уровни складываются: Средне = Минимум + Средне, Максимум = все три. База 1 / 3 / 6 XP, допы 1,5 / 4,5 / 9,5 XP, монеты так же'}];
+  {v:3,d:'2026-12-16',t:'Уровни складываются: Средне = Минимум + Средне, Максимум = все три. База 1 / 3 / 6 XP, допы 1,5 / 4,5 / 9,5 XP, монеты так же'},
+  {v:4,d:'2026-12-20',t:'Щадящий день без лимита в неделю, но только с причиной (ставится в Настройках → Трекер). Отжимания из тренировок (упражнения со словом «отжимание» в названии) сами прибавляются к отжиманиям за день'}];
 const RV=RULES[RULES.length-1].v;
 /* beta.6, правила версии 3: уровни складываются. Средне = Минимум + Средне, Максимум = все три (база 1/3/6, допы 1,5/4,5/9,5). Выбирается по-прежнему один уровень.
    Только дни с rv >= 3 (с 16.12.2026, решение владельца); старые дни считаются как раньше: XP только выбранного уровня */
@@ -286,17 +304,16 @@ const GEN='Новичок|Ученик|Практик|Уверенный|Мас�
 const WD=['Воскресенье','Понедельник','Вторник','Среда','Четверг','Пятница','Суббота'],MN=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
 const RK=[[0,'Новобранец'],[30,'Искатель'],[100,'Устойчивый'],[250,'Дисциплинированный'],[500,'Тактик'],[900,'Стратег'],[1500,'Мастер фокуса'],[2500,'Железный']];
 const SHOP=[
-  ['dr','🥤','Любимый напиток дома',10,'small','Мелочи',0],
+  ['dr','🍵','Чай',10,'small','Мелочи',0],
   ['sw','🍬','Сладость',20,'small','Мелочи',0],
-  ['nap','😴','Дневной сон без вины',35,'small','Мелочи',0],
-  ['cof','☕','Кофе вне дома',35,'small','Мелочи',1],
+  ['msl','🛌','Утренний сон',35,'small','Мелочи',0],
+  ['nap','😴','Кайлюля',35,'small','Мелочи',0],
   ['wlk','🧭','Вылазка в новое место',50,'out','Выход',1],
   ['shw','🌯','Шаурма',80,'out','Выход',1],
   ['din','🍽️','Ужин вне дома',150,'out','Выход',1],
-  ['mov','🎬','Фильм или документалка',65,'rest','Вечер и день',0],
+  ['mov','🎬','Посмотреть фильм',65,'rest','Вечер и день',0],
   ['eve','🌙','Свободный вечер',85,'rest','Вечер и день',0],
-  ['day','🏖️','Полный день отдыха',300,'rest','Вечер и день',0],
-  ['pk','💵','Карманный бонус',150,'rest','Вечер и день',1]
+  ['day','🏖️','Полный день отдыха',300,'rest','Вечер и день',0]
 ];
 const DS=[
 ['namaz','Намаз','b','пять раз в день','Начинающий путь|Стойкий в ряду|Ревнитель первых минут|Верный молитве|Непоколебимый|Столп дисциплины|Образец постоянства'],
@@ -429,7 +446,7 @@ const mk=()=>({
   anti:{since:'',got:{},seen:[]},
   chal:{},
   wo:woBlank(),
-  settings:{coinsForReligion:true,realCap:2,strict:false,allowanceTarget:60,fajrTrack:false,quranMem:false,antiEmbellish:false,coinFx:2}
+  settings:{coinsForReligion:true,realCap:2,strict:false,allowanceTarget:60,fajrTrack:false,quranMem:false,antiEmbellish:false,coinFx:2,theme:'d'}
 });
 
 const CAT_MAP={'Мелочи':'small','Выход':'out','Вечер и день':'rest','Желания':'wish'};
@@ -542,7 +559,9 @@ function norm(r){
     quranMem:!!rs.quranMem,
     antiEmbellish:!!rs.antiEmbellish,
     /* beta.7: вид анимации монет (1 Россыпь, 2 Как опыт, 3 Чеканка, 4 Струя), только вид */
-    coinFx:[1,2,3,4].includes(+rs.coinFx)?+rs.coinFx:2
+    coinFx:[1,2,3,4].includes(+rs.coinFx)?+rs.coinFx:2,
+    /* beta.13: тема оформления ('d' тёмная, 'l' светлая, 's' как в системе телефона), только вид */
+    theme:['d','l','s'].includes(rs.theme)?rs.theme:'d'
   };
   o.screen.allowance.target=o.settings.allowanceTarget;
   const ks=Object.keys(o.days).sort();
@@ -679,7 +698,7 @@ function woNorm(w){
   /* {src, def:1} — программа как в плане без правок (так её пишет бэкап) */
   o.pr=Array.isArray(w.pr)?w.pr.map(p=>p&&p.def&&WO_ORDER.includes(p.src)?Object.assign(woPlan(p.src),{id:sid(p.id,'p')}):woNormPr(p)).filter(Boolean):woDefault();
   o.ms=woMsNorm(w.ms);
-  if(Array.isArray(w.log))o.log=w.log.filter(l=>l&&typeof l==='object').map(l=>({id:sid(l.id,'wl'),p:woStr(l.p,40),n:woStr(l.n,60),d:/^\d{4}-\d{2}-\d{2}$/.test(l.d)?l.d:ds(),s:+l.s||0,e:+l.e||0,pz:Math.max(0,+l.pz||0),ok:l.ok?1:0,x:Array.isArray(l.x)?l.x.filter(Array.isArray).map(r=>[woStr(r[0],80),woInt(r[1],0,30,0),woInt(r[2],1,30,1),woStr(r[3],80),woStr(r[4],160)]):[]}));
+  if(Array.isArray(w.log))o.log=w.log.filter(l=>l&&typeof l==='object').map(l=>({id:sid(l.id,'wl'),p:woStr(l.p,40),n:woStr(l.n,60),d:/^\d{4}-\d{2}-\d{2}$/.test(l.d)?l.d:ds(),s:+l.s||0,e:+l.e||0,pz:Math.max(0,+l.pz||0),ok:l.ok?1:0,x:Array.isArray(l.x)?l.x.filter(Array.isArray).map(r=>[woStr(r[0],80),woInt(r[1],0,30,0),woInt(r[2],1,30,1),woStr(r[3],80),woStr(r[4],160)]):[],...(+l.pu>0?{pu:woInt(l.pu,0,99999,0)}:{}),...(l.own?{own:1}:{})}));
   const c=w.cur;
   if(c&&typeof c==='object'&&Array.isArray(c.ex)){
     const ex=c.ex.map(woNormX).filter(Boolean);
@@ -784,7 +803,11 @@ function woMuChips(x){return WO_MU.map(([k,n])=>`<button type="button" class="wo
 function woMcTap(b){b.dataset.v=String({0:2,2:1,1:0}[+b.dataset.v||0]);woMcSum(b.closest('.woE'))}
 function woMcSum(el){const s=el.querySelector('.woMs'),c=[...el.querySelectorAll('.woMc')].filter(b=>+b.dataset.v);if(s)s.textContent=c.length?c.map(b=>(b.dataset.v==='2'?'●':'◐')+' '+b.textContent).join(', '):'не выбраны'}
 /* Новое название: если мышцы ещё не выбраны, подставляем подсказку */
-function woEdName(inp){const el=inp.closest('.woE'),cs=[...el.querySelectorAll('.woMc')];if(cs.some(b=>+b.dataset.v))return;const g=woMuGuess(inp.value);cs.forEach(b=>b.dataset.v=String(g[b.dataset.m]||0));woMcSum(el)}
+/* beta.17: готовые упражнения. Название из подсказки (упражнения всех программ) подставляет подходы, повторы, вес, отдых и мышцы, если повторы ещё пустые */
+function woKnown(n){n=String(n||'').trim().toLowerCase();let k=null;if(n)S.wo.pr.some(p=>p.ex.some(x=>{if(x.n.trim().toLowerCase()===n){k=x;return true}return false}));return k}
+function woEdName(inp){const el=inp.closest('.woE'),cs=[...el.querySelectorAll('.woMc')],k=woKnown(inp.value),f=q=>el.querySelector('[data-f="'+q+'"]');
+  if(k&&!f('reps').value.trim()){f('sets').value=k.sets;f('sd').value=k.sd;f('reps').value=k.reps;f('w').value=k.w;f('rest').value=k.rest;f('wk').value=k.wk;f('ch').checked=!!k.ch;if(!f('tip').value)f('tip').value=k.tip;cs.forEach(b=>b.dataset.v=String(k.mu[b.dataset.m]||0));return woMcSum(el)}
+  if(cs.some(b=>+b.dataset.v))return;const g=woMuGuess(inp.value);cs.forEach(b=>b.dataset.v=String(g[b.dataset.m]||0));woMcSum(el)}
 
 /* ---- Логика тренировки (без экрана, её проверяет самопроверка) ---- */
 const woLeft=(c,x)=>x.sets-(c.dn[x.id]||0);
@@ -845,7 +868,7 @@ function woFinish(now=Date.now()){
   /* В журнал пишется копия: названия и подходы на момент тренировки. Правки программы журнал не меняют */
   const l={id:uid('wl'),p:c.p,n:c.n,d:ds(new Date(c.s)),s:c.s,e:now,pz:c.pz||0,ok:dn>=all?1:0,x:c.ex.map(x=>{const r=c.rs&&c.rs[x.id]||{};return[x.n,c.dn[x.id]||0,x.sets,r.r!=null?r.r:x.reps,r.w!=null?r.w:x.w]})};
   S.wo.log.unshift(l);
-  woSync(l.d);
+  woPuApply(l);woSync(l.d);
   return l;
 }
 /* Пауза: таймеры замирают, время паузы не входит в длительность */
@@ -910,6 +933,7 @@ function woLogRes(lid,i,n,r,w){
   const l=S.wo.log.find(q=>q.id===lid);if(!l||!l.x[i])return false;
   const row=l.x[i];row[1]=woInt(n,0,30,0);row[3]=woStr(r,80).trim();row[4]=woStr(w,160).trim();
   l.ok=l.x.every(q=>q[1]>=q[2])?1:0;
+  woPuApply(l);woSync(l.d);
   return true;
 }
 /* Прошлый результат того же упражнения той же программы (для журнала) */
@@ -1004,7 +1028,7 @@ function woEnd(){
 function woLogOpen(id){
   const l=S.wo.log.find(q=>q.id===id);if(!l)return;
   const m=woDur(l);
-  om(`<b>${esc(l.n)} · ${fd(l.d)}</b><div class="mu" style="margin:4px 0 8px">${m} мин · ${l.ok?'выполнена полностью':'завершена досрочно'} · тап по упражнению — правка</div>${l.x.map((r,i)=>{const pv=woPrev(l,r[0]);return`<button style="display:block;width:100%;text-align:left;background:none;padding:6px 0;border-top:1px solid var(--ln)" onclick="woResOpen('',${JSON.stringify(l.id).replace(/"/g,"'")},${i})"><span class="row"><b style="font-weight:600">${esc(r[0])}</b><span class="${r[1]>=r[2]?'':'mu'}">${r[1]}/${r[2]} ✏️</span></span>${r[1]&&(r[3]||r[4])?`<span class="mu" style="display:block">${esc([r[3],r[4]].filter(Boolean).join(' · '))}</span>`:''}${pv?`<span class="mu" style="display:block;font-size:13px">Прошлый раз (${pv.d.slice(8,10)}.${pv.d.slice(5,7)}): ${pv.r[1]}/${pv.r[2]}${pv.r[3]?' · '+esc(pv.r[3]):''}${pv.r[4]?' · '+esc(pv.r[4]):''}</span>`:''}</button>`}).join('')}<div class="row" style="gap:8px;margin-top:12px"><button class="bt r" style="flex:1" onclick="woLogDel('${l.id}')">Удалить запись</button><button class="bt n" style="flex:1" onclick="cm()">Закрыть</button></div>`);
+  om(`<b>${esc(l.n)} · ${fd(l.d)}</b><div class="mu" style="margin:4px 0 8px">${m} мин · ${l.own?'записана вручную':l.ok?'выполнена полностью':'завершена досрочно'}${l.pu?' · +'+l.pu+' отжиманий':''} · тап по упражнению — правка</div>${l.x.map((r,i)=>{const pv=woPrev(l,r[0]);return`<button style="display:block;width:100%;text-align:left;background:none;padding:6px 0;border-top:1px solid var(--ln)" onclick="woResOpen('',${JSON.stringify(l.id).replace(/"/g,"'")},${i})"><span class="row"><b style="font-weight:600">${esc(r[0])}</b><span class="${r[1]>=r[2]?'':'mu'}">${r[1]}/${r[2]} ✏️</span></span>${r[1]&&(r[3]||r[4])?`<span class="mu" style="display:block">${esc([r[3],r[4]].filter(Boolean).join(' · '))}</span>`:''}${pv?`<span class="mu" style="display:block;font-size:13px">Прошлый раз (${pv.d.slice(8,10)}.${pv.d.slice(5,7)}): ${pv.r[1]}/${pv.r[2]}${pv.r[3]?' · '+esc(pv.r[3]):''}${pv.r[4]?' · '+esc(pv.r[4]):''}</span>`:''}</button>`}).join('')}<button class="bt n" style="width:100%;margin-top:12px" onclick="woLogToPr('${l.id}')">💾 Сохранить как готовую тренировку</button><div class="row" style="gap:8px;margin-top:8px"><button class="bt r" style="flex:1" onclick="woLogDel('${l.id}')">Удалить запись</button><button class="bt n" style="flex:1" onclick="cm()">Закрыть</button></div>`);
 }
 /* Окно правки результата: во время тренировки (id упражнения) или в журнале (id записи и номер строки) */
 function woResOpen(id,lid,i){
@@ -1018,35 +1042,283 @@ function woResSave(btn,id,lid,i){
   if(lid){woLogRes(lid,i,v('n'),v('r'),v('w'));save();rd();woLogOpen(lid)}
   else{woResSet(id,v('n'),v('r'),v('w'));save();cm();rd()}
 }
-function woLogDel(id){const l=S.wo.log.find(q=>q.id===id);ask('Удалить запись тренировки из журнала?',()=>{S.wo.log=S.wo.log.filter(q=>q.id!==id);if(l)woSync(l.d);save();rd()},()=>woLogOpen(id))}
+function woLogDel(id){const l=S.wo.log.find(q=>q.id===id);ask('Удалить запись тренировки из журнала?',()=>{woLogDrop(id);save();rd()},()=>woLogOpen(id))}
+/* Удалить запись: отжимания, которые она прибавила к дню (v4), вычитаются, строка «Тренировка» пересчитывается */
+function woLogDrop(id){const l=S.wo.log.find(q=>q.id===id);if(!l)return;woPuApply(Object.assign({},l,{x:[]}));S.wo.log=S.wo.log.filter(q=>q.id!==id);woSync(l.d)}
+
+/* ---- v4 (20.12.2026): отжимания из тренировок ----
+   Любое упражнение со словом «отжимание» в названии. Повторы берутся из результата: «15, 15, 12» = сумма по подходам,
+   «15» = 15 × сделанные подходы, «5–8» = нижняя граница × подходы, время («30 сек») не считается.
+   Запись журнала помнит, сколько прибавила (pu): правка или удаление записи меняет день только на разницу. Только дни правил v4 и окно правки */
+const WO_PU_RE=/отжиман/i;
+function woPuRow(r){
+  if(!WO_PU_RE.test(r[0]||'')||!(r[1]>0))return[0,0];
+  const s=String(r[3]||'');if(/сек|мин|час/i.test(s))return[0,0];
+  const nums=(s.match(/\d+/g)||[]).map(Number);if(!nums.length)return[0,0];
+  if(/[,;]/.test(s)){const L=nums.slice(0,r[1]);return[L.reduce((a,b)=>a+b,0),Math.max(...L)]}
+  return[nums[0]*r[1],nums[0]];
+}
+function woPuOf(l){let s=0,m=0;(l.x||[]).forEach(r=>{const[a,b]=woPuRow(r);s+=a;if(b>m)m=b});return[s,m]}
+function woPuApply(l){
+  if(!l||!canEdit(l.d))return;
+  const[pu,mx]=woPuOf(l),old=+l.pu||0;
+  const d=S.days[l.d]||(pu?ens(l.d):null);if(!d||rvOf(d)<4)return;
+  if(pu===old&&!(mx>(+(d.m.workout&&d.m.workout.maxSet)||0)))return;
+  const o=Object.assign({},d.m.workout||{}),nv=Math.max(0,(+o.pushups||0)+pu-old);
+  if(nv)o.pushups=nv;else delete o.pushups;
+  if(mx>(+o.maxSet||0))o.maxSet=mx;
+  if(Object.keys(o).length)d.m.workout=o;else delete d.m.workout;
+  if(pu)l.pu=pu;else delete l.pu;
+  const real=S.wo.log.find(q=>q.id===l.id);if(real&&real!==l){if(pu)real.pu=pu;else delete real.pu}
+  markEdit(d,l.d);
+}
+
+/* ---- v4: изменить идущую тренировку (только эту, программа не меняется) ----
+   Заменить: если подходы уже были, сделанное остаётся в журнале, а новое упражнение встаёт сразу после старого.
+   Убрать: несделанное убирается, начатое заканчивается на сделанных подходах. Добавить: новый блок в конце */
+let woRunEd=false;
+function woRep(id,o){
+  const c=S.wo.cur;if(!c)return'';
+  const nx=woNormX({id:uid('x'),n:o.n,sets:o.sets,reps:o.reps,w:o.w,rest:o.rest===''||o.rest==null?WO_REST:o.rest,b:1});if(!nx)return'';
+  if(!String(o.n||'').trim())return'';
+  if(!id){nx.b=c.ex.reduce((a,x)=>Math.max(a,x.b),0)+1;c.ex.push(nx)}
+  else{
+    const i=c.ex.findIndex(x=>x.id===id);if(i<0)return'';
+    const x=c.ex[i],d=c.dn[x.id]||0;nx.b=x.b;
+    if(d>0){x.sets=d;c.ex.splice(i+1,0,nx)}
+    else{c.ex.splice(i,1,nx);delete c.dn[x.id];delete c.rs[x.id]}
+    if(c.wx===x.id){c.we=0;c.wx=''}
+    if(c.cx===x.id)c.cx=nx.id;
+  }
+  c.dn[nx.id]=0;
+  if(!c.cx||!woFind(c,c.cx)||woLeft(c,woFind(c,c.cx))<=0)c.cx=woNext(c);
+  return nx.id;
+}
+function woDrop(id){
+  const c=S.wo.cur;if(!c)return false;
+  const i=c.ex.findIndex(x=>x.id===id);if(i<0)return false;
+  const x=c.ex[i],d=c.dn[x.id]||0;
+  if(d>0)x.sets=d;else{if(c.ex.length<2)return false;c.ex.splice(i,1);delete c.dn[x.id];delete c.rs[x.id]}
+  if(c.wx===x.id){c.we=0;c.wx=''}
+  if(c.cx===x.id||!woFind(c,c.cx))c.cx=woNext(c);
+  return true;
+}
+const woExNames=()=>[...new Set(S.wo.pr.flatMap(p=>p.ex.map(x=>x.n)))].sort();
+const woDl=()=>`<datalist id="woExN">${woExNames().map(n=>`<option value="${esc(n)}"></option>`).join('')}</datalist>`;
+function woRepOpen(id){
+  const c=S.wo.cur;if(!c)return;if(c.pa)return toast('Сначала сними паузу');
+  const x=id&&woFind(c,id),left=x?Math.max(1,x.sets-(c.dn[x.id]||0)):3;
+  om(`<div class="woRep"><b>${x?'⇄ Заменить «'+esc(x.n)+'»':'+ Добавить упражнение'}</b><div class="mu" style="margin-top:4px">Только в этой тренировке, программа не меняется.${x&&c.dn[x.id]?' Сделанные подходы ('+c.dn[x.id]+') останутся в журнале.':''}</div>
+  <label class="mu" style="display:block;margin-top:8px">Упражнение<input class="in" data-f="n" maxlength="80" list="woExN" placeholder="Название, например Отжимания на брусьях" onchange="woRepFill(this)"></label>${woDl()}
+  <div class="row" style="gap:6px;margin-top:6px"><label class="mu" style="flex:1">Подходы<input class="in" data-f="sets" type="number" inputmode="numeric" min="1" max="30" value="${left}"></label><label class="mu" style="flex:1">Повторы<input class="in" data-f="reps" maxlength="80" placeholder="10–12"></label></div>
+  <div class="row" style="gap:6px;margin-top:6px"><label class="mu" style="flex:2">Вес / снаряд<input class="in" data-f="w" maxlength="160" placeholder="Свой вес"></label><label class="mu" style="flex:1">Отдых, сек<input class="in" data-f="rest" type="number" inputmode="numeric" min="0" max="900" value="${x?x.rest:WO_REST}"></label></div>
+  <div class="row" style="gap:8px;margin-top:12px"><button class="bt n" style="flex:1" onclick="cm()">Отмена</button><button class="bt" style="flex:1" onclick="woRepSave(this,'${x?x.id:''}')">${x?'Заменить':'Добавить'}</button></div></div>`);
+}
+/* Знакомое упражнение из программ: подставить его повторы, вес и отдых в пустые поля */
+function woRepFill(inp){
+  const box=inp.closest('.woRep'),k=woKnown(inp.value);if(!k)return;
+  const f=q=>box.querySelector('[data-f="'+q+'"]');
+  if(!f('reps').value)f('reps').value=k.reps;if(!f('w').value)f('w').value=k.w;f('rest').value=k.rest;
+}
+function woRepSave(btn,id){
+  const box=btn.closest('.woRep'),v=f=>box.querySelector('[data-f="'+f+'"]').value;
+  if(!v('n').trim())return toast('Впиши название упражнения');
+  if(!woRep(id,{n:v('n').trim(),sets:v('sets'),reps:v('reps'),w:v('w'),rest:v('rest')}))return;
+  save();cm();rd();toast(id?'Упражнение заменено':'Упражнение добавлено');
+}
+function woDropUI(id){
+  const c=S.wo.cur,x=c&&woFind(c,id);if(!x)return;
+  const d=c.dn[x.id]||0;
+  if(!d&&c.ex.length<2)return toast('Это последнее упражнение: лучше замени его');
+  ask(d?'Закончить «'+x.n+'» на '+d+' '+plu(d,['подходе','подходах','подходах'])+'?':'Убрать «'+x.n+'» из этой тренировки?',()=>{woDrop(id);save();cm();rd()},null,d?'Закончить':'Убрать');
+}
+
+/* ---- v4: готовые тренировки из записи журнала ---- */
+function woPrFromRows(n,rows){
+  return woNormPr({id:uid('p'),src:'',n,sub:'',dur:'',ex:rows.filter(r=>String(r[0]||'').trim()).map((r,i)=>({id:uid('x'),n:r[0],b:i+1,sets:Math.max(1,r[2]||r[1]||1),reps:r[3]||'',w:r[4]||'',rest:WO_REST}))});
+}
+function woLogToPr(lid){
+  const l=S.wo.log.find(q=>q.id===lid);if(!l||!l.x.length)return;
+  const p=woPrFromRows(woUniqName(l.n),l.x);S.wo.pr.push(p);save();cm();woSel=p.id;tab='w';rd();window.scrollTo(0,0);toast('Сохранено как готовая тренировка');
+}
+function woUniqName(n){n=woStr(n,60).trim()||'Тренировка';const has=x=>S.wo.pr.some(p=>p.n.trim().toLowerCase()===x.toLowerCase());if(!has(n))return n;for(let i=2;i<99;i++){const m=woStr(n,55)+' ('+i+')';if(!has(m))return m}return n}
+
+/* ---- v4: «Своя тренировка» — записать сделанное без таймера (сегодня или вчера), так же подробно, как программу ----
+   Черновик woOwnD живёт только в памяти; поля читаются из своего блока #woOwn */
+let woOwnD=null;
+function woOwnOpen(pid){
+  if(S.wo.cur)return toast('Сначала заверши идущую тренировку');
+  const p=pid&&S.wo.pr.find(q=>q.id===pid),a=p&&woAdjP(p);
+  woOwnD={d:ds(),n:p?p.n:'Своя тренировка',p:p?p.id:'',m:a?woMins(a):45,sv:0,ex:a?a.ex.map(x=>({n:x.n,s:x.sets,r:x.reps,w:x.w})):[{n:'',s:3,r:'',w:''}]};
+  woSel='';rd();window.scrollTo(0,0);
+}
+function woOwnRead(){
+  const root=$('#woOwn');if(!root||!woOwnD)return;
+  const f=(el,k)=>{const i=el.querySelector('[data-f="'+k+'"]');return i?(i.type==='checkbox'?i.checked:i.value):''};
+  const h=root.querySelector('.woOh');woOwnD.d=f(h,'d')||woOwnD.d;woOwnD.n=f(h,'n');woOwnD.m=f(h,'m');woOwnD.sv=f(h,'sv')?1:0;
+  woOwnD.ex=[...root.querySelectorAll('.woOe')].map(el=>({n:f(el,'n'),s:f(el,'s'),r:f(el,'r'),w:f(el,'w')}));
+}
+function woOwnOp(op,i){
+  woOwnRead();const e=woOwnD.ex;
+  if(op==='add')e.push({n:'',s:3,r:'',w:''});
+  if(op==='del'&&e.length>1)e.splice(i,1);
+  if(op==='pr'){const p=S.wo.pr.find(q=>q.id===i);if(p){const a=woAdjP(p);woOwnD.p=p.id;woOwnD.n=p.n;woOwnD.m=woMins(a);woOwnD.ex=a.ex.map(x=>({n:x.n,s:x.sets,r:x.reps,w:x.w}))}else woOwnD.p=''}
+  rd();
+}
+/* Логика записи (для проверки без экрана): o = {d, n, m минут, p программа, ex:[{n, s подходов, r повторы, w вес}], sv сохранить как готовую} */
+function woOwnAdd(o,now=Date.now()){
+  const t=ds(new Date(now));
+  if(!o||!/^\d{4}-\d{2}-\d{2}$/.test(o.d||'')||!inWindow(o.d,t))return null;
+  const x=(o.ex||[]).filter(r=>String(r.n||'').trim()).map(r=>{const s=woInt(r.s,0,30,0);return[woStr(r.n,80).trim(),s,Math.max(1,s),woStr(r.r,80).trim(),woStr(r.w,160).trim()]}).filter(r=>r[1]>0);
+  if(!x.length)return null;
+  const m=woInt(o.m,1,600,45),e=o.d===t?now:pd(o.d).getTime()+20*36e5;
+  const l={id:uid('wl'),p:S.wo.pr.some(q=>q.id===o.p)?o.p:'',n:woStr(o.n,60).trim()||'Своя тренировка',d:o.d,s:e-m*6e4,e,pz:0,ok:1,own:1,x};
+  let i=S.wo.log.findIndex(q=>q.d<=l.d);if(i<0)i=S.wo.log.length;
+  S.wo.log.splice(i,0,l);
+  woPuApply(l);woSync(l.d);
+  if(o.sv)S.wo.pr.push(woPrFromRows(woUniqName(l.n),x));
+  return l;
+}
+function woOwnSave(){
+  woOwnRead();const o=woOwnD;
+  if(!o.ex.some(r=>String(r.n||'').trim()&&woInt(r.s,0,30,0)>0))return toast('Впиши хотя бы одно упражнение и сколько подходов сделал');
+  const l=woOwnAdd(o);if(!l)return toast('Дата: можно записать за сегодня или вчера');
+  woOwnD=null;save();rd();window.scrollTo(0,0);toast('💪 Тренировка записана'+(l.pu?': +'+l.pu+' отжиманий':''));
+}
+function woOwnCancel(){woOwnD=null;rd()}
+function woOwnView(){
+  const o=woOwnD,v=s=>esc(s==null?'':s),t=ds(),y=ad(t,-1);
+  let h=`<div id="woOwn"><div class="cd woOh"><b>✍️ Своя тренировка</b><div class="mu" style="margin-top:4px">Запиши, что уже сделал без таймера: по программе или своё. Попадёт в журнал и отметит строку «Тренировка».</div>
+  <label class="mu" style="display:block;margin-top:8px">Когда<select class="in" data-f="d"><option value="${t}"${o.d===t?' selected':''}>Сегодня · ${fd(t)}</option><option value="${y}"${o.d===y?' selected':''}>Вчера · ${fd(y)}</option></select></label>
+  <label class="mu" style="display:block;margin-top:6px">Взять упражнения из программы<select class="in" onchange="woOwnOp('pr',this.value)"><option value="">— не из программы —</option>${S.wo.pr.map(p=>`<option value="${p.id}"${o.p===p.id?' selected':''}>${esc(p.n)}</option>`).join('')}</select></label>
+  <div class="row" style="gap:6px;margin-top:6px"><label class="mu" style="flex:2">Название<input class="in" data-f="n" maxlength="60" value="${v(o.n)}"></label><label class="mu" style="flex:1">Минут<input class="in" data-f="m" type="number" inputmode="numeric" min="1" max="600" value="${v(o.m)}"></label></div></div>`;
+  h+=o.ex.map((r,i)=>`<div class="cd woOe"><div class="row"><b>${i+1}.</b>${o.ex.length>1?`<button class="bt r sm" aria-label="Убрать упражнение" onclick="woOwnOp('del',${i})">✕</button>`:''}</div>
+  <label class="mu" style="display:block;margin-top:6px">Упражнение<input class="in" data-f="n" maxlength="80" list="woExN" value="${v(r.n)}" placeholder="Например Отжимания"></label>
+  <div class="row" style="gap:6px;margin-top:6px"><label class="mu" style="flex:1">Подходов сделал<input class="in" data-f="s" type="number" inputmode="numeric" min="0" max="30" value="${v(r.s)}"></label><label class="mu" style="flex:2">Повторы (можно по подходам: 15, 15, 12)<input class="in" data-f="r" maxlength="80" value="${v(r.r)}"></label></div>
+  <label class="mu" style="display:block;margin-top:6px">Вес / снаряд<input class="in" data-f="w" maxlength="160" value="${v(r.w)}"></label></div>`).join('')+woDl();
+  h+=`<button class="bt n" style="width:100%" onclick="woOwnOp('add')">➕ Упражнение</button><label class="row woOh" style="justify-content:flex-start;gap:8px;margin:12px 4px 0"><input type="checkbox" data-f="sv"${o.sv?' checked':''}> Сохранить и как готовую тренировку</label>`;
+  h+=`<div class="row stkr" style="gap:8px;margin-top:10px"><button class="bt n" style="flex:1" onclick="woOwnCancel()">Отмена</button><button class="bt" style="flex:1" onclick="woOwnSave()">Записать</button></div>`;
+  return h+`</div>`;
+}
+
+/* ---- v4: код тренировок. Текст в формате JSON, который может написать другой Claude (тренер).
+   Загрузка добавляет новые программы и заменяет программы с тем же названием. Журнал (сделанные тренировки) не трогает ---- */
+const WO_CODE_FMT='put-discipliny-workouts';
+function woCodeOf(prs){
+  return JSON.stringify({format:WO_CODE_FMT,version:1,programs:prs.map(p=>({name:p.n,about:p.sub,duration:p.dur,exercises:p.ex.map((x,i)=>{const e={name:x.n,sets:x.sets,reps:x.reps};if(x.w)e.weight=x.w;e.rest=x.rest;if(i&&x.b===p.ex[i-1].b)e.pair=true;if(x.sd)e.sides=x.sd;if(x.wk)e.work=x.wk;if(x.ch)e.rounds=true;if(x.tip)e.tip=x.tip;if(Object.keys(x.mu||{}).length)e.muscles=x.mu;return e})}))},null,1);
+}
+/* Разбор кода: берётся текст от первой «{» до последней «}» (можно вставить ответ Claude целиком). Возвращает {pr:[...]} или {err} */
+/* Первый целый JSON-объект в тексте с тренировками (кавычки и скобки внутри строк учитываются) */
+function woJsonFind(s){
+  let any=false;
+  for(let a=s.indexOf('{');a>=0;a=s.indexOf('{',a+1)){
+    let dep=0,q=false,esc1=false,end=-1;
+    for(let i=a;i<s.length;i++){const ch=s[i];
+      if(q){if(esc1)esc1=false;else if(ch==='\\')esc1=true;else if(ch==='"')q=false;continue}
+      if(ch==='"')q=true;else if(ch==='{')dep++;else if(ch==='}'&&--dep===0){end=i;break}}
+    if(end<0)continue;any=true;
+    try{const o=JSON.parse(s.slice(a,end+1));if(o&&typeof o==='object'&&(o.programs||o.pr||o.name||o.n))return o}catch(e){}
+  }
+  return any?null:undefined;
+}
+function woCodeParse(txt){
+  const s=String(txt||'');
+  if(s.indexOf('{')<0)return{err:'Не нашёл код: он начинается с { и заканчивается }'};
+  const o=woJsonFind(s);
+  if(!o)return{err:'Код повреждён: попроси Claude выдать его заново одним блоком'};
+  const L=Array.isArray(o.programs)?o.programs:Array.isArray(o.pr)?o.pr:o&&(o.name||o.n)?[o]:null;
+  if(!L||!L.length)return{err:'В коде нет ни одной тренировки (нужен список programs)'};
+  const pr=[];
+  for(const p of L){
+    if(!p||typeof p!=='object')continue;
+    const E=Array.isArray(p.exercises)?p.exercises:Array.isArray(p.ex)?p.ex:[];
+    let b=0;
+    const ex=E.filter(e=>e&&typeof e==='object'&&String(e.name||e.n||'').trim()).map((e,i)=>{if(!(i&&(e.pair===true||e.pair===1)))b++;
+      const sd=e.sides!=null?e.sides:e.sd,mu=e.muscles||e.mu;
+      return woNormX({id:uid('x'),n:String(e.name||e.n).trim(),b,sets:e.sets,reps:e.reps==null?'':String(e.reps),w:e.weight!=null?e.weight:e.w,rest:e.rest==null?WO_REST:e.rest,sd:WO_SIDES[sd]!==undefined?sd:'',wk:e.work!=null?e.work:e.wk,ch:e.rounds||e.ch?1:0,tip:e.tip,mu:mu&&typeof mu==='object'?mu:undefined})}).filter(Boolean);
+    const n=String(p.name||p.n||'').trim();
+    if(!n||!ex.length)continue;
+    pr.push(woNormPr({id:uid('p'),src:'',n,sub:p.about!=null?p.about:p.sub,dur:p.duration!=null?p.duration:p.dur,ex}));
+  }
+  if(!pr.length)return{err:'В коде нет тренировок с названием и упражнениями'};
+  return{pr};
+}
+const woSame=(a,b)=>a.trim().toLowerCase()===b.trim().toLowerCase();
+/* Загрузить: тренировка с таким же названием заменяется (её место, id и метка плана остаются, журнал помнит старые подходы), новая добавляется */
+function woCodeLoad(pr){
+  let add=0,upd=0;
+  pr.forEach(p=>{const o=S.wo.pr.find(q=>woSame(q.n,p.n));
+    if(o){o.ex=p.ex;if(p.sub)o.sub=p.sub;if(p.dur)o.dur=p.dur;upd++}
+    else{S.wo.pr.push(p);add++}});
+  return{add,upd};
+}
+let woCodePend=null;
+function woCodeOpen(){
+  om(`<div class="woCode"><b>📋 Код тренировок</b><div class="mu" style="margin-top:4px">Вставь код от Claude-тренера. Новые тренировки добавятся, тренировки с тем же названием обновятся. Сделанные тренировки в журнале не меняются.</div>
+  <textarea class="in" data-f="c" rows="6" style="margin-top:8px;font-size:13px" placeholder='{"format":"${WO_CODE_FMT}", "programs":[…]}'></textarea>
+  <button class="bt" style="width:100%;margin-top:8px" onclick="woCodeCheck(this)">Проверить код</button>
+  <div class="mu" style="margin-top:14px">Как получить код: скопируй инструкцию и отправь её Claude вместе с просьбой. Он ответит кодом, вставь его сюда.</div>
+  <div class="row" style="gap:6px;margin-top:8px"><button class="bt n" style="flex:1" onclick="woCopy(woCodeHelp(),'Инструкция скопирована')">Инструкция для Claude</button><button class="bt n" style="flex:1" onclick="woCopy(woCodeOf(S.wo.pr),'Код программ скопирован')">Мои программы кодом</button></div></div>`);
+}
+function woCodeCheck(btn){
+  const r=woCodeParse(btn.closest('.woCode').querySelector('[data-f="c"]').value);
+  if(r.err)return toast(r.err);
+  woCodePend=r.pr;
+  om(`<b>Загрузить ${r.pr.length} ${plu(r.pr.length,['тренировку','тренировки','тренировок'])}?</b>${r.pr.map(p=>{const o=S.wo.pr.find(q=>woSame(q.n,p.n));return`<div style="margin-top:8px;padding-top:8px;border-top:1px solid var(--ln)"><b>${esc(p.n)}</b> <span class="bdg ${o?'a':'g'}">${o?'обновится':'новая'}</span><div class="mu">${p.ex.length} упр. · ${woSets(p)} подх.: ${p.ex.slice(0,4).map(x=>esc(x.n)).join(', ')}${p.ex.length>4?'…':''}</div></div>`}).join('')}<div class="mu" style="margin-top:10px">Журнал сделанных тренировок не изменится.</div><div class="row" style="gap:8px;margin-top:12px"><button class="bt n" style="flex:1" onclick="woCodeOpen()">Назад</button><button class="bt" style="flex:1" onclick="woCodeGo()">Загрузить</button></div>`);
+}
+function woCodeGo(){if(!woCodePend)return cm();const r=woCodeLoad(woCodePend);woCodePend=null;save();cm();rd();toast('Готово: новых '+r.add+', обновлено '+r.upd)}
+function woCopy(t,ok){if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(()=>toast(ok),()=>woCopyBox(t));else woCopyBox(t)}
+function woCopyBox(t){om(`<b>Скопируй текст</b><textarea class="in" rows="10" style="margin-top:8px;font-size:12px" readonly onclick="this.select()">${esc(t)}</textarea><button class="bt n" style="width:100%;margin-top:8px" onclick="cm()">Закрыть</button>`)}
+function woCodeHelp(){
+  return`Ты составляешь мне тренировки для трекера «Путь Дисциплины». Когда я скажу «сгенерируй код тренировки», ответь ОДНИМ блоком кода в формате JSON, без пояснений внутри. Формат:
+
+{"format":"${WO_CODE_FMT}","version":1,"programs":[
+ {"name":"Тренировка А","about":"Грудь, спина, корпус","duration":"60–70 мин","exercises":[
+  {"name":"Разминка","sets":1,"reps":"5 мин","rest":0},
+  {"name":"Отжимания","sets":4,"reps":"15","weight":"Свой вес","rest":90,"tip":"Корпус прямой"},
+  {"name":"Тяга гантели в наклоне","sets":3,"reps":"10–12","weight":"Гантель 14 кг","rest":90,"pair":true,"sides":"ruku"},
+  {"name":"Кардио","sets":8,"reps":"30 сек работа + 60 сек отдыха","rest":60,"work":30,"rounds":true}
+ ]}
+]}
+
+Правила:
+- name у тренировки: если такое название уже есть в трекере, тренировка заменится; новое название добавит новую. Уже сделанные тренировки не меняются.
+- sets — число подходов, reps — текст (например "10–12" или "15").
+- rest — отдых после подхода в секундах (по умолчанию 90), weight — вес или снаряд, tip — подсказка.
+- "pair": true — упражнение в паре с предыдущим, подходы чередуются.
+- "sides": "nogu" (на каждую ногу), "ruku" (на каждую руку), "storonu" (на каждую сторону) или не указывать.
+- "work" — таймер работы в секундах, "rounds": true — раунды идут сами (для кардио и интервалов).
+- Упражнения со словом «Отжимания» в названии засчитываются в мою статистику отжиманий, поэтому так их и называй.
+
+Мои текущие программы (чтобы ты знал, что уже есть):
+${woCodeOf(S.wo.pr)}`;
+}
 
 /* ---- Экран ---- */
 /* Карточка недели плана: номер недели, лёгкая неделя, замеры */
 function woPlanCard(){
   const cf=S.wo.cfg,t=ds(),wn=woWeek(t),lt=woLight(wn),last=cf.light.filter(v=>v<wn).pop()||0,since=wn-last;
-  const dd=Math.round((pd(cf.meas)-pd(t))/864e5);
-  let h=`<div class="cd"><div class="row"><b style="font-size:16px">Неделя ${wn} плана${lt?' · лёгкая':''}</b><button class="sq" style="width:36px;height:36px;min-width:36px" aria-label="Изменить даты плана" onclick="woCfgOpen()">✏️</button></div><div class="mu" style="margin-top:4px">Начало: ${fd(cf.start)}.${dd>3?' Следующие замеры: '+fd(cf.meas)+'.':''} Кардио, Герман и прыжки подстраиваются под неделю сами.</div>`;
+  let h=`<div class="cd"><div class="row"><b style="font-size:16px">Неделя ${wn} плана${lt?' · лёгкая':''}</b><button class="sq" style="width:36px;height:36px;min-width:36px" aria-label="Изменить даты плана" onclick="woCfgOpen()">✏️</button></div><div class="mu" style="margin-top:4px">Начало: ${fd(cf.start)}. Кардио, Герман и прыжки подстраиваются под неделю сами.</div>`;
   if(!lt&&since>=6)h+=`<div style="margin-top:6px;color:var(--o);font-size:13px">Пора лёгкой неделе: прошло ${since} нед. (раз в 6–8 недель; если сон меньше 6 часов, раньше).</div>`;
-  if(dd<=3)h+=`<div class="row" style="margin-top:8px;gap:6px"><span style="font-size:13px;${dd<0?'color:var(--r)':''}">📏 Замеры, фото и тесты: ${dd<0?'просрочены с '+fd(cf.meas):dd===0?'сегодня':fd(cf.meas)}</span><button class="bt sm" onclick="woMsOpen('')">Записать</button></div>`;
   h+=`<button class="bt ${lt?'g':'n'}" style="width:100%;margin-top:10px" onclick="woLightTg()">${lt?'✓ Эта неделя лёгкая (вдвое меньше подходов)':'Сделать эту неделю лёгкой'}</button>`;
   return h+`</div>`;
 }
 function woLightTg(){const wn=woWeek(),l=S.wo.cfg.light;S.wo.cfg.light=l.includes(wn)?l.filter(v=>v!==wn):l.concat(wn).sort((a,b)=>a-b);save();rd()}
-function woMeasDone(){S.wo.cfg.meas=ad(ds(),28);save();cm();rd();toast('Следующие замеры: '+fd(S.wo.cfg.meas))}
 /* ---- Замеры тела (beta.5) ---- */
 /* Пора записать: дата следующих замеров сегодня или прошла */
-const woMsDue=(t=ds())=>S.wo.cfg.meas<=t;
+/* v4: замеры без напоминаний (поле S.wo.cfg.meas хранится ради старых бэкапов, но больше ни на что не влияет) */
+const woMsDue=()=>false;
 /* Записать замеры за дату d. Если за эту дату запись уже есть, новые цифры добавляются в неё (пустые поля старое не стирают).
    id — правка конкретной записи (тогда её цифры заменяются целиком). Дата следующих замеров сдвигается на 4 недели вперёд,
    только если запись сделана не раньше чем за неделю до назначенной даты (лишнее взвешивание посреди месяца её не двигает) */
 function woMsPut(d,v,id){
-  const L=S.wo.ms,cf=S.wo.cfg;let e=id&&L.find(q=>q.id===id);
+  const L=S.wo.ms;let e=id&&L.find(q=>q.id===id);
   if(e){e.d=d;e.v=Object.assign({},v)}
   else if((e=L.find(q=>q.d===d)))Object.assign(e.v,v);
   else L.push(e={id:uid('ms'),d,v:Object.assign({},v)});
   const dup=L.find(q=>q!==e&&q.d===e.d);if(dup){e.v=Object.assign({},dup.v,e.v);L.splice(L.indexOf(dup),1)}
   L.sort((x,y)=>x.d<y.d?1:x.d>y.d?-1:0);
-  if(d>=ad(cf.meas,-7)&&ad(d,28)>cf.meas)cf.meas=ad(d,28);
+  /* v4: замеры без расписания «раз в 4 недели»: запись просто сохраняется, дата следующих не двигается и не напоминает */
   return e;
 }
 /* Прошлое значение мерки до даты d и самое первое */
@@ -1055,10 +1327,10 @@ function woMsFirst(k){const L=S.wo.ms.filter(q=>q.v[k]!=null);return L.length?L[
 function woMsLast(k){return S.wo.ms.find(q=>q.v[k]!=null)||null}
 const woMsDx=(a,b)=>{if(a==null||b==null)return'';const x=Math.round((a-b)*100)/100;return x>0?'+'+woMsF(x):x<0?'−'+woMsF(-x):'0'};
 function woMsView(){
-  const cf=S.wo.cfg,t=ds(),due=woMsDue(t),L=S.wo.ms;
-  let h=woTabs()+`<div class="cd${due?' gcard':''}"><div class="row"><b style="font-size:16px">Замеры тела${nDot('w.z.next')}</b><button class="sq" style="width:36px;height:36px;min-width:36px" aria-label="Изменить дату замеров" onclick="woCfgOpen()">📅</button></div>`;
-  h+=`<div class="mu" style="margin-top:4px">${due?(cf.meas<t?'Пора записать: замеры были назначены на '+fd(cf.meas)+'.':'Сегодня день замеров.'):'Следующие замеры: '+fd(cf.meas)+'.'} Раз в 4 недели, утром, до еды.</div>`;
-  h+=`<button class="bt${due?'':' n'}" style="width:100%;margin-top:10px" onclick="woMsOpen('')">Записать замеры</button></div>`;
+  const L=S.wo.ms;
+  let h=woTabs()+`<div class="cd"><b style="font-size:16px">Замеры тела</b>`;
+  h+=`<div class="mu" style="margin-top:4px">Записывай, когда захочешь: расписания и напоминаний нет. Лучше утром, до еды.</div>`;
+  h+=`<button class="bt" style="width:100%;margin-top:10px" onclick="woMsOpen('')">Записать замеры</button></div>`;
   if(!L.length)return h+`<div class="cd mu">Записей пока нет. После первой здесь будет видно, как меняется каждая мерка.</div>`;
   const last=L[0];
   h+=`<h3 class="row"><span>Изменения</span><span class="mu">к прошлым · к первым</span></h3><div class="cd">`+WO_MS.filter(q=>woMsLast(q[0])).map(([k,n,u])=>{
@@ -1078,15 +1350,14 @@ function woMsOpen(id){
   <div class="msg">${WO_MS.map(([k,n,u])=>{const l=woMsLast(k);return`<label><span>${n}, ${u}</span><input class="in" data-f="${k}" inputmode="decimal" autocomplete="off" placeholder="${l&&!e?woMsF(l.v[k]):''}" value="${e&&e.v[k]!=null?woMsF(e.v[k]):''}"></label>`}).join('')}</div>
   <div class="mu" style="margin-top:8px;font-size:12px">Можно через запятую: 33,5. Пустое поле = не мерил. Серым — прошлые цифры.</div>
   <div class="row" style="gap:8px;margin-top:12px"><button class="bt n" style="flex:1" onclick="cm()">Отмена</button><button class="bt" style="flex:1" onclick="woMsSaveUI(this,'${e?e.id:''}')">Сохранить</button></div>
-  ${e?`<button class="bt r" style="width:100%;margin-top:8px" onclick="woMsDel('${e.id}')">Удалить запись</button>`:woMsDue()?`<button class="ghost" style="margin-top:8px" onclick="woMeasDone()">Отметить замеры без цифр</button>`:''}</div>`);
+  ${e?`<button class="bt r" style="width:100%;margin-top:8px" onclick="woMsDel('${e.id}')">Удалить запись</button>`:''}</div>`);
 }
 function woMsSaveUI(btn,id){
   const box=btn.closest('.woMz'),g=f=>box.querySelector('[data-f="'+f+'"]'),d=g('d').value,v={};
   if(!/^\d{4}-\d{2}-\d{2}$/.test(d)||d>ds())return toast('Выбери дату не позже сегодня');
   for(const[k,n]of WO_MS){const el=g(k),x=woMsNum(el.value);el.style.borderColor='';if(Number.isNaN(x)){el.style.borderColor='var(--r)';el.focus();return toast('«'+n+'»: нужно число, например 33,5')}if(x)v[k]=x}
   if(!Object.keys(v).length)return toast('Впиши хотя бы одну мерку');
-  const was=S.wo.cfg.meas;woMsPut(d,v,id);save();cm();rd();
-  toast(S.wo.cfg.meas!==was?'Записано. Следующие замеры: '+fd(S.wo.cfg.meas):'Записано');
+  woMsPut(d,v,id);save();cm();rd();toast('Записано');
 }
 function woMsDel(id){const e=S.wo.ms.find(q=>q.id===id);if(!e)return;ask('Удалить замеры за '+fd(e.d)+'?',()=>{S.wo.ms=S.wo.ms.filter(q=>q.id!==id);save();rd()},()=>woMsOpen(id))}
 /* История одной мерки: линия по датам и список */
@@ -1097,8 +1368,8 @@ function woMsDetail(k){
     ch=`<svg class="msch" viewBox="0 0 ${W} ${H}" aria-hidden="true"><polyline fill="none" stroke="var(--a)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="${pts.map((e,i)=>x(i).toFixed(1)+','+y(e.v[k]).toFixed(1)).join(' ')}"/>${pts.map((e,i)=>`<circle cx="${x(i).toFixed(1)}" cy="${y(e.v[k]).toFixed(1)}" r="3.5" fill="var(--a)"/>`).join('')}</svg><div class="row mu" style="font-size:12px"><span>${sdt(pts[0].d)}</span><span>от ${woMsF(mn)} до ${woMsF(mx)} ${q[2]}</span><span>${sdt(pts[pts.length-1].d)}</span></div>`}
   om(`<b>${q[1]}</b><div class="mu" style="margin-top:2px">${L.length} ${plu(L.length,['запись','записи','записей'])}${L.length>1?' · с первой: '+woMsDx(L[0].v[k],L[L.length-1].v[k])+' '+q[2]:''}</div>${ch?'<div style="margin-top:10px">'+ch+'</div>':''}<div style="margin-top:10px">${L.map((e,i)=>{const p=L[i+1];return`<div class="row" style="padding:7px 0;border-top:1px solid var(--ln)"><span>${fd(e.d)}</span><span><b>${woMsF(e.v[k])}</b> <span class="mu">${q[2]}${p?' · '+woMsDx(e.v[k],p.v[k]):''}</span></span></div>`}).join('')}</div><button class="lvx" onclick="cm()">Закрыть</button>`);
 }
-function woCfgOpen(){om(`<div class="woCf"><b>📅 Неделя плана</b><label class="mu" style="display:block;margin-top:8px">Начало плана (неделя 1)<input class="in" type="date" data-f="start" value="${S.wo.cfg.start}"></label><label class="mu" style="display:block;margin-top:6px">Следующие замеры<input class="in" type="date" data-f="meas" value="${S.wo.cfg.meas}"></label><div class="row" style="gap:8px;margin-top:12px"><button class="bt n" style="flex:1" onclick="cm()">Отмена</button><button class="bt" style="flex:1" onclick="woCfgSave(this)">Сохранить</button></div></div>`)}
-function woCfgSave(btn){const box=btn.closest('.woCf'),v=f=>box.querySelector('[data-f="'+f+'"]').value,ok=x=>/^\d{4}-\d{2}-\d{2}$/.test(x);if(ok(v('start')))S.wo.cfg.start=v('start');if(ok(v('meas')))S.wo.cfg.meas=v('meas');save();cm();rd()}
+function woCfgOpen(){om(`<div class="woCf"><b>📅 Неделя плана</b><label class="mu" style="display:block;margin-top:8px">Начало плана (неделя 1)<input class="in" type="date" data-f="start" value="${S.wo.cfg.start}"></label><div class="row" style="gap:8px;margin-top:12px"><button class="bt n" style="flex:1" onclick="cm()">Отмена</button><button class="bt" style="flex:1" onclick="woCfgSave(this)">Сохранить</button></div></div>`)}
+function woCfgSave(btn){const box=btn.closest('.woCf'),v=f=>box.querySelector('[data-f="'+f+'"]').value,ok=x=>/^\d{4}-\d{2}-\d{2}$/.test(x);if(ok(v('start')))S.wo.cfg.start=v('start');save();cm();rd()}
 /* Отжимания за день (те же данные, что раньше были под строкой «Тренировка» на главной) */
 function woPuCard(){
   const t=ds(),d=S.days[t]||peek(t),lv=woLevel(t),v2=rvOf(d)>=2;
@@ -1111,25 +1382,27 @@ function vW(){
   if(woEd)return woEdView();
   const c=S.wo.cur;
   if(c)return woRun(c);
+  if(woOwnD)return woOwnView();
   if(woSel){const p=S.wo.pr.find(x=>x.id===woSel);if(p)return woPrView(p);woSel=''}
   if(woTab==='m')return woMuView();
   if(woTab==='z')return woMsView();
   /* Бета: если тренировок ещё не было, «Следующей» показываем первую по плану (только вид) */
   const nx=woNextPlan()||(S.wo.pr.find(q=>q.src===WO_ORDER[0])||S.wo.pr[0]||{}).id;
-  let h=woTabs()+woPlanCard()+`<h3>Выбери тренировку</h3>`;
+  let h=woTabs()+woPlanCard()+`<h3>Готовые тренировки</h3>`;
   const pr=S.wo.pr.slice().sort((a,b)=>(b.id===nx)-(a.id===nx));
   h+=pr.map(p=>{
     const last=S.wo.log.find(l=>l.p===p.id),a=woAdjP(p),stat=`${a.ex.length} упр. · ${woSets(a)} подх. · ≈ ${woMins(a)} мин${last?' · была '+fd(last.d):''}`;
     if(p.id===nx)return`<div class="cd gcard"><button class="lvh" style="display:block" onclick="woPick('${p.id}')"><span class="lbl">Следующая</span><b style="display:block;font-size:17px;margin-top:4px">${esc(p.n)}</b><span class="mu" style="display:block;margin-top:2px">${esc(p.sub)}</span><span class="mu" style="display:block;margin-top:4px">${stat}</span></button><button class="bt" style="width:100%;margin-top:12px;min-height:50px" onclick="woStart('${p.id}')"${a.ex.length?'':' disabled'}>Начать тренировку</button></div>`;
     return`<button class="rw" onclick="woPick('${p.id}')"><span style="min-width:0"><b>${esc(p.n)}</b><span class="mu">${esc(p.sub)}</span><span class="mu">${stat}</span></span>${chev()}</button>`;
   }).join('')||'<div class="cd mu">Программ нет. Добавь новую.</div>';
-  h+=`<button class="ghost" onclick="woEdit('')">+ Новая программа</button>`;
+  h+=`<div class="row" style="gap:6px"><button class="ghost" style="flex:1" onclick="woEdit('')">+ Новая программа</button><button class="ghost" style="flex:1" onclick="woCodeOpen()">📋 Вставить код</button></div>`;
+  h+=`<button class="rw" style="margin-top:8px" onclick="woOwnOpen('')"><span><b>✍️ Своя тренировка</b><span class="mu">Уже позанимался без таймера? Запиши, что сделал</span></span>${chev()}</button>`;
   h+=woPuCard();
   const lg=S.wo.log.slice(0,15);
   if(lg.length){
-    h+=`<h3>Журнал</h3><div class="cd">`+lg.map(l=>{const [a,b]=l.x.reduce((s,r)=>[s[0]+r[1],s[1]+r[2]],[0,0]);return`<button class="row" style="width:100%;background:none;padding:7px 0;border-bottom:1px solid var(--ln);text-align:left" onclick="woLogOpen('${l.id}')"><span>${l.ok?'✅':'⏹'} ${esc(l.n)}<span class="mu"> · ${fd(l.d)}</span></span><span class="mu">${a}/${b} · ${woDur(l)} мин</span></button>`}).join('')+`<div class="mu" style="margin-top:6px">Всего тренировок: ${S.wo.log.length}. ✅ полностью, ⏹ досрочно.</div></div>`;
+    h+=`<h3>Журнал</h3><div class="cd">`+lg.map(l=>{const [a,b]=l.x.reduce((s,r)=>[s[0]+r[1],s[1]+r[2]],[0,0]);return`<button class="row" style="width:100%;background:none;padding:7px 0;border-bottom:1px solid var(--ln);text-align:left" onclick="woLogOpen('${l.id}')"><span>${l.own?'✍️':l.ok?'✅':'⏹'} ${esc(l.n)}<span class="mu"> · ${fd(l.d)}</span></span><span class="mu">${a}/${b} · ${woDur(l)} мин</span></button>`}).join('')+`<div class="mu" style="margin-top:6px">Всего тренировок: ${S.wo.log.length}. ✅ полностью, ⏹ досрочно, ✍️ записана вручную.</div></div>`;
   }
-  h+=`<div class="mu" style="margin:10px 4px 0;font-size:12px">Тренировка (даже завершённая досрочно) и отжимания отмечают строку «Тренировка» на главной. Программы и журнал входят в бэкап.</div>`;
+  h+=`<div class="mu" style="margin:10px 4px 0;font-size:12px">Тренировка (даже завершённая досрочно или записанная вручную) и отжимания отмечают строку «Тренировка» на главной. Упражнения со словом «отжимание» сами прибавляются к отжиманиям за день. Программы и журнал входят в бэкап.</div>`;
   return h;
 }
 function woPrView(p0){
@@ -1137,7 +1410,7 @@ function woPrView(p0){
   let h=`<button class="bt n" style="min-width:110px" onclick="woPick('')">‹ Назад</button><div class="cd" style="margin-top:8px"><b style="font-size:18px">${esc(p.n)}</b><div class="mu">${esc(p.sub)}</div><div style="margin-top:6px">${p.ex.length} упражнений · ${woSets(p)} подходов · ≈ ${woMins(p)} мин по таймеру${p.dur?' <span class="mu">(по плану '+esc(p.dur)+')</span>':''}</div></div>`;
   {const gone=p0.ex.filter(x=>!p.ex.some(y=>y.id===x.id));if(gone.length)h+=`<div class="mu" style="margin:0 2px 8px">На неделе ${wn} пропускается: ${gone.map(x=>esc(x.n)).join(', ')}.</div>`}
   h+=woBlocks(p.ex).map((g,i)=>`<div class="cd">${g.length>1?'<div class="mu" style="margin-bottom:4px">Пара: упражнения чередуются</div>':''}${g.map(x=>`<div style="padding:4px 0"><b>${esc(x.n)}</b>${x.wa?' <span class="bdg a">⚙ неделя '+wn+'</span>':''}<div class="mu">${woExLine(x)}</div>${Object.keys(x.mu).length?`<div class="mu">💪 ${Object.keys(x.mu).map(k=>(x.mu[k]===2?'':'(')+WO_MU_N[k]+(x.mu[k]===2?'':')')).join(', ')}</div>`:''}<div class="mu">Отдых ${x.rest?woMMSS(x.rest):'нет'}${x.wk?' · работа '+woMMSS(x.wk):''}${x.ch?' · раунды идут сами':''}</div></div>`).join('')}</div>`).join('');
-  h+=`<button class="bt stk" style="width:100%;font-size:18px;min-height:56px" onclick="woStart('${p.id}')" ${p.ex.length?'':'disabled'}>▶ Начать тренировку</button><div class="mu" style="margin-top:6px">Неделя ${wn} плана${woLight(wn)?', лёгкая: подходов вдвое меньше':''}. ⚙ — подстроено под неделю.</div><button class="bt n" style="width:100%;margin-top:8px" onclick="woEdit('${p.id}')">✏️ Изменить программу</button>`;
+  h+=`<button class="bt stk" style="width:100%;font-size:18px;min-height:56px" onclick="woStart('${p.id}')" ${p.ex.length?'':'disabled'}>▶ Начать тренировку</button><div class="mu" style="margin-top:6px">Неделя ${wn} плана${woLight(wn)?', лёгкая: подходов вдвое меньше':''}. ⚙ — подстроено под неделю.</div><button class="bt n" style="width:100%;margin-top:8px" onclick="woEdit('${p.id}')">✏️ Изменить программу</button><button class="bt n" style="width:100%;margin-top:8px" onclick="woOwnOpen('${p.id}')">✍️ Уже сделал её без таймера — записать</button>`;
   return h;
 }
 function woRun(c){
@@ -1163,14 +1436,16 @@ function woRun(c){
   }
   let h=`<div class="cd woT" id="woTop">${top}</div>${c.wn?`<div class="mu" style="margin:-4px 2px 6px">Неделя ${c.wn} плана${c.lt?' · лёгкая':''}</div>`:''}`;
   const bl=woBlocks(c.ex);
-  h+=`<h3>Порядок <span style="text-transform:none;letter-spacing:0">· тап делает текущим, по сделанному — правка результата</span></h3>`;
+  h+=`<h3 class="row"><span>Порядок <span style="text-transform:none;letter-spacing:0">· тап делает текущим, по сделанному — правка</span></span><button class="bt ${woRunEd?'g':'n'} sm" onclick="woRunEd=!woRunEd;rd()">${woRunEd?'Готово':'✏️ Изменить'}</button></h3>`;
+  if(woRunEd)h+=`<div class="mu" style="margin:-2px 4px 8px">Замени упражнение (например, если болит плечо), убери или добавь новое. Меняется только эта тренировка.</div>`;
   h+=bl.map((g,i)=>{
     const left=g.reduce((a,q)=>a+woLeft(c,q),0);
     return`<div class="cd" style="padding:8px 10px${left?'':';opacity:.55'}"><div class="row"><span class="mu">${g.length>1?'Пара':'Упражнение'}${left?'':' · сделано ✓'}</span><span class="row" style="gap:4px"><button class="bt n sm" onclick="woMoveUI(${g[0].b},-1)" ${i?'':'disabled'} aria-label="Выше">↑</button><button class="bt n sm" onclick="woMoveUI(${g[0].b},1)" ${i<bl.length-1?'':'disabled'} aria-label="Ниже">↓</button></span></div>`+g.map(q=>{
       const d=c.dn[q.id]||0,cur=q.id===c.cx;
-      return`<button class="woR${cur?' cur':''}${d>=q.sets?' ok':''}" onclick="woSet('${q.id}')"><span><b>${esc(q.n)}</b><span class="mu" style="display:block">${woExLine(q)} · отдых ${q.rest?woMMSS(q.rest):'нет'}</span>${c.rs[q.id]?`<span style="display:block;font-size:13px;color:var(--a)">Сделано: ${esc(c.rs[q.id].r)}${c.rs[q.id].w?' · '+esc(c.rs[q.id].w):''}</span>`:''}<span class="woD woD2">${Array.from({length:q.sets},(_,k)=>`<i class="${k<d?'on':''}"></i>`).join('')}<small>${d>=q.sets?'✏️ ':''}${d}/${q.sets}</small></span></span></button>`;
+      return`<button class="woR${cur?' cur':''}${d>=q.sets?' ok':''}" onclick="woSet('${q.id}')"><span><b>${esc(q.n)}</b><span class="mu" style="display:block">${woExLine(q)} · отдых ${q.rest?woMMSS(q.rest):'нет'}</span>${c.rs[q.id]?`<span style="display:block;font-size:13px;color:var(--a)">Сделано: ${esc(c.rs[q.id].r)}${c.rs[q.id].w?' · '+esc(c.rs[q.id].w):''}</span>`:''}<span class="woD woD2">${Array.from({length:q.sets},(_,k)=>`<i class="${k<d?'on':''}"></i>`).join('')}<small>${d>=q.sets?'✏️ ':''}${d}/${q.sets}</small></span></span></button>${woRunEd&&d<q.sets?`<div class="row" style="gap:6px;margin:6px 0 8px"><button class="bt n sm" style="flex:1" onclick="woRepOpen('${q.id}')">⇄ Заменить</button><button class="bt n sm" style="flex:1" onclick="woDropUI('${q.id}')">${d?'Закончить на '+d:'✕ Убрать'}</button></div>`:''}`;
     }).join('')+`</div>`;
   }).join('');
+  if(woRunEd)h+=`<button class="bt n" style="width:100%;margin-bottom:6px" onclick="woRepOpen('')">➕ Добавить упражнение</button>`;
   h+=`<div class="row" style="gap:6px;margin-top:6px"><button class="bt n" style="flex:1" onclick="woUndoUI()" ${c.h.length?'':'disabled'}>↶ Отменить подход</button>${done?'':`<button class="bt r" style="flex:1" onclick="woEnd()">⏹ Завершить досрочно</button>`}</div><div class="mu" style="margin-top:8px">Экран не гаснет, пока идёт тренировка. Сигнал звучит из открытой страницы: если уйти в другое приложение, таймер досчитает, но звука не будет.</div>`;
   return h;
 }
@@ -1218,7 +1493,7 @@ function woEdView(){
   h+=`<div class="mu" style="margin:0 2px 8px">Галочка «в паре с предыдущим» ставит упражнения парой: они будут чередоваться подход за подходом.</div>`;
   h+=p.ex.map((x,i)=>`<div class="cd woE" data-id="${x.id}"><div class="row"><b>${i+1}.</b><span class="row" style="gap:4px"><button class="bt n sm" onclick="woEdOp('up',${i})" ${i?'':'disabled'}>↑</button><button class="bt n sm" onclick="woEdOp('dn',${i})" ${i<p.ex.length-1?'':'disabled'}>↓</button><button class="bt r sm" onclick="woEdOp('del',${i})">✕</button></span></div>
   ${i?`<label class="row" style="justify-content:flex-start;margin-top:6px"><input type="checkbox" data-f="pp" ${x.b===p.ex[i-1].b?'checked':''}> в паре с предыдущим</label>`:''}
-  <label class="mu" style="display:block;margin-top:6px">Название<input class="in" data-f="n" maxlength="80" value="${v(x.n)}" onchange="woEdName(this)"></label>
+  <label class="mu" style="display:block;margin-top:6px">Название<input class="in" data-f="n" maxlength="80" list="woExN" placeholder="Начни писать — подскажу готовые" value="${v(x.n)}" onchange="woEdName(this)"></label>
   <div class="row" style="gap:6px;margin-top:6px"><label class="mu" style="flex:1">Подходы<input class="in" data-f="sets" type="number" inputmode="numeric" min="1" max="30" value="${x.sets}"></label><label class="mu" style="flex:2">Стороны<select class="in" data-f="sd">${Object.keys(WO_SIDES).map(k=>`<option value="${k}"${x.sd===k?' selected':''}>${k?WO_SIDES[k]:'обычный подход'}</option>`).join('')}</select></label></div>
   <div class="row" style="gap:6px;margin-top:6px"><label class="mu" style="flex:1">Повторы<input class="in" data-f="reps" maxlength="80" value="${v(x.reps)}" placeholder="10–15"></label><label class="mu" style="flex:1">Отдых, сек<input class="in" data-f="rest" type="number" inputmode="numeric" min="0" max="900" value="${x.rest}"></label></div>
   <label class="mu" style="display:block;margin-top:6px">Вес / снаряд<input class="in" data-f="w" maxlength="160" value="${v(x.w)}"></label>
@@ -1227,7 +1502,7 @@ function woEdView(){
   h+=`<button class="bt n" style="width:100%" onclick="woEdOp('add')">➕ Упражнение</button><div class="row stkr" style="gap:8px;margin-top:10px"><button class="bt n" style="flex:1" onclick="woEdCancel()">Отмена</button><button class="bt" style="flex:1" onclick="woEdSave()">Сохранить</button></div>`;
   if(p.src)h+=`<button class="bt n" style="width:100%;margin-top:8px" onclick="woEdReset()">↺ Вернуть как в плане</button>`;
   if(!p.nw)h+=`<button class="bt r" style="width:100%;margin-top:8px" onclick="woEdDel()">Удалить программу</button>`;
-  return h+`</div>`;
+  return h+woDl()+`</div>`;
 }
 setInterval(woTick,250);
 
@@ -1767,7 +2042,7 @@ const IC={
   p:'<path d="M4 19V5M4 19h16M8 15l4-5 3 3 5-7"/>',
   rr:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/>',
   a:'<path d="M8 4h8v6a4 4 0 0 1-8 0zM8 6H4c0 3 1.5 5 4 5M16 6h4c0 3-1.5 5-4 5M12 14v5M8 20h8"/>',
-  s:'<path d="M4 7h16M4 12h16M4 17h16"/>'
+  s:'<circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/>'
 };
 const ico=(k,c='',sty='')=>`<svg class="ic ${c}" viewBox="0 0 24 24"${sty?' style="'+sty+'"':''} aria-hidden="true">${IC[k]}</svg>`;
 const chev=()=>ico('r','chev');
@@ -1775,12 +2050,12 @@ const COIN_G='<g transform="translate(36 36) scale(2)" fill="none" stroke="#1410
 /* beta.11: восьмиконечная звезда — подпись приложения. Латунь (тон внутри одного золота) у ранга, монеты и листа уровня; у сетки направлений тихий контур */
 const MED_DEF='<defs><linearGradient id="brs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F0D088"/><stop offset=".55" stop-color="#E0B65C"/><stop offset="1" stop-color="#B8903F"/></linearGradient><linearGradient id="brs2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C9A04E"/><stop offset="1" stop-color="#8E6E2E"/></linearGradient></defs>';
 function med(sz,txt,on=1,fs=40,lab=''){
-  const s=on?'url(#brs2)':'#2A3D34',f=on?'url(#brs)':'#15261F',tc=on?'#14100A':'#F2EEE3',t=String(txt);
-  const inner=t.charAt(0)==='<'?t:lab?`<text x="60" y="47" text-anchor="middle" font-family="Manrope,Arial,sans-serif" font-weight="600" font-size="11" letter-spacing=".6" fill="${tc}" opacity=".7">${lab}</text><text x="60" y="82" text-anchor="middle" font-family="Unbounded,Arial,sans-serif" font-weight="600" font-size="${fs}" fill="${tc}">${esc(t)}</text>`:`<text x="60" y="61" text-anchor="middle" dominant-baseline="central" font-family="Unbounded,Arial,sans-serif" font-weight="600" font-size="${fs}" fill="${tc}">${esc(t)}</text>`;
-  return`<svg class="med" width="${sz}" height="${sz}" viewBox="0 0 120 120" aria-hidden="true">${on?MED_DEF:''}<g fill="#0E1C18" stroke="${s}" stroke-width="${on?3:2}" stroke-linejoin="round"><rect x="19" y="19" width="82" height="82" rx="6"/><rect x="19" y="19" width="82" height="82" rx="6" transform="rotate(45 60 60)"/></g><circle cx="60" cy="60" r="47" fill="#0E1C18"/><circle cx="60" cy="60" r="41" fill="${f}"/>${on?'<circle cx="60" cy="60" r="40" fill="none" stroke="#FFF3CF" stroke-opacity=".35" stroke-width="1"/>':''}${inner}</svg>`;
+  const s=on?'url(#brs2)':'var(--mdS)',f=on?'url(#brs)':'var(--mdF)',tc=on?'#14100A':'var(--mdT)',t=String(txt);
+  const inner=t.charAt(0)==='<'?t:lab?`<text x="60" y="47" text-anchor="middle" font-family="Manrope,Arial,sans-serif" font-weight="600" font-size="11" letter-spacing=".6" style="fill:${tc}" opacity=".7">${lab}</text><text x="60" y="82" text-anchor="middle" font-family="Unbounded,Arial,sans-serif" font-weight="600" font-size="${fs}" style="fill:${tc}">${esc(t)}</text>`:`<text x="60" y="61" text-anchor="middle" dominant-baseline="central" font-family="Unbounded,Arial,sans-serif" font-weight="600" font-size="${fs}" style="fill:${tc}">${esc(t)}</text>`;
+  return`<svg class="med" width="${sz}" height="${sz}" viewBox="0 0 120 120" aria-hidden="true">${on?MED_DEF:''}<g style="fill:var(--cd);stroke:${s}" stroke-width="${on?3:2}" stroke-linejoin="round"><rect x="19" y="19" width="82" height="82" rx="6"/><rect x="19" y="19" width="82" height="82" rx="6" transform="rotate(45 60 60)"/></g><circle cx="60" cy="60" r="47" style="fill:var(--cd)"/><circle cx="60" cy="60" r="41" style="fill:${f}"/>${on?'<circle cx="60" cy="60" r="40" fill="none" stroke="#FFF3CF" stroke-opacity=".35" stroke-width="1"/>':''}${inner}</svg>`;
 }
 /* Бета: смайлики телефона заменяются векторными иконками в цветах сайта (только вид; данные и тексты в памяти не меняются) */
-const EI_C={g:'#6DB38C',a:'#E0B65C',o:'#C98A4B',r:'#B85C52',m:'#A3B1A6',b3:'#C08A5E',b2:'#BFC7C2',b1:'#E0B65C',dm:'#A3B1A6'};
+const EI_C={g:'var(--g)',a:'var(--a)',o:'var(--o)',r:'var(--r)',m:'var(--mu)',b3:'var(--br3)',b2:'var(--br2)',b1:'var(--a)',dm:'var(--mu)'};
 const EI_P={
   chart:'<path d="M4 20h16M7 17v-5M12 17V7M17 17v-8"/>',
   down:'<path d="M4 5v14h16M8 9l4 4 3-3 5 6"/>',
@@ -1833,6 +2108,9 @@ const EI_P={
   moon:'<path d="M20 14.5A8 8 0 1 1 9.5 4 6.5 6.5 0 0 0 20 14.5z"/>',
   drink:'<path d="M6 8h12l-1.5 13h-9zM12 8l2-5h3"/>',
   coffee:'<path d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM16 10.5h1.5a2.5 2.5 0 0 1 0 5H16M8 3v3M12 3v3"/>',
+  disk:'<path d="M5 4h11l3 3v13H5zM8 4v5h7V4M8 20v-6h8v6"/>',
+  tea:'<path d="M4 11h13v2a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6zM17 12h1.5a2.5 2.5 0 0 1 0 5H16M3 21h16M9 3.5c-1 1.5 1 2.5 0 4M13 3.5c-1 1.5 1 2.5 0 4"/>',
+  bed:'<path d="M3 6v13M3 15h18v4M21 15v-2.5a3 3 0 0 0-3-3h-7V15M6.5 12.5h.01"/><circle cx="7" cy="12" r="1.8"/>',
   candy:'<circle cx="12" cy="12" r="4"/><path d="M8.6 9.6L4 7l1 5zM15.4 14.4L20 17l-1-5z"/>',
   comp:'<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',
   wrap:'<path d="M4.5 15.5L15.5 4.5a3.5 3.5 0 0 1 5 5L9.5 20.5a3.5 3.5 0 0 1-5-5zM9 11l4 4"/>',
@@ -1844,7 +2122,7 @@ const EI_P={
   spark:'<path d="M12 3l2.3 6.7L21 12l-6.7 2.3L12 21l-2.3-6.7L3 12l6.7-2.3z"/>'
 };
 /* смайлик → [иконка, цвет] */
-const EI_M={'🥤':['drink'],'🍬':['candy'],'😴':['moon'],'☕':['coffee'],'🧭':['comp'],'🌯':['wrap'],'🍽':['plate'],'🎬':['film'],'🌙':['moon'],'🏖':['beach'],'💵':['cash'],'🎁':['gift','a'],'👍':['thumb'],'💪':['dumb'],'✏':['pen'],'✎':['pen'],'📏':['ruler'],'📅':['cal'],'🗓':['cal'],'✅':['okc','g'],'✔':['okc','g'],'⏹':['stop'],'⚙':['gear'],'▶':['play'],'⏱':['watch'],'⏸':['pause'],'💡':['bulb','a'],'➕':['plus'],'🏅':['medal','a'],'⚠':['warn','o'],'🪙':['coin','a'],'🌅':['sun','a'],'🏆':['cup','a'],'📊':['chart'],'📉':['down'],'🧪':['flask'],'👁':['eye'],'🔒':['lock'],'📱':['phone'],'🛡':['shield','g'],'🌍':['globe'],'🔮':['orb','a'],'↩':['undo'],'📶':['sig'],'🎓':['cap'],'🥉':['medal','b3'],'🥈':['medal','b2'],'🥇':['medal','b1'],'💎':['gem','dm'],'👑':['crown','a'],'🎯':['target','a'],'🌟':['star','a'],'⭐':['star','a'],'♻':['rep','g'],'🟥':['sq','r'],'⏳':['hour'],'📜':['doc'],'🕌':['mosque'],'❌':['x','r'],'🧱':['brick'],'🗂':['folder'],'📂':['folder'],'😌':['calm'],'📋':['clip'],'🔄':['sync'],'⬇':['dl'],'📥':['dl'],'📤':['ul'],'☁':['cloud']};
+const EI_M={'✍':['pen'],'💾':['disk'],'🍵':['tea'],'🛌':['bed'],'🥤':['drink'],'🍬':['candy'],'😴':['moon'],'☕':['coffee'],'🧭':['comp'],'🌯':['wrap'],'🍽':['plate'],'🎬':['film'],'🌙':['moon'],'🏖':['beach'],'💵':['cash'],'🎁':['gift','a'],'👍':['thumb'],'💪':['dumb'],'✏':['pen'],'✎':['pen'],'📏':['ruler'],'📅':['cal'],'🗓':['cal'],'✅':['okc','g'],'✔':['okc','g'],'⏹':['stop'],'⚙':['gear'],'▶':['play'],'⏱':['watch'],'⏸':['pause'],'💡':['bulb','a'],'➕':['plus'],'🏅':['medal','a'],'⚠':['warn','o'],'🪙':['coin','a'],'🌅':['sun','a'],'🏆':['cup','a'],'📊':['chart'],'📉':['down'],'🧪':['flask'],'👁':['eye'],'🔒':['lock'],'📱':['phone'],'🛡':['shield','g'],'🌍':['globe'],'🔮':['orb','a'],'↩':['undo'],'📶':['sig'],'🎓':['cap'],'🥉':['medal','b3'],'🥈':['medal','b2'],'🥇':['medal','b1'],'💎':['gem','dm'],'👑':['crown','a'],'🎯':['target','a'],'🌟':['star','a'],'⭐':['star','a'],'♻':['rep','g'],'🟥':['sq','r'],'⏳':['hour'],'📜':['doc'],'🕌':['mosque'],'❌':['x','r'],'🧱':['brick'],'🗂':['folder'],'📂':['folder'],'😌':['calm'],'📋':['clip'],'🔄':['sync'],'⬇':['dl'],'📥':['dl'],'📤':['ul'],'☁':['cloud']};
 const EI_RE=/\p{Extended_Pictographic}[️︎]?(?:‍\p{Extended_Pictographic}[️︎]?)*/gu;
 function eiSvg(e){
   const k=e.replace(/[️︎]/g,'').split('‍')[0],m=EI_M[k]||['spark','a'];
@@ -1868,7 +2146,7 @@ function eiWalk(r){
 if(typeof MutationObserver!=='undefined')new MutationObserver(rs=>{rs.forEach(x=>{if(x.type==='characterData')eiText(x.target);else x.addedNodes.forEach(eiWalk)})}).observe(document.documentElement,{childList:true,subtree:true,characterData:true});
 document.addEventListener('DOMContentLoaded',()=>eiWalk(document.body));
 /* Ромбы ступеней ачивок: золотой взят, тёмный ещё нет */
-const dmd=on=>`<svg viewBox="0 0 20 20" aria-hidden="true"><g fill="${on?'#E0B65C':'#2A3D34'}"><rect x="5" y="5" width="10" height="10" rx="1.5"/><rect x="5" y="5" width="10" height="10" rx="1.5" transform="rotate(45 10 10)"/></g></svg>`;
+const dmd=on=>`<svg viewBox="0 0 20 20" aria-hidden="true"><g style="fill:${on?'var(--a)':'var(--mdS)'}"><rect x="5" y="5" width="10" height="10" rx="1.5"/><rect x="5" y="5" width="10" height="10" rx="1.5" transform="rotate(45 10 10)"/></g></svg>`;
 const segs=l=>`<span class="sg">${[1,2,3].map(x=>`<i class="${x<=l?'on':''}"></i>`).join('')}</span>`;
 function pills(g){return`<span class="row" style="gap:6px"><span class="pill"><svg viewBox="0 0 24 24" stroke="currentColor" aria-label="серия">${IC.fire}</svg>${g.run}</span><span class="pill pc"><svg viewBox="0 0 24 24" stroke="currentColor" aria-label="монеты">${IC.coin}</svg><b class="pcn" style="font-weight:inherit">${g.coins}</b></span></span>`}
 function rkPc(g){const r=RK[g.ri],nx=RK[g.ri+1];return nx?Math.min(100,(g.xp-r[0])/(nx[0]-r[0])*100):100}
@@ -1877,15 +2155,15 @@ function hd1(){
   return`<div class="hd2${['p','r','a'].includes(tab)?' stk':''}"><button class="lvh" onclick="openLv()">${med(52,g.ri+1,1,44)}<span><b>${esc(r[1])}</b><span class="bar"><i style="width:${rkPc(g)}%"></i></span></span></button>${pills(g)}</div>`;
 }
 function hd(){
-  const g=G(),w=WK(),r=RK[g.ri],nx=RK[g.ri+1],pc=rkPc(g),t=ds();
-  const risk=g.run>0&&!st(S.days[t]).ok&&!st(S.days[ad(t,-1)]).ok,names=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'];
+  const g=G(),r=RK[g.ri],nx=RK[g.ri+1],pc=rkPc(g),t=ds();
+  const risk=g.run>0&&!st(S.days[t]).ok&&!st(S.days[ad(t,-1)]).ok;
   /* «Осталось N дел» — только подсказка по базе сегодняшнего дня, на расчёт не влияет */
   const dT=S.days[t],sT=st(dT),left=dT?sT.nb-sT.bc:bids().filter(i=>i!=='namaz').length;
   const leftT=left>0?'Осталось '+left+' '+plu(left,['дело','дела','дел'])+' в базе':'База на сегодня закрыта';
+  /* beta.17: строки недели и дня недели наверху нет (день и дата есть в переключателе дня ниже) */
   return`<div class="topr"><span id="ck" hidden></span><span></span>${pills(g)}</div>
   <div class="hero"><button class="lvh" onclick="openLv()">${med(100,g.ri+1,1,38,'РАНГ')}<span style="min-width:0"><h1>${esc(r[1])}</h1><span class="mu" style="display:block;margin-top:5px">${g.xp} XP${nx?' · до «'+esc(nx[1])+'» ещё '+r1(nx[0]-g.xp):''}</span><span style="display:block;margin-top:8px;color:var(--a);font-weight:600;font-size:14px">${leftT}</span></span></button><div class="s10">${[...Array(10)].map((_,i)=>`<i class="${i<Math.floor(pc/10)?'on':''}"></i>`).join('')}</div></div>
-  <div style="padding:2px 4px 4px"><div class="wk" style="margin-top:0">${w.c.map((x,i)=>`<div>${names[i]}<i class="${x.c}${x.k===t?' td':''}"></i></div>`).join('')}</div>
-  ${risk?'<div style="color:var(--o);font-size:13px;margin-top:6px">⚠️ Вчера пропущен. Закрой базу сегодня, иначе серия сгорит.</div>':''}</div>`;
+  ${risk?'<div style="padding:2px 4px 4px;color:var(--o);font-size:13px">⚠️ Вчера пропущен. Закрой базу сегодня, иначе серия сгорит.</div>':''}`;
 }
 
 function vT(){
@@ -1894,10 +2172,12 @@ function vT(){
   if(locked)metaBadges.push(`<span class="bdg">👁 Только просмотр · править можно сегодня и вчера</span>`);
   if(d.cl)metaBadges.push(`<span class="bdg g">🔒 База закрыта в ${esc(d.cl)}</span>`);
   if(d.ed)metaBadges.push(`<span class="bdg a">✏️ Правка задним числом</span>`);
+  /* v4: кнопка щадящего дня переехала в Настройки → Трекер; здесь только отметка, что день отдыха */
+  if(d.rest)metaBadges.push(`<span class="bdg g">${d.rest===3?'🛡️ Выходной от допов':d.rest===2?'🏖️ Полный день отдыха':'😌 Щадящий день: '+esc(restReason(d))}</span>`);
   const focusTag=dayMetricTag(d,'custom');
   const fs=`<fieldset class="${locked?'ro':''}" style="border:0;min-width:0"${locked?' disabled':''}>`;
   let h=`<div class="dnav"><button class="sq" aria-label="Предыдущий день" onclick="go(-1)">${ico('l')}</button><b>${fd(sel)}${isT?' · сегодня':''}</b><button class="sq" aria-label="Следующий день" onclick="go(1)"${isT?' disabled':''}>${ico('r')}</button></div>
-  ${metaBadges.length?`<div style="display:flex;justify-content:center;flex-wrap:wrap;gap:6px;margin:2px 0 8px">${metaBadges.join('')}</div>`:''}`+(scrDue()?`<button class="ban" onclick="openScrDue()">📱 Внеси экранное время за неделю<span>YouTube и Instagram, минуты из «Экранного времени» iPhone. Тап, чтобы открыть сверку.</span></button>`:'')+gb(G());
+  ${metaBadges.length?`<div style="display:flex;justify-content:center;flex-wrap:wrap;gap:6px;margin:2px 0 8px">${metaBadges.join('')}</div>`:''}`+(scrDue()?`<button class="ban" onclick="openScrDue()">📱 Внеси экранное время за прошлую неделю<span>YouTube и Instagram, минуты из «Экранного времени» iPhone. Тап, чтобы открыть сверку.</span></button>`:'')+gb(G());
   h+=fs;
   const nbL=d.nb||[];
   if(nbL.includes('namaz')){const x=S.sk.find(q=>q.id==='namaz')||{n:'Намаз',a:''};h+=tk('namaz',d.r.namaz||0,x.n,x.a,d)}
@@ -1909,7 +2189,7 @@ function vT(){
   h+=`<h3>Фокус и свои задачи</h3><div class="cd"><div class="row"><b style="font-size:16px">Фокус</b><button class="bt n sm" onclick="openDirDetail('custom')">📊 ${focusTag?esc(focusTag):'Журнал'}</button></div>`;
   d.c.forEach((c,i)=>{h+=`<div style="margin-top:12px${i?';border-top:1px solid var(--ln);padding-top:12px':''}"><div class="row" style="gap:6px"><input class="in" placeholder="Своя задача: книга, поручение, проект…" value="${esc(c.t)}" oninput="ct(${i},this.value)"><button class="sq" title="Удалить строку" aria-label="Удалить строку" onclick="delRow(${i})">✕</button></div><div class="cgrid">${[1,2,3,4,5,6,7].map(l=>`<button class="bt ${c.l===l?'g':'n'} sm" onclick="cc(${i},${l})">${CL[l]}<br><span>${String(CX[l]).replace('.',',')} 🪙</span></button>`).join('')}</div></div>`});
   h+=`<button class="ghost" style="margin-top:12px" onclick="ca()">+ ещё строка</button></div><h3>Итог дня</h3><textarea class="in" rows="3" placeholder="Что сделал, что понял…" oninput="cn(this.value)">${esc(d.n||'')}</textarea>
-  <button class="rw${d.rest?' gcard':''}" style="margin-top:8px" onclick="rs()"><span><b>${d.rest===3?'🛡️ Выходной от допов ✓':d.rest===2?'🏖️ Полный день отдыха (оплачен ✓)':'Щадящий день'+(d.rest===1?' ✓':'')}</b><span class="mu">${d.rest===3?'Допы сегодня не нужны. День зелёный, если база закрыта.':d.rest===2?'День отмечен как отдых. Что закрыть сегодня, решаешь сам: незакрытая база не делает день красным.':d.rest===1?'Причина: '+esc(restReason(d)):'Серия и неделя сохраняются. Бесплатно раз в неделю, с причиной.'}</span></span>${chev()}</button></fieldset>`;
+  </fieldset>`;
   return h;
 }
 
@@ -3060,7 +3340,7 @@ const ABOUT={
   hv35:'Очень насыщенный день: за сутки набрано 35 XP или больше. Даёт очки за каждый такой день.',
   wh:'Сильная неделя по опыту (понедельник–воскресенье): 150 XP серебро, 200 XP золото, 250 XP платина. Даёт очки за каждую такую неделю.',
   rp:'Привычка подводить итог. Считаются дни, где поле «Итог дня» внизу вкладки «Сегодня» заполнено хотя бы на 40 знаков.',
-  sun:'Еженедельная сверка экрана в воскресном обзоре (Ещё → Воскресный обзор). Считаются недели подряд без пропуска.',
+  sun:'Еженедельная сверка экрана (по понедельникам за прошлую неделю: Настройки → Экран и магазин → Обзор недели). Считаются недели подряд без пропуска.',
   xp:'Весь опыт, набранный за всё время.',
   wf:'Неделя, в которой каждый включённый доп отмечен хотя бы один раз. Работает, если включено 5 допов или больше.',
   omb:'День, когда отмечены вся база и все включённые допы. Работает, если включено 5 допов или больше.',
@@ -3070,7 +3350,7 @@ const ABOUT={
   sc_word:'Сверенные недели подряд, когда ни одно приложение не вышло за бесплатный лимит и не было штрафа. Недели замера не считаются.',
   sc_half:'Сколько в среднем за день телефон занят не работой. Нужно вписывать общее время телефона в сверке. Ступени: 6, 5, 4, 3 и 2 часа в день.',
   sc_ascetic:'Ленты и развлекательное видео вместе не больше 60 минут в день в среднем за неделю. Сначала 1 неделя, потом 4 и 12 недель подряд.',
-  sc_ladder:'Спуск к своей цели. Смотрится реальное время за неделю: и Instagram, и YouTube (учебное видео не считается) в среднем не больше «Цели лимита экрана» в день (Ещё → Настройки, по умолчанию 60 минут). Нужно 4 сверенные недели подряд.',
+  sc_ladder:'Спуск к своей цели. Смотрится реальное время за неделю: и Instagram, и YouTube (учебное видео не считается) в среднем не больше «Цели лимита экрана» в день (Настройки → Экран и магазин, по умолчанию 60 минут). Нужно 4 сверенные недели подряд.',
   sec_early:'Закрываешь базу рано утром, до 09:00.',
   sec_owl:'10 дней подряд база закрыта до 21:00, вечер свободен.',
   sec_poly:'Неделя, когда каждый из четырёх языков (арабский, турецкий, английский, немецкий) отмечен минимум 5 дней.',
@@ -3242,7 +3522,7 @@ function scrInner(wk){
 
 function openSundayReview(){
   const ap=weekAchPts(sw);
-  om(`<b>📊 Воскресный обзор</b>
+  om(`<b>📊 Обзор недели</b>
   <div class="cd" style="margin-top:8px"><div class="row"><span>Очки славы за неделю</span><b>+${ap.pts} 🏅 (${ap.cnt} ачив.)</b></div><div class="mu" style="margin-top:6px">${esc(weekSummaryLine(sw))}</div></div>
   <div class="cd">${scrInner(sw)}</div>
   <div class="cd">${geoWeeklySummaryCard(sw)}</div>
@@ -3250,7 +3530,7 @@ function openSundayReview(){
 }
 
 function scrCard(){
-  return`<h3>Воскресный обзор и экран</h3><div class="cd"><div>${scrInner(sw)}</div><div class="mu" style="margin-top:8px;border-top:1px solid var(--ln);padding-top:8px">${esc(weekSummaryLine(sw))}</div><button class="bt" style="width:100%;margin-top:10px" onclick="openSundayReview()">Открыть воскресный обзор</button></div>`;
+  return`<h3>Обзор недели и экран</h3><div class="cd"><div>${scrInner(sw)}</div><div class="mu" style="margin-top:8px;border-top:1px solid var(--ln);padding-top:8px">${esc(weekSummaryLine(sw))}</div><button class="bt" style="width:100%;margin-top:10px" onclick="openSundayReview()">Открыть обзор недели</button></div>`;
 }
 
 function sx(n){
@@ -3258,10 +3538,11 @@ function sx(n){
   if($('#ov').classList.contains('o'))openSundayReview();else rd();
 }
 
+/* v4 (20.12.2026): сверка недели открывается в понедельник после неё, чтобы в статистику попало всё воскресенье */
 function reconcileBlock(wk,t=ds()){
-  const sunday=ad(wk,6);
-  if(t<sunday)return'Неделя ещё не закончилась. Сверка откроется в воскресенье, '+sunday.slice(8)+'.'+sunday.slice(5,7);
-  if(wk<ad(mon(t),-7*SCR_BACK))return'Неделя слишком старая: сверить можно только текущую (с воскресенья) и прошлую';
+  const nextMon=ad(wk,7);
+  if(t<nextMon)return'Неделя ещё не закончилась. Сверка откроется в понедельник, '+nextMon.slice(8)+'.'+nextMon.slice(5,7);
+  if(wk<ad(mon(t),-7*SCR_BACK))return'Неделя слишком старая: сверить можно только прошлую (с понедельника до воскресенья)';
   if(wk<S.screen.startMon)return'Эта неделя была до начала замеров';
   return'';
 }
@@ -3274,16 +3555,16 @@ function clearEmptyWeek(wk){
   if($('#ov').classList.contains('o'))openSundayReview();
   rd();toast('Пустая сверка удалена, награды экрана пересчитаны');
 }
-/* Воскресный баннер: висит весь воскресный день, пока сверка текущей недели не сохранена */
+/* Баннер по понедельникам (с v4, раньше в воскресенье): висит весь понедельник, пока прошлая неделя не сверена */
 function scrDue(t=ds()){
-  if(pd(t).getDay()!==0)return false;
-  const wk=mon(t),w=S.screen.weeks[wk];
+  if(pd(t).getDay()!==1)return false;
+  const wk=ad(mon(t),-7),w=S.screen.weeks[wk];
   return!(w&&w.entered)&&!reconcileBlock(wk,t);
 }
-function openScrDue(){sw=mon(ds());openSundayReview()}
+function openScrDue(){sw=ad(mon(ds()),-7);openSundayReview()}
 function defWeek(){
   const t=ds(),p=ad(mon(t),-7);
-  return pd(t).getDay()!==0&&p>=S.screen.startMon&&!(S.screen.weeks[p]&&S.screen.weeks[p].entered)?p:mon(t);
+  return p>=S.screen.startMon&&!(S.screen.weeks[p]&&S.screen.weeks[p].entered)?p:mon(t);
 }
 /* Читаем поля именно того блока, где нажата кнопка (на вкладке и в окне обзора они повторяются) */
 function srUI(btn){
@@ -3328,24 +3609,21 @@ function sr(opts){
   toast(f?'Списано '+f+' 🪙':'Неделя сверена без списаний');
 }
 
-function rulesCard(){
-  return`<button class="rw" style="margin-top:12px" onclick="openRules()"><span><b>Правила игры</b><span class="mu">Версия правил ${RV} · действуют с ${fdm(RULES[RULES.length-1].d)}</span></span>${chev()}</button>`;
-}
-function openRules(){
-  om(`<b>📜 Правила игры · версия ${RV}</b><div class="mu" style="margin-top:6px">Новые правила действуют только для дней, начатых после обновления. Прошлые дни, монеты и серии по ним не пересчитываются.</div>${RULES.slice().reverse().map(r=>`<div style="margin-top:8px;font-size:14px">${r.v}. ${esc(r.t)} <span class="mu">· с ${fdm(r.d)}</span></div>`).join('')}<button class="bt n" style="width:100%;margin-top:14px" onclick="cm()">Закрыть</button>`);
-}
-function setCard(){
-  const stg=S.settings;
-  const tgr=(k,t)=>`<div class="strow"><span>${t}</span><button class="tgl${stg[k]?' on':''}" role="switch" aria-checked="${stg[k]?'true':'false'}" aria-label="${t}" onclick="tgSet('${k}')"></button></div>`;
-  const stp=(k,t,v)=>`<div class="strow"><span>${t}</span><span class="stp"><button class="sq" aria-label="Меньше" onclick="sv('${k}',-1)">−</button><b>${v}</b><button class="sq" aria-label="Больше" onclick="sv('${k}',1)">+</button></span></div>`;
-  return`<h3>Настройки</h3><div class="cd" style="padding:4px 14px">
-  ${tgr('coinsForReligion','Монеты за религиозную базу')}${tgr('fajrTrack','Учёт Фаджра вовремя')}${tgr('quranMem','Режим заучивания Курана')}${tgr('strict','Режим строгости')}
-  ${stp('realCap','Реальных трат в неделю',stg.realCap)}${stp('allowanceTarget','Цель лимита экрана, мин/день',stg.allowanceTarget)}
-  <div class="strow"><span class="mu">Анти-ачивка «Приукраситель»</span><span class="mu">не используется</span></div>
-  <div style="padding:12px 0 14px;border-top:1px solid var(--ln)"><span style="display:block;margin-bottom:8px">Анимация монет</span><div class="segc">${CFX.map((q,k)=>`<button class="${stg.coinFx===k+1?'on':''}" onclick="cfxSet(${k+1},this)">${q[0]}</button>`).join('')}</div><div class="mu" style="font-size:13px;margin-top:8px">${CFX[stg.coinFx-1][1]}</div></div>
-  </div>`;
-}
 function tgSet(k){S.settings[k]=!S.settings[k];save();rd()}
+/* beta.13: тема. Хранится в S.settings.theme (переживает norm и бэкап), на экран ставится атрибутом data-th у <html> */
+const THM=[['d','Тёмная','Ночной изумруд с золотом'],['l','Светлая','Тёплый пергамент с тем же золотом'],['s','Как в iPhone','Светлая днём и тёмная ночью, как выбрано в настройках телефона']];
+const thMQ=typeof window!=='undefined'&&window.matchMedia?window.matchMedia('(prefers-color-scheme: light)'):null;
+const thOf=v=>v==='l'?'l':v==='s'?(thMQ&&thMQ.matches?'l':'d'):'d';
+function thApply(){
+  const v=thOf(S&&S.settings&&S.settings.theme),el=document.documentElement;
+  if(v==='l')el.setAttribute('data-th','l');else el.removeAttribute('data-th');
+  const m=document.querySelector('meta[name="theme-color"]'),c=getComputedStyle(el).getPropertyValue('--bg').trim();
+  if(m&&c)m.setAttribute('content',c);
+}
+/* цвет фона темы для анимации узкой шапки: a=0 прозрачный, a=1 сплошной */
+function thBg(a){const c=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim()||'#08120F';if(a)return c;const h=c.replace('#','');return h.length===6?`rgba(${parseInt(h.slice(0,2),16)},${parseInt(h.slice(2,4),16)},${parseInt(h.slice(4,6),16)},0)`:'transparent'}
+function thSet(v){if(!THM.some(q=>q[0]===v))return;S.settings.theme=v;save();rd()}
+if(thMQ){const f=()=>{if(!TS&&S&&S.settings&&S.settings.theme==='s')thApply()};thMQ.addEventListener?thMQ.addEventListener('change',f):thMQ.addListener&&thMQ.addListener(f)}
 /* beta.7: выбор анимации монет; после выбора она проигрывается от кнопки к счётчику монет */
 function cfxSet(v,btn){if(![1,2,3,4].includes(v))return;const r=btn&&btn.getBoundingClientRect?btn.getBoundingClientRect():null;S.settings.coinFx=v;save();rd();if(r&&r.height)cfxPlay(v,[r.left+r.width/2,r.top+r.height/2],3,null,null)}
 async function forceAppUpdate(){
@@ -3387,10 +3665,14 @@ function stt(){
     S=mk();[-3,-2,0].forEach(n=>S.days[ad(t,n)]=mkd(1));
     T('1. Серия: один пропуск не ломает, два ломают',()=>{const a=G().run===3;S=mk();[-4,-1,0].forEach(n=>S.days[ad(t,n)]=mkd(1));return a&&G().run===2});
 
-    /* 2. Щадящий день раз в неделю */
-    S=mk();const wMon=mon(t);const r1ok=restSave(wMon,'busy','поездка')&&S.days[wMon].rest===1;
-    const r2blocked=!restSave(ad(wMon,1),'tired','')&&!S.days[ad(wMon,1)].rest;
-    T('2. Щадящий день раз в неделю (повторный запрещён)',()=>r1ok&&r2blocked);
+    /* 2. Щадящий день: в днях правил до v4 раз в неделю; с v4 без лимита, но пояснение обязательно */
+    S=mk();const wMon=mon(t);S.days[wMon]=Object.assign(mkd(0),{rv:3});S.days[ad(wMon,1)]=Object.assign(mkd(0),{rv:3});
+    const r1ok=restSave(wMon,'busy','поездка')&&S.days[wMon].rest===1;
+    const r2blocked=!restSave(ad(wMon,1),'tired','устал')&&!S.days[ad(wMon,1)].rest;
+    S=mk();const v4a=restSave(wMon,'sick','температура'),v4b=restSave(ad(wMon,1),'sick','ещё болею'),v4c=restSave(ad(wMon,2),'sick','третий день');
+    const noTxt=!restSave(ad(wMon,3),'sick','  ')&&!(S.days[ad(wMon,3)]||{}).rest;
+    const sv2=(setPg='trk',vS());setPg='';const t2=vT();
+    T('2. Щадящий день: в старых днях раз в неделю; с правил v4 сколько угодно дней подряд, но только с причиной и пояснением; кнопка в Настройках → Трекер, на «Сегодня» её нет',()=>r1ok&&r2blocked&&v4a&&v4b&&v4c&&noTxt&&sv2.includes("rs(0,'"+t+"')")&&!t2.includes('onclick="rs(')&&RV>=4);
 
     /* 3. Расчёт XP и монет (в т.ч. coinsForReligion) */
     S=mk();S.days[t]=Object.assign(mkd(0),{r:{namaz:3,quran:3,english:3,religion:3,workout:3,turkish:2,arabic:2,german:2}});
@@ -3621,9 +3903,9 @@ function stt(){
     /* 27. Окно правки: сегодня и вчера, не раньше и не в будущем */
     T('27. Править можно только сегодня и вчера',()=>inWindow(t,t)&&inWindow(ad(t,-1),t)&&!inWindow(ad(t,-2),t)&&!inWindow(ad(t,1),t));
 
-    /* 28. Сверка экрана: не раньше воскресенья и не задним числом */
+    /* 28. Сверка экрана (с v4): не раньше понедельника после недели и не задним числом */
     S=mk();S.screen.startMon='2026-11-02';
-    T('28. Сверка только законченной и свежей недели',()=>!!reconcileBlock('2026-12-07','2026-12-12')&&!reconcileBlock('2026-12-07','2026-12-13')&&!reconcileBlock('2026-11-30','2026-12-09')&&!!reconcileBlock('2026-11-23','2026-12-09'));
+    T('28. Сверка только законченной (с понедельника) и прошлой недели',()=>!!reconcileBlock('2026-12-07','2026-12-12')&&!!reconcileBlock('2026-12-07','2026-12-13')&&!reconcileBlock('2026-12-07','2026-12-14')&&!reconcileBlock('2026-12-07','2026-12-20')&&!!reconcileBlock('2026-12-07','2026-12-21')&&!reconcileBlock('2026-11-30','2026-12-09')&&!!reconcileBlock('2026-11-23','2026-12-09'));
 
     /* 29. Просмотр прошлого не создаёт записей; пустые дни не дают «Круг замкнулся» */
     S=mk();peek(ad(t,-400));const noEntry=Object.keys(S.days).length===0;
@@ -3825,13 +4107,13 @@ function stt(){
       T('51. Полный отдых не ставит отметок, день синий и засчитан; «Выходного от допов» нет в магазине; старый бэкап с ним загружается',()=>S.days[t].rest===2&&!Object.keys(S.days[t].r).length&&s0.rz&&s0.ok&&s0.gr&&WK(mon(t)).c.find(x=>x.k===t).c==='z'&&!SHOP.some(x=>x[0]==='off')&&oldBk.days[t].rest===3&&oldBk.buys[0].i==='off');
     }
 
-    /* 52. Воскресный баннер: только в воскресенье, пока неделя не сверена */
+    /* 52. Баннер по понедельникам (с v4): про прошлую неделю, пока она не сверена */
     {
-      S=mk();let sun=t;while(pd(sun).getDay()!==0)sun=ad(sun,1);
-      S.screen.startMon=ad(mon(sun),-21);
-      const due=scrDue(sun),monDue=scrDue(ad(sun,-6));
-      S.screen.weeks[mon(sun)]={social:100,video:100,entered:true,allowance:90,excess:0,fee:0,apps:1};
-      T('52. Баннер про экран: виден в воскресенье, пропадает после сверки, в будни не виден',()=>due&&!monDue&&!scrDue(sun));
+      S=mk();let mo=t;while(pd(mo).getDay()!==1)mo=ad(mo,1);
+      S.screen.startMon=ad(mo,-28);
+      const due=scrDue(mo),sunDue=scrDue(ad(mo,-1)),tueDue=scrDue(ad(mo,1)),need=scrNeedWk(mo)===ad(mo,-7);
+      S.screen.weeks[ad(mo,-7)]={social:100,video:100,entered:true,allowance:90,excess:0,fee:0,apps:1};
+      T('52. Баннер про экран: виден в понедельник (за прошлую неделю), пропадает после сверки, в воскресенье и другие дни не виден',()=>due&&need&&!sunDue&&!tueDue&&!scrDue(mo));
     }
     /* 53–55. Описания (i), порядок ачивок, список уровней */
     {
@@ -4020,7 +4302,7 @@ function stt(){
       const txt=plu(1,['день','дня','дней'])==='день'&&plu(3,['день','дня','дней'])==='дня'&&plu(11,['день','дня','дней'])==='дней'&&plu(0.5,['подход','подхода','подходов'])==='подхода'&&unitFor(1,'недель подряд')==='неделя подряд'&&unitFor(4,'раз')==='раз'&&nf(0.5)==='0,5';
       T('64. Ключи хранения рабочие (pult_v3, pult_gh, put_discipliny_db); окончания слов и дроби с запятой',()=>keys&&txt);
     }
-    /* 65. Новый дизайн: «Активные» между испытанием месяца и анти-ачивками, ачивки там копируются, а не переносятся */
+    /* 65. Бета-дизайн: «Активные» между испытанием месяца и анти-ачивками, ачивки там копируются, а не переносятся */
     {
       S=mk();
       for(let i=0;i<3;i++)S.days[ad(t,-i)]=mkd(1);
@@ -4035,11 +4317,11 @@ function stt(){
       const hh=hd(),tt=vT();
       const look=hh.includes('РАНГ')&&hh.includes('class="s10"')&&tt.includes('class="bgrid"')&&tt.includes('class="nzbox');
       T('65. Новый вид: «Активные» между испытанием месяца и анти-ачивками (копии, а не перенос), шапка с рангом и база плитками',()=>order&&twice&&lockedOut&&empty&&look);
-      /* 66. Поправки вида: без лишних подписей наверху «Сегодня», нет метки тестовой версии, у каждого смайлика есть своя иконка */
-      const h66=hd(),t66=vT(),s66=vS(),src=[...document.scripts].map(x=>x.textContent).join('');
+      /* 66. Поправки вида: без лишних подписей наверху «Сегодня», метка теста внизу «Ещё», у каждого смайлика есть своя иконка */
+      const h66=hd(),t66=vT();setPg='about';const s66=vS();setPg='';const src=[...document.scripts].map(x=>x.textContent).join('');
       const em66=[...new Set((src.match(/\p{Extended_Pictographic}/gu)||[]))].filter(e=>!EI_M[e]);
       const ic66=eiSvg('📊').includes(EI_P.chart)&&eiSvg('🪙').includes(EI_P.coin)&&eiSvg('🥇').includes(EI_C.b1);
-      T('66. Вид: нет часов, строки недели, «День: … XP» и подсказки намаза; нет метки тестовой версии; все смайлики заменяются иконками'+(em66.length?' (без иконки: '+em66.join(' ')+')':''),()=>!/Неделя: \d/.test(h66)&&!/id="ck"[^>]*>[^<]/.test(h66)&&!t66.includes('День: ')&&!t66.includes('Фарды не дают')&&!s66.includes('Тестовая версия')&&!h66.includes('Тестовая версия')&&!em66.length&&ic66);
+      T('66. Вид: нет часов, строки недели, «День: … XP» и подсказки намаза; без строки недели и дня недели наверху; нет метки тестовой версии; все смайлики заменяются иконками'+(em66.length?' (без иконки: '+em66.join(' ')+')':''),()=>!/Неделя: \d/.test(h66)&&!h66.includes('class="wk"')&&!h66.includes('class="wdy"')&&!/id="ck"[^>]*>[^<]/.test(h66)&&!t66.includes('День: ')&&!t66.includes('Фарды не дают')&&!s66.includes('Тестовая версия')&&s66.includes('Made with love')&&!h66.includes('Тестовая версия')&&!em66.length&&ic66);
       /* 67. beta.4: лист уровня, «Прогресс» из трёх частей, анимации ничего не сохраняют */
       S=mk();S.days[t]=mkd(0);sel=t;const kp=pTab,kw=pw;
       const t67=vT(),noAfter=!t67.includes('после Фаджра')&&!t67.includes('после Зухра')&&!t67.includes('после Магриба')&&t67.includes(`onclick="lvOpen('quran')"`);
@@ -4060,7 +4342,7 @@ function stt(){
       f('neck').value='37';f('biceps').value='33,5';f('weight').value='74';woMsSaveUI(sv68(),'');
       const e0=S.wo.ms[0]||{v:{}};
       const saved=S.wo.ms.length===1&&e0.d===t&&e0.v.biceps===33.5&&e0.v.neck===37&&e0.v.weight===74&&!('waist' in e0.v);
-      const moved=S.wo.cfg.meas===ad(t,28);
+      const moved=S.wo.cfg.meas===t&&!woMsDue()&&!NOTES.some(n=>n.id==='meas');
       woMsOpen('');box=$('#mb .woMz');f('waist').value='8x';woMsSaveUI(sv68(),'');
       const bad=S.wo.ms.length===1&&!('waist' in S.wo.ms[0].v);cm();
       woMsPut(t,{waist:82});const merged=S.wo.ms.length===1&&S.wo.ms[0].v.waist===82&&S.wo.ms[0].v.neck===37;
@@ -4075,14 +4357,14 @@ function stt(){
       delete pk.wo;const older=unpackBackup('DPV4:'+JSON.stringify(pk)),olderOk=Array.isArray(older.wo.ms)&&!older.wo.ms.length;
       const junk=woMsNorm([{d:'x',v:{neck:1}},{d:t,v:{foo:3,neck:'abc'}},{d:t,v:{neck:'37,5'}},null]),junkOk=junk.length===1&&junk[0].v.neck===37.5;
       woTab='z';const v68=vW();woTab=kTab;
-      const view=v68.includes('Замеры тела')&&v68.includes('Шея')&&v68.includes('+0,5')&&v68.includes("woMsDetail('neck')");
-      T('68. Замеры тела: запятая в числах, запись из окна, одна запись на дату, правка, следующая дата через 4 недели, в бэкапе; старые бэкапы без замеров читаются',()=>num&&saved&&moved&&bad&&merged&&keepMeas&&dx&&edit&&rt&&oldOk&&olderOk&&junkOk&&view);
+      const view=v68.includes('Замеры тела')&&!v68.includes('4 недели')&&v68.includes('Шея')&&v68.includes('+0,5')&&v68.includes("woMsDetail('neck')");
+      T('68. Замеры тела: запятая в числах, запись из окна, одна запись на дату, правка, без расписания и напоминаний (v4), в бэкапе; старые бэкапы без замеров читаются',()=>num&&saved&&moved&&bad&&merged&&keepMeas&&dx&&edit&&rt&&oldOk&&olderOk&&junkOk&&view);
     }
     /* 69. beta.5: кружки-напоминания считаются из данных и гаснут, когда вписано; новое напоминание — строка в NOTES */
     {
       S=mk();const kTab=tab,kp=pTab,kpw=pw,m0=mon(t),pv=ad(m0,-7),sun=ad(m0,6);
       S.screen.startMon=ad(m0,-14);S.geoSummaries={};
-      const sc1=scrNeedWk(sun)===m0&&scrNeedWk(ad(m0,7))===m0;
+      const sc1=scrNeedWk(sun)===pv&&scrNeedWk(ad(m0,7))===m0;
       S.screen.weeks[m0]={entered:true};const sc2=scrNeedWk(sun)===pv;S.screen.weeks[pv]={entered:true};const sc3=scrNeedWk(sun)===''&&scrNeedWk(ad(m0,1))==='';
       const ge1=geoNeedWk(sun)===m0;S.geoSummaries[m0]='текст';S.geoSummaries[pv]='текст';const ge2=geoNeedWk(sun)==='';
       S.geoSummaries={};S.sk.find(x=>x.id==='geopolitics').on=0;const ge3=geoNeedWk(sun)==='';S.sk.find(x=>x.id==='geopolitics').on=1;
@@ -4090,7 +4372,7 @@ function stt(){
       pTab='d';const p1=vP(),on1=noteTab('p')&&p1.includes('class="nd"');
       S.screen.weeks[m0]={entered:true};S.screen.weeks[pv]={entered:true};S.geoSummaries[m0]='а';S.geoSummaries[pv]='б';
       const p2=vP(),off1=!noteTab('p')&&!p2.includes('class="nd"');
-      S.wo.cfg.meas=t;tab='p';const w1=noteTab('w')&&noteAt('w.z')&&woTabs().includes('class="nd"');
+      S.wo.cfg.meas=t;tab='p';const w1=!noteTab('w')&&!noteAt('w.z')&&!woTabs().includes('class="nd"');
       woMsPut(t,{weight:74});const w2=!noteTab('w')&&!noteAt('w.z');
       S.wo.cur={ex:[]};const run=noteTab('w');tab='w';const runQ=!noteTab('w');S.wo.cur=null;
       for(let i=0;i<4;i++)S.days[ad(t,-i)]=mkd(1);S.bk=0;const bk1=noteTab('s')&&vS().includes('class="nd"');S.bk=Date.now();const bk2=!noteTab('s');
@@ -4099,22 +4381,22 @@ function stt(){
       rdOnClose=0;saveGeoSummary(m0,'x');const rc1=rdOnClose===1;cm();const rc2=rdOnClose===0;
       S.screen.weeks={};tab='t';rd();const nb69=$('#nv').innerHTML.split('</button>'),navOk=nb69.some(x=>x.includes('Прогресс')&&x.includes('<u>'))&&nb69.some(x=>x.includes('Магазин')&&!x.includes('<u>'));
       tab=kTab;pTab=kp;pw=kpw;
-      T('69. Кружки-напоминания: сверка экрана и сводка мира (Прогресс → Неделя), замеры (Спорт → Замеры), бэкап (Ещё); гаснут после ввода, экран обновляется при закрытии окна; новое напоминание — строка в NOTES',()=>sc1&&sc2&&sc3&&ge1&&ge2&&ge3&&on1&&off1&&w1&&w2&&run&&runQ&&bk1&&bk2&&ext&&safe&&navOk&&rc1&&rc2);
+      T('69. Кружки-напоминания: сверка экрана (прошлая неделя) и сводка мира (Прогресс → Неделя), у замеров кружка нет (v4), бэкап (Настройки → Данные); гаснут после ввода, экран обновляется при закрытии окна; новое напоминание — строка в NOTES',()=>sc1&&sc2&&sc3&&ge1&&ge2&&ge3&&on1&&off1&&w1&&w2&&run&&runQ&&bk1&&bk2&&ext&&safe&&navOk&&rc1&&rc2);
       /* 70. beta.6, правила v3: уровни складываются (Средне = Мин + Сред, Максимум = все три) только в днях версии 3; смена уровня в тот же день не удваивает; старые дни и бэкапы как раньше */
       S=mk();S.days[t]=Object.assign(mkd(0),{rv:3});sel=t;
       const b70=[1,2,3].map(k=>{lvSet('english',k);return[st(S.days[t]).xp,G().coins]});lvSet('english',0);
       const e70=[1,2,3].map(k=>{lvSet('turkish',k);return st(S.days[t]).xp});
       lvSet('turkish',0);lvSet('english',3);const up70=G();lvSet('english',2);const dn70=G();lvSet('english',3);const re70=G();lvSet('english',0);const off70=G();
       lvOpen('english');const sh70=['+6 XP','1 + 2 + 3','складываются'].every(x=>$('#mb').innerHTML.includes(x));cm();
-      const nw70=ens(ds()).rv===3&&norm({version:4,days:{[t]:Object.assign(mkd(1),{rv:2})}}).days[t].rv===3&&norm({version:4,days:{[ad(t,-1)]:Object.assign(mkd(1),{rv:2})}}).days[ad(t,-1)].rv===2;
+      const nw70=ens(ds()).rv===3&&ens(ad(ds(),-1)).rv===RV&&norm({version:4,days:{[t]:Object.assign(mkd(1),{rv:2})}}).days[t].rv===RV&&norm({version:4,days:{[ad(t,-1)]:Object.assign(mkd(1),{rv:2})}}).days[ad(t,-1)].rv===2;
       S=mk();const old70='2026-12-10';S.days[old70]=Object.assign(mkd(1),{r:{namaz:2,quran:3,english:1,religion:1,workout:2,turkish:3}});
       const bk70=unpackBackup(packBackup(S));S=bk70;const g70=G();sel=old70;lvOpen('english');const osh70=$('#mb').innerHTML;cm();sel=t;
-      openRules();const ru70=$('#mb').innerHTML.includes('Уровни складываются');cm();
-      T('70. Правила v3: уровни складываются (база 1/3/6, допы 1,5/4,5/9,5 XP и столько же монет) с 16.12.2026; Макс → Сред → Макс в тот же день без удвоения; прошлые дни и бэкапы считаются как раньше',()=>RV===3&&JSON.stringify(b70)==='[[1,1],[3,3],[6,6]]'&&e70.join()==='1.5,4.5,9.5'&&up70.xp===6&&up70.coins===6&&dn70.xp===3&&dn70.coins===3&&re70.xp===6&&re70.coins===6&&off70.xp===0&&off70.coins===0&&sh70&&nw70&&g70.xp===2+3+1+1+2+2+5&&g70.coins===g70.xp&&g70.sx.quran===3&&osh70.includes('+3 XP')&&!osh70.includes('+6 XP')&&!osh70.includes('складываются')&&ru70);
+      const ru70=setRules().includes('Уровни складываются');
+      T('70. Правила v3: уровни складываются (база 1/3/6, допы 1,5/4,5/9,5 XP и столько же монет) с 16.12.2026; Макс → Сред → Макс в тот же день без удвоения; прошлые дни и бэкапы считаются как раньше',()=>RV>=3&&JSON.stringify(b70)==='[[1,1],[3,3],[6,6]]'&&e70.join()==='1.5,4.5,9.5'&&up70.xp===6&&up70.coins===6&&dn70.xp===3&&dn70.coins===3&&re70.xp===6&&re70.coins===6&&off70.xp===0&&off70.coins===0&&sh70&&nw70&&g70.xp===2+3+1+1+2+2+5&&g70.coins===g70.xp&&g70.sx.quran===3&&osh70.includes('+3 XP')&&!osh70.includes('+6 XP')&&!osh70.includes('складываются')&&ru70);
       /* 71. beta.7: анимация монет — выбор в настройках (4 варианта), переживает norm и бэкап, при росте монет на «Сегодня» запускается выбранная, при покупке нет */
       S=mk();const df71=S.settings.coinFx===2&&norm({version:4,settings:{coinFx:9}}).settings.coinFx===2&&norm({version:4,settings:{}}).settings.coinFx===2;
       S.settings.coinFx=3;const bk71=unpackBackup(packBackup(S)).settings.coinFx===3;
-      const sv71=vS(),ui71=CFX.every(q=>sv71.includes(q[0]))&&sv71.includes('cfxSet(4,');cfxSet(4,null);const set71=S.settings.coinFx===4;cfxSet(7,null);const bad71=S.settings.coinFx===4;
+      setPg='gen';const sv71=vS();setPg='';const ui71=CFX.every(q=>sv71.includes(q[0]))&&sv71.includes('cfxSet(4,');cfxSet(4,null);const set71=S.settings.coinFx===4;cfxSet(7,null);const bad71=S.settings.coinFx===4;
       const keepPlay=cfxPlay,keepTab=tab,calls=[];cfxPlay=(...a)=>calls.push(a);
       S.days[t]=Object.assign(mkd(0),{rv:3});sel=t;tab='t';
       try{TS=0;fxSnap=fxTake();S.days[t].r.english=2;fxTile='english';fxRun();
@@ -4127,7 +4409,25 @@ function stt(){
       T('72. Плавность и шапка: полёты опыта и монет без «пустых» кадров, звон счётчика без тени; узкая шапка закреплена на «Прогрессе», «Магазине», «Ачивках», на «Спорте» и «Ещё» нет',()=>kOk72&&stk72.p&&stk72.r&&stk72.a&&!stk72.w&&!stk72.s&&noShadowBump&&typeof miniMorph==='function');
     }
     {
-      /* 74. Кружок намаза за прошлый день без пометки правки; суннаты, мечеть, база и старый вид дня — с пометкой */
+      /* 74. beta.13: тема — по умолчанию тёмная, мусор в norm даёт тёмную, выбор переживает бэкап, кнопки в «Ещё», в светлой другие цвета фона и текста */
+      const df74=mk().settings.theme==='d'&&norm({version:4,settings:{theme:'x'}}).settings.theme==='d'&&norm({version:4,settings:{}}).settings.theme==='d'&&norm({version:4,settings:{theme:'l'}}).settings.theme==='l';
+      const k74=S;S=mk();S.settings.theme='s';const bk74=unpackBackup(packBackup(S)).settings.theme==='s';
+      setPg='gen';const sv74=vS();setPg='';const ui74=THM.every(q=>sv74.includes(q[1]))&&sv74.includes("thSet('l')");
+      thSet('l');const set74=S.settings.theme==='l';thSet('z');const bad74=S.settings.theme==='l';
+      const of74=thOf('d')==='d'&&thOf('l')==='l'&&['d','l'].includes(thOf('s'));
+      const el=document.documentElement,had=el.getAttribute('data-th'),cs=()=>getComputedStyle(el).getPropertyValue('--bg').trim();
+      el.removeAttribute('data-th');const dBg=cs();el.setAttribute('data-th','l');const lBg=cs(),lTx=getComputedStyle(el).getPropertyValue('--tx').trim();
+      if(had)el.setAttribute('data-th',had);else el.removeAttribute('data-th');S=k74;
+      T('74. Тема: по умолчанию тёмная, выбор «Тёмная / Светлая / Как в iPhone» в Настройках → Общие хранится и в бэкапе; светлая меняет фон и текст',()=>df74&&bk74&&ui74&&set74&&bad74&&of74&&dBg==='#08120F'&&lBg==='#F3EFE4'&&lTx==='#1B2821');
+    }
+    {
+      /* 75. beta.14: при смене вкладки новый экран въезжает сбоку (translateX на 100vw) и не должен делать страницу шире экрана — иначе iPhone на миг уменьшает масштаб и экран «уезжает» */
+      const pr75=document.createElement('div');pr75.style.cssText='height:1px;transform:translateX(100vw)';document.body.append(pr75);
+      const se75=document.scrollingElement||document.documentElement,w75=se75.scrollWidth<=se75.clientWidth+1;pr75.remove();
+      T('75. Смена вкладки не расширяет страницу: сдвинутый за край экран обрезается, iPhone не уменьшает масштаб',()=>w75);
+    }
+    {
+      /* 76. Кружок намаза за прошлый день без пометки правки; суннаты, мечеть, база и старый вид дня — с пометкой */
       const y=ad(t,-1);S=mk();sel=y;
       S.days[y]=Object.assign(mkd(0),{nv:1,nz:15,rv:RV});
       tgNz(4);const nz1=S.days[y].nz===31&&!S.days[y].ed;tgNz(4);const nz2=S.days[y].nz===15&&!S.days[y].ed;
@@ -4137,13 +4437,72 @@ function stt(){
       S.days[y]=Object.assign(mkd(0),{r:{namaz:2}});tgNz(0);const old1=S.days[y].ed===1&&S.days[y].nv===1;
       sel=t;S.days[t]=Object.assign(mkd(0),{nv:1,rv:RV});tgNz(4);const td1=S.days[t].nz===16&&!S.days[t].ed;
       sel=keepSel;
-      T('74. Намаз за прошлый день: отметка кружка не ставит «правку задним числом»; суннаты, мечеть, база и перевод старого дня ставят',()=>nz1&&nz2&&sn1&&ms1&&lv1&&old1&&td1);
+      T('76. Намаз за прошлый день: отметка кружка не ставит «правку задним числом»; суннаты, мечеть, база и перевод старого дня ставят',()=>nz1&&nz2&&sn1&&ms1&&lv1&&old1&&td1);
     }
     {
-      /* 75. v0.0.29 (из beta.14): при смене вкладки новый экран въезжает сбоку (translateX на 100vw) и не должен делать страницу шире экрана — иначе iPhone на миг уменьшает масштаб и экран «уезжает» */
-      const pr75=document.createElement('div');pr75.style.cssText='height:1px;transform:translateX(100vw)';document.body.append(pr75);
-      const se75=document.scrollingElement||document.documentElement,w75=se75.scrollWidth<=se75.clientWidth+1;pr75.remove();
-      T('75. Смена вкладки не расширяет страницу: сдвинутый за край экран обрезается, iPhone не уменьшает масштаб',()=>w75);
+      /* 77. v4: магазин и вкладка «Настройки» — новые названия, старые покупки читаются, разделы как в настройках телефона */
+      const nm=SHOP.map(s=>s[2]),iM=nm.indexOf('Утренний сон'),iK=nm.indexOf('Кайлюля');
+      const shop77=nm.includes('Чай')&&iM>=0&&iK===iM+1&&nm.includes('Посмотреть фильм')&&!SHOP.some(s=>['cof','pk'].includes(s[0]))&&!nm.some(x=>/Любимый напиток|без вины|Кофе вне|документалка|Карманный/.test(x));
+      const oldBuy=mapBuy({i:'pk',c:150,d:t}),oldOk=oldBuy.t==='Награда'&&oldBuy.c===150&&mapBuy({i:'cof',k:'☕',t:'Кофе',c:35,d:t}).t==='Кофе';
+      S=mk();const kp=setPg,kTab=tab;setPg='';const root=vS();
+      const secs=SETP.every(p=>root.includes(`setGo('${p[0]}')`))&&SETP[SETP.length-2][1]==='Политика конфиденциальности'&&SETP[SETP.length-1][1]==='О приложении'&&SETP.some(p=>p[1]==='Правила');
+      setPg='about';const ab=vS();setPg='data';const da=vS();setPg='priv';const pv=vS();setPg='rules';const ru=vS();setPg='trk';const tr=vS();setPg=kp;
+      const pages=ab.includes('forceAppUpdate()')&&ab.includes(APP_VER)&&ab.includes('Max Vels')&&ab.includes('Claude')&&!da.includes('forceAppUpdate')&&da.includes('dl()')&&da.includes('rz()')&&pv.includes('class="fig"')&&pv.includes('data:image/webp')&&!ab.includes('Сделано вдвоём')&&ru.includes('Как устроен трекер')&&ru.includes('Щадящий день')&&tr.includes('tgSet(\'fajrTrack\')');
+      tab='s';tb('t');tb('s');const reset=setPg==='';tab=kTab;
+      rd();const nav=TABN.s==='Настройки'&&$('#nv').innerHTML.includes('Настройки')&&!$('#nv').innerHTML.includes('>Ещё<');
+      T('77. Магазин: Чай, Утренний сон перед Кайлюлей, Посмотреть фильм, без «Кофе вне дома» и «Карманного бонуса» (старые покупки читаются); «Ещё» стала «Настройками» с разделами, Правила, Политика (фига) и О приложении (обновление версии) последними',()=>shop77&&oldOk&&secs&&pages&&reset&&nav);
+    }
+    {
+      /* 78. v4: отжимания из тренировок прибавляются к отжиманиям дня; правка записи — на разницу, удаление — вычитает; дни до v4 не трогаются */
+      const rw=(n,d,s,r)=>woPuRow([n,d,s,r,'']);
+      const rows=rw('Отжимания',3,3,'15')[0]===45&&rw('Отжимания',3,3,'15, 15, 12').join()==='42,15'&&rw('Отжимания Тайсона у стены',4,4,'5–8')[0]===20&&rw('Отжимание узкое',0,3,'10')[0]===0&&rw('Планка',3,3,'15')[0]===0&&rw('Отжимания',2,2,'30 сек')[0]===0&&rw('Отжимания',2,3,'10, 12, 14')[0]===22;
+      S=mk();S.days[t]=Object.assign(mkd(0),{rv:4,m:{workout:{pushups:10}}});
+      S.wo.pr.push(woNormPr({id:'p78',n:'Т78',ex:[{id:'x1',n:'Отжимания',b:1,sets:3,reps:'15'},{id:'x2',n:'Присед',b:2,sets:2,reps:'20'}]}));
+      woBegin('p78');for(let i=0;i<5;i++)woMark();const l=woFinish();
+      const fin=S.days[t].m.workout.pushups===55&&S.days[t].m.workout.maxSet===15&&l.pu===45&&S.days[t].r.workout===3;
+      const i1=l.x.findIndex(r=>r[0]==='Отжимания');woLogRes(l.id,i1,3,'20, 20, 25','');const ed=S.days[t].m.workout.pushups===75&&l.pu===65&&S.days[t].m.workout.maxSet===25;
+      const bk=unpackBackup(packBackup(S)).wo.log[0],bkOk=bk.pu===65&&!('own' in bk);
+      woLogDrop(l.id);const del=S.days[t].m.workout.pushups===10&&!S.wo.log.length;
+      S=mk();const y=ad(t,-1);S.days[y]=Object.assign(mkd(0),{rv:3,m:{workout:{pushups:5}}});
+      const o3=woOwnAdd({d:y,n:'Старое',m:30,ex:[{n:'Отжимания',s:2,r:'20'}]});const v3=S.days[y].m.workout.pushups===5&&!o3.pu;
+      T('78. Отжимания из тренировок (v4): «отжимание» в названии, повторы по подходам или × подходы, правка записи меняет день на разницу, удаление вычитает, в бэкапе; дни старых правил не трогаются',()=>rows&&fin&&ed&&bkOk&&del&&v3);
+    }
+    {
+      /* 79. v4: изменить идущую тренировку — заменить (несделанное на месте, начатое остаётся с сделанными подходами), убрать, добавить; в журнал попадает то, что было на самом деле; программа не меняется */
+      S=mk();S.days[t]=Object.assign(mkd(0),{rv:4});
+      S.wo.pr.push(woNormPr({id:'p79',n:'Т79',ex:[{id:'a',n:'Жим гантелей',b:1,sets:3,reps:'10'},{id:'b',n:'Тяга',b:1,sets:3,reps:'10'},{id:'c',n:'Махи',b:2,sets:3,reps:'15'}]}));
+      const prBefore=JSON.stringify(S.wo.pr);
+      woBegin('p79');woMark();
+      const c=S.wo.cur,nA=woRep('a',{n:'Отжимания на брусьях',sets:2,reps:'8',w:'',rest:60});
+      const r1=c.ex.find(x=>x.id==='a').sets===1&&c.ex[1].id===nA&&c.ex[1].b===1&&c.dn[nA]===0;
+      const nC=woRep('c',{n:'Разведения лёжа',sets:3,reps:'12',w:'',rest:''});
+      const r2=!woFind(c,'c')&&woFind(c,nC).b===2&&woFind(c,nC).rest===WO_REST&&c.ex.length===4;
+      const nD=woRep('',{n:'Планка',sets:1,reps:'60 сек',rest:0});const r3=c.ex[c.ex.length-1].id===nD&&woFind(c,nD).b===3;
+      const bad=woRep('',{n:'  ',sets:1})==='';
+      woDrop(nD);const r4=!woFind(c,nD);
+      while(woMark());const l=woFinish();
+      const names=l.x.map(r=>r[0]+':'+r[1]+'/'+r[2]).join('|');
+      const logOk=names==='Жим гантелей:1/1|Отжимания на брусьях:2/2|Тяга:3/3|Разведения лёжа:3/3'&&l.ok===1;
+      T('79. Изменить тренировку на ходу: замена, убрать, добавить; сделанное остаётся в журнале, программа не меняется',()=>r1&&r2&&r3&&bad&&r4&&logOk&&JSON.stringify(S.wo.pr)===prBefore);
+    }
+    {
+      /* 80. v4: своя тренировка, готовые тренировки и код тренировок от Claude */
+      S=mk();S.days[t]=Object.assign(mkd(0),{rv:4});
+      const own=woOwnAdd({d:t,n:'Турник во дворе',m:40,ex:[{n:'Подтягивания',s:4,r:'8',w:''},{n:'Отжимания',s:3,r:'20, 20, 15'},{n:'',s:2},{n:'Пресс',s:0}],sv:1});
+      const ownOk=own&&own.own===1&&own.x.length===2&&own.pu===55&&S.days[t].m.workout.pushups===55&&S.days[t].r.workout===3&&woDur(own)===40&&S.wo.pr.some(p=>p.n==='Турник во дворе'&&p.ex.length===2);
+      const tooOld=woOwnAdd({d:ad(t,-2),n:'x',ex:[{n:'Отжимания',s:1,r:'10'}]})===null&&woOwnAdd({d:t,n:'x',ex:[{n:'',s:1}]})===null;
+      const n0=S.wo.pr.length;woLogToPr(own.id);const ready=S.wo.pr.length===n0+1&&S.wo.pr[n0].n==='Турник во дворе (2)'&&S.wo.pr[n0].ex[1].sets===3;cm();
+      const help=woCodeHelp(),hp=woCodeParse(help);
+      const parsed=!hp.err&&hp.pr.length>=1&&hp.pr[0].n==='Тренировка А'&&hp.pr[0].ex[2].b===hp.pr[0].ex[1].b&&hp.pr[0].ex[2].sd==='ruku'&&hp.pr[0].ex[3].ch===1&&hp.pr[0].ex[3].wk===30;
+      const errs=!!woCodeParse('привет').err&&!!woCodeParse('{oops').err&&!!woCodeParse('{"programs":[]}').err;
+      const rt=woCodeParse(woCodeOf(S.wo.pr)),same=!rt.err&&rt.pr.length===S.wo.pr.length&&rt.pr.every((p,i)=>JSON.stringify(p.ex.map(x=>[x.n,x.b-p.ex[0].b,x.sets,x.reps,x.w,x.rest,x.sd,x.wk,x.ch]))===JSON.stringify(S.wo.pr[i].ex.map(x=>[x.n,x.b-S.wo.pr[i].ex[0].b,x.sets,x.reps,x.w,x.rest,x.sd,x.wk,x.ch])));
+      const pA=S.wo.pr.find(p=>p.src==='A'),idA=pA.id,log0=JSON.stringify(S.wo.log);
+      const up=woCodeLoad(woCodeParse('Вот код: {"programs":[{"name":"тренировка а","exercises":[{"name":"Отжимания","sets":5,"reps":"20"}]},{"name":"Новая","exercises":[{"name":"Бег","sets":1,"reps":"5 км"}]}]} удачи').pr);
+      const ld=up.add===1&&up.upd===1&&S.wo.pr.find(p=>p.id===idA).ex.length===1&&S.wo.pr.find(p=>p.id===idA).n==='Тренировка А'&&S.wo.pr.some(p=>p.n==='Новая')&&JSON.stringify(S.wo.log)===log0;
+      const bk80=unpackBackup(packBackup(S)).wo,bkOk=bk80.log[0].own===1&&bk80.pr.length===S.wo.pr.length;
+      woEd={id:'pe',src:'',n:'x',sub:'',dur:'',ex:[woX({b:1})],nw:1};const ev80=woEdView();woEd=null;
+      const known=!!woKnown(' гоблет-присед ')&&!woKnown('нет такого')&&ev80.includes('list="woExN"')&&ev80.includes('<datalist id="woExN">');
+      T('80. Своя тренировка (сегодня или вчера, в журнале ✍️, отмечает «Тренировку»), сохранение как готовой, готовые упражнения в редакторе, код тренировок: инструкция для Claude читается, ошибки понятные, загрузка обновляет по названию и не трогает журнал',()=>ownOk&&tooOld&&ready&&parsed&&errs&&same&&ld&&bkOk&&known);
     }
     T('73. Медальон: шаг за новое дело, без поворота при смене уровня, отмене, смене дня и открытой карточке',()=>
       fxWheelStep(45,true,true,1,2)===90&&fxWheelStep(45,true,true,2,2)===45&&
@@ -4173,30 +4532,102 @@ function storageStats(){
   return{kb,pct,bkText,bkWarn};
 }
 
+/* ---- v4: вкладка «Настройки» (бывшая «Ещё»): список разделов, как в настройках телефона. Раздел открывается своей страницей ----
+   setPg — открытый раздел ('' = список), только в памяти. Новая настройка = строка в нужном разделе SETP */
+let setPg='';
+const SETP=[
+  ['gen','Общие','Тема, анимация монет','gear'],
+  ['trk','Трекер','Щадящий день, направления, религия','target'],
+  ['scr','Экран и магазин','Обзор недели, сверка экрана, траты','phone'],
+  ['data','Данные и бэкап','GitHub, сохранить, восстановить, сброс','cloud'],
+  ['rules','Правила','Как устроен трекер и что за что даётся','doc'],
+  ['priv','Политика конфиденциальности','Что мы делаем с твоими данными','lock'],
+  ['about','О приложении','Версия, обновление, авторы','spark']
+];
+const setTitle=()=>{const p=SETP.find(q=>q[0]===setPg);return p?p[1]:TABN.s};
+function setGo(p){setPg=SETP.some(q=>q[0]===p)?p:'';rd();window.scrollTo(0,0)}
+const sIco=k=>`<span class="sti"><svg viewBox="0 0 24 24" aria-hidden="true">${EI_P[k]||''}</svg></span>`;
 function vS(){
-  const stInfo=storageStats();
+  if(!setPg){
+    const grp=L=>`<div class="setl">`+L.map(p=>`<button class="setr" onclick="setGo('${p[0]}')">${sIco(p[3])}<span><b>${p[1]}${p[0]==='data'?nDot('s.data'):''}</b><span class="mu">${p[2]}</span></span>${chev()}</button>`).join('')+`</div>`;
+    return grp(SETP.slice(0,4))+grp(SETP.slice(4,5))+grp(SETP.slice(5))+`<div class="mu" style="text-align:center;margin-top:16px;font-size:12px">${APP_VER}</div>`;
+  }
+  let h=`<button class="bt n" style="min-width:120px;margin-bottom:6px" onclick="setGo('')">‹ Настройки</button>`;
+  return h+({gen:setGen,trk:setTrk,scr:setScr,data:setData,rules:setRules,priv:setPriv,about:setAbout}[setPg])();
+}
+const setTg=(k,t,sub)=>{const stg=S.settings;return`<div class="strow"><span>${t}${sub?`<span class="mu" style="display:block;font-size:12px;margin-top:2px">${sub}</span>`:''}</span><button class="tgl${stg[k]?' on':''}" role="switch" aria-checked="${stg[k]?'true':'false'}" aria-label="${t}" onclick="tgSet('${k}')"></button></div>`};
+const setStp=(k,t,v)=>`<div class="strow"><span>${t}</span><span class="stp"><button class="sq" aria-label="Меньше" onclick="sv('${k}',-1)">−</button><b>${v}</b><button class="sq" aria-label="Больше" onclick="sv('${k}',1)">+</button></span></div>`;
+function setGen(){
+  const stg=S.settings;
+  return`<div class="cd" style="padding:4px 14px">
+  <div style="padding:12px 0 14px"><span style="display:block;margin-bottom:8px">Тема</span><div class="segc">${THM.map(q=>`<button class="${stg.theme===q[0]?'on':''}" aria-pressed="${stg.theme===q[0]?'true':'false'}" onclick="thSet('${q[0]}')">${q[1]}</button>`).join('')}</div><div class="mu" style="font-size:13px;margin-top:8px">${THM.find(q=>q[0]===stg.theme)[2]}</div></div>
+  <div style="padding:12px 0 14px;border-top:1px solid var(--ln)"><span style="display:block;margin-bottom:8px">Анимация монет</span><div class="segc">${CFX.map((q,k)=>`<button class="${stg.coinFx===k+1?'on':''}" onclick="cfxSet(${k+1},this)">${q[0]}</button>`).join('')}</div><div class="mu" style="font-size:13px;margin-top:8px">${CFX[stg.coinFx-1][1]}</div></div>
+  </div>`;
+}
+/* Щадящий день (с v4 здесь, а не на «Сегодня»): без лимита, только с причиной и пояснением; можно сегодня и вчера */
+function restCard(){
+  const t=ds();
+  const row=(k,lb)=>{const d=S.days[k],r=d&&d.rest,paid=r===2||r===3;
+    const st=r===1?'😌 '+esc(restReason(d)):r===2?'🏖️ Полный день отдыха (оплачен)':r===3?'🛡️ Выходной от допов (оплачен)':'Обычный день';
+    return`<div class="strow"><span>${lb}<span class="mu" style="display:block;font-size:12px;margin-top:2px">${st}</span></span>${paid?'<span class="mu">не снимается</span>':`<button class="bt ${r?'n':'g'} sm" onclick="rs(0,'${k}')">${r?'Снять':'Отметить'}</button>`}</div>`};
+  return`<h3>Щадящий день</h3><div class="cd" style="padding:4px 14px">${row(t,'Сегодня · '+fd(t))}${row(ad(t,-1),'Вчера · '+fd(ad(t,-1)))}<div class="mu" style="font-size:12px;padding:0 0 12px">Серия и неделя сохраняются. Сколько угодно раз (например, если болеешь несколько дней), но всегда с причиной (${Object.values(RR).join(', ').toLowerCase()}) и коротким пояснением. Ограничение — твоя честность.</div></div>`;
+}
+function setTrk(){
   const skN=S.sk.filter(x=>x.t!=='c'),skA=skN.filter(x=>x.on).length;
-  /* Бета: порядок как в новом дизайне; «Сбросить всё» внизу в «Опасной зоне» */
-  let h=`<button class="rw${skOpen?' op':''}" style="margin-top:4px" onclick="skOpen=!skOpen;rd()"><span><b>Направления</b><span class="mu">${skA} активно · ${skN.length-skA} в архиве</span></span>${chev()}</button>`;
+  let h=restCard();
+  h+=`<h3>Направления</h3><button class="rw${skOpen?' op':''}" onclick="skOpen=!skOpen;rd()"><span><b>Направления</b><span class="mu">${skA} активно · ${skN.length-skA} в архиве</span></span>${chev()}</button>`;
   if(skOpen){
     h+=`<div>`+S.sk.map((x,i)=>x.t==='c'?'':`<div class="cd irow"><span><b>${x.t==='b'?'🧱':'➕'} ${esc(x.n)}</b></span><button class="tgl${x.on?' on':''}" role="switch" aria-checked="${x.on?'true':'false'}" aria-label="${esc(x.n)}: ${x.on?'активно':'в архиве'}" onclick="tg(${i})"></button></div>`).join('');
     h+=`<div class="cd"><input class="in" data-f="nn" placeholder="Новое направление, например Испанский"><div class="row" style="gap:6px;margin-top:8px"><button class="bt n" style="flex:1" onclick="addSk('e',this)">В допы</button><button class="bt n" style="flex:1" onclick="addSk('b',this)">В базу</button></div><div class="mu" style="margin-top:4px">Включено = активно, выключено = архив. Архив не стирает XP и историю. Новая база действует со следующего дня.</div></div></div>`;
   }
-  h+=scrCard()+setCard()+rulesCard();
-  h+=`<h3>Данные и резервные копии${nDot('s.data')}</h3><div class="cd"><div class="mu" style="${stInfo.bkWarn?'color:var(--r);font-weight:600':''}">${stInfo.bkText}</div><div class="mu" style="margin:4px 0 0">Память устройства: ${stInfo.kb} КБ / 5120 КБ (${stInfo.pct}%)</div>${ghCard()}<div class="row" style="gap:6px;margin-top:10px"><button class="bt" style="flex:1" onclick="dl()">Сохранить бэкап</button><button class="bt n" style="flex:1" onclick="openRestoreModal()">Восстановить</button></div>${hasPrev()?'<button class="bt n" style="width:100%;margin-top:6px" onclick="undoRestore()">↩️ Вернуть данные до замены или сброса</button>':''}${copyKeys().length?'<button class="bt n" style="width:100%;margin-top:6px" onclick="openCopies()">🗂 Служебные копии ('+copyKeys().length+')</button>':''}<div class="row" style="gap:6px;margin-top:6px"><button class="bt n" style="flex:1" onclick="stt()">Самопроверка</button><button class="bt n" style="flex:1" onclick="forceAppUpdate()">Обновить версию</button></div><div class="mu" style="margin-top:8px;font-size:12px">«Обновить версию» загружает свежий index.html без потери данных.</div></div>`;
-  h+=`<div class="dz"><b>Опасная зона</b><div class="mu" style="margin:4px 0 10px">Стирает всю историю, XP и награды.</div><button class="bt r" style="width:100%" onclick="rz()">Сбросить всё</button></div><div class="mu" style="text-align:center;margin-top:16px;font-size:12px">${APP_VER}<br>Made with love by Max Vels and Claude</div>`;
+  h+=`<h3>Учёт</h3><div class="cd" style="padding:4px 14px">${setTg('coinsForReligion','Монеты за религиозную базу')}${setTg('fajrTrack','Учёт Фаджра вовремя')}${setTg('quranMem','Режим заучивания Курана')}<div class="strow"><span class="mu">Анти-ачивка «Приукраситель»</span><span class="mu">не используется</span></div></div>`;
   return h;
+}
+function setScr(){
+  const stg=S.settings;
+  return scrCard()+`<h3>Магазин и экран</h3><div class="cd" style="padding:4px 14px">${setTg('strict','Режим строгости','Если штраф за экран упёрся в потолок 30%, на следующую неделю закрываются реальные траты')}${setStp('realCap','Реальных трат в неделю',stg.realCap)}${setStp('allowanceTarget','Цель лимита экрана, мин/день',stg.allowanceTarget)}</div>`;
+}
+function setData(){
+  const stInfo=storageStats();
+  return`<div class="cd"><div class="mu" style="${stInfo.bkWarn?'color:var(--r);font-weight:600':''}">${stInfo.bkText}${nDot('s.data')}</div><div class="mu" style="margin:4px 0 0">Память устройства: ${stInfo.kb} КБ / 5120 КБ (${stInfo.pct}%)</div>${ghCard()}<div class="row" style="gap:6px;margin-top:10px"><button class="bt" style="flex:1" onclick="dl()">Сохранить бэкап</button><button class="bt n" style="flex:1" onclick="openRestoreModal()">Восстановить</button></div>${hasPrev()?'<button class="bt n" style="width:100%;margin-top:6px" onclick="undoRestore()">↩️ Вернуть данные до замены или сброса</button>':''}${copyKeys().length?'<button class="bt n" style="width:100%;margin-top:6px" onclick="openCopies()">🗂 Служебные копии ('+copyKeys().length+')</button>':''}<button class="bt n" style="width:100%;margin-top:6px" onclick="stt()">Самопроверка</button></div>`+
+  `<div class="dz"><b>Опасная зона</b><div class="mu" style="margin:4px 0 10px">Стирает всю историю, XP и награды.</div><button class="bt r" style="width:100%" onclick="rz()">Сбросить всё</button></div>`;
+}
+/* Правила: объяснение трекера простыми словами. Числа берутся из констант кода, поэтому не расходятся с расчётом */
+function setRules(){
+  const n=x=>String(x).replace('.',','),cur=RULES[RULES.length-1];
+  const sec=(t,b)=>`<h3>${t}</h3><div class="cd rul">${b}</div>`;
+  let h=`<div class="mu" style="margin:0 4px 8px">Сейчас действуют правила версии ${RV} (с ${fdm(cur.d)}). Новые правила действуют только вперёд: прошлые дни, монеты и серии не пересчитываются.</div>`;
+  h+=sec('Как устроен трекер',`<p>Каждый день ты отмечаешь, что сделал. Есть <b>база</b> — главное, что нужно делать каждый день, и <b>допы</b> — дополнительные направления (в день предлагаются 3). У каждого дела три уровня: Минимум, Средне, Максимум. Тап по плитке открывает выбор уровня.</p><p>За отметки ты получаешь <b>опыт (XP)</b> и <b>монеты</b>. Опыт поднимает ранг и уровни направлений, монеты тратятся в Магазине. Отмечать и править можно только сегодня и вчера, старые дни только для просмотра.</p>`);
+  h+=sec('Опыт и монеты',`<p>Уровни складываются: Средне = Минимум + Средне, Максимум = все три. База: ${BX[1]} / ${BX[1]+BX[2]} / ${BX[1]+BX[2]+BX[3]} XP. Допы: ${n(EX[1])} / ${n(EX[1]+EX[2])} / ${n(EX[1]+EX[2]+EX[3])} XP. За всю закрытую базу ещё +2.</p><p>Монет столько же, сколько опыта (в настройках можно не давать монеты за религиозную базу). Свои задачи и фокус платят по времени: от ${n(CX[1])} за 15 минут до ${CX[7]} за 5 часов и больше. Отжимания: +1 за каждые ${PU_STEP} за день, не больше ${PU_MAX}.</p>`);
+  h+=sec('Намаз',`<p>Пять кружков — это обязательное, поэтому за них ничего не даётся и они не входят в закрытие базы (иша бывает поздно). Суннаты: минимум +${SN_XP[1]}, максимум +${SN_XP[2]}, мечеть +${MS_XP} за день.</p>`);
+  h+=sec('Серия и зелёный день',`<p>Серия — дни подряд с закрытой базой. Один пропуск серию не обрывает, два подряд обрывают. Зелёный день — закрыта база и 3 допа (или засчитанный отдых).</p>`);
+  h+=sec('Щадящий день и отдых',`<p><b>Щадящий день</b> (Настройки → Трекер) сохраняет серию и неделю. С версии 4 его можно ставить сколько угодно раз, например если болеешь несколько дней подряд. Обязательно выбрать причину (${Object.values(RR).join(', ').toLowerCase()}) и коротко пояснить. Ограничение — твоя честность.</p><p><b>Полный день отдыха</b> покупается в Магазине: день отмечается синим, отметки не трогаются. Оплаченный отдых не снимается случайным тапом.</p>`);
+  h+=sec('Тренировки',`<p>Строка «Тренировка» на главной отмечается сама из вкладки «Спорт»: ${WO_PU_MIN}+ отжиманий за день = Минимум, ${WO_PU_MID}+ = Средне, любая записанная тренировка (даже досрочно или «своя») = Максимум.</p><p>Упражнения со словом «отжимание» в названии сами прибавляют сделанные повторы к отжиманиям за день. Программы, журнал и замеры ни на что больше не влияют и входят в бэкап.</p>`);
+  h+=sec('Экранное время',`<p>Каждый понедельник вписываешь минуты YouTube и Instagram за прошлую неделю (из «Экранного времени» iPhone). В понедельник на «Сегодня» висит напоминание. Сверить можно только прошлую неделю: с понедельника до воскресенья.</p><p>Бесплатно по ${FREE_DAY} минут в день на каждое приложение (${FREE_WEEK} за неделю). Штраф только за то, что выше: 24 монеты за 15 минут Instagram и 15 за 15 минут YouTube, не больше 30% заработка недели и не в минус. Купленные в Магазине блоки прибавляются к бесплатному.</p>`);
+  h+=sec('Магазин',`<p>Монеты тратятся на награды и время в экране. Реальные траты (то, что стоит денег) ограничены: не больше ${S.settings.realCap} в неделю. Купленное лежит в «Моих наградах», пока не отметишь «Использовал». Вернуть монеты можно, пока неделя покупки не сверена.</p>`);
+  h+=sec('Ачивки',`<p>Ачивки выдаются сами по отметкам, показателям и журналу. Полученное сегодня снимается, если отметку убрали в тот же день; после полуночи закрепляется навсегда. Есть испытание месяца (+60 очков славы за первое прохождение) и анти-ачивки: они не отнимают очки, а висят, пока их не искупишь.</p>`);
+  h+=`<h3>Версии правил</h3><div class="cd rul">${RULES.slice().reverse().map(r=>`<p><b>${r.v}.</b> ${esc(r.t)} <span class="mu">· с ${fdm(r.d)}</span></p>`).join('')}</div>`;
+  return h;
+}
+/* Политика конфиденциальности: только большая фига. Фото прислал владелец (20.12.2026), вшито в файл (WebP), без загрузки из сети */
+const FIG_IMG='data:image/webp;base64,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';
+const FIG_SVG=`<img class="fig" src="${FIG_IMG}" alt="Фига" width="512" height="410">`;
+function setPriv(){return`<div class="figw">${FIG_SVG}</div>`}
+function setAbout(){
+  return`<div class="cd" style="text-align:center;padding:22px 16px">${med(84,G().ri+1,1,38)}<div style="font:600 22px/1.2 var(--hf);margin-top:12px">Путь Дисциплины</div><div class="mu" style="margin-top:6px">Версия ${APP_VER}</div><div class="mu" style="margin-top:12px;font-size:12px">Made with love by Max Vels and Claude</div></div>
+  <div class="cd"><button class="bt" style="width:100%" onclick="forceAppUpdate()">Обновить версию</button><div class="mu" style="margin-top:8px;font-size:12px">Загружает свежую версию приложения. Данные не теряются.</div></div>`;
 }
 
 function rd(){
+  if(!TS)thApply();
   ev();
   const v={t:vT,w:vW,p:vP,r:vR,a:vA,s:vS}[tab];
   /* На вкладке тренировок шапки трекера нет: она ни на что там не влияет */
   /* Бета: полная шапка только на «Сегодня», на остальных одна строка (ранг, серия, монеты); на «Спорте» шапки нет */
   /* Бета: большая шапка на «Сегодня», компактная с заголовком на остальных; во время тренировки, в программе и редакторе шапки нет */
-  const plain=tab==='w'&&(woEd||S.wo.cur||woSel);
-  $('#app').innerHTML=(tab==='t'?hd():plain?'':hd1()+`<h1 class="ptitle">${TABN[tab]}</h1>`)+v();
-  $('#nv').innerHTML=[['t','t','Сегодня'],['w','w','Спорт'],['p','p','Прогресс'],['r','rr','Магазин'],['a','a','Ачивки'],['s','s','Ещё']].map(q=>`<button class="nb${tab===q[0]?' a':''}" onclick="tb('${q[0]}')"><svg viewBox="0 0 24 24" aria-hidden="true">${IC[q[1]]}</svg>${q[2]}${noteTab(q[0])?'<u></u>':''}</button>`).join('');
+  const plain=tab==='w'&&(woEd||S.wo.cur||woSel||woOwnD);
+  $('#app').innerHTML=(tab==='t'?hd():plain?'':hd1()+`<h1 class="ptitle">${tab==='s'?setTitle():TABN[tab]}</h1>`)+v();
+  $('#nv').innerHTML=[['t','t','Сегодня'],['w','w','Спорт'],['p','p','Прогресс'],['r','rr','Магазин'],['a','a','Ачивки'],['s','s','Настройки']].map(q=>`<button class="nb${tab===q[0]?' a':''}" onclick="tb('${q[0]}')"><svg viewBox="0 0 24 24" aria-hidden="true">${IC[q[1]]}</svg>${q[2]}${noteTab(q[0])?'<u></u>':''}</button>`).join('');
   tick();
   if(!TS){miniRd();fxRun();fxWheel();fxWorkout()}
 }
@@ -4321,7 +4752,7 @@ function miniMorph(open){
   m.classList.add('o','mg');h.style.visibility='hidden';
   const hr=h.getBoundingClientRect(),cr=card.getBoundingClientRect(),hmr=hm.getBoundingClientRect(),mmr=mm.getBoundingClientRect();
   const g=document.createElement('div');g.className='mgh';
-  // При раскрытии рамка движется со страницей, даже если прокрутка ещё не закончилась.
+  // При раскрытии рамка движется со страницей, даже если прокрутка ещё не закончилась (исправление из рабочей версии).
   const offsetY=open?0:window.scrollY;
   if(open)m.firstElementChild.prepend(g);
   else{g.style.position='absolute';g.style.zIndex='19';document.body.appendChild(g)}
@@ -4340,7 +4771,7 @@ function miniMorph(open){
     ...[h.querySelector('.lvh > span'),h.querySelector('.s10')].filter(Boolean).map(el=>el.animate(reveal,{duration:o.duration,fill:'both'})),
     hm.animate(pathFor(full).map(k=>({...k,transformOrigin:'0 0'})),o),mm.animate(pathFor(tiny),o),
     ...fade.map(e=>e.animate(open?[{opacity:0},{opacity:0,offset:.14},{opacity:1}]:[{opacity:1},{opacity:0,offset:.52},{opacity:0}],{duration:o.duration,fill:'both'})),
-    strip.animate(open?[{backgroundColor:'rgba(8,19,16,0)'},{backgroundColor:'rgba(8,19,16,1)'}]:[{backgroundColor:'rgba(8,19,16,1)'},{backgroundColor:'rgba(8,19,16,0)'}],{duration:o.duration,fill:'both'})];
+    strip.animate(open?[{backgroundColor:thBg(0)},{backgroundColor:thBg(1)}]:[{backgroundColor:thBg(1)},{backgroundColor:thBg(0)}],{duration:o.duration,fill:'both'})];
   /* фон полосы проявляется, карточка без фона, пока призрак не доедет */
   miniAn[0].onfinish=()=>{const keep=miniAn;keep.forEach(a=>a.cancel());done()};
 }
@@ -4355,7 +4786,6 @@ window.addEventListener('scroll',()=>{const h=document.querySelector('.hd2.stk')
 const NOTES=[
   {id:'scr',tab:'p',at:['p.w','p.w.scr'],due:()=>!!scrNeedWk()},
   {id:'geo',tab:'p',at:['p.w','p.w.geo'],due:()=>!!geoNeedWk()},
-  {id:'meas',tab:'w',at:['w.z','w.z.next'],due:()=>woMsDue()},
   {id:'run',tab:'w',at:[],quiet:1,due:()=>!!S.wo.cur},
   {id:'bk',tab:'s',at:['s.data'],due:()=>Object.keys(S.days).length>3&&(!S.bk||Date.now()-S.bk>6048e5)}
 ];
@@ -4363,9 +4793,8 @@ const noteOn=n=>{try{return!!n.due()}catch(e){return false}};
 const noteTab=k=>NOTES.some(n=>n.tab===k&&!(n.quiet&&tab===k)&&noteOn(n));
 const noteAt=k=>NOTES.some(n=>n.at.includes(k)&&noteOn(n));
 const nDot=k=>noteAt(k)?'<u class="nd" aria-label="Нужно заполнить"></u>':'';
-/* Неделя, которую пора сверить: в воскресенье текущая, в другие дни прошлая, пока её ещё можно сверить */
+/* Неделя, которую пора сверить: прошлая (с понедельника), пока её ещё можно сверить */
 function scrNeedWk(t=ds()){
-  if(scrDue(t))return mon(t);
   const p=ad(mon(t),-7),w=S.screen.weeks[p];
   return!(w&&w.entered)&&!reconcileBlock(p,t)?p:'';
 }
@@ -4376,7 +4805,7 @@ function geoNeedWk(t=ds()){
   if(pd(t).getDay()===0&&e(mon(t)))return mon(t);
   const p=ad(mon(t),-7);return e(p)?p:'';
 }
-const TABN={w:'Спорт',p:'Прогресс',r:'Магазин',a:'Ачивки',s:'Ещё'};
+const TABN={w:'Спорт',p:'Прогресс',r:'Магазин',a:'Ачивки',s:'Настройки'};
 /* Анимации интерфейса. Состояние эффектов живёт только до перезагрузки. */
 const motionOK=()=>fxOK()&&typeof document.body.animate==='function';
 function fxMove(el,frames,duration=360,delay=0){
@@ -4479,7 +4908,7 @@ function fxTabStart(next){
 function tb(t){
   const slide=TS?null:fxTabStart(t);
   tab=t;
-  if(t==='s')skOpen=false;
+  if(t==='s'){skOpen=false;setPg=''}
   if(t==='a'){S.achLastOpened=ds();save()}
   if(t==='p'&&pTab==='w')pw=scrNeedWk()||geoNeedWk()||mon(ds());
   rd();
@@ -4531,16 +4960,23 @@ function go(n){
 
 /* Щадящий день: снять — сразу; поставить — только с причиной (окно выбора) */
 const restUsed=k=>{const m=mon(k);let u=0;for(let i=0;i<7;i++){const q=S.days[ad(m,i)];if(q&&q.rest===1&&ad(m,i)!==k)u++}return u};
-function rs(force){
-  if(roDay())return;
-  const d=ens(sel);
+/* Правила v4 (20.12.2026): щадящий день без лимита, честность владельца. В днях старых правил лимит раз в неделю остаётся */
+const restLim=k=>rvOf(S.days[k]||{rv:RV})<4&&restUsed(k)>=1;
+function rs(force,k=sel){
+  if(!canEdit(k))return toast('Этот день только для просмотра');
+  const d=ens(k);
   if(d.rest===2||d.rest===3)return toast('Этот день отдыха оплачен монетами и не отменяется');
-  if(d.rest){d.rest=0;d.rr='';d.rt='';markEdit(d);save();rd();return}
-  if(restUsed(sel)>=1&&!force){toast('Бесплатный щадящий день на этой неделе уже использован');return}
+  if(d.rest){
+    /* v4: снять щадящий день — с подтверждением, чтобы случайный тап его не стёр */
+    const off=()=>{d.rest=0;d.rr='';d.rt='';markEdit(d,k);save();cm();rd()};
+    if(TS)return off();
+    return ask('Снять щадящий день за '+fd(k)+'?',off,null,'Снять');
+  }
+  if(restLim(k)&&!force){toast('Бесплатный щадящий день на этой неделе уже использован');return}
   if(TS)return;
-  om(`<div class="rrbox" data-rr=""><b>😌 Щадящий день · ${fd(sel)}</b><p class="mu" style="margin:6px 0 8px">Выбери причину и коротко поясни, чтобы потом вспомнить.</p>
-  <div class="row" style="gap:6px">${Object.keys(RR).map(k=>`<button class="bt n sm" style="flex:1" data-k="${k}" onclick="pickRr(this)">${RR[k]}</button>`).join('')}</div>
-  <textarea class="in" rows="2" maxlength="${RT_MAX}" style="margin-top:8px" placeholder="Например: поехал к родным (до ${RT_MAX} знаков)"></textarea>
+  om(`<div class="rrbox" data-rr="" data-day="${k}"><b>😌 Щадящий день · ${fd(k)}</b><p class="mu" style="margin:6px 0 8px">Выбери причину и коротко поясни её. Без пояснения день не сохранится.</p>
+  <div class="row" style="gap:6px">${Object.keys(RR).map(q=>`<button class="bt n sm" style="flex:1" data-k="${q}" onclick="pickRr(this)">${RR[q]}</button>`).join('')}</div>
+  <textarea class="in" rows="2" maxlength="${RT_MAX}" style="margin-top:8px" placeholder="Например: температура 38, лежал весь день (до ${RT_MAX} знаков)"></textarea>
   <div class="row" style="gap:8px;margin-top:10px"><button class="bt n" style="flex:1" onclick="cm()">Отмена</button><button class="bt" style="flex:1" onclick="restSaveUI(this,${force?1:0})">Сохранить</button></div></div>`);
 }
 function pickRr(btn){
@@ -4549,13 +4985,15 @@ function pickRr(btn){
 }
 function restSaveUI(btn,force){
   const box=btn.closest('.rrbox');
-  if(restSave(sel,box.dataset.rr,box.querySelector('textarea').value,force)){cm();rd()}
+  if(restSave(box.dataset.day||sel,box.dataset.rr,box.querySelector('textarea').value,force)){cm();rd();toast('Щадящий день сохранён')}
 }
 function restSave(k,cat,txt,force){
   if(!RR[cat]){if(!TS)toast('Выбери причину: без неё щадящий день не сохраняется');return false}
+  /* v4: пояснение обязательно */
+  if(!String(txt||'').trim()){if(!TS)toast('Коротко поясни причину: без пояснения щадящий день не сохраняется');return false}
   const d=ens(k);
   if(d.rest===2||d.rest===3)return false;
-  if(restUsed(k)>=1&&!force){if(!TS)toast('Бесплатный щадящий день на этой неделе уже использован');return false}
+  if(restLim(k)&&!force){if(!TS)toast('Бесплатный щадящий день на этой неделе уже использован');return false}
   d.rest=1;d.rr=cat;d.rt=String(txt||'').trim().slice(0,RT_MAX);
   markEdit(d,k);save();return true;
 }
