@@ -92,13 +92,12 @@ h3.row{margin:24px 4px 8px}
 .setr>span:nth-child(2){flex:1;min-width:0}.setr b{display:block;font-size:15px}.setr .mu{display:block;font-size:12px;margin-top:2px}
 .sti{flex:0 0 34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--a);color:#14100A}.sti svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .rul p{margin:0 0 8px;font-size:14px;line-height:1.45}.rul p:last-child{margin-bottom:0}
-.fig{display:block;width:min(70vw,260px);height:auto;margin:6px auto 0}
+.figw{display:grid;place-items:center;min-height:calc(100vh - 330px);padding:10px 0}.fig{display:block;width:min(86vw,340px);height:auto}
 .dz{margin-top:24px;border:1px solid rgba(184,92,82,.5);border-radius:16px;padding:16px}.dz b{color:var(--r)}
 
 /* ---------- шапка «Сегодня» и узкая шапка ---------- */
 .topr{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:4px 0 12px}
 .topr #ck{font-size:12px}
-.topr .wdy{font-family:var(--hf);font-weight:600;font-size:20px;letter-spacing:.02em;color:var(--tx)}
 .pill{display:inline-flex;align-items:center;gap:8px;background:var(--s2);border-radius:99px;padding:6px 12px;font:600 14px var(--hf);white-space:nowrap}
 .pill svg{width:16px;height:16px;fill:none;stroke:var(--mu)!important;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
 .hero{position:relative;overflow:hidden;background:var(--cd);border:1px solid var(--hl);border-radius:20px;padding:16px;margin-bottom:8px}
@@ -273,7 +272,7 @@ body{overflow-x:clip}
 #mini .med{overflow:visible}
 </style></head><body><div id="app"></div><nav id="nv"></nav><div id="ov" onclick="if(event.target===this)cm()"><div id="mb"></div></div><div id="ts"></div><script>
 /* ПУТЬ ДИСЦИПЛИНЫ: автономная сборка (GitHub Pages / iOS PWA), схема данных v4, миграция v1/v2/v3, IndexedDB-зеркало, метрики направлений, журнал достижений, аттестации 0–7, прогнозы, сверка Экранного времени и движок ачивок Этапа 3.1. */
-let TS=0;const APP_VER='the-way-of-discipline_v0.0.24-beta.16';
+let TS=0;const APP_VER='the-way-of-discipline_v0.0.24-beta.17';
 /* ТЕСТОВАЯ ВЕРСИЯ (папка beta): свои ключи хранения, рабочие ключи (pult_v3, pult_gh, put_discipliny_db) не читаются и не трогаются */
 const BETA=1,IDB_NAME='beta_put_discipliny_db';
 const LK='beta_pult_v3',OLD_KEYS=[],MAX_BK_BYTES=65536,LS_LIMIT_BYTES=5242880;
@@ -805,7 +804,11 @@ function woMuChips(x){return WO_MU.map(([k,n])=>`<button type="button" class="wo
 function woMcTap(b){b.dataset.v=String({0:2,2:1,1:0}[+b.dataset.v||0]);woMcSum(b.closest('.woE'))}
 function woMcSum(el){const s=el.querySelector('.woMs'),c=[...el.querySelectorAll('.woMc')].filter(b=>+b.dataset.v);if(s)s.textContent=c.length?c.map(b=>(b.dataset.v==='2'?'●':'◐')+' '+b.textContent).join(', '):'не выбраны'}
 /* Новое название: если мышцы ещё не выбраны, подставляем подсказку */
-function woEdName(inp){const el=inp.closest('.woE'),cs=[...el.querySelectorAll('.woMc')];if(cs.some(b=>+b.dataset.v))return;const g=woMuGuess(inp.value);cs.forEach(b=>b.dataset.v=String(g[b.dataset.m]||0));woMcSum(el)}
+/* beta.17: готовые упражнения. Название из подсказки (упражнения всех программ) подставляет подходы, повторы, вес, отдых и мышцы, если повторы ещё пустые */
+function woKnown(n){n=String(n||'').trim().toLowerCase();let k=null;if(n)S.wo.pr.some(p=>p.ex.some(x=>{if(x.n.trim().toLowerCase()===n){k=x;return true}return false}));return k}
+function woEdName(inp){const el=inp.closest('.woE'),cs=[...el.querySelectorAll('.woMc')],k=woKnown(inp.value),f=q=>el.querySelector('[data-f="'+q+'"]');
+  if(k&&!f('reps').value.trim()){f('sets').value=k.sets;f('sd').value=k.sd;f('reps').value=k.reps;f('w').value=k.w;f('rest').value=k.rest;f('wk').value=k.wk;f('ch').checked=!!k.ch;if(!f('tip').value)f('tip').value=k.tip;cs.forEach(b=>b.dataset.v=String(k.mu[b.dataset.m]||0));return woMcSum(el)}
+  if(cs.some(b=>+b.dataset.v))return;const g=woMuGuess(inp.value);cs.forEach(b=>b.dataset.v=String(g[b.dataset.m]||0));woMcSum(el)}
 
 /* ---- Логика тренировки (без экрана, её проверяет самопроверка) ---- */
 const woLeft=(c,x)=>x.sets-(c.dn[x.id]||0);
@@ -1114,8 +1117,7 @@ function woRepOpen(id){
 }
 /* Знакомое упражнение из программ: подставить его повторы, вес и отдых в пустые поля */
 function woRepFill(inp){
-  const box=inp.closest('.woRep'),n=inp.value.trim().toLowerCase();let k=null;
-  S.wo.pr.some(p=>p.ex.some(x=>{if(x.n.trim().toLowerCase()===n){k=x;return true}return false}));if(!k)return;
+  const box=inp.closest('.woRep'),k=woKnown(inp.value);if(!k)return;
   const f=q=>box.querySelector('[data-f="'+q+'"]');
   if(!f('reps').value)f('reps').value=k.reps;if(!f('w').value)f('w').value=k.w;f('rest').value=k.rest;
 }
@@ -1492,7 +1494,7 @@ function woEdView(){
   h+=`<div class="mu" style="margin:0 2px 8px">Галочка «в паре с предыдущим» ставит упражнения парой: они будут чередоваться подход за подходом.</div>`;
   h+=p.ex.map((x,i)=>`<div class="cd woE" data-id="${x.id}"><div class="row"><b>${i+1}.</b><span class="row" style="gap:4px"><button class="bt n sm" onclick="woEdOp('up',${i})" ${i?'':'disabled'}>↑</button><button class="bt n sm" onclick="woEdOp('dn',${i})" ${i<p.ex.length-1?'':'disabled'}>↓</button><button class="bt r sm" onclick="woEdOp('del',${i})">✕</button></span></div>
   ${i?`<label class="row" style="justify-content:flex-start;margin-top:6px"><input type="checkbox" data-f="pp" ${x.b===p.ex[i-1].b?'checked':''}> в паре с предыдущим</label>`:''}
-  <label class="mu" style="display:block;margin-top:6px">Название<input class="in" data-f="n" maxlength="80" value="${v(x.n)}" onchange="woEdName(this)"></label>
+  <label class="mu" style="display:block;margin-top:6px">Название<input class="in" data-f="n" maxlength="80" list="woExN" placeholder="Начни писать — подскажу готовые" value="${v(x.n)}" onchange="woEdName(this)"></label>
   <div class="row" style="gap:6px;margin-top:6px"><label class="mu" style="flex:1">Подходы<input class="in" data-f="sets" type="number" inputmode="numeric" min="1" max="30" value="${x.sets}"></label><label class="mu" style="flex:2">Стороны<select class="in" data-f="sd">${Object.keys(WO_SIDES).map(k=>`<option value="${k}"${x.sd===k?' selected':''}>${k?WO_SIDES[k]:'обычный подход'}</option>`).join('')}</select></label></div>
   <div class="row" style="gap:6px;margin-top:6px"><label class="mu" style="flex:1">Повторы<input class="in" data-f="reps" maxlength="80" value="${v(x.reps)}" placeholder="10–15"></label><label class="mu" style="flex:1">Отдых, сек<input class="in" data-f="rest" type="number" inputmode="numeric" min="0" max="900" value="${x.rest}"></label></div>
   <label class="mu" style="display:block;margin-top:6px">Вес / снаряд<input class="in" data-f="w" maxlength="160" value="${v(x.w)}"></label>
@@ -1501,7 +1503,7 @@ function woEdView(){
   h+=`<button class="bt n" style="width:100%" onclick="woEdOp('add')">➕ Упражнение</button><div class="row stkr" style="gap:8px;margin-top:10px"><button class="bt n" style="flex:1" onclick="woEdCancel()">Отмена</button><button class="bt" style="flex:1" onclick="woEdSave()">Сохранить</button></div>`;
   if(p.src)h+=`<button class="bt n" style="width:100%;margin-top:8px" onclick="woEdReset()">↺ Вернуть как в плане</button>`;
   if(!p.nw)h+=`<button class="bt r" style="width:100%;margin-top:8px" onclick="woEdDel()">Удалить программу</button>`;
-  return h+`</div>`;
+  return h+woDl()+`</div>`;
 }
 setInterval(woTick,250);
 
@@ -2156,12 +2158,12 @@ function hd1(){
 }
 function hd(){
   const g=G(),r=RK[g.ri],nx=RK[g.ri+1],pc=rkPc(g),t=ds();
-  const risk=g.run>0&&!st(S.days[t]).ok&&!st(S.days[ad(t,-1)]).ok,names=['Вс','Пн','Вт','Ср','Чт','Пт','Сб'];
+  const risk=g.run>0&&!st(S.days[t]).ok&&!st(S.days[ad(t,-1)]).ok;
   /* «Осталось N дел» — только подсказка по базе сегодняшнего дня, на расчёт не влияет */
   const dT=S.days[t],sT=st(dT),left=dT?sT.nb-sT.bc:bids().filter(i=>i!=='namaz').length;
   const leftT=left>0?'Осталось '+left+' '+plu(left,['дело','дела','дел'])+' в базе':'База на сегодня закрыта';
-  /* v4: вместо строки недели — короткий день недели слева сверху; при прокрутке его место занимает узкая шапка уровня */
-  return`<div class="topr"><span id="ck" hidden></span><span class="wdy">${names[pd(t).getDay()]}</span>${pills(g)}</div>
+  /* beta.17: строки недели и дня недели наверху нет (день и дата есть в переключателе дня ниже) */
+  return`<div class="topr"><span id="ck" hidden></span><span></span>${pills(g)}</div>
   <div class="hero"><button class="lvh" onclick="openLv()">${med(100,g.ri+1,1,38,'РАНГ')}<span style="min-width:0"><h1>${esc(r[1])}</h1><span class="mu" style="display:block;margin-top:5px">${g.xp} XP${nx?' · до «'+esc(nx[1])+'» ещё '+r1(nx[0]-g.xp):''}</span><span style="display:block;margin-top:8px;color:var(--a);font-weight:600;font-size:14px">${leftT}</span></span></button><div class="s10">${[...Array(10)].map((_,i)=>`<i class="${i<Math.floor(pc/10)?'on':''}"></i>`).join('')}</div></div>
   ${risk?'<div style="padding:2px 4px 4px;color:var(--o);font-size:13px">⚠️ Вчера пропущен. Закрой базу сегодня, иначе серия сгорит.</div>':''}`;
 }
@@ -4323,7 +4325,7 @@ function stt(){
       const h66=hd(),t66=vT();setPg='about';const s66=vS();setPg='';const src=[...document.scripts].map(x=>x.textContent).join('');
       const em66=[...new Set((src.match(/\p{Extended_Pictographic}/gu)||[]))].filter(e=>!EI_M[e]);
       const ic66=eiSvg('📊').includes(EI_P.chart)&&eiSvg('🪙').includes(EI_P.coin)&&eiSvg('🥇').includes(EI_C.b1);
-      T('66. Вид: нет часов, строки недели, «День: … XP» и подсказки намаза; вместо строки недели день недели слева сверху; метка теста только внизу «О приложении»; все смайлики заменяются иконками'+(em66.length?' (без иконки: '+em66.join(' ')+')':''),()=>!/Неделя: \d/.test(h66)&&!h66.includes('class="wk"')&&new RegExp('class="wdy">'+['Вс','Пн','Вт','Ср','Чт','Пт','Сб'][pd(t).getDay()]+'<').test(h66)&&!/id="ck"[^>]*>[^<]/.test(h66)&&!t66.includes('День: ')&&!t66.includes('Фарды не дают')&&s66.indexOf('Тестовая версия')>s66.indexOf('Made with love')&&!h66.includes('Тестовая версия')&&!em66.length&&ic66);
+      T('66. Вид: нет часов, строки недели, «День: … XP» и подсказки намаза; без строки недели и дня недели наверху; метка теста только внизу «О приложении»; все смайлики заменяются иконками'+(em66.length?' (без иконки: '+em66.join(' ')+')':''),()=>!/Неделя: \d/.test(h66)&&!h66.includes('class="wk"')&&!h66.includes('class="wdy"')&&!/id="ck"[^>]*>[^<]/.test(h66)&&!t66.includes('День: ')&&!t66.includes('Фарды не дают')&&s66.indexOf('Тестовая версия')>s66.indexOf('Made with love')&&!h66.includes('Тестовая версия')&&!em66.length&&ic66);
       /* 67. beta.4: лист уровня, «Прогресс» из трёх частей, анимации ничего не сохраняют */
       S=mk();S.days[t]=mkd(0);sel=t;const kp=pTab,kw=pw;
       const t67=vT(),noAfter=!t67.includes('после Фаджра')&&!t67.includes('после Зухра')&&!t67.includes('после Магриба')&&t67.includes(`onclick="lvOpen('quran')"`);
@@ -4502,7 +4504,9 @@ function stt(){
       const up=woCodeLoad(woCodeParse('Вот код: {"programs":[{"name":"тренировка а","exercises":[{"name":"Отжимания","sets":5,"reps":"20"}]},{"name":"Новая","exercises":[{"name":"Бег","sets":1,"reps":"5 км"}]}]} удачи').pr);
       const ld=up.add===1&&up.upd===1&&S.wo.pr.find(p=>p.id===idA).ex.length===1&&S.wo.pr.find(p=>p.id===idA).n==='Тренировка А'&&S.wo.pr.some(p=>p.n==='Новая')&&JSON.stringify(S.wo.log)===log0;
       const bk80=unpackBackup(packBackup(S)).wo,bkOk=bk80.log[0].own===1&&bk80.pr.length===S.wo.pr.length;
-      T('80. Своя тренировка (сегодня или вчера, в журнале ✍️, отмечает «Тренировку»), сохранение как готовой, код тренировок: инструкция для Claude читается, ошибки понятные, загрузка обновляет по названию и не трогает журнал',()=>ownOk&&tooOld&&ready&&parsed&&errs&&same&&ld&&bkOk);
+      woEd={id:'pe',src:'',n:'x',sub:'',dur:'',ex:[woX({b:1})],nw:1};const ev80=woEdView();woEd=null;
+      const known=!!woKnown(' гоблет-присед ')&&!woKnown('нет такого')&&ev80.includes('list="woExN"')&&ev80.includes('<datalist id="woExN">');
+      T('80. Своя тренировка (сегодня или вчера, в журнале ✍️, отмечает «Тренировку»), сохранение как готовой, готовые упражнения в редакторе, код тренировок: инструкция для Claude читается, ошибки понятные, загрузка обновляет по названию и не трогает журнал',()=>ownOk&&tooOld&&ready&&parsed&&errs&&same&&ld&&bkOk&&known);
     }
     T('73. Медальон: шаг за новое дело, без поворота при смене уровня, отмене, смене дня и открытой карточке',()=>
       fxWheelStep(45,true,true,1,2)===90&&fxWheelStep(45,true,true,2,2)===45&&
@@ -4609,23 +4613,9 @@ function setRules(){
   h+=`<h3>Версии правил</h3><div class="cd rul">${RULES.slice().reverse().map(r=>`<p><b>${r.v}.</b> ${esc(r.t)} <span class="mu">· с ${fdm(r.d)}</span></p>`).join('')}</div>`;
   return h;
 }
-/* Политика конфиденциальности: большая понятная фига. Нарисована здесь же (SVG), без картинок из сети */
-const FIG_SVG=`<svg class="fig" viewBox="0 0 200 220" role="img" aria-label="Фига"><g stroke="#7A4B2E" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
-<path d="M68 172 L64 218 H140 L136 172 Z" fill="#E2A877"/>
-<path d="M36 92 C36 60 60 46 100 46 C140 46 168 58 168 92 L168 150 C168 172 150 186 124 186 L78 186 C52 186 36 170 36 150 Z" fill="#EDB98A"/>
-<rect x="10" y="118" width="86" height="34" rx="17" fill="#F0C095" transform="rotate(-38 53 135)"/>
-<rect x="38" y="96" width="34" height="58" rx="17" fill="#EDB98A"/>
-<rect x="72" y="92" width="32" height="62" rx="16" fill="#EDB98A"/>
-<rect x="104" y="94" width="32" height="60" rx="16" fill="#EDB98A"/>
-<rect x="136" y="100" width="28" height="52" rx="14" fill="#EDB98A"/>
-<path d="M58 84 C58 70 64 64 72 64 C80 64 86 70 86 84 L86 112 C86 118 80 122 72 122 C64 122 58 118 58 112 Z" fill="#F2C49A"/>
-<path d="M64 80 C64 72 67 69 72 69 C77 69 80 72 80 80 L80 86 C80 89 77 90 72 90 C67 90 64 89 64 86 Z" fill="#FBE3CF" stroke-width="2.2"/>
-<path d="M46 140h18M80 140h18M112 140h18M142 138h16" fill="none" stroke-width="2.2"/>
-</g></svg>`;
-function setPriv(){
-  return`<div class="cd" style="text-align:center"><div style="font:600 20px/1.3 var(--hf);margin:4px 0 6px">Наша политика конфиденциальности</div>${FIG_SVG}<div style="font:600 18px/1.3 var(--hf);margin-top:8px">Вот что получит любой,<br>кто захочет твои данные</div></div>
-  <div class="cd rul"><p>Всё, что ты отмечаешь, хранится только на твоём телефоне. Если включён бэкап в GitHub, копия лежит в твоём собственном закрытом репозитории.</p><p>Нет рекламы, нет аналитики, нет слежки, данные никуда не отправляются и никому не продаются. Ключ GitHub хранится отдельно и в бэкап не попадает.</p></div>`;
-}
+/* Политика конфиденциальности: только большая фига (кукиш). Нарисована здесь же (SVG) в плоском стиле эмодзи, без картинок из сети */
+const FIG_SVG=`<svg class="fig" viewBox="0 3 36 33" role="img" aria-label="Фига"><g stroke="#EF9645" stroke-width=".9" stroke-linejoin="round" stroke-linecap="round"><path fill="#FFDC5D" d="M5 12Q5 7 10 7H28Q33 7 33 12V24Q33 33 22 34H15Q5 33 5 25Z"/><path fill="#FFDC5D" d="M1.5 23Q1 18.5 4.5 17.5Q8 16.8 10 19L12 22Q13 25 10 26.5Q5 28.5 2.8 26.5Z"/><rect fill="#FFDC5D" x="5.2" y="9.3" width="6.6" height="14" rx="3.3"/><rect fill="#FFDC5D" x="15.2" y="8.6" width="6" height="14.6" rx="3"/><rect fill="#FFDC5D" x="21.2" y="9" width="6" height="14.2" rx="3"/><rect fill="#FFDC5D" x="27.2" y="10" width="5.6" height="13" rx="2.8"/><g transform="rotate(-10 13.6 14)"><path fill="#FFDC5D" d="M10.2 12Q10.2 5.4 13.6 5.4Q17 5.4 17 12V17.5Q17 20.5 13.6 20.5Q10.2 20.5 10.2 17.5Z"/><path fill="#FFF1C7" stroke-width=".6" d="M11.5 10.6Q11.5 6.7 13.6 6.7Q15.7 6.7 15.7 10.6Q15.7 12 13.6 12Q11.5 12 11.5 10.6Z"/></g><path fill="none" d="M7 18.5Q8.5 20 10.5 19.5"/><path fill="none" d="M8 27.5Q19 30 29 27"/></g></svg>`;
+function setPriv(){return`<div class="figw">${FIG_SVG}</div>`}
 function setAbout(){
   return`<div class="cd" style="text-align:center;padding:22px 16px">${med(84,G().ri+1,1,38)}<div style="font:600 22px/1.2 var(--hf);margin-top:12px">Путь Дисциплины</div><div class="mu" style="margin-top:6px">Версия ${APP_VER}</div><div style="margin-top:14px">Сделано вдвоём: <b>Max Vels</b> и <b>Claude</b></div><div class="mu" style="margin-top:4px;font-size:12px">Made with love by Max Vels and Claude</div></div>
   <div class="cd"><button class="bt" style="width:100%" onclick="forceAppUpdate()">Обновить версию</button><div class="mu" style="margin-top:8px;font-size:12px">Загружает свежую версию приложения. Данные не теряются.</div></div>${betaTag()}`;
