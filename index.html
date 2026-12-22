@@ -269,9 +269,35 @@ body{overflow-x:clip}
 .nzc i .ink{position:absolute;inset:-1px;border-radius:50%;background:var(--a);display:grid;place-items:center}
 .nzRay{position:absolute;width:2px;border-radius:4px;background:linear-gradient(#ffefd1,#e0b65c);pointer-events:none}
 #mini .med{overflow:visible}
+/* ---------- азкары ---------- */
+/* Scheherazade New (SIL Open Font License 1.1): показывает все знаки огласовки и остановки одинаково на любом телефоне */
+@font-face{font-family:'ScheherazadeNew';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/scheherazade-arabic.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+.azr{margin-bottom:8px}.azl{display:flex;align-items:center;gap:16px}.azl>span{display:flex;flex-direction:column;align-items:flex-end;gap:8px;color:var(--mu)}.azl small{font-size:12px;font-weight:500}.azl .on{color:var(--a)}
+#az,#azf{display:none;position:fixed;inset:0;background:var(--bg)}#az.o{display:block}
+#az{z-index:40;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.azp{max-width:520px;min-height:calc(100% + 1px);margin:0 auto;padding:0 16px calc(env(safe-area-inset-bottom,0px) + 32px)}
+.azh{position:sticky;top:0;z-index:2;background:var(--bg);margin:0 -16px 8px;padding:calc(env(safe-area-inset-top,0px) + 8px) 16px 12px;border-bottom:1px solid var(--hl)}.azh>.row>b{font:600 17px/1.2 var(--hf);text-align:center}
+.azc{display:flex;align-items:center;gap:16px;width:100%;text-align:left;background:var(--cd);border:1px solid var(--hl);border-radius:20px;padding:20px 16px;margin-top:12px}.azc.on{border-color:var(--al)}.azc>span:nth-child(2){flex:1;min-width:0}.azc b{display:block;font:600 17px/1.3 var(--hf)}.azc .mu{display:block;margin-top:4px}
+.azq{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:13px;color:var(--a);font-weight:600}
+.azar{font:400 29px/1.95 'ScheherazadeNew','Geeza Pro','Noto Naskh Arabic',serif;margin:8px 0 4px;text-align:right;overflow-wrap:break-word}
+.aztb{background:none;color:var(--mu);font-size:14px;font-weight:600;min-height:44px;padding:0;text-decoration:underline;text-decoration-color:var(--tr);text-underline-offset:4px}
+.azru{font-size:15px;line-height:1.55;margin:0 0 12px}
+.azb{display:flex;gap:8px;margin-top:4px}.azb .sq{height:56px;width:52px;font-size:22px}
+.azb .azbg{width:80px;flex-direction:column;gap:4px;font-size:12px;font-weight:600}
+.azn{flex:1;min-width:0;min-height:56px;display:flex;align-items:center;justify-content:center;gap:8px}.azn b{font:600 20px var(--hf)}.azn span{font-weight:500;font-size:14px;opacity:.75}.bt.azn.g:disabled{background:var(--gs);color:var(--a);box-shadow:inset 0 0 0 1px var(--al)}
+.azi.ok{border-color:var(--al)}.azi.ok .azar{opacity:.55}
+#azf.o{display:flex;flex-direction:column}
+#azf{z-index:45;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:pointer;padding:calc(env(safe-area-inset-top,0px) + 8px) 16px calc(env(safe-area-inset-bottom,0px) + 40px)}
+.azft{display:flex;justify-content:space-between}
+.azfb{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;max-width:480px;width:100%;margin:0 auto}
+.azfa{font:400 25px/1.8 'ScheherazadeNew','Geeza Pro',serif;color:var(--mu);max-height:5.4em;overflow:hidden}
+.azfn{font:600 min(42vw,200px)/1.1 var(--hf);margin-top:16px}.azfs{font-size:20px;color:var(--mu);font-weight:600}.azfb .bar{width:100%;height:8px;border-radius:4px;margin-top:32px}
+#azf.ok{background:var(--a);color:var(--ad)}#azf.ok .azfa,#azf.ok .azfs{color:var(--ad)}#azf.ok .bar{visibility:hidden}
+.aze{display:flex;align-items:center;gap:8px;padding:12px}.azeb{flex:1;min-width:0;background:none;padding:0;text-align:left}.azeb>span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.azea{font:400 21px/1.9 'ScheherazadeNew','Geeza Pro',serif}.azem{display:flex;gap:4px}
+.azfm label{display:block;margin-top:12px}.azfm .in{margin-top:4px;color:var(--tx)}.azin{font:400 24px/1.8 'ScheherazadeNew','Geeza Pro',serif!important}
 </style></head><body><div id="app"></div><nav id="nv"></nav><div id="ov" onclick="if(event.target===this)cm()"><div id="mb"></div></div><div id="ts"></div><script>
 /* ПУТЬ ДИСЦИПЛИНЫ: автономная сборка (GitHub Pages / iOS PWA), схема данных v4, миграция v1/v2/v3, IndexedDB-зеркало, метрики направлений, журнал достижений, аттестации 0–7, прогнозы, сверка Экранного времени и движок ачивок Этапа 3.1. */
-let TS=0;const APP_VER='the-way-of-discipline_v0.0.30';
+let TS=0;const APP_VER='the-way-of-discipline_v0.0.31';
 /* Рабочая версия: ключи хранения pult_v3, pult_gh и база put_discipliny_db (не менять) */
 const IDB_NAME='put_discipliny_db';
 const LK='pult_v3',OLD_KEYS=['pult_v2','pult_v1','pult','put_discipliny_v2'],MAX_BK_BYTES=65536,LS_LIMIT_BYTES=5242880;
@@ -291,7 +317,8 @@ const RR={tired:'Очень устал',busy:'Был занят',sick:'Забо�
 const RULES=[{v:1,d:'2026-12-14',t:'Правила на 14.12.2026: база закрывается без намаза, бонус +2 за базу, суннаты и мечеть платят'},
   {v:2,d:'2026-12-15',t:'Строка «Тренировка» отмечается сама по вкладке «Спорт»: 30+ отжиманий за день = Мин, 60+ = Сред, завершённая тренировка (даже досрочно) = Макс'},
   {v:3,d:'2026-12-16',t:'Уровни складываются: Средне = Минимум + Средне, Максимум = все три. База 1 / 3 / 6 XP, допы 1,5 / 4,5 / 9,5 XP, монеты так же'},
-  {v:4,d:'2026-12-20',t:'Щадящий день без лимита в неделю, но только с причиной (ставится в Настройках → Трекер). Отжимания из тренировок (упражнения со словом «отжимание» в названии) сами прибавляются к отжиманиям за день'}];
+  {v:4,d:'2026-12-20',t:'Щадящий день без лимита в неделю, но только с причиной (ставится в Настройках → Трекер). Отжимания из тренировок (упражнения со словом «отжимание» в названии) сами прибавляются к отжиманиям за день'},
+  {v:5,d:'2026-12-23',t:'Азкары: утренние и вечерние награждаются отдельно, минимум +3, максимум +12 (минимум уже внутри). Долгие считаются общим счётом за день. На базу, допы и серию не влияют'}];
 const RV=RULES[RULES.length-1].v;
 /* beta.6, правила версии 3: уровни складываются. Средне = Минимум + Средне, Максимум = все три (база 1/3/6, допы 1,5/4,5/9,5). Выбирается по-прежнему один уровень.
    Только дни с rv >= 3 (с 16.12.2026, решение владельца); старые дни считаются как раньше: XP только выбранного уровня */
@@ -446,6 +473,7 @@ const mk=()=>({
   anti:{since:'',got:{},seen:[]},
   chal:{},
   wo:woBlank(),
+  az:azDef(),
   settings:{coinsForReligion:true,realCap:2,strict:false,allowanceTarget:60,fajrTrack:false,quranMem:false,antiEmbellish:false,coinFx:2,theme:'d'}
 });
 
@@ -528,6 +556,8 @@ function norm(r){
         /* Версия правил дня: у дней до v0.0.16 её нет, это версия 1 */
         rv:Math.min(RV,Math.max(rvToday(k),(+d.rv||1)|0))
       };
+      /* Азкары (правила v5): поле есть только у дней, где что-то прочитано */
+      const az=azDayNorm(d.az,k);if(az)o.days[k].az=az;
     }
   }
   o.buys=Array.isArray(r.buys)?r.buys.map(mapBuy):[];
@@ -598,6 +628,8 @@ function norm(r){
   if(r.chal&&typeof r.chal==='object')for(const k in r.chal)if(/^\d{4}-\d{2}$/.test(k)&&r.chal[k]&&typeof r.chal[k].d==='string')o.chal[k]={d:r.chal[k].d};
   /* Тренировки (с v0.0.18): в старых данных их нет, тогда программы из плана */
   o.wo=woNorm(r.wo);
+  /* Списки азкаров (с v0.0.31): в старых данных их нет, тогда исходные */
+  o.az=azNorm(r.az);
   return o;
 }
 
@@ -1506,6 +1538,304 @@ function woEdView(){
 }
 setInterval(woTick,250);
 
+/* ===== Азкары (v0.0.31, правила версии 5) =====
+   Своя строка на самом верху «Сегодня»: не база и не допы, закрытие базы и серия от неё не зависят.
+   Списки: S.az = {m: утренние, e: вечерние}, строка {id, n сколько раз, p 0 обычный / 1 долгий, ar, ru}. У исходных азкаров id = ключ в AZ_T,
+   а ar / ru хранятся, только если владелец поправил текст (так данные и бэкап не растут).
+   День: d.az = {m: {id: сколько прочитано}, e: {…}, u закрыты обычные (1 утро, 2 вечер), l засчитан максимум (1 утро, 2 вечер)}.
+   u и l сохраняются в дне, поэтому правка списка не меняет уже закрытое.
+   Долгие считаются общим счётом за день: одна полная норма (все долгие по 100) = один максимум, две = два; 50 утром + 50 вечером = одна */
+const AZ_XP=[0,3,12],AZ_RV=5,AZ_SL=['m','e'],AZ_N={m:'Утренние',e:'Вечерние'},AZ_WHEN={m:'утром',e:'вечером'},AZ_LB=['—','Минимум','Максимум'],AZ_MAXN=9999;
+/* Тексты прислал владелец 22.12.2026, перенесены дословно: [сколько раз, оригинал, перевод]. nimaM — утренний вариант nimaE («أصبح» вместо «أمسى») */
+const AZ_T={
+  start:[1,"الْحَمْدُ لِلَّهِ وَحْدَهُ, وَالصَّلَاةُ وَالسَّلَامُ عَلَى مَنْ لَا نَبِيَّ بَعْدَهُ","Хвала одному лишь Аллаху, благословение и мир тому, после кого уже не будет [другого] пророка."],
+  kursi:[1,"أَعُوذُ بِٱللَّهِ مِنَ ٱلشَّيۡطَٰنِ ٱلرَّجِيمِ ﴿ ٱللَّهُ لَآ إِلَـٰهَ إِلَّا هُوَ ٱلْحَىُّ ٱلْقَيُّومُ ۚ لَا تَأْخُذُهُۥ سِنَةٌ وَلَا نَوْمٌ ۚ لَّهُۥ مَا فِى ٱلسَّمَـٰوَٰتِ وَمَا فِى ٱلْأَرْضِ ۗ مَن ذَا ٱلَّذِى يَشْفَعُ عِنْدَهُۥٓ إِلَّا بِإِذْنِهِۦ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَىْءٍۢ مِّنْ عِلْمِهِۦٓ إِلَّا بِمَا شَآءَ ۚ وَسِعَ كُرْسِيُّهُ ٱلسَّمَـٰوَٰتِ وَٱلْأَرْضَ ۖ وَلَا يَـُٔودُهُۥ حِفْظُهُمَا ۚ وَهُوَ ٱلْعَلِىُّ ٱلْعَظِيمُ ﴾","Прибегаю к защите Аллаха от проклятого шайтана. «Аллах — нет бога, кроме Него, Живого, Вседержителя. Не овладевает Им ни дремота, ни сон, и Ему принадлежит то, что в небесах, и то, что на земле. Кто заступится пред Ним, иначе как с Его позволения? Ему известно, что [ждёт] их в будущем и что [было] с ними прежде, а они постигают из Его знания лишь то, что Он пожелает. Подножие Его престола объемлет небеса и землю, и не тяготит Его оберегание их. Поистине, Он — Высокий, Великий»."],
+  ikhlas:[3,"بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ ﴿ قُلْ هُوَ ٱللَّهُ أَحَدٌ ۞ ٱللَّهُ ٱلصَّمَدُ ۞ لَمْ يَلِدْ وَلَمْ يُولَدْ ۞ وَلَمْ يَكُن لَّهُۥ كُفُوًا أَحَدٌ ﴾","Скажи: «Он — Аллах Единый, Аллах, к Которому [все] обращаются со своими нуждами. Не рождал Он и не был рождён, и нет никого, равного Ему»."],
+  falaq:[3,"بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ ﴿ قُلْ أَعُوذُ بِرَبِّ ٱلْفَلَقِ ۞ مِن شَرِّ مَا خَلَقَ ۞ وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ ۞ وَمِن شَرِّ ٱلنَّفَّـٰثَٰتِ فِى ٱلْعُقَدِ ۞ وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ ﴾","Скажи: «Прибегаю к защите Господа рассвета от зла того, что Он создал, от зла ночного мрака, когда он покрывает [всё], от зла дующих на узлы, от зла зависти завистника»."],
+  nas:[3,"بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ ﴿ قُلْ أَعُوذُ بِرَبِّ ٱلنَّاسِ ۞ مَلِكِ ٱلنَّاسِ ۞ إِلَـٰهِ ٱلنَّاسِ ۞ مِن شَرِّ ٱلْوَسْوَاسِ ٱلْخَنَّاسِ ۞ ٱلَّذِى يُوَسْوِسُ فِى صُدُورِ ٱلنَّاسِ ۞ مِنَ ٱلْجِنَّةِ وَٱلنَّاسِ ﴾","Скажи: «Прибегаю к защите Господа людей, Царя людей, Бога людей, от зла искусителя отступающего, который наущает сердца людей [и может быть] из [числа] джиннов или людей»."],
+  mulkM:[1,"أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ, وَالْحَمْدُ لِلَّهِ, لَا إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ, لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ, رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي هَذَا الْيَوْمِ وَخَيرَ مَا بَعْدَهُ, وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِي هَذَا الْيَوْمِ وَشَرِّ مَا بَعْدَهُ, رَبِّ أَعُوذُ بِكَ مِنَ الْكَسَلِ وَسُوءِ الْكِبَرِ, رَبِّ أَعُوذُ بِكَ مِنْ عَذَابٍ فِي النَّارِ وَعَذَابٍ فِي الْقَبْرِ","Мы дожили до утра, и утром власть принадлежит Аллаху, хвала же Аллаху! Нет бога, кроме одного лишь Аллаха, у Которого нет сотоварища; Ему принадлежит владычество, Ему — хвала, и Он всё может. Господь мой! Прошу Тебя о благе этого дня и благе того, что [будет] после него, и прибегаю к Твоей защите от зла этого дня и зла того, что [будет] после него. Господь мой! Прибегаю к Твоей защите от нерадения и злополучия старости. Господь мой! Прибегаю к Твоей защите от мучений в Огне и мучений в могиле."],
+  bikaM:[1,"اللَّهُمَّ بِكَ أَصْبَحْنَا, وَبِكَ أَمْسَيْنَا, وَبِكَ نَحْيَا, وَبِكَ نَمُوتُ وَإِلَيْكَ النُّشُورُ","О Аллах! По [воле] Твоей мы дожили до утра и по [воле] Твоей мы дожили до вечера, по [воле] Твоей мы живём, и по [воле] Твоей умираем, и к Тебе [мы вернёмся после] воскрешения."],
+  sayyid:[1,"اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ, خَلَقْتَنِي وَأَنَا عَبْدُكَ, وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ, أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ, أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ, وَأَبُوءُ بِذَنْبِي فَاغْفِرْ لِي فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ","О Аллах! Ты — Господь мой, и нет бога, кроме Тебя; Ты создал меня, а я — Твой раб, и я буду верен договору, [заключённому] с Тобой, и обещанию, [данному] Тебе, пока у меня хватит сил. Прибегаю к Твоей защите от зла того, что я сделал, признаю милость, оказанную Тобой мне, и признаю грех свой, прости же меня, ибо, поистине, никто не простит грехов, кроме Тебя."],
+  ushhidM:[4,"اللَّهُمَّ إِنِّي أَصْبَحْتُ أُشْهِدُكَ, وَأُشْهِدُ حَمَلَةَ عَرْشِكَ, وَمَلَائِكَتَكَ, وَجَمِيعَ خَلْقِكَ, أَنَّكَ أَنْتَ اللَّهُ لَا إِلَهَ إِلَّا أَنْتَ وَحْدَكَ لَا شَرِيكَ لَكَ, وَأَنَّ مُحَمَّداً عَبْدُكَ وَرَسُولُكَ","О Аллах! Поистине, этим утром я призываю Тебя, тех, кто будет нести Твой трон, [других] Твоих ангелов и всех, кого Ты создал, засвидетельствовать, что Ты — Аллах, и нет бога, кроме одного лишь Тебя, не имеющего сотоварища, и что Мухаммад — Твой раб и Твой посланник."],
+  nimaM:[1,"اللَّهُمَّ مَا أَصْبَحَ بِي مِنْ نِعْمَةٍ أَوْ بِأَحَدٍ مِنْ خَلْقِكَ فَمِنْكَ وَحْدَكَ لَا شَرِيكَ لَكَ, فَلَكَ الْحَمْدُ وَلَكَ الشُّكْرُ","О Аллах! [Все] милости, [плодами которых] этим утром [могу пользоваться] я, как и любое из Твоих созданий, [были оказаны] лишь Тобой, и нет у Тебя сотоварища. Хвала же и благодарность [только] Тебе!"],
+  afini:[3,"اللَّهُمَّ عَافِنِي فِي بَدَنِي, اللَّهُمَّ عَافِنِي فِي سَمْعِي, اللَّهُمَّ عَافِنِي فِي بَصَرِي, لَا إِلَهَ إِلَّا أَنْتَ. اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْكُفْرِ, وَالفَقْرِ, وَأَعُوذُ بِكَ مِنْ عَذَابِ القَبْرِ, لَا إِلَهَ إِلَّا أَنْتَ","О Аллах, убереги [от всего дурного] моё тело, о Аллах, убереги [от всего дурного] мой слух, о Аллах, убереги [от всего дурного] моё зрение — нет бога, кроме Тебя! О Аллах, поистине, я прибегаю к Твоей защите от неверия и бедности и я прибегаю к Твоей защите от мук могилы — нет бога, кроме Тебя!"],
+  hasbi:[7,"حَسْبِيَ اللَّهُ لَا إِلَهَ إِلَّا هُوَ عَلَيْهِ تَوَكَّلْتُ وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ","Достаточно мне Аллаха, помимо Которого нет иного бога; на Него я уповаю, и Он — Господь великого трона."],
+  afwa:[1,"اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي الدُّنْيَا وَالآخِرَةِ, اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ: فِي دِينِي وَدُنْيَايَ وَأَهْلِي, وَمَالِي, اللَّهُمَّ اسْتُرْ عَوْرَاتِي, وَآمِنْ رَوْعَاتِي, اللَّهُمَّ احْفَظْنِي مِنْ بَينِ يَدَيَّ, وَمِنْ خَلْفِي, وَعَنْ يَمِينِي, وَعَنْ شِمَالِي, وَمِنْ فَوْقِي, وَأَعُوذُ بِعَظَمَتِكَ أَنْ أُغْتَالَ مِنْ تَحْتِي","О Аллах! Поистине, я прошу Тебя простить [меня] и избавить [от бедствий] в мире дольнем и в мире вечном. О Аллах! Поистине, я прошу Тебя простить [меня] и избавить [от бедствий] во [всём, что касается] моей религии, моих мирских дел, моей семьи и моего имущества. О Аллах! Скрой мою слабость и огради меня от [всего, что внушает] страх. О Аллах! Защити меня спереди, сзади, справа, слева и сверху, и я прибегаю к защите Твоего величия от того, чтобы оказаться поглощённым [землёй] снизу."],
+  ghayb:[1,"اللَّهُمَّ عَالِمَ الغَيْبِ وَالشَّهَادَةِ فَاطِرَ السَّمَوَاتِ وَالْأَرْضِ, رَبَّ كُلِّ شَيْءٍ وَمَلِيكَهُ, أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا أَنْتَ, أَعُوذُ بِكَ مِنْ شَرِّ نَفْسِي, وَمِنْ شَرِّ الشَّيْطَانِ وَشِرْكِهِ, وَأَنْ أَقْتَرِفَ عَلَى نَفْسِي سُوءاً, أَوْ أَجُرَّهُ إِلَى مُسْلِمٍ","О Аллах, Знающий сокрытое и явное, Творец небес и земли, Господь и Владыка всего! Свидетельствую, что нет бога, кроме Тебя, прибегаю к Твоей защите от зла собственной души, от зла и многобожия шайтана и от того, чтобы причинить зло самому себе или навлечь его на какого-нибудь мусульманина."],
+  bismi:[3,"بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ","С именем Аллаха, с именем Которого ничто не причинит вреда ни на земле, ни на небе, [ведь] Он — Слышащий, Знающий."],
+  raditu:[3,"رَضِيتُ بِاللَّهِ رَبَّاً, وَبِالْإِسْلَامِ دِيناً, وَبِمُحَمَّدٍ - صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ - نَبِيّاً","Доволен я Аллахом как Господом, исламом — как религией и Мухаммадом ﷺ — как Пророком."],
+  hayy:[1,"يَا حَيُّ يَا قَيُّومُ بِرَحْمَتِكَ أَسْتَغِيثُ أَصْلِحْ لِي شَأْنِي كُلَّهُ وَلَا تَكِلْنِي إِلَى نَفْسِي طَرْفَةَ عَيْنٍ","О Живой, о Вседержитель, ищу спасения у Твоего милосердия! Приведи же в порядок все мои дела и не вверяй меня душе моей ни на мгновение!"],
+  fathM:[1,"أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ رَبِّ الْعَالَمِينَ, اللَّهُـمَّ إِنِّي أَسْأَلُكَ خَيْرَ هَذَا الْيَوْمِ: فَتْحَهُ, وَنَصْرَهُ, وَنورَهُ, وَبَرَكَتَهُ, وَهُدَاهُ, وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِيهِ وَشَرِّ مَا بَعْدَهُ","Мы дожили до утра, и утром власть принадлежит Аллаху, Господу миров. О Аллах! Поистине, я прошу Тебя о благе этого дня: о достижении [желаемого] и победе [над врагами, а также] о свете, благословении и руководстве в этот день — и я прибегаю к Твоей защите от зла того, что [случится] этим днем, и зла того, что за ним [последует]."],
+  fitraM:[1,"أَصْبَحْنَا عَلَى فِطْرَةِ الْإِسْلَامِ, وَعَلَى كَلِمَةِ الْإِخْلَاصِ, وَعَلَى دِينِ نَبِيِّنَا مُحَمَّدٍ - صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ - وَعَلَى مِلَّةِ أَبِينَا إِبْرَاهِيمَ, حَنِيفاً مُسْلِماً وَمَا كَانَ مِنَ الْمُشرِكِينَ","Мы встретили утро, придерживаясь ислама, искреннего слова, религии нашего пророка Мухаммада (ﷺ) и религии нашего отца Ибрахима, ханифа, предавшегося [Аллаху] и не относившегося к многобожникам."],
+  subhan:[100,"سُبْحَانَ اللَّهِ وَبِحَمْدِهِ","Пречист Аллах и хвала Ему."],
+  tahlil:[100,"لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ, لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ, وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ","Нет бога, кроме одного лишь Аллаха, у Которого нет сотоварища; Ему принадлежит власть, Ему — хвала, и Он всё может."],
+  adada:[3,"سُبْحَانَ اللَّهِ وَبِحَمْدِهِ: عَدَدَ خَلْقِهِ, وَرِضَا نَفْسِهِ, وَزِنَةَ عَرْشِهِ, وَمِدَادَ كَلِمَاتِهِ","Пречист Аллах, и хвала Ему [столько раз, сколько существует] Его творений, и [столько раз, сколько будет] Ему угодно, и [пусть вес этих славословий и похвал будет равен] весу Его трона, и пусть [количество слов хвалы будет] равно количеству Его слов."],
+  ilman:[1,"اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْماً نَافِعاً, وَرِزْقاً طَيِّباً, وَعَمَلاً مُتَقَبَّلاً","О Аллах! Поистине, я прошу Тебя [наделить меня] полезным знанием, [даровать] благой удел и [указать на] такое дело, которое будет принято."],
+  istighfar:[100,"أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ","Прошу прощения у Аллаха и приношу Ему покаяние."],
+  salawat:[10,"اللَّهُــمَّ صَـلِّ وَسَـلِّمْ عَلَـى نَبِيِّنَـا مُحمَّد","О Аллах! Благослови и приветствуй нашего пророка Мухаммада."],
+  mulkE:[1,"أَمْسَيْنَا وأمْسَى الْمُلْكُ لِلَّهِ, وَالْحَمْدُ لِلَّهِ, لَا إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ, لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ, رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي هَذِهِ اللَّيْلَةِ وَخَيْرَ مَا بَعْدَهَا, وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِي هَذِهِ اللَّيْلَةِ وَ شَرِّ مَا بَعْدَهَا, رَبِّ أَعُوذُ بِكَ مِنَ الْكَسَلِ وَسُوءِ الْكِبَرِ, رَبِّ أَعُوذُ بِكَ مِنْ عَذَابٍ فِي النَّارِ وَعَذَابٍ فِي الْقَبْرِ","Мы дожили до вечера, и вечером власть принадлежит Аллаху, хвала же Аллаху! Нет бога, кроме одного лишь Аллаха, у Которого нет сотоварища; Ему принадлежит владычество, Ему — хвала, и Он всё может. Господь мой! Прошу Тебя о благе этой ночи и благе того, что [будет] после неё, и прибегаю к Твоей защите от зла этой ночи и зла того, что [будет] после неё. Господь мой! Прибегаю к Твоей защите от нерадения и злополучия старости. Господь мой! Прибегаю к Твоей защите от мучений в Огне и мучений в могиле."],
+  bikaE:[1,"اللَّهُمَّ بِكَ أَمْسَيْنَا, وَبِكَ أَصْبَحْنَا, وَبِكَ نَحْيَا, وَبِكَ نَمُوتُ وَإِلَيْكَ الْمَصِيرُ","О Аллах! По [воле] Твоей мы дожили до вечера и по [воле] Твоей мы дожили до утра, по [воле] Твоей мы живём, и по [воле] Твоей умираем, и к Тебе [предстоит] возвращение."],
+  ushhidE:[4,"اللَّهُمَّ إِنِّي أَمْسَيْتُ أُشْهِدُكَ, وَأُشْهِدُ حَمَلَةَ عَرْشِكَ, وَمَلَائِكَتَكَ, وَجَمِيعَ خَلْقِكَ, أَنَّكَ أَنْتَ اللَّهُ لَا إِلَهَ إِلَّا أَنْتَ وَحْدَكَ لَا شَرِيكَ لَكَ, وَأَنَّ مُحَمَّداً عَبْدُكَ وَرَسُولُكَ","О Аллах! Поистине, этим вечером я призываю Тебя, тех, кто будет нести Твой трон, [других] Твоих ангелов и всех, кого Ты создал, засвидетельствовать, что Ты — Аллах, и нет бога, кроме одного лишь Тебя, не имеющего сотоварища, и что Мухаммад — Твой раб и Твой посланник."],
+  nimaE:[1,"اللَّهُمَّ مَا أَمْسَى بِي مِنْ نِعْمَةٍ أَوْ بِأَحَدٍ مِنْ خَلْقِكَ فَمِنْكَ وَحْدَكَ لَا شَرِيكَ لَكَ, فَلَكَ الْحَمْدُ وَلَكَ الشُّكْرُ","О Аллах! [Все] милости, [плодами которых] этим вечером [могу пользоваться] я, как и любое из Твоих созданий, [были оказаны] лишь Тобой, и нет у Тебя сотоварища. Хвала же и благодарность [только] Тебе!"],
+  fathE:[1,"أَمْسَيْنَا وأمْسَى الْمُلْكُ لِلَّهِ رَبِّ الْعَالَمِينَ, اللَّهُـمَّ إِنِّي أَسْأَلُكَ خَيْرَ هَذِهِ اللَّيْلَةِ: فَتْحَهَا وَنَصْرَهَا وَنُورَهَا, وَبَرَكَتَهَا, وَهُدَاهَا, وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِيهَا وَشَرِّ مَا بَعْدَهَا","Мы дожили до вечера, и вечером власть принадлежит Аллаху, Господу миров. О Аллах! Поистине, я прошу Тебя о благе этой ночи: о достижении [желаемого] и победе [над врагами, а также] о свете, благословении и руководстве в эту ночь — и я прибегаю к Твоей защите от зла того, что [случится] этой ночью, и зла того, что за ней [последует]."],
+  fitraE:[1,"أَمْسَيْنَا عَلَى فِطْرَةِ الْإِسْلَامِ, وَعَلَى كَلِمَةِ الْإِخْلَاصِ, وَعَلَى دِينِ نَبِيِّنَا مُحَمَّدٍ - صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ - وَعَلَى مِلَّةِ أَبِينَا إِبْرَاهِيمَ, حَنِيفاً مُسْلِماً وَمَا كَانَ مِنَ الْمُشْرِكِينَ","Мы встретили вечер, придерживаясь ислама, искреннего слова, религии нашего пророка Мухаммада ﷺ и религии нашего отца Ибрахима, ханифа, предавшегося [Аллаху] и не относившегося к многобожникам."],
+  kalimat:[3,"أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ","Прибегаю к защите совершенных слов Аллаха от зла того, что Он создал."]
+};
+const AZ_DEF={m:'start kursi ikhlas falaq nas mulkM bikaM sayyid ushhidM nimaM afini hasbi afwa ghayb bismi raditu hayy fathM fitraM subhan tahlil adada ilman istighfar salawat',e:'start kursi ikhlas falaq nas mulkE bikaE sayyid ushhidE nimaE afini hasbi afwa ghayb bismi raditu hayy fathE fitraE subhan tahlil istighfar kalimat salawat'};
+const azBit=s=>s==='m'?1:2,azOt=s=>s==='m'?'e':'m';
+function azDefList(s){return AZ_DEF[s].split(' ').map(k=>({id:k,n:AZ_T[k][0],p:AZ_T[k][0]>=100?1:0}))}
+function azDef(){return{m:azDefList('m'),e:azDefList('e')}}
+function azNorm(a){
+  if(!a||typeof a!=='object')return azDef();
+  const o={};
+  AZ_SL.forEach(s=>{
+    if(!Array.isArray(a[s])){o[s]=azDefList(s);return}
+    const seen={};o[s]=[];
+    a[s].forEach(q=>{
+      if(!q||typeof q!=='object')return;
+      const id=sid(q.id,'z'),t=Object.prototype.hasOwnProperty.call(AZ_T,id)?AZ_T[id]:null,x={id,n:woInt(q.n,1,AZ_MAXN,t?t[0]:1),p:q.p?1:0};
+      if(seen[id])return;
+      if(typeof q.ar==='string'&&(!t||q.ar!==t[1]))x.ar=q.ar.slice(0,5000);
+      if(typeof q.ru==='string'&&(!t||q.ru!==t[2]))x.ru=q.ru.slice(0,5000);
+      if(!t&&!((x.ar||'')+(x.ru||'')).trim())return;
+      seen[id]=1;o[s].push(x);
+    });
+  });
+  return o;
+}
+/* Счёт дня. У дней вне окна правки закрытое хранится без подробностей: сам счётчик больше не нужен, а результат лежит в u и l */
+function azDayNorm(a,k){
+  if(!a||typeof a!=='object')return null;
+  const o={m:{},e:{},u:(+a.u||0)&3,l:(+a.l||0)&3},old=k<ad(ds(),-EDIT_BACK);let any=o.u||o.l;
+  AZ_SL.forEach(s=>{
+    if(old&&(o.u&azBit(s))&&o.l===3)return;
+    const c=a[s]&&typeof a[s]==='object'?a[s]:{};
+    for(const id in c){const v=woInt(c[id],0,AZ_MAXN*2,0);if(v&&/^[\w-]+$/.test(id)){o[s][id]=v;any=1}}
+  });
+  return any?o:null;
+}
+const azTx=x=>{const t=AZ_T[x.id]||[1,'',''];return{ar:x.ar!==undefined?x.ar:t[1],ru:x.ru!==undefined?x.ru:t[2]}};
+/* Один и тот же долгий азкар в двух списках узнаём по буквам текста (без огласовок и знаков) */
+const azKey=x=>{const t=azTx(x);return(t.ar||t.ru).normalize('NFC').replace(/[\p{M}ـ]/gu,'').replace(/[^\p{L}\p{N}]+/gu,'').toLowerCase()};
+const azPart=(s,p)=>S.az[s].filter(x=>x.p===p);
+const azGet=(d,s,id)=>(d&&d.az&&d.az[s]&&d.az[s][id])||0;
+/* Долгие одного вида в одном списке: сколько нужно и сколько прочитано */
+function azSum(d,s,key){let n=0,v=0;azPart(s,1).forEach(x=>{if(azKey(x)===key){n+=x.n;v+=azGet(d,s,x.id)}});return{n,v}}
+/* Что показывает счётчик: v из n; own прочитано здесь, o в другом списке; can можно нажимать; more можно начать вторую норму */
+function azView(d,s,x,two){
+  const own=azGet(d,s,x.id);
+  if(!x.p)return{v:Math.min(own,x.n),n:x.n,own,o:0,can:own<x.n,ok:own>=x.n,more:false};
+  const q=azSum(d,azOt(s),azKey(x)),T=own+q.v,all=x.n+q.n;
+  let v,n;
+  if(!q.n){v=own;n=x.n}
+  else if(q.v>=q.n){v=T-q.n;n=x.n}
+  else if(T<x.n||(T===x.n&&!two)){v=T;n=x.n}
+  else{v=T-x.n;n=q.n}
+  v=Math.min(v,n);
+  return{v,n,own,o:q.v,can:v<n&&T<all,ok:v>=n,more:v>=n&&T<all};
+}
+function azCalc(d,u0){
+  const one=s=>{const L=azPart(s,1);return L.length>0&&L.every(x=>{const k=azKey(x),a=azSum(d,s,k);return a.v+azSum(d,azOt(s),k).v>=a.n})};
+  let u=0;
+  AZ_SL.forEach(s=>{const L=azPart(s,0);if(L.length?L.every(x=>azGet(d,s,x.id)>=x.n):one(s))u|=azBit(s)});
+  const uu=u0===undefined?u:u0(u);
+  const both=AZ_SL.every(s=>azPart(s,1).length>0&&azPart(s,1).every(x=>{const k=azKey(x),a=azSum(d,s,k),b=azSum(d,azOt(s),k);return a.v+b.v>=a.n+b.n}));
+  if(both)return{u:uu,l:3};
+  /* Норма одна: сначала тому, у кого закрыты обычные, потом тому, кто набрал её сам, иначе вечеру */
+  const own=s=>azPart(s,1).every(x=>azGet(d,s,x.id)>=x.n),w=s=>(uu&azBit(s)?4:0)+(own(s)?2:0)+(s==='e'?1:0);
+  const c=AZ_SL.filter(one).sort((a,b)=>w(b)-w(a));
+  return{u:uu,l:c.length?azBit(c[0]):0};
+}
+const azPop=n=>(n&1)+(n>>1&1);
+/* add: прибавили (закрытое не открывается, даже если список с тех пор вырос); иначе убавили в списке s */
+function azSync(d,add,s){
+  if(!d.az)return;
+  const old=d.az,c=azCalc(d,u=>add?old.u|u:(old.u&~azBit(s))|(u&azBit(s)));
+  old.u=c.u;old.l=add&&azPop(c.l)<azPop(old.l)?old.l:c.l;
+}
+const azLv=(d,s)=>d&&d.az&&(d.az.u&azBit(s))?((d.az.l&azBit(s))?2:1):0;
+const azXp=d=>d&&d.az&&rvOf(d)>=AZ_RV?AZ_XP[azLv(d,'m')]+AZ_XP[azLv(d,'e')]:0;
+/* Прибавить или убавить один раз. Возвращает true, если счёт изменился */
+function azAdd(k,s,id,by,two){
+  if(!canEdit(k))return false;
+  const x=S.az[s].find(q=>q.id===id);if(!x)return false;
+  const d=ens(k);if(rvOf(d)<AZ_RV)return false;
+  if(by>0?!azView(d,s,x,two).can:!azGet(d,s,id))return false;
+  if(!d.az)d.az={m:{},e:{},u:0,l:0};
+  const v=azGet(d,s,id)+by;if(v>0)d.az[s][id]=v;else delete d.az[s][id];
+  azSync(d,by>0,s);
+  return true;
+}
+function azMove(s,id,to){
+  const L=S.az[s],i=L.findIndex(x=>x.id===id);if(i<0)return false;
+  const x=L[i],same=L.map((q,j)=>q.p===x.p?j:-1).filter(j=>j>=0),at=same.indexOf(i);
+  const j=to==='top'?0:to==='end'?same.length-1:at+to;
+  if(j<0||j>=same.length||j===at)return false;
+  const P=L.filter(q=>q.p===x.p);P.splice(at,1);P.splice(j,0,x);
+  same.forEach((pos,n)=>{L[pos]=P[n]});
+  return true;
+}
+
+/* ---- Экран азкаров: отдельная страница поверх «Сегодня» (как режим тренировки). azS живёт только в памяти ---- */
+let azS=null,azLock=null;
+const azIcM='<path d="M9 3H3v6M15 21h6v-6M3 3l7 7M21 21l-7-7"/>';
+const azSeg=l=>`<span class="sg">${[1,2].map(x=>`<i class="${x<=l?'on':''}"></i>`).join('')}</span>`;
+function azRow(d){
+  if(rvOf(d)<AZ_RV)return'';
+  const l=AZ_SL.map(s=>azLv(d,s));
+  return`<button class="tk azr${l[0]||l[1]?' on':''}" data-k="az" onclick="azOpen()"><span><b>Азкары</b><span class="mu">${l[0]===2&&l[1]===2?'Утренние и вечерние прочитаны':'Утренние и вечерние'}</span></span><span class="azl">${AZ_SL.map((s,i)=>`<span class="${l[i]?'on':''}"><small>${s==='m'?'Утро':'Вечер'}</small>${azSeg(l[i])}</span>`).join('')}${chev()}</span></button>`;
+}
+function azEl(id){let e=document.getElementById(id);if(!e){e=document.createElement('div');e.id=id;document.body.appendChild(e)}return e}
+/* День запоминаем при открытии: если полночь наступит во время чтения, счёт останется в том же дне */
+function azOpen(){if(roDay())return;const d=ens(sel);if(rvOf(d)<AZ_RV)return;azS={d:sel,live:sel===ds(),v:'home',s:'m',tr:{},two:{},f:''};azRd()}
+function azClose(){if(!azS)return;azS=null;const e=azEl('az');e.classList.remove('o');e.innerHTML='';fxTile='az';rd()}
+function azGo(v,s){if(!azS)return;azS.v=v;if(s)azS.s=s;azRd();azEl('az').scrollTop=0}
+const azIsOpen=()=>!!azS;
+function azHead(t,back,right){return`<div class="azh"><div class="row"><button class="sq" aria-label="Назад" onclick="${back}">${ico('l')}</button><b>${t}</b>${right||'<span style="width:44px"></span>'}</div>`}
+function azRd(){
+  if(!azS)return;
+  const e=azEl('az'),y=e.scrollTop;
+  e.innerHTML=`<div class="azp">${{home:azHome,pick:azHome,list:azList,edit:azEdit}[azS.v]()}</div>`;
+  e.classList.add('o');e.scrollTop=y;
+}
+function azProg(d,s){
+  const U=azPart(s,0),L=azPart(s,1),f=a=>a.filter(x=>azView(d,s,x,azS&&azS.two[s+x.id]).ok).length;
+  return{u:f(U),un:U.length,l:f(L),ln:L.length};
+}
+function azHome(){
+  const d=peek(azS.d),pick=azS.v==='pick';
+  let h=azHead(pick?'Что изменить?':'Азкары',pick?"azGo('home')":'azClose()',pick?'':`<button class="sq" aria-label="Изменить списки азкаров" onclick="azGo('pick')"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${EI_P.pen}</svg></button>`)+`</div>`;
+  if(azS.d!==ds())h+=`<div class="mu" style="text-align:center;margin:8px 0">${fd(azS.d)}</div>`;
+  h+=AZ_SL.map(s=>{
+    const l=azLv(d,s),p=azProg(d,s);
+    return`<button class="azc${!pick&&l?' on':''}" onclick="azGo('${pick?'edit':'list'}','${s}')">${`<span class="sti"><svg viewBox="0 0 24 24" aria-hidden="true">${EI_P[s==='m'?'sun':'moon']}</svg></span>`}<span><b>${AZ_N[s]}</b><span class="mu">${pick?`Обычных ${p.un}, долгих ${p.ln}`:`Обычные ${p.u} из ${p.un} · долгие ${p.l} из ${p.ln}`}</span>${pick?'':`<span class="azq">${azSeg(l)}<span>${l?AZ_LB[l]+' · +'+AZ_XP[l]:'Ещё не закрыто'}</span></span>`}</span>${chev()}</button>`;
+  }).join('');
+  if(!pick)h+=`<div class="mu" style="margin:16px 4px">Обычные закрывают минимум (+${AZ_XP[1]}), обычные вместе с долгими — максимум (+${AZ_XP[2]}). Утро и вечер считаются отдельно.<br><br>Долгие можно растянуть на день: 50 раз утром и 50 вечером — это одна норма и один максимум. По 100 утром и вечером — два.</div>`;
+  return h;
+}
+function azHeadIn(d,s){
+  const p=azProg(d,s),l=azLv(d,s),a=p.un+p.ln;
+  return`<div class="row" style="margin-top:8px"><span class="mu">Обычные ${p.u} из ${p.un} · долгие ${p.l} из ${p.ln}</span><span class="azq" style="margin:0">${azSeg(l)}<span>${l?'+'+AZ_XP[l]:''}</span></span></div><div class="bar"><i style="width:${a?(p.u+p.l)/a*100:0}%"></i></div>`;
+}
+function azCard(d,s,x){
+  const t=azTx(x),v=azView(d,s,x,azS.two[s+x.id]),no=azPart(s,x.p).indexOf(x)+1,op=azS.tr[x.id];
+  let note='';
+  if(x.p&&v.o){
+    note=`${s==='m'?'Утром':'Вечером'} ${v.own}, ${AZ_WHEN[azOt(s)]} ${v.o}`;
+    if(v.ok&&v.own+v.o<x.n*2&&v.more)note+='. Вместе это одна норма';
+  }
+  return`<div class="cd azi${v.ok?' ok':''}" data-az="${x.id}"><div class="row"><span class="mu">${no}</span><span class="mu">${x.n} ${plu(x.n,['раз','раза','раз'])}</span></div>
+  ${t.ar?`<div class="azar" dir="rtl" lang="ar">${esc(t.ar)}</div>`:''}
+  ${t.ru?(t.ar?`<button class="aztb" aria-expanded="${op?'true':'false'}" onclick="azTr('${x.id}')">${op?'Скрыть перевод':'Перевод'}</button>${op?`<div class="azru">${esc(t.ru)}</div>`:''}`:`<div class="azru">${esc(t.ru)}</div>`):''}
+  <div class="azb"><button class="sq" aria-label="Отменить одно нажатие" onclick="azTap('${x.id}',-1)"${v.own?'':' disabled'}>−</button><button class="bt azn ${v.ok?'g':'n'}" onclick="azTap('${x.id}',1)"${v.can?'':' disabled'} aria-label="Прочитал, ${v.v} из ${v.n}">${v.ok?'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>':''}<b>${v.v}</b><span>из ${v.n}</span></button><button class="sq azbg" aria-label="Увеличить: счётчик на весь экран" onclick="azFull('${x.id}')"${v.can?'':' disabled'}><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${azIcM}</svg><span>Увеличить</span></button></div>
+  ${note?`<div class="mu" style="margin-top:8px">${note}</div>`:''}${v.more?`<button class="ghost" style="margin-top:8px" onclick="azTwo('${x.id}')">Начать вторую норму</button>`:''}</div>`;
+}
+function azList(){
+  const s=azS.s,d=peek(azS.d),sec=(p,t,r)=>{const L=azPart(s,p);return`<h3 class="row"><span>${t}</span><span class="mu">${r}</span></h3>`+(L.length?L.map(x=>azCard(d,s,x)).join(''):'<div class="mu" style="margin:0 4px">Пока пусто. Добавить можно через карандаш.</div>')};
+  return azHead(AZ_N[s]+' азкары',"azGo('home')")+`<div id="azhi">${azHeadIn(d,s)}</div></div>`+sec(0,'Обычные','минимум +'+AZ_XP[1])+sec(1,'Долгие','максимум +'+AZ_XP[2])+`<button class="bt n" style="width:100%;margin-top:16px" onclick="azGo('home')">Назад к выбору</button>`;
+}
+/* После нажатия меняем только эту карточку: страница не прыгает */
+function azUp(id){
+  const s=azS.s,d=peek(azS.d),x=S.az[s].find(q=>q.id===id),c=[...document.querySelectorAll('#az .azi')].find(q=>q.dataset.az===id);
+  if(c&&x)c.outerHTML=azCard(d,s,x);
+  const h=$('#azhi');if(h)h.innerHTML=azHeadIn(d,s);
+}
+function azTr(id){azS.tr[id]=!azS.tr[id];azUp(id)}
+function azTwo(id){azS.two[azS.s+id]=1;azUp(id)}
+function azTap(id,by){
+  if(!azS)return false;
+  const s=azS.s,b=AZ_SL.map(q=>azLv(S.days[azS.d],q));
+  if(!canEdit(azS.d)){toast('Этот день уже закрыт для правки');return false}
+  if(!azAdd(azS.d,s,id,by,azS.two[s+id]))return false;
+  const d=S.days[azS.d];
+  /* Начал читать до полуночи и закончил после — это не правка задним числом */
+  if(!(azS.live&&azS.d<ds()))markEdit(d,azS.d);
+  save();
+  if(!azS.f)azUp(id);
+  if(by>0)AZ_SL.forEach((q,i)=>{const l=azLv(d,q);if(l>b[i])toast(AZ_N[q]+': '+AZ_LB[l].toLowerCase()+' закрыт, +'+AZ_XP[l])});
+  return true;
+}
+
+/* ---- Счётчик на весь экран: считает касание в любом месте, кроме двух кнопок вверху ---- */
+let azLast=0;
+function azFull(id){
+  if(!azS)return;
+  azS.f=id;const e=azEl('azf');azLast=0;
+  e.innerHTML=`<div class="azft"><button class="bt n" onclick="azFUndo()">−1</button><button class="bt n" onclick="azFClose()">Свернуть</button></div><div class="azfb"></div>`;
+  e.onpointerdown=v=>{if(v.target.closest('button'))return;v.preventDefault();azFTap()};
+  e.classList.add('o');azFRd();azWake();
+}
+/* Два касания почти одновременно (ладонь, второй палец) — это одно нажатие */
+function azFTap(now=Date.now()){
+  if(!azS||!azS.f||now-azLast<90)return;
+  if(!azTap(azS.f,1))return;
+  azLast=now;azFRd(1);
+}
+function azFUndo(){if(azS&&azS.f&&azTap(azS.f,-1))azFRd()}
+function azFRd(pop){
+  const e=azEl('azf'),x=S.az[azS.s].find(q=>q.id===azS.f),v=azView(S.days[azS.d],azS.s,x,azS.two[azS.s+x.id]),t=azTx(x);
+  e.classList.toggle('ok',v.ok);
+  e.querySelector('.azft button').disabled=!v.own;
+  const b=e.querySelector('.azfb');
+  b.innerHTML=`<div class="azfa"${t.ar?' dir="rtl" lang="ar"':''}>${esc(t.ar||t.ru)}</div><div class="azfn"${v.v>99?` style="font-size:min(${v.v>999?21:28}vw,140px)"`:''}>${v.v}</div><div class="azfs">${v.ok?'Готово. Больше не считаю':'из '+v.n}</div><div class="bar"><i style="width:${v.v/v.n*100}%"></i></div>`;
+  if(pop&&motionOK())b.querySelector('.azfn').animate({transform:['scale(1.08)','none']},{duration:140,easing:'ease-out'});
+}
+function azFClose(){const id=azS&&azS.f;if(azS)azS.f='';const e=azEl('azf');e.classList.remove('o','ok');e.innerHTML='';azSleep();if(id)azUp(id)}
+async function azWake(){
+  if(TS||!azS||!azS.f||document.hidden)return;
+  try{if(navigator.wakeLock&&(!azLock||azLock.released))azLock=await navigator.wakeLock.request('screen');if(!azS||!azS.f)azSleep()}catch(e){}
+}
+function azSleep(){try{if(azLock)azLock.release()}catch(e){}azLock=null}
+
+/* ---- Правка списков ---- */
+function azEdit(){
+  const s=azS.s;
+  const sec=(p,t)=>{const L=azPart(s,p);return`<h3 class="row"><span>${t}</span><span class="mu">${L.length}</span></h3>`+L.map((x,i)=>{const q=azTx(x);return`<div class="cd aze"><button class="azeb" onclick="azForm('${x.id}')">${q.ar?`<span class="azea" dir="rtl" lang="ar">${esc(q.ar)}</span>`:''}<span class="mu azer">${esc(q.ru||'Без перевода')}</span><span class="mu" style="color:var(--a)">${x.n} ${plu(x.n,['раз','раза','раз'])} · изменить</span></button><span class="azem"><button class="sq" aria-label="Выше" onclick="azMv('${x.id}',-1)"${i?'':' disabled'}>↑</button><button class="sq" aria-label="Ниже" onclick="azMv('${x.id}',1)"${i<L.length-1?'':' disabled'}>↓</button></span></div>`}).join('')+`<button class="ghost" onclick="azForm('',${p})">+ Добавить в ${p?'долгие':'обычные'}</button>`};
+  return azHead('Изменить: '+AZ_N[s].toLowerCase(),"azGo('pick')")+`</div>`+sec(0,'Обычные')+sec(1,'Долгие')+`<button class="bt n" style="width:100%;margin-top:24px" onclick="azReset()">Вернуть исходный список</button>`;
+}
+function azMv(id,to){if(azMove(azS.s,id,to)){save();azRd()}}
+function azForm(id,p=0){
+  const s=azS.s,x=id?S.az[s].find(q=>q.id===id):{id:'',n:p?100:1,p};if(!x)return;
+  const t=id?azTx(x):{ar:'',ru:''},seg=(f,o,v)=>`<div class="segc" data-f="${f}" data-v="${v}" style="margin:4px 0 0">${o.map(q=>`<button class="${String(q[0])===String(v)?'on':''}" data-k="${q[0]}" onclick="azSegTap(this)">${q[1]}</button>`).join('')}</div>`;
+  om(`<div class="azfm"><b>${id?'Изменить азкар':'Новый азкар'} · ${AZ_N[s].toLowerCase()}</b>
+  <label class="mu">Оригинал на арабском<textarea class="in azin" rows="4" dir="rtl" lang="ar" data-f="ar">${esc(t.ar)}</textarea></label>
+  <label class="mu">Перевод<textarea class="in" rows="3" data-f="ru">${esc(t.ru)}</textarea></label>
+  <label class="mu">Сколько раз<input class="in" type="number" inputmode="numeric" min="1" max="${AZ_MAXN}" data-f="n" value="${x.n}"></label>
+  <div class="mu" style="margin-top:12px">Раздел</div>${seg('p',[[0,'Обычные'],[1,'Долгие']],x.p)}
+  <div class="mu" style="margin-top:12px">Место в разделе</div>${seg('to',(id?[['','Не менять']]:[]).concat([['top','В начало'],['end','В конец']]),id?'':'end')}
+  <button class="bt" style="width:100%;margin-top:16px" onclick="azFormSave(this,'${x.id}')">Сохранить</button>
+  ${id?`<button class="bt r" style="width:100%;margin-top:8px" onclick="azDel('${x.id}')">Удалить азкар</button>`:''}</div>`);
+}
+function azSegTap(b){const g=b.parentNode;g.dataset.v=b.dataset.k;[...g.children].forEach(q=>q.classList.toggle('on',q===b))}
+/* Возвращает текст ошибки или пустую строку */
+function azPut(s,id,o){
+  const ar=String(o.ar||'').trim(),ru=String(o.ru||'').trim(),n=+o.n,p=+o.p?1:0;
+  if(!ar&&!ru)return'Впиши текст азкара';
+  if(!Number.isInteger(n)||n<1||n>AZ_MAXN)return'Сколько раз: целое число от 1 до '+AZ_MAXN;
+  const L=S.az[s];let x=id?L.find(q=>q.id===id):null;
+  if(id&&!x)return'Этого азкара уже нет в списке';
+  if(!x){x={id:uid('z')};L.push(x)}
+  else if(x.p!==p){L.splice(L.indexOf(x),1);L.push(x)}
+  const t=AZ_T[x.id];
+  x.n=n;x.p=p;
+  if(t&&ar===t[1])delete x.ar;else x.ar=ar.slice(0,5000);
+  if(t&&ru===t[2])delete x.ru;else x.ru=ru.slice(0,5000);
+  if(o.to)azMove(s,x.id,o.to);
+  return'';
+}
+/* Список изменился: если непрочитанного больше не осталось, день закрывается. Уже закрытое не открывается */
+function azAfterEdit(){if(azS&&canEdit(azS.d))azSync(ens(azS.d),true);save();azRd()}
+function azFormSave(btn,id){
+  const b=btn.closest('.azfm'),f=q=>b.querySelector('[data-f="'+q+'"]');
+  const e=azPut(azS.s,id,{ar:f('ar').value,ru:f('ru').value,n:f('n').value,p:f('p').dataset.v,to:f('to').dataset.v});
+  if(e)return toast(e);
+  cm();azAfterEdit();toast(id?'Азкар изменён':'Азкар добавлен');
+}
+function azDel(id){ask('Удалить этот азкар из списка «'+AZ_N[azS.s]+'»?',()=>{const s=azS.s;S.az[s]=S.az[s].filter(x=>x.id!==id);azAfterEdit()},()=>azForm(id))}
+/* Исходные азкары встают на свои места, добавленные владельцем остаются в конце */
+function azResetList(s){S.az[s]=azDefList(s).concat(S.az[s].filter(x=>!AZ_T[x.id]))}
+function azReset(){ask('Вернуть исходный список? Исходные азкары, их порядок и количество станут как вначале. Добавленные тобой останутся.',()=>{azResetList(azS.s);azAfterEdit()},null,'Вернуть')}
+
 /* Сжатие и распаковка бэкапа (DPV4) */
 function packBackup(state){
   const s=norm(state);
@@ -1520,7 +1850,7 @@ function packBackup(state){
     const c=(d.c||[]).filter(x=>x.t||x.l);
     const hasM=d.m&&Object.keys(d.m).length>0;
     /* С v0.0.12: 11-й элемент строки дня — новые поля (намаз, суннаты, мечеть, причина отдыха) */
-    const x={};['nv','nz','sn','ms','rr','rt'].forEach(f=>{if(d[f])x[f]=d[f]});
+    const x={};['nv','nz','sn','ms','rr','rt','az'].forEach(f=>{if(d[f])x[f]=d[f]});
     /* Версию правил храним, только если она не 1: так старые строки не растут */
     if(rvOf(d)>1)x.rv=rvOf(d);
     const hasX=Object.keys(x).length>0;
@@ -1531,7 +1861,7 @@ function packBackup(state){
     }
     days[k]=row;
   }
-  const payload={v:4,d:dict,sk:s.sk,days,buys:s.buys,wishes:s.wishes,ex:s.ex,att:s.att,logs:s.logs,preds:s.preds,geoSummaries:s.geoSummaries,bk:s.bk,up:s.up,goal:s.goal,screen:s.screen,ach:s.ach,achLastOpened:s.achLastOpened||'',anti:s.anti,chal:s.chal,wo:woPack(s.wo),settings:s.settings};
+  const payload={v:4,d:dict,sk:s.sk,days,buys:s.buys,wishes:s.wishes,ex:s.ex,att:s.att,logs:s.logs,preds:s.preds,geoSummaries:s.geoSummaries,bk:s.bk,up:s.up,goal:s.goal,screen:s.screen,ach:s.ach,achLastOpened:s.achLastOpened||'',anti:s.anti,chal:s.chal,wo:woPack(s.wo),az:s.az,settings:s.settings};
   return 'DPV4:'+JSON.stringify(payload);
 }
 
@@ -1566,7 +1896,7 @@ function unpackBackup(raw){
         m:Object.assign({},row[9]||{})
       };
       const x=row[10];
-      if(x&&typeof x==='object'&&!Array.isArray(x))['nv','nz','sn','ms','rr','rt','rv'].forEach(f=>{if(x[f]!==undefined)days[k][f]=x[f]});
+      if(x&&typeof x==='object'&&!Array.isArray(x))['nv','nz','sn','ms','rr','rt','rv','az'].forEach(f=>{if(x[f]!==undefined)days[k][f]=x[f]});
     }
     return norm(Object.assign({},p,{days}));
   }
@@ -1642,7 +1972,7 @@ function nmSync(d){
 }
 
 function st(d){
-  const z={bo:0,bx:0,relBx:0,e:0,ex:0,xp:0,coinXp:0,bc:0,nb:0,nbl:[],ok:0,gr:0,b2:0,nmx:0,pux:0};
+  const z={bo:0,bx:0,relBx:0,e:0,ex:0,xp:0,coinXp:0,bc:0,nb:0,nbl:[],ok:0,gr:0,b2:0,nmx:0,pux:0,azx:0};
   if(!d)return z;
   const nb=d.nb||bids(),R=d.r||{},nv=!!d.nv;
   let bx=0,relBx=0,bc=0,e=0,ex=0;
@@ -1659,13 +1989,13 @@ function st(d){
   const bo=nbc.length>0&&bc===nbc.length;
   /* Бонус +2 за закрытую базу (в днях нового вида без намаза) */
   const b2=bo?2:0;
-  const nmx=nmXp(d),pux=puXp(d);
-  relBx+=nmx;
-  const xp=bx+b2+ex+nmx+pux;
+  const nmx=nmXp(d),pux=puXp(d),azx=azXp(d);
+  relBx+=nmx+azx;
+  const xp=bx+b2+ex+nmx+pux+azx;
   const coinXp=S&&S.settings&&!S.settings.coinsForReligion?Math.max(0,xp-relBx):xp;
   /* rest: 1 бесплатный щадящий, 2 «Полный день отдыха», 3 «Выходной от допов» (засчитывается только с закрытой базой) */
   const rz=d.rest===1||d.rest===2||(d.rest===3&&bo)?1:0;
-  return{rv:rvOf(d),bo,bx,relBx,e,ex,xp,coinXp,bc,nb:nbc.length,nbl:nb,rz,ok:bo||rz?1:0,gr:(bo&&e>=3)||rz?1:0,b2,nmx,pux};
+  return{rv:rvOf(d),bo,bx,relBx,e,ex,xp,coinXp,bc,nb:nbc.length,nbl:nb,rz,ok:bo||rz?1:0,gr:(bo&&e>=3)||rz?1:0,b2,nmx,pux,azx};
 }
 
 /* Правило «подряд» для дней: 1 пропуск не обрывает, 2 подряд обрывают; rest:1 сохраняет серию без инкремента, rest:2 не обрывает */
@@ -2180,10 +2510,12 @@ function vT(){
   ${metaBadges.length?`<div style="display:flex;justify-content:center;flex-wrap:wrap;gap:6px;margin:2px 0 8px">${metaBadges.join('')}</div>`:''}`+(scrDue()?`<button class="ban" onclick="openScrDue()">📱 Внеси экранное время за прошлую неделю<span>YouTube и Instagram, минуты из «Экранного времени» iPhone. Тап, чтобы открыть сверку.</span></button>`:'')+gb(G());
   h+=fs;
   const nbL=d.nb||[];
-  if(nbL.includes('namaz')){const x=S.sk.find(q=>q.id==='namaz')||{n:'Намаз',a:''};h+=tk('namaz',d.r.namaz||0,x.n,x.a,d)}
+  /* v0.0.31: сверху азкары, намаз между базой и допами */
+  h+=azRow(d);
   h+=`<h3 class="row"><span>База</span><span class="mu">${s.bc} из ${s.nb}${s.b2?' · бонус +2 ✓':''}</span></h3><div class="bgrid">`;
   nbL.filter(i=>i!=='namaz').forEach(i=>{const x=S.sk.find(q=>q.id===i)||{n:i,a:''};h+=tk(i,d.r[i]||0,x.n,x.a,d,1)});
   h+=`</div></fieldset><button class="bt n" style="width:100%;margin:2px 0 0" onclick="tb('r')">Купить время</button>`+fs;
+  if(nbL.includes('namaz')){const x=S.sk.find(q=>q.id==='namaz')||{n:'Намаз',a:''};h+='<div style="height:16px"></div>'+tk('namaz',d.r.namaz||0,x.n,x.a,d)}
   const E=S.sk.filter(x=>x.t==='e'&&(x.on||d.r[x.id])),pk=d.pk||[];
   h+=`<h3 class="row"><span>Допы дня</span><span class="mu">${s.e} из 3</span></h3>`+E.filter(x=>all||pk.includes(x.id)||d.r[x.id]).map(x=>tk(x.id,d.r[x.id]||0,x.n,x.a,d)).join('')+`<button class="ghost" onclick="ta()">${all?'Скрыть остальные':'Показать все направления'}</button>`;
   h+=`<h3>Фокус и свои задачи</h3><div class="cd"><div class="row"><b style="font-size:16px">Фокус</b><button class="bt n sm" onclick="openDirDetail('custom')">📊 ${focusTag?esc(focusTag):'Журнал'}</button></div>`;
@@ -4504,6 +4836,53 @@ function stt(){
       const known=!!woKnown(' гоблет-присед ')&&!woKnown('нет такого')&&ev80.includes('list="woExN"')&&ev80.includes('<datalist id="woExN">');
       T('80. Своя тренировка (сегодня или вчера, в журнале ✍️, отмечает «Тренировку»), сохранение как готовой, готовые упражнения в редакторе, код тренировок: инструкция для Claude читается, ошибки понятные, загрузка обновляет по названию и не трогает журнал',()=>ownOk&&tooOld&&ready&&parsed&&errs&&same&&ld&&bkOk&&known);
     }
+    {
+      /* 81. Азкары: награда отдельно за утро и вечер, общий счёт долгих за день, база и серия не затронуты, старые дни без азкаров */
+      const D=(rv=RV)=>{S=mk();sel=t;S.days[t]=Object.assign(mkd(0),{nv:1,rv});return S.days[t]};
+      const usual=s=>azPart(s,0).forEach(x=>{for(let i=azGet(S.days[t],s,x.id);i<x.n;i++)azAdd(t,s,x.id,1)});
+      const long=(s,n,two)=>azPart(s,1).forEach(x=>{for(let i=0;i<n;i++)azAdd(t,s,x.id,1,two)});
+      const X=()=>st(S.days[t]).azx,LV=()=>AZ_SL.map(s=>azLv(S.days[t],s)).join('');
+      D();const cnt=[azPart('m',0).length,azPart('m',1).length,azPart('e',0).length,azPart('e',1).length].join()==='22,3,21,3'&&AZ_T.kalimat[0]===3&&AZ_T.nimaM[1].includes('أَصْبَحَ')&&S.az.m[9].id==='nimaM';
+      usual('m');const a1=X()===3&&LV()==='10'&&G().coins===3&&!st(S.days[t]).bo&&!st(S.days[t]).e;
+      const s0=azPart('m',0)[0];azAdd(t,'m',s0.id,-1);const a2=X()===0;azAdd(t,'m',s0.id,1);
+      const over=azAdd(t,'m',s0.id,1)===false&&azGet(S.days[t],'m',s0.id)===s0.n;
+      long('m',100);const a3=X()===12&&LV()==='20'&&azAdd(t,'m','subhan',1)===false;
+      usual('e');const a4=X()===15&&LV()==='21';
+      long('e',100);const a5=X()===24&&LV()==='22'&&azAdd(t,'e','subhan',1,1)===false;
+      D();long('m',50);const b0=X()===0;usual('m');usual('e');const vE=azView(S.days[t],'e',S.az.e.find(x=>x.id==='subhan'));
+      long('e',50);const b1=X()===15&&LV()==='12'&&vE.v===50&&vE.n===100&&azAdd(t,'e','subhan',1)===false;
+      long('e',99,1);const b2=X()===15;azPart('e',1).forEach(x=>azAdd(t,'e',x.id,1,1));const b3=X()===24;
+      D();long('e',100);const c0=X()===0;usual('m');const c1=LV()==='20'&&X()===12;
+      D();usual('m');S.settings.coinsForReligion=false;const rel=G().xp===3&&G().coins===0;
+      D(4);const old=azAdd(t,'m','start',1)===false&&X()===0&&azRow(S.days[t])==='';
+      D();const v=vT(),iA=v.indexOf('azOpen()'),iB=v.indexOf('<span>База</span>'),iN=v.indexOf('class="nzbox'),iE=v.indexOf('Допы дня'),ord=iA>0&&iA<iB&&iB<iN&&iN<iE;
+      T('81. Азкары: минимум +3, максимум +12 отдельно за утро и вечер; 50 + 50 долгих = один максимум, по 100 = два; лишнее не считается; база и допы не затронуты; строка сверху, намаз между базой и допами',()=>cnt&&a1&&a2&&over&&a3&&a4&&a5&&b0&&b1&&b2&&b3&&c0&&c1&&rel&&old&&ord);
+
+      /* 82. Азкары: свои, правка, порядок, закрытое не открывается; norm и бэкап; старые данные получают исходные списки */
+      D();usual('m');const n0=S.az.m.length;
+      const e1=!!azPut('m','',{ar:' ',ru:'',n:1,p:0})&&!!azPut('m','',{ar:'x',n:0,p:0})&&!!azPut('m','',{ar:'x',n:'2.5',p:0})&&S.az.m.length===n0;
+      const ad82=azPut('m','',{ar:'ذِكْر <b>',ru:'Мой',n:2,p:0,to:'top'})===''&&azPart('m',0)[0].ru==='Мой';const my=azPart('m',0)[0];
+      azSync(S.days[t],true);const keep82=LV()==='10';
+      azPut('m','start',{ar:AZ_T.start[1],ru:'Другой перевод',n:2,p:0,to:''});const st82=S.az.m.find(x=>x.id==='start'),ed82=st82.n===2&&st82.ar===undefined&&st82.ru==='Другой перевод'&&azTx(st82).ar===AZ_T.start[1];
+      const mv82=azMove('m','subhan',1)&&azPart('m',1).map(x=>x.id).join()==='tahlil,subhan,istighfar'&&!azMove('m','tahlil',-1)&&azMove('m','istighfar','top')&&azPart('m',1)[0].id==='istighfar';
+      azPut('m','adada',{ar:AZ_T.adada[1],ru:AZ_T.adada[2],n:100,p:1,to:''});const pt82=azPart('m',1).length===4&&azPart('m',1)[3].id==='adada';
+      azAdd(t,'e','subhan',1);
+      const bk82=unpackBackup(packBackup(S)),bkOk=JSON.stringify(bk82.az)===JSON.stringify(S.az)&&JSON.stringify(bk82.days[t].az)===JSON.stringify(S.days[t].az)&&st(bk82.days[t]).azx===3;
+      azS={d:t,live:true,v:'list',s:'m',tr:{},two:{},f:''};const hl=azList();azS.v='edit';const he=azEdit();azS=null;
+      const safe=hl.includes('ذِكْر &lt;b&gt;')&&he.includes('ذِكْر &lt;b&gt;')&&!hl.includes('Другой перевод')&&hl.includes('Перевод</button>');
+      azResetList('m');const rs82=S.az.m.length===n0+1&&S.az.m[0].id==='start'&&S.az.m[n0].id===my.id&&!S.az.m[0].ru;
+      const od=norm({version:4,days:{}}),df82=JSON.stringify(od.az)===JSON.stringify(azDef())&&norm({version:4,az:{m:[],e:[{id:'constructor',n:1},{id:'subhan',n:-5,p:1},{id:'subhan'}]}}).az.e.length===1;
+      const o82=ad(t,-5),pr=norm({version:4,days:{[o82]:{rv:5,az:{m:{start:1},e:{},u:3,l:3}},[ad(t,-4)]:{rv:5,az:{m:{start:1,'"x':1},e:{},u:0,l:0}},[ad(t,-3)]:{rv:5}}}).days,pr82=st(pr[o82]).azx===24&&!pr[o82].az.m.start&&pr[ad(t,-4)].az.m.start===1&&Object.keys(pr[ad(t,-4)].az.m).length===1&&!('az' in pr[ad(t,-3)]);
+      T('82. Азкары: добавить, изменить, переместить, вернуть исходный список; закрытое не открывается от правки списка; всё переживает бэкап, старые данные получают исходные списки',()=>e1&&ad82&&keep82&&ed82&&mv82&&pt82&&bkOk&&safe&&rs82&&df82&&pr82);
+
+      /* 83. Счётчик на весь экран: считает касание, двойное касание за один раз, останавливается на последнем */
+      D();S.az.m.find(x=>x.id==='bismi').n=3;azS={d:t,live:true,v:'list',s:'m',tr:{},two:{},f:''};azRd();azFull('bismi');
+      azFTap(1000);azFTap(1040);const f1=azGet(S.days[t],'m','bismi')===1;azFTap(2000);azFTap(3000);azFTap(4000);
+      const f2=azGet(S.days[t],'m','bismi')===3&&azEl('azf').classList.contains('ok');azFUndo();const f3=azGet(S.days[t],'m','bismi')===2&&!azEl('azf').classList.contains('ok');
+      azFClose();const f4=!azEl('azf').classList.contains('o')&&azEl('az').classList.contains('o');
+      azS=null;azEl('az').classList.remove('o');azEl('az').innerHTML='';sel=keepSel;
+      T('83. Счётчик азкара на весь экран: касание в любом месте, двойное касание — один раз, на последнем останавливается, «−1» отменяет',()=>f1&&f2&&f3&&f4);
+    }
     T('73. Медальон: шаг за новое дело, без поворота при смене уровня, отмене, смене дня и открытой карточке',()=>
       fxWheelStep(45,true,true,1,2)===90&&fxWheelStep(45,true,true,2,2)===45&&
       fxWheelStep(45,true,true,2,1)===45&&fxWheelStep(45,true,false,1,2)===45&&
@@ -4600,6 +4979,7 @@ function setRules(){
   h+=sec('Как устроен трекер',`<p>Каждый день ты отмечаешь, что сделал. Есть <b>база</b> — главное, что нужно делать каждый день, и <b>допы</b> — дополнительные направления (в день предлагаются 3). У каждого дела три уровня: Минимум, Средне, Максимум. Тап по плитке открывает выбор уровня.</p><p>За отметки ты получаешь <b>опыт (XP)</b> и <b>монеты</b>. Опыт поднимает ранг и уровни направлений, монеты тратятся в Магазине. Отмечать и править можно только сегодня и вчера, старые дни только для просмотра.</p>`);
   h+=sec('Опыт и монеты',`<p>Уровни складываются: Средне = Минимум + Средне, Максимум = все три. База: ${BX[1]} / ${BX[1]+BX[2]} / ${BX[1]+BX[2]+BX[3]} XP. Допы: ${n(EX[1])} / ${n(EX[1]+EX[2])} / ${n(EX[1]+EX[2]+EX[3])} XP. За всю закрытую базу ещё +2.</p><p>Монет столько же, сколько опыта (в настройках можно не давать монеты за религиозную базу). Свои задачи и фокус платят по времени: от ${n(CX[1])} за 15 минут до ${CX[7]} за 5 часов и больше. Отжимания: +1 за каждые ${PU_STEP} за день, не больше ${PU_MAX}.</p>`);
   h+=sec('Намаз',`<p>Пять кружков — это обязательное, поэтому за них ничего не даётся и они не входят в закрытие базы (иша бывает поздно). Суннаты: минимум +${SN_XP[1]}, максимум +${SN_XP[2]}, мечеть +${MS_XP} за день.</p>`);
+  h+=sec('Азкары',`<p>Строка на самом верху. Не база и не допы: базу, серию и зелёный день не трогает. Утренние и вечерние награждаются отдельно: обычные прочитаны — минимум +${AZ_XP[1]}, обычные и долгие — максимум +${AZ_XP[2]} (минимум уже внутри).</p><p>Долгие считаются общим счётом за день. Одна полная норма всех долгих даёт один максимум, даже если читал частями утром и вечером. Две нормы дают два.</p><p>Списки меняются карандашом на странице азкаров. Уже закрытое от правки списка не открывается.</p>`);
   h+=sec('Серия и зелёный день',`<p>Серия — дни подряд с закрытой базой. Один пропуск серию не обрывает, два подряд обрывают. Зелёный день — закрыта база и 3 допа (или засчитанный отдых).</p>`);
   h+=sec('Щадящий день и отдых',`<p><b>Щадящий день</b> (Настройки → Трекер) сохраняет серию и неделю. С версии 4 его можно ставить сколько угодно раз, например если болеешь несколько дней подряд. Обязательно выбрать причину (${Object.values(RR).join(', ').toLowerCase()}) и коротко пояснить. Ограничение — твоя честность.</p><p><b>Полный день отдыха</b> покупается в Магазине: день отмечается синим, отметки не трогаются. Оплаченный отдых не снимается случайным тапом.</p>`);
   h+=sec('Тренировки',`<p>Строка «Тренировка» на главной отмечается сама из вкладки «Спорт»: ${WO_PU_MIN}+ отжиманий за день = Минимум, ${WO_PU_MID}+ = Средне, любая записанная тренировка (даже досрочно или «своя») = Максимум.</p><p>Упражнения со словом «отжимание» в названии сами прибавляют сделанные повторы к отжиманиям за день. Программы, журнал и замеры ни на что больше не влияют и входят в бэкап.</p>`);
@@ -5495,5 +5875,5 @@ setInterval(()=>{tick();newDayCheck()},30000);
 /* Офлайн-режим: только на сайте (http/https), из файла не работает */
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{});
 setTimeout(ghAuto,4000);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden){newDayCheck();woWake();tick();setTimeout(ghAuto,1500);if(tab==='t'&&!$('#ov').classList.contains('o'))rd()}});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){newDayCheck();woWake();azWake();tick();setTimeout(ghAuto,1500);if(tab==='t'&&!azIsOpen()&&!$('#ov').classList.contains('o'))rd()}});
 </script></body></html>
