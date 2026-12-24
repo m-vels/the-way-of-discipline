@@ -212,6 +212,16 @@ h3.row{margin:24px 4px 8px}
 .msg{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;margin-top:12px}.msg label{font-size:12px;color:var(--mu);font-weight:500}.msg .in{margin-top:4px;padding:8px 12px;font-size:16px}
 .msch{display:block;width:100%;height:88px;background:var(--bg);border-radius:12px}
 
+.woPkB{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;text-align:left;margin-top:8px;padding:12px;min-height:48px}.woPkB .chev{flex:none}
+.woPkG{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px}.woPkG button{min-height:36px;padding:4px 12px;font-size:13px}
+.woPkI{display:block;width:100%;background:none;text-align:left;color:var(--tx);padding:11px 0;border-top:1px solid var(--hl);min-height:48px}.woPkI b{display:block;font-size:15px}.woPkI .mu{display:block;font-size:12px;margin-top:2px}
+
+/* ---------- первый запуск ---------- */
+.obx{padding:20px 4px 24px}.obx h1{font:600 28px/1.15 var(--hf);margin:16px 0 8px}.obx h2{font:600 22px/1.2 var(--hf);margin:4px 0 8px}.obx p{color:var(--mu);font-size:15px;line-height:1.45;margin:0 0 12px}
+.obR{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 0;border-top:1px solid var(--hl)}.obR:first-child{border-top:0}.obR>b{font-size:15px;min-width:0;overflow-wrap:anywhere}
+.obS{display:flex;gap:4px;flex:none}.obS button{background:var(--bg);border:1px solid var(--hl);color:var(--mu);border-radius:10px;min-height:44px;min-width:50px;padding:4px 8px;font-size:13px;font-weight:600}.obS button.on{background:var(--gs);border-color:var(--al);color:var(--a)}
+.obC{border:1px solid var(--hl)}.obC.on{border-color:var(--a);background:var(--gs)}
+
 /* ---------- напоминания ---------- */
 .nd{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--a);margin-left:8px;vertical-align:middle;text-decoration:none}
 .segc .nd{position:absolute;top:4px;right:8px;margin:0}.segc button.on .nd{background:var(--a)}
@@ -272,7 +282,7 @@ body{overflow-x:clip}
 #mini .med{overflow:visible}
 </style></head><body><div id="app"></div><nav id="nv"></nav><div id="ov" onclick="if(event.target===this)cm()"><div id="mb"></div></div><div id="ts"></div><script>
 /* ПУТЬ ДИСЦИПЛИНЫ: автономная сборка (GitHub Pages / iOS PWA), схема данных v4, миграция v1/v2/v3, IndexedDB-зеркало, метрики направлений, журнал достижений, аттестации 0–7, прогнозы, сверка Экранного времени и движок ачивок Этапа 3.1. */
-let TS=0;const APP_VER='the-way-of-discipline_v0.0.24-beta.18';
+let TS=0;const APP_VER='the-way-of-discipline_v0.0.24-beta.19';
 /* ТЕСТОВАЯ ВЕРСИЯ (папка beta): свои ключи хранения, рабочие ключи (pult_v3, pult_gh, put_discipliny_db) не читаются и не трогаются */
 const BETA=1,IDB_NAME='beta_put_discipliny_db';
 const LK='beta_pult_v3',OLD_KEYS=[],MAX_BK_BYTES=65536,LS_LIMIT_BYTES=5242880;
@@ -666,7 +676,7 @@ function woPlan0(src){
 }
 function woDefault(){return['A','B','C'].map(woPlan)}
 const WO_START='2026-12-15',WO_MEAS='2027-01-10';
-function woBlank(){return{pr:woDefault(),log:[],cur:null,cfg:{start:WO_START,meas:WO_MEAS,light:[]},ms:[]}}
+function woBlank(){return{pr:woDefault(),log:[],cur:null,cfg:{start:WO_START,meas:WO_MEAS,light:[]},ms:[],mx:[]}}
 /* Замеры тела (beta.5): S.wo.ms = [{id, d дата, v {мерка: число}}], новые сверху. Пустые мерки не хранятся.
    В старых данных и бэкапах поля нет, тогда пустой список */
 const WO_MS=[['neck','Шея','см'],['biceps','Бицепс','см'],['forearm','Предплечья','см'],['leg','Нога','см'],['calf','Голень','см'],['hips','Таз','см'],['chest','Грудь','см'],['shoulders','Плечи','см'],['waist','Талия','см'],['weight','Вес','кг']];
@@ -692,13 +702,14 @@ function woNormPr(p){
   return{id:sid(p.id,'p'),src:WO_ORDER.includes(p.src)?p.src:'',n:woStr(p.n,60)||'Тренировка',sub:woStr(p.sub,120),dur:woStr(p.dur,30),ex:Array.isArray(p.ex)?p.ex.map(x=>{const y=woNormX(x);if(y&&x.ad===undefined&&WO_ORDER.includes(p.src))y.ad=woAdGuess(p.src,y.n);return y}).filter(Boolean):[]};
 }
 function woNorm(w){
-  const o={pr:[],log:[],cur:null,cfg:null,ms:[]};
+  const o={pr:[],log:[],cur:null,cfg:null,ms:[],mx:[]};
   if(!w||typeof w!=='object')return woBlank();
   const cf=w.cfg&&typeof w.cfg==='object'?w.cfg:{},okd=v=>typeof v==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(v);
   o.cfg={start:okd(cf.start)?cf.start:WO_START,meas:okd(cf.meas)?cf.meas:WO_MEAS,light:Array.isArray(cf.light)?[...new Set(cf.light.map(v=>woInt(v,1,999,0)).filter(Boolean))].sort((a,b)=>a-b):[]};
   /* {src, def:1} — программа как в плане без правок (так её пишет бэкап) */
   o.pr=Array.isArray(w.pr)?w.pr.map(p=>p&&p.def&&WO_ORDER.includes(p.src)?Object.assign(woPlan(p.src),{id:sid(p.id,'p')}):woNormPr(p)).filter(Boolean):woDefault();
   o.ms=woMsNorm(w.ms);
+  o.mx=woMxNorm(w.mx);
   if(Array.isArray(w.log))o.log=w.log.filter(l=>l&&typeof l==='object').map(l=>({id:sid(l.id,'wl'),p:woStr(l.p,40),n:woStr(l.n,60),d:/^\d{4}-\d{2}-\d{2}$/.test(l.d)?l.d:ds(),s:+l.s||0,e:+l.e||0,pz:Math.max(0,+l.pz||0),ok:l.ok?1:0,x:Array.isArray(l.x)?l.x.filter(Array.isArray).map(r=>[woStr(r[0],80),woInt(r[1],0,30,0),woInt(r[2],1,30,1),woStr(r[3],80),woStr(r[4],160)]):[],...(+l.pu>0?{pu:woInt(l.pu,0,99999,0)}:{}),...(l.own?{own:1}:{})}));
   const c=w.cur;
   if(c&&typeof c==='object'&&Array.isArray(c.ex)){
@@ -728,7 +739,22 @@ let woTab='t',woMuSel='',woMuDays=7;
 function woMuOf(name,pid){
   const find=p=>p&&p.ex.find(x=>x.n===name);
   const x=find(S.wo.pr.find(p=>p.id===pid))||S.wo.pr.map(find).find(Boolean);
-  return x?x.mu:woMuGuess(name);
+  if(x)return x.mu;
+  const q=S.wo.mx.find(e=>e.n.toLowerCase()===String(name||'').trim().toLowerCase());
+  return q?q.mu:woMuGuess(name);
+}
+/* beta.19: S.wo.mx = [{n, mu}] — мышцы упражнений, которых нет в программах (замена по ходу, «Своя тренировка»).
+   Пишется, только если выбранное отличается от того, что карта мышц и так бы взяла */
+function woMxNorm(a){
+  if(!Array.isArray(a))return[];const has=new Set(),out=[];
+  a.forEach(e=>{const n=woStr(e&&e.n,80).trim(),mu=woMuNorm(e&&e.mu),k=n.toLowerCase();if(!n||has.has(k)||!Object.keys(mu).length)return;has.add(k);out.push({n,mu})});
+  return out.slice(0,300);
+}
+const woMuEq=(a,b)=>WO_MU.every(([k])=>(a[k]||0)===(b[k]||0));
+function woMxSet(n,mu){
+  n=woStr(n,80).trim();mu=woMuNorm(mu);
+  if(!n||!Object.keys(mu).length||woMuEq(mu,woMuOf(n,'')))return;
+  S.wo.mx=[{n,mu}].concat(S.wo.mx.filter(e=>e.n.toLowerCase()!==n.toLowerCase())).slice(0,300);
 }
 /* Подходы по мышцам за дни [from, to] */
 function woMuSets(from,to){
@@ -801,14 +827,167 @@ function woMuDetail(k,sets,days){
 }
 /* В редакторе: тап по мышце меняет пусто → основная → вспомогательная → пусто */
 function woMuChips(x){return WO_MU.map(([k,n])=>`<button type="button" class="woMc" data-m="${k}" data-v="${x.mu[k]||0}" onclick="woMcTap(this)">${esc(n)}</button>`).join('')}
-function woMcTap(b){b.dataset.v=String({0:2,2:1,1:0}[+b.dataset.v||0]);woMcSum(b.closest('.woE'))}
+function woMcTap(b){b.dataset.v=String({0:2,2:1,1:0}[+b.dataset.v||0]);woMcSum(b.closest('.woE,.woMuB'))}
 function woMcSum(el){const s=el.querySelector('.woMs'),c=[...el.querySelectorAll('.woMc')].filter(b=>+b.dataset.v);if(s)s.textContent=c.length?c.map(b=>(b.dataset.v==='2'?'●':'◐')+' '+b.textContent).join(', '):'не выбраны'}
 /* Новое название: если мышцы ещё не выбраны, подставляем подсказку */
 /* beta.17: готовые упражнения. Название из подсказки (упражнения всех программ) подставляет подходы, повторы, вес, отдых и мышцы, если повторы ещё пустые */
-function woKnown(n){n=String(n||'').trim().toLowerCase();let k=null;if(n)S.wo.pr.some(p=>p.ex.some(x=>{if(x.n.trim().toLowerCase()===n){k=x;return true}return false}));return k}
+function woKnown(n){n=String(n||'').trim().toLowerCase();let k=null;if(n)S.wo.pr.some(p=>p.ex.some(x=>{if(x.n.trim().toLowerCase()===n){k=x;return true}return false}));return k||(n?woCatX(n):null)}
 function woEdName(inp){const el=inp.closest('.woE'),cs=[...el.querySelectorAll('.woMc')],k=woKnown(inp.value),f=q=>el.querySelector('[data-f="'+q+'"]');
   if(k&&!f('reps').value.trim()){f('sets').value=k.sets;f('sd').value=k.sd;f('reps').value=k.reps;f('w').value=k.w;f('rest').value=k.rest;f('wk').value=k.wk;f('ch').checked=!!k.ch;if(!f('tip').value)f('tip').value=k.tip;cs.forEach(b=>b.dataset.v=String(k.mu[b.dataset.m]||0));return woMcSum(el)}
   if(cs.some(b=>+b.dataset.v))return;const g=woMuGuess(inp.value);cs.forEach(b=>b.dataset.v=String(g[b.dataset.m]||0));woMcSum(el)}
+
+/* ---- beta.19: готовый список упражнений и переключатель «Из списка / Вписать самому» ----
+   Строка: [название, мышцы (2 основная, 1 вспомогательная), подходы, повторы, отдых сек, вес/снаряд, стороны] */
+const WO_CAT=[
+['Отжимания','chest2 triceps1 fdelt1',3,'10–20',90,'Свой вес'],
+['Отжимания с колен','chest2 triceps1 fdelt1',3,'8–15',90,'Свой вес'],
+['Отжимания узким хватом','triceps2 chest2 fdelt1',3,'8–15',90,'Свой вес'],
+['Отжимания с ногами на возвышении','chest2 fdelt1 triceps1',3,'8–20',90,'Свой вес, ноги на стуле'],
+['Отжимания с рюкзаком','chest2 triceps1 fdelt1',3,'8–15',90,'Рюкзак'],
+['Отжимания на брусьях','chest2 triceps2 fdelt1',3,'6–12',120,'Свой вес'],
+['Жим штанги лёжа','chest2 triceps1 fdelt1',4,'6–10',150,'Штанга'],
+['Жим гантелей лёжа','chest2 triceps1 fdelt1',3,'8–12',120,'Гантели'],
+['Жим гантелей на наклонной скамье','chest2 fdelt2 triceps1',3,'8–12',120,'Гантели'],
+['Жим в тренажёре на грудь','chest2 triceps1 fdelt1',3,'10–12',90,'Тренажёр'],
+['Разведение гантелей лёжа','chest2 fdelt1',3,'12–15',90,'Гантели'],
+['Сведение рук в кроссовере','chest2 fdelt1',3,'12–15',90,'Блок'],
+['Подтягивания','lats2 uback2 biceps1 rdelt1',4,'5–10',120,'Свой вес'],
+['Подтягивания обратным хватом','lats2 biceps2 uback1',3,'5–10',120,'Свой вес'],
+['Австралийские подтягивания','uback2 lats2 biceps1 rdelt1',3,'8–15',90,'Свой вес'],
+['Тяга верхнего блока','lats2 uback1 biceps1',3,'10–12',90,'Блок'],
+['Тяга горизонтального блока','uback2 lats2 biceps1 rdelt1',3,'10–12',90,'Блок'],
+['Тяга штанги в наклоне','uback2 lats2 biceps1 rdelt1 lowback1',4,'8–10',120,'Штанга'],
+['Тяга гантели в наклоне','lats2 uback2 biceps1 rdelt1',3,'8–12',90,'Гантель','ruku'],
+['Пуловер с гантелью','lats2 chest1 triceps1',3,'10–15',90,'Гантель'],
+['Становая тяга','hams2 glutes2 lowback2 quads1 traps1 forearm1',4,'5–8',180,'Штанга'],
+['Гиперэкстензия','lowback2 glutes1 hams1',3,'12–15',60,'Свой вес'],
+['Супермен лёжа на животе','lowback2 glutes1',3,'12–15',60,'Свой вес'],
+['Шраги','traps2 forearm1',3,'12–15',60,'Гантели'],
+['Жим штанги стоя','fdelt2 sdelt1 triceps1',4,'6–10',120,'Штанга'],
+['Жим гантелей сидя','fdelt2 sdelt1 triceps1',3,'8–12',120,'Гантели'],
+['Жим Арнольда','fdelt2 sdelt1 triceps1',3,'10–15',90,'Гантели'],
+['Отжимания уголком','fdelt2 triceps1 sdelt1',3,'6–12',90,'Свой вес'],
+['Махи гантелями в стороны стоя','sdelt2',3,'12–20',60,'Гантели'],
+['Махи в наклоне (задняя дельта)','rdelt2 uback1',3,'12–20',60,'Гантели'],
+['Тяга к лицу','rdelt2 uback1 traps1',3,'12–15',60,'Блок или резинка'],
+['Подъём гантелей перед собой','fdelt2',3,'12–15',60,'Гантели'],
+['Сгибания на бицепс','biceps2 forearm1',3,'8–12',60,'Гантели'],
+['Сгибания на бицепс со штангой','biceps2 forearm1',3,'8–12',90,'Штанга'],
+['Молотковые сгибания','biceps2 forearm2',3,'8–12',60,'Гантели'],
+['Концентрированные сгибания','biceps2',3,'10–12',60,'Гантель','ruku'],
+['Французский жим','triceps2',3,'10–15',60,'Гантель или штанга'],
+['Разгибание рук на блоке','triceps2',3,'10–15',60,'Блок'],
+['Разгибание руки из-за головы','triceps2',3,'12–15',60,'Гантель'],
+['Обратные отжимания от скамьи','triceps2 fdelt1 chest1',3,'10–15',60,'Свой вес'],
+['Сгибания запястий','forearm2',3,'15–20',45,'Гантели'],
+['Вис на турнике','forearm2 lats1',3,'30–45 сек',60,'Свой вес'],
+['Приседания','quads2 glutes2 hams1',3,'15–25',90,'Свой вес'],
+['Приседания со штангой','quads2 glutes2 hams1 lowback1',4,'6–10',150,'Штанга'],
+['Гоблет-присед','quads2 glutes2 hams1',3,'10–15',90,'Гантель у груди'],
+['Прыжки из приседа','quads2 glutes2 calves1',3,'8–10',90,'Свой вес'],
+['Выпады','quads2 glutes2 hams1',3,'10–12',90,'Свой вес или гантели','nogu'],
+['Болгарские выпады','quads2 glutes2 hams1',3,'8–12',90,'Гантели','nogu'],
+['Зашагивания на ступень','quads2 glutes2 hams1',3,'10–12',60,'Свой вес или гантели','nogu'],
+['Жим ногами','quads2 glutes2 hams1',4,'10–12',120,'Тренажёр'],
+['Разгибание ног в тренажёре','quads2',3,'12–15',60,'Тренажёр'],
+['Сгибание ног в тренажёре','hams2 calves1',3,'12–15',60,'Тренажёр'],
+['Румынская тяга','hams2 glutes2 lowback1',3,'8–12',120,'Гантели или штанга'],
+['Румынская тяга на одной ноге','hams2 glutes2 lowback1',3,'10–12',90,'Гантель','nogu'],
+['Ягодичный мост','glutes2 hams1',3,'15–20',60,'Свой вес'],
+['Подъём таза с опорой на скамью','glutes2 hams1',3,'10–12',90,'Штанга или гантель'],
+['Приседания у стены','quads2 glutes1',3,'30–60 сек',60,'Свой вес'],
+['Подъёмы на носки','calves2',3,'15–20',45,'Свой вес'],
+['Подъёмы на носки на одной ноге','calves2',3,'12–20',45,'Свой вес','nogu'],
+['Планка','abs2 obliq1',3,'30–60 сек',60,'Свой вес'],
+['Боковая планка','obliq2 abs1',2,'30–45 сек',45,'Свой вес','storonu'],
+['Скручивания','abs2',3,'15–20',45,'Свой вес'],
+['Велосипед лёжа','abs2 obliq2',3,'20–30',45,'Свой вес'],
+['Подъём ног лёжа','abs2',3,'12–15',60,'Свой вес'],
+['Подъём ног в висе','abs2 obliq1 forearm1',3,'8–12',90,'Свой вес'],
+['Русские скручивания','obliq2 abs1',3,'20–30',45,'Свой вес или гантель'],
+['Ролик для пресса на коленях','abs2 obliq1 lats1',3,'8–12',60,'Ролик'],
+['Скалолаз','abs2 obliq1 quads1',3,'30–40 сек',45,'Свой вес'],
+['Дровосек','obliq2 abs1',3,'10',60,'Гантель или блок','storonu'],
+['Изометрия шеи','neck2',2,'15–20 сек',60,'Рука давит на голову'],
+['Разминка','',1,'5–10 мин',0,''],
+['Растяжка','',1,'5–10 мин',0,''],
+['Берпи','quads1 chest1 abs1 triceps1',3,'10–15',90,'Свой вес'],
+['Бег','quads1 hams1 calves1',1,'20–30 мин',0,''],
+['Быстрая ходьба','quads1 calves1 glutes1',1,'30–40 мин',0,''],
+['Скакалка','calves1 quads1',5,'1 мин',60,'Скакалка'],
+['Велотренажёр','quads1 glutes1 hams1',1,'20–30 мин',0,''],
+['Гребля на тренажёре','lats1 uback1 quads1 hams1',1,'10–20 мин',0,''],
+['Прыжки «звёздочка»','calves1 quads1 sdelt1',3,'30–60 сек',45,'Свой вес'],
+['Бой с тенью','fdelt1 triceps1 obliq1',3,'2–3 мин',60,'']
+];
+const woCatMu=s=>Object.fromEntries(s.split(' ').filter(Boolean).map(q=>[q.slice(0,-1),+q.slice(-1)]));
+const woCatOf=q=>({n:q[0],mu:woCatMu(q[1]),sets:q[2],reps:q[3],rest:q[4],w:q[5],sd:q[6]||'',wk:0,ch:0,tip:''});
+function woCatX(n){n=String(n||'').trim().toLowerCase();const q=WO_CAT.find(c=>c[0].toLowerCase()===n);return q?woCatOf(q):null}
+const WO_GR=[['','Все'],['my','Мои'],['chest','Грудь',['chest']],['back','Спина',['lats','uback','lowback','traps']],['sh','Плечи',['fdelt','sdelt','rdelt']],['arm','Руки',['biceps','triceps','forearm']],['leg','Ноги',['glutes','quads','hams','calves']],['core','Пресс',['abs','obliq']],['oth','Кардио и другое']];
+const woInGr=(x,g)=>{const has=q=>q[2]&&q[2].some(k=>x.mu[k]===2);return!g||(g==='my'?!!x.my:g==='oth'?!WO_GR.some(has):has(WO_GR.find(q=>q[0]===g)))};
+/* Всё, из чего можно выбрать: сначала свои (программы со всеми их параметрами, сохранённые мышцы, журнал), потом готовый список без повторов */
+function woPkList(){
+  const has=new Set(),out=[],add=(x,my)=>{const k=x.n.trim().toLowerCase();if(!k||x.n==='Упражнение'||has.has(k))return;has.add(k);out.push(Object.assign({},x,{my}))};
+  S.wo.pr.forEach(p=>p.ex.forEach(x=>add(x,1)));
+  const own=(n,r,w)=>add(Object.assign(woCatX(n)||{sets:3,reps:'',rest:WO_REST,w:'',sd:'',wk:0,ch:0,tip:''},{n,mu:woMuOf(n,'')},r?{reps:r}:{},w?{w}:{}),1);
+  S.wo.log.slice(0,100).forEach(l=>l.x.forEach(r=>{if(r[1]>0)own(r[0],r[3],r[4])}));
+  S.wo.mx.forEach(e=>own(e.n));
+  WO_CAT.forEach(q=>add(woCatOf(q),0));
+  return out;
+}
+const woMuLine=mu=>Object.keys(mu).sort((a,b)=>mu[b]-mu[a]).map(k=>(mu[k]===2?'●':'◐')+' '+WO_MU_N[k]).join(', ');
+/* Окно выбора. k — откуда открыто: 'ed' редактор программы, 'own' «Своя тренировка», 'rep' замена или добавление по ходу; i — номер упражнения */
+let woPk=null;
+function woPkOpen(k,i){
+  woPk={k,i,g:'',q:'',L:woPkList()};
+  om(`<div class="woPk"><b>Выбери упражнение</b><div class="mu" style="margin-top:4px">Мышцы, подходы, повторы и отдых подставятся сами, их можно поправить.</div><input class="in" type="search" data-f="q" style="margin-top:10px" placeholder="Поиск по названию" autocomplete="off" oninput="woPk.q=this.value;woPkDraw()"><div class="woPkG"></div><div class="woPkL"></div><button class="bt n" style="width:100%;margin-top:12px" onclick="woPkOwn()">✍️ Нет в списке — впишу сам</button>${k==='rep'?'<button class="bt n" style="width:100%;margin-top:8px" onclick="woRepShow()">Назад</button>':''}</div>`);
+  woPkDraw();$('#mb').scrollTop=0;
+}
+const woLow=s=>String(s||'').toLowerCase().replace(/ё/g,'е');
+function woPkDraw(){
+  const b=$('#mb .woPk');if(!b||!woPk)return;
+  const w=woLow(woPk.q).split(/\s+/).filter(Boolean),my=woPk.L.some(x=>x.my);
+  b.querySelector('.woPkG').innerHTML=WO_GR.filter(q=>q[0]!=='my'||my).map(q=>`<button class="bt ${woPk.g===q[0]?'sel':'n'} sm" aria-pressed="${woPk.g===q[0]}" onclick="woPk.g='${q[0]}';woPkDraw()">${q[1]}</button>`).join('');
+  const L=woPk.L.map((x,i)=>[x,i]).filter(([x])=>woInGr(x,woPk.g)&&w.every(q=>woLow(x.n).includes(q)));
+  b.querySelector('.woPkL').innerHTML=L.map(([x,i])=>`<button class="woPkI" onclick="woPkSet(${i})"><b>${esc(x.n)}</b><span class="mu">${woMuLine(x.mu)||'без мышц'}</span><span class="mu">${x.sets} × ${esc(x.reps||'—')}${x.sd?' · '+WO_SIDES[x.sd]:''}${x.w?' · '+esc(x.w):''}</span></button>`).join('')||'<div class="mu" style="padding:12px 0">Ничего не нашлось. Можно вписать самому.</div>';
+}
+function woPkSet(i){const p=woPk,x=p&&p.L[i];if(!x)return;woPk=null;woPkPut(p.k,p.i,x);woMdDraw(p.k)}
+function woPkOwn(){const p=woPk;if(!p)return;woPk=null;woMdTo(p.k,p.i,'m',p.q.trim());woMdDraw(p.k)}
+function woMdDraw(k){if(k==='rep')return woRepShow();cm();rd()}
+/* Подставить выбранное упражнение в черновик. Подстройка под неделю плана относится к прежнему упражнению, поэтому снимается */
+function woPkPut(k,i,x){
+  const mu=Object.assign({},x.mu);
+  if(k==='ed'){const e=woEd.ex[i];Object.assign(e,{n:x.n,mu,sets:x.sets,reps:x.reps,rest:x.rest,w:x.w,sd:x.sd,wk:x.wk,ch:x.ch,tip:x.tip,ad:'',au:1});(woEd.md=woEd.md||{})[e.id]='l'}
+  if(k==='own')Object.assign(woOwnD.ex[i],{n:x.n,mu,s:x.sets,r:x.reps,w:x.w,md:'l'});
+  if(k==='rep')Object.assign(woRepD,{n:x.n,mu,reps:x.reps,rest:x.rest,w:x.w,sd:x.sd,wk:x.wk,tip:x.tip,md:'l'},woRepD.id?{}:{sets:x.sets});
+}
+/* Режим «вписать самому»: q — что искали в списке, станет названием */
+function woMdTo(k,i,md,q){
+  const g=q?woMuGuess(q):null;
+  if(k==='ed'){const e=woEd.ex[i];(woEd.md=woEd.md||{})[e.id]=md;if(q)Object.assign(e,{n:woStr(q,80),mu:g,ad:''})}
+  if(k==='own')Object.assign(woOwnD.ex[i],{md},q?{n:q,mu:g}:{});
+  if(k==='rep')Object.assign(woRepD,{md,sd:'',wk:0,tip:''},q?{n:q,mu:g}:{});
+}
+/* Переключатель: «Из списка» сразу открывает список */
+function woMdSet(k,i,md){
+  if(k==='ed')woRead();if(k==='own')woOwnRead();if(k==='rep')woRepRead();
+  if(md==='l')return woPkOpen(k,i);
+  woMdTo(k,i,'m');if(k==='rep')woRepShow();else rd();
+}
+const woEdMd=x=>(woEd.md||{})[x.id]||(x.n==='Упражнение'?'l':'m');
+/* Переключатель и под ним либо кнопка с выбранным упражнением, либо поле для своего названия (inp) */
+function woNmBox(k,i,md,n,inp){
+  return`<div class="segc" style="margin:8px 0 0">${[['l','Из списка'],['m','Вписать самому']].map(q=>`<button class="${md===q[0]?'on':''}" aria-pressed="${md===q[0]}" onclick="woMdSet('${k}',${i},'${q[0]}')">${q[1]}</button>`).join('')}</div>`+(md==='m'?inp:`<button class="bt n woPkB" onclick="woMdSet('${k}',${i},'l')"><span>${n?esc(n):'Выбрать упражнение'}</span>${chev()}</button><input type="hidden" data-f="n" value="${esc(n||'')}">`);
+}
+function woMuBox(mu,open){return`<details style="margin-top:6px"${open?' open':''}><summary class="mu">💪 Мышцы: <span class="woMs">${Object.keys(mu).length?Object.keys(mu).map(k=>(mu[k]===2?'●':'◐')+' '+WO_MU_N[k]).join(', '):'не выбраны'}</span></summary><div class="mu" style="margin:4px 0">Тап: ● основная (1 подход) → ◐ вспомогательная (0,5) → убрать</div><div style="display:flex;flex-wrap:wrap;gap:4px">${woMuChips({mu})}</div></details>`}
+const woMcRead=el=>Object.fromEntries([...el.querySelectorAll('.woMc')].filter(b=>+b.dataset.v).map(b=>[b.dataset.m,+b.dataset.v]));
+function woMcPut(el,mu){el.querySelectorAll('.woMc').forEach(b=>b.dataset.v=String(mu[b.dataset.m]||0));woMcSum(el)}
+/* Своё название в «Своей тренировке» и при замене: знакомое подставляет мышцы и пустые поля, незнакомому — подсказка по названию */
+function woOwnName(inp){
+  const el=inp.closest('.woMuB'),k=woKnown(inp.value),f=q=>el.querySelector('[data-f="'+q+'"]');
+  if(k){if(!f('r').value)f('r').value=k.reps;if(!f('w').value)f('w').value=k.w}
+  if(k||!Object.keys(woMcRead(el)).length)woMcPut(el,k?k.mu:woMuOf(inp.value,''));
+}
 
 /* ---- Логика тренировки (без экрана, её проверяет самопроверка) ---- */
 const woLeft=(c,x)=>x.sets-(c.dn[x.id]||0);
@@ -1080,7 +1259,7 @@ function woPuApply(l){
 let woRunEd=false;
 function woRep(id,o){
   const c=S.wo.cur;if(!c)return'';
-  const nx=woNormX({id:uid('x'),n:o.n,sets:o.sets,reps:o.reps,w:o.w,rest:o.rest===''||o.rest==null?WO_REST:o.rest,b:1});if(!nx)return'';
+  const nx=woNormX({id:uid('x'),n:o.n,sets:o.sets,reps:o.reps,w:o.w,rest:o.rest===''||o.rest==null?WO_REST:o.rest,b:1,sd:o.sd,wk:o.wk,tip:o.tip,mu:o.mu});if(!nx)return'';
   if(!String(o.n||'').trim())return'';
   if(!id){nx.b=c.ex.reduce((a,x)=>Math.max(a,x.b),0)+1;c.ex.push(nx)}
   else{
@@ -1091,7 +1270,7 @@ function woRep(id,o){
     if(c.wx===x.id){c.we=0;c.wx=''}
     if(c.cx===x.id)c.cx=nx.id;
   }
-  c.dn[nx.id]=0;
+  c.dn[nx.id]=0;woMxSet(nx.n,o.mu);
   if(!c.cx||!woFind(c,c.cx)||woLeft(c,woFind(c,c.cx))<=0)c.cx=woNext(c);
   return nx.id;
 }
@@ -1104,28 +1283,41 @@ function woDrop(id){
   if(c.cx===x.id||!woFind(c,c.cx))c.cx=woNext(c);
   return true;
 }
-const woExNames=()=>[...new Set(S.wo.pr.flatMap(p=>p.ex.map(x=>x.n)))].sort();
+const woExNames=()=>[...new Set(S.wo.pr.flatMap(p=>p.ex.map(x=>x.n)).concat(WO_CAT.map(q=>q[0])))].sort();
 const woDl=()=>`<datalist id="woExN">${woExNames().map(n=>`<option value="${esc(n)}"></option>`).join('')}</datalist>`;
+/* Черновик окна замены или добавления: живёт только в памяти, пока окно открыто */
+let woRepD=null;
 function woRepOpen(id){
   const c=S.wo.cur;if(!c)return;if(c.pa)return toast('Сначала сними паузу');
-  const x=id&&woFind(c,id),left=x?Math.max(1,x.sets-(c.dn[x.id]||0)):3;
-  om(`<div class="woRep"><b>${x?'⇄ Заменить «'+esc(x.n)+'»':'+ Добавить упражнение'}</b><div class="mu" style="margin-top:4px">Только в этой тренировке, программа не меняется.${x&&c.dn[x.id]?' Сделанные подходы ('+c.dn[x.id]+') останутся в журнале.':''}</div>
-  <label class="mu" style="display:block;margin-top:8px">Упражнение<input class="in" data-f="n" maxlength="80" list="woExN" placeholder="Название, например Отжимания на брусьях" onchange="woRepFill(this)"></label>${woDl()}
-  <div class="row" style="gap:6px;margin-top:6px"><label class="mu" style="flex:1">Подходы<input class="in" data-f="sets" type="number" inputmode="numeric" min="1" max="30" value="${left}"></label><label class="mu" style="flex:1">Повторы<input class="in" data-f="reps" maxlength="80" placeholder="10–12"></label></div>
-  <div class="row" style="gap:6px;margin-top:6px"><label class="mu" style="flex:2">Вес / снаряд<input class="in" data-f="w" maxlength="160" placeholder="Свой вес"></label><label class="mu" style="flex:1">Отдых, сек<input class="in" data-f="rest" type="number" inputmode="numeric" min="0" max="900" value="${x?x.rest:WO_REST}"></label></div>
-  <div class="row" style="gap:8px;margin-top:12px"><button class="bt n" style="flex:1" onclick="cm()">Отмена</button><button class="bt" style="flex:1" onclick="woRepSave(this,'${x?x.id:''}')">${x?'Заменить':'Добавить'}</button></div></div>`);
+  const x=id&&woFind(c,id);
+  woRepD={id:x?x.id:'',md:'l',n:'',sets:x?Math.max(1,x.sets-(c.dn[x.id]||0)):3,reps:'',w:'',rest:x?x.rest:WO_REST,mu:{},sd:'',wk:0,tip:''};
+  woRepShow();
 }
-/* Знакомое упражнение из программ: подставить его повторы, вес и отдых в пустые поля */
+function woRepShow(){
+  const c=S.wo.cur,D=woRepD;if(!c||!D)return cm();
+  const x=D.id&&woFind(c,D.id),v=q=>esc(q==null?'':q),rdy=D.md==='m'||D.n;
+  om(`<div class="woRep woMuB"><b>${x?'⇄ Заменить «'+esc(x.n)+'»':'+ Добавить упражнение'}</b><div class="mu" style="margin-top:4px">Только в этой тренировке, программа не меняется.${x&&c.dn[x.id]?' Сделанные подходы ('+c.dn[x.id]+') останутся в журнале.':''}</div>
+  ${woNmBox('rep',0,D.md,D.n,`<label class="mu" style="display:block;margin-top:8px">Упражнение<input class="in" data-f="n" maxlength="80" list="woExN" placeholder="Название, например Отжимания на брусьях" value="${v(D.n)}" onchange="woRepFill(this)"></label>${woDl()}`)}
+  ${rdy?`<div class="row" style="gap:6px;margin-top:6px"><label class="mu" style="flex:1">Подходы<input class="in" data-f="sets" type="number" inputmode="numeric" min="1" max="30" value="${v(D.sets)}"></label><label class="mu" style="flex:1">Повторы<input class="in" data-f="reps" maxlength="80" placeholder="10–12" value="${v(D.reps)}"></label></div>
+  <div class="row" style="gap:6px;margin-top:6px"><label class="mu" style="flex:2">Вес / снаряд<input class="in" data-f="w" maxlength="160" placeholder="Свой вес" value="${v(D.w)}"></label><label class="mu" style="flex:1">Отдых, сек<input class="in" data-f="rest" type="number" inputmode="numeric" min="0" max="900" value="${v(D.rest)}"></label></div>${woMuBox(D.mu,D.md==='m'&&!D.n)}`:''}
+  <div class="row" style="gap:8px;margin-top:12px"><button class="bt n" style="flex:1" onclick="cm()">Отмена</button>${rdy?`<button class="bt" style="flex:1" onclick="woRepSave(this)">${x?'Заменить':'Добавить'}</button>`:''}</div></div>`);
+}
+function woRepRead(){
+  const box=$('#mb .woRep');if(!box||!woRepD)return;
+  ['n','sets','reps','w','rest'].forEach(f=>{const i=box.querySelector('[data-f="'+f+'"]');if(i)woRepD[f]=i.value});
+  if(box.querySelector('.woMc'))woRepD.mu=woMcRead(box);
+}
+/* Знакомое упражнение (из программ или готового списка): подставить его повторы, вес и отдых в пустые поля и мышцы */
 function woRepFill(inp){
-  const box=inp.closest('.woRep'),k=woKnown(inp.value);if(!k)return;
-  const f=q=>box.querySelector('[data-f="'+q+'"]');
-  if(!f('reps').value)f('reps').value=k.reps;if(!f('w').value)f('w').value=k.w;f('rest').value=k.rest;
+  const box=inp.closest('.woRep'),k=woKnown(inp.value),f=q=>box.querySelector('[data-f="'+q+'"]');
+  if(k){if(!f('reps').value)f('reps').value=k.reps;if(!f('w').value)f('w').value=k.w;f('rest').value=k.rest}
+  if(k||!Object.keys(woMcRead(box)).length)woMcPut(box,k?k.mu:woMuOf(inp.value,''));
 }
-function woRepSave(btn,id){
-  const box=btn.closest('.woRep'),v=f=>box.querySelector('[data-f="'+f+'"]').value;
-  if(!v('n').trim())return toast('Впиши название упражнения');
-  if(!woRep(id,{n:v('n').trim(),sets:v('sets'),reps:v('reps'),w:v('w'),rest:v('rest')}))return;
-  save();cm();rd();toast(id?'Упражнение заменено':'Упражнение добавлено');
+function woRepSave(){
+  woRepRead();const D=woRepD;if(!D)return;
+  if(!D.n.trim())return toast('Выбери упражнение или впиши название');
+  if(!woRep(D.id,Object.assign({},D,{n:D.n.trim()})))return;
+  woRepD=null;save();cm();rd();toast(D.id?'Упражнение заменено':'Упражнение добавлено');
 }
 function woDropUI(id){
   const c=S.wo.cur,x=c&&woFind(c,id);if(!x)return;
@@ -1136,7 +1328,7 @@ function woDropUI(id){
 
 /* ---- v4: готовые тренировки из записи журнала ---- */
 function woPrFromRows(n,rows){
-  return woNormPr({id:uid('p'),src:'',n,sub:'',dur:'',ex:rows.filter(r=>String(r[0]||'').trim()).map((r,i)=>({id:uid('x'),n:r[0],b:i+1,sets:Math.max(1,r[2]||r[1]||1),reps:r[3]||'',w:r[4]||'',rest:WO_REST}))});
+  return woNormPr({id:uid('p'),src:'',n,sub:'',dur:'',ex:rows.filter(r=>String(r[0]||'').trim()).map((r,i)=>({id:uid('x'),n:r[0],mu:Object.assign({},woMuOf(r[0],'')),b:i+1,sets:Math.max(1,r[2]||r[1]||1),reps:r[3]||'',w:r[4]||'',rest:WO_REST}))});
 }
 function woLogToPr(lid){
   const l=S.wo.log.find(q=>q.id===lid);if(!l||!l.x.length)return;
@@ -1150,20 +1342,22 @@ let woOwnD=null;
 function woOwnOpen(pid){
   if(S.wo.cur)return toast('Сначала заверши идущую тренировку');
   const p=pid&&S.wo.pr.find(q=>q.id===pid),a=p&&woAdjP(p);
-  woOwnD={d:ds(),n:p?p.n:'Своя тренировка',p:p?p.id:'',m:a?woMins(a):45,sv:0,ex:a?a.ex.map(x=>({n:x.n,s:x.sets,r:x.reps,w:x.w})):[{n:'',s:3,r:'',w:''}]};
+  woOwnD={d:ds(),n:p?p.n:'Своя тренировка',p:p?p.id:'',m:a?woMins(a):45,sv:0,ex:a?a.ex.map(woOwnRow):[woOwnRow()]};
   woSel='';rd();window.scrollTo(0,0);
 }
+/* Строка черновика: md 'l' — упражнение из списка, 'm' — вписано самому; mu — мышцы */
+const woOwnRow=x=>x?{n:x.n,s:x.sets,r:x.reps,w:x.w,md:'m',mu:Object.assign({},x.mu)}:{n:'',s:3,r:'',w:'',md:'l',mu:{}};
 function woOwnRead(){
   const root=$('#woOwn');if(!root||!woOwnD)return;
   const f=(el,k)=>{const i=el.querySelector('[data-f="'+k+'"]');return i?(i.type==='checkbox'?i.checked:i.value):''};
   const h=root.querySelector('.woOh');woOwnD.d=f(h,'d')||woOwnD.d;woOwnD.n=f(h,'n');woOwnD.m=f(h,'m');woOwnD.sv=f(h,'sv')?1:0;
-  woOwnD.ex=[...root.querySelectorAll('.woOe')].map(el=>({n:f(el,'n'),s:f(el,'s'),r:f(el,'r'),w:f(el,'w')}));
+  woOwnD.ex=[...root.querySelectorAll('.woOe')].map((el,i)=>({n:f(el,'n'),s:f(el,'s'),r:f(el,'r'),w:f(el,'w'),md:(woOwnD.ex[i]||{}).md||'l',mu:woMcRead(el)}));
 }
 function woOwnOp(op,i){
   woOwnRead();const e=woOwnD.ex;
-  if(op==='add')e.push({n:'',s:3,r:'',w:''});
+  if(op==='add')e.push(woOwnRow());
   if(op==='del'&&e.length>1)e.splice(i,1);
-  if(op==='pr'){const p=S.wo.pr.find(q=>q.id===i);if(p){const a=woAdjP(p);woOwnD.p=p.id;woOwnD.n=p.n;woOwnD.m=woMins(a);woOwnD.ex=a.ex.map(x=>({n:x.n,s:x.sets,r:x.reps,w:x.w}))}else woOwnD.p=''}
+  if(op==='pr'){const p=S.wo.pr.find(q=>q.id===i);if(p){const a=woAdjP(p);woOwnD.p=p.id;woOwnD.n=p.n;woOwnD.m=woMins(a);woOwnD.ex=a.ex.map(woOwnRow)}else woOwnD.p=''}
   rd();
 }
 /* Логика записи (для проверки без экрана): o = {d, n, m минут, p программа, ex:[{n, s подходов, r повторы, w вес}], sv сохранить как готовую} */
@@ -1176,6 +1370,7 @@ function woOwnAdd(o,now=Date.now()){
   const l={id:uid('wl'),p:S.wo.pr.some(q=>q.id===o.p)?o.p:'',n:woStr(o.n,60).trim()||'Своя тренировка',d:o.d,s:e-m*6e4,e,pz:0,ok:1,own:1,x};
   let i=S.wo.log.findIndex(q=>q.d<=l.d);if(i<0)i=S.wo.log.length;
   S.wo.log.splice(i,0,l);
+  o.ex.forEach(r=>{if(r.mu&&woInt(r.s,0,30,0)>0)woMxSet(r.n,r.mu)});
   woPuApply(l);woSync(l.d);
   if(o.sv)S.wo.pr.push(woPrFromRows(woUniqName(l.n),x));
   return l;
@@ -1193,10 +1388,10 @@ function woOwnView(){
   <label class="mu" style="display:block;margin-top:8px">Когда<select class="in" data-f="d"><option value="${t}"${o.d===t?' selected':''}>Сегодня · ${fd(t)}</option><option value="${y}"${o.d===y?' selected':''}>Вчера · ${fd(y)}</option></select></label>
   <label class="mu" style="display:block;margin-top:6px">Взять упражнения из программы<select class="in" onchange="woOwnOp('pr',this.value)"><option value="">— не из программы —</option>${S.wo.pr.map(p=>`<option value="${p.id}"${o.p===p.id?' selected':''}>${esc(p.n)}</option>`).join('')}</select></label>
   <div class="row" style="gap:6px;margin-top:6px"><label class="mu" style="flex:2">Название<input class="in" data-f="n" maxlength="60" value="${v(o.n)}"></label><label class="mu" style="flex:1">Минут<input class="in" data-f="m" type="number" inputmode="numeric" min="1" max="600" value="${v(o.m)}"></label></div></div>`;
-  h+=o.ex.map((r,i)=>`<div class="cd woOe"><div class="row"><b>${i+1}.</b>${o.ex.length>1?`<button class="bt r sm" aria-label="Убрать упражнение" onclick="woOwnOp('del',${i})">✕</button>`:''}</div>
-  <label class="mu" style="display:block;margin-top:6px">Упражнение<input class="in" data-f="n" maxlength="80" list="woExN" value="${v(r.n)}" placeholder="Например Отжимания"></label>
+  h+=o.ex.map((r,i)=>`<div class="cd woOe woMuB"><div class="row"><b>${i+1}.</b>${o.ex.length>1?`<button class="bt r sm" aria-label="Убрать упражнение" onclick="woOwnOp('del',${i})">✕</button>`:''}</div>
+  ${woNmBox('own',i,r.md,r.n,`<label class="mu" style="display:block;margin-top:8px">Упражнение<input class="in" data-f="n" maxlength="80" list="woExN" value="${v(r.n)}" placeholder="Например Отжимания" onchange="woOwnName(this)"></label>`)}
   <div class="row" style="gap:6px;margin-top:6px"><label class="mu" style="flex:1">Подходов сделал<input class="in" data-f="s" type="number" inputmode="numeric" min="0" max="30" value="${v(r.s)}"></label><label class="mu" style="flex:2">Повторы (можно по подходам: 15, 15, 12)<input class="in" data-f="r" maxlength="80" value="${v(r.r)}"></label></div>
-  <label class="mu" style="display:block;margin-top:6px">Вес / снаряд<input class="in" data-f="w" maxlength="160" value="${v(r.w)}"></label></div>`).join('')+woDl();
+  <label class="mu" style="display:block;margin-top:6px">Вес / снаряд<input class="in" data-f="w" maxlength="160" value="${v(r.w)}"></label>${woMuBox(r.mu,r.md==='m'&&!r.n)}</div>`).join('')+woDl();
   h+=`<button class="bt n" style="width:100%" onclick="woOwnOp('add')">➕ Упражнение</button><label class="row woOh" style="justify-content:flex-start;gap:8px;margin:12px 4px 0"><input type="checkbox" data-f="sv"${o.sv?' checked':''}> Сохранить и как готовую тренировку</label>`;
   h+=`<div class="row stkr" style="gap:8px;margin-top:10px"><button class="bt n" style="flex:1" onclick="woOwnCancel()">Отмена</button><button class="bt" style="flex:1" onclick="woOwnSave()">Записать</button></div>`;
   return h+`</div>`;
@@ -1298,8 +1493,9 @@ ${woCodeOf(S.wo.pr)}`;
 /* ---- Экран ---- */
 /* Карточка недели плана: номер недели, лёгкая неделя, замеры */
 function woPlanCard(){
+  if(!S.wo.pr.length)return'';
   const cf=S.wo.cfg,t=ds(),wn=woWeek(t),lt=woLight(wn),last=cf.light.filter(v=>v<wn).pop()||0,since=wn-last;
-  let h=`<div class="cd"><div class="row"><b style="font-size:16px">Неделя ${wn} плана${lt?' · лёгкая':''}</b><button class="sq" style="width:36px;height:36px;min-width:36px" aria-label="Изменить даты плана" onclick="woCfgOpen()">✏️</button></div><div class="mu" style="margin-top:4px">Начало: ${fd(cf.start)}. Кардио, Герман и прыжки подстраиваются под неделю сами.</div>`;
+  let h=`<div class="cd"><div class="row"><b style="font-size:16px">Неделя ${wn} плана${lt?' · лёгкая':''}</b><button class="sq" style="width:36px;height:36px;min-width:36px" aria-label="Изменить даты плана" onclick="woCfgOpen()">✏️</button></div><div class="mu" style="margin-top:4px">Начало: ${fd(cf.start)}.${S.wo.pr.some(p=>p.src||p.ex.some(x=>x.ad))?' Кардио, Герман и прыжки подстраиваются под неделю сами.':''}</div>`;
   if(!lt&&since>=6)h+=`<div style="margin-top:6px;color:var(--o);font-size:13px">Пора лёгкой неделе: прошло ${since} нед. (раз в 6–8 недель; если сон меньше 6 часов, раньше).</div>`;
   h+=`<button class="bt ${lt?'g':'n'}" style="width:100%;margin-top:10px" onclick="woLightTg()">${lt?'✓ Эта неделя лёгкая (вдвое меньше подходов)':'Сделать эту неделю лёгкой'}</button>`;
   return h+`</div>`;
@@ -1395,7 +1591,7 @@ function vW(){
     const last=S.wo.log.find(l=>l.p===p.id),a=woAdjP(p),stat=`${a.ex.length} упр. · ${woSets(a)} подх. · ≈ ${woMins(a)} мин${last?' · была '+fd(last.d):''}`;
     if(p.id===nx)return`<div class="cd gcard"><button class="lvh" style="display:block" onclick="woPick('${p.id}')"><span class="lbl">Следующая</span><b style="display:block;font-size:17px;margin-top:4px">${esc(p.n)}</b><span class="mu" style="display:block;margin-top:2px">${esc(p.sub)}</span><span class="mu" style="display:block;margin-top:4px">${stat}</span></button><button class="bt" style="width:100%;margin-top:12px;min-height:50px" onclick="woStart('${p.id}')"${a.ex.length?'':' disabled'}>Начать тренировку</button></div>`;
     return`<button class="rw" onclick="woPick('${p.id}')"><span style="min-width:0"><b>${esc(p.n)}</b><span class="mu">${esc(p.sub)}</span><span class="mu">${stat}</span></span>${chev()}</button>`;
-  }).join('')||'<div class="cd mu">Программ нет. Добавь новую.</div>';
+  }).join('')||'<div class="cd mu">Тренировок пока нет. Создай свою: упражнения можно выбрать из списка, мышцы отметятся сами.</div>';
   h+=`<div class="row" style="gap:6px"><button class="ghost" style="flex:1" onclick="woEdit('')">+ Новая программа</button><button class="ghost" style="flex:1" onclick="woCodeOpen()">📋 Вставить код</button></div>`;
   h+=`<button class="rw" style="margin-top:8px" onclick="woOwnOpen('')"><span><b>✍️ Своя тренировка</b><span class="mu">Уже позанимался без таймера? Запиши, что сделал</span></span>${chev()}</button>`;
   h+=woPuCard();
@@ -1479,6 +1675,7 @@ function woEdOp(op,i){
 }
 function woEdSave(){
   woRead();
+  const no=woEd.ex.findIndex(x=>x.n==='Упражнение');if(no>=0)return toast('Упражнение '+(no+1)+': выбери из списка или впиши название');
   const p=woNormPr(woEd);
   if(!p.ex.length)return toast('Добавь хотя бы одно упражнение');
   const i=S.wo.pr.findIndex(x=>x.id===p.id);
@@ -1494,12 +1691,12 @@ function woEdView(){
   h+=`<div class="mu" style="margin:0 2px 8px">Галочка «в паре с предыдущим» ставит упражнения парой: они будут чередоваться подход за подходом.</div>`;
   h+=p.ex.map((x,i)=>`<div class="cd woE" data-id="${x.id}"><div class="row"><b>${i+1}.</b><span class="row" style="gap:4px"><button class="bt n sm" onclick="woEdOp('up',${i})" ${i?'':'disabled'}>↑</button><button class="bt n sm" onclick="woEdOp('dn',${i})" ${i<p.ex.length-1?'':'disabled'}>↓</button><button class="bt r sm" onclick="woEdOp('del',${i})">✕</button></span></div>
   ${i?`<label class="row" style="justify-content:flex-start;margin-top:6px"><input type="checkbox" data-f="pp" ${x.b===p.ex[i-1].b?'checked':''}> в паре с предыдущим</label>`:''}
-  <label class="mu" style="display:block;margin-top:6px">Название<input class="in" data-f="n" maxlength="80" list="woExN" placeholder="Начни писать — подскажу готовые" value="${v(x.n)}" onchange="woEdName(this)"></label>
+  ${woNmBox('ed',i,woEdMd(x),x.n==='Упражнение'?'':x.n,`<label class="mu" style="display:block;margin-top:8px">Название<input class="in" data-f="n" maxlength="80" list="woExN" placeholder="Начни писать — подскажу готовые" value="${x.n==='Упражнение'?'':v(x.n)}" onchange="woEdName(this)"></label>`)}
   <div class="row" style="gap:6px;margin-top:6px"><label class="mu" style="flex:1">Подходы<input class="in" data-f="sets" type="number" inputmode="numeric" min="1" max="30" value="${x.sets}"></label><label class="mu" style="flex:2">Стороны<select class="in" data-f="sd">${Object.keys(WO_SIDES).map(k=>`<option value="${k}"${x.sd===k?' selected':''}>${k?WO_SIDES[k]:'обычный подход'}</option>`).join('')}</select></label></div>
   <div class="row" style="gap:6px;margin-top:6px"><label class="mu" style="flex:1">Повторы<input class="in" data-f="reps" maxlength="80" value="${v(x.reps)}" placeholder="10–15"></label><label class="mu" style="flex:1">Отдых, сек<input class="in" data-f="rest" type="number" inputmode="numeric" min="0" max="900" value="${x.rest}"></label></div>
   <label class="mu" style="display:block;margin-top:6px">Вес / снаряд<input class="in" data-f="w" maxlength="160" value="${v(x.w)}"></label>
   <div class="row" style="gap:6px;margin-top:6px"><label class="mu" style="flex:1">Таймер работы, сек (0 = нет)<input class="in" data-f="wk" type="number" inputmode="numeric" min="0" max="3600" value="${x.wk}"></label><label class="row" style="flex:1;justify-content:flex-start"><input type="checkbox" data-f="ch" ${x.ch?'checked':''}> раунды идут сами</label></div>
-  <label class="mu" style="display:block;margin-top:6px">Подсказка<textarea class="in" data-f="tip" rows="2" maxlength="800">${v(x.tip)}</textarea></label>${x.ad?`<label class="row" style="justify-content:flex-start;margin-top:6px"><input type="checkbox" data-f="au" ${x.au?'checked':''}> подстраивать под неделю плана</label>`:''}<details style="margin-top:6px"><summary class="mu">💪 Мышцы: <span class="woMs">${Object.keys(x.mu).length?Object.keys(x.mu).map(k=>(x.mu[k]===2?'●':'◐')+' '+WO_MU_N[k]).join(', '):'не выбраны'}</span></summary><div class="mu" style="margin:4px 0">Тап: ● основная (1 подход) → ◐ вспомогательная (0,5) → убрать</div><div style="display:flex;flex-wrap:wrap;gap:4px">${woMuChips(x)}</div></details></div>`).join('');
+  <label class="mu" style="display:block;margin-top:6px">Подсказка<textarea class="in" data-f="tip" rows="2" maxlength="800">${v(x.tip)}</textarea></label>${x.ad?`<label class="row" style="justify-content:flex-start;margin-top:6px"><input type="checkbox" data-f="au" ${x.au?'checked':''}> подстраивать под неделю плана</label>`:''}${woMuBox(x.mu,(p.md||{})[x.id]==='m'&&x.n==='Упражнение')}</div>`).join('');
   h+=`<button class="bt n" style="width:100%" onclick="woEdOp('add')">➕ Упражнение</button><div class="row stkr" style="gap:8px;margin-top:10px"><button class="bt n" style="flex:1" onclick="woEdCancel()">Отмена</button><button class="bt" style="flex:1" onclick="woEdSave()">Сохранить</button></div>`;
   if(p.src)h+=`<button class="bt n" style="width:100%;margin-top:8px" onclick="woEdReset()">↺ Вернуть как в плане</button>`;
   if(!p.nw)h+=`<button class="bt r" style="width:100%;margin-top:8px" onclick="woEdDel()">Удалить программу</button>`;
@@ -1603,6 +1800,7 @@ async function idbSet(val){
     db.close();
   }catch(e){}
 }
+let idbFail=false;
 async function idbGet(){
   try{
     const db=await openIDB();
@@ -1614,7 +1812,7 @@ async function idbGet(){
     });
     db.close();
     return res||null;
-  }catch(e){return null}
+  }catch(e){idbFail=true;return null}
 }
 
 const bids=()=>S.sk.filter(s=>s.t==='b'&&s.on).map(s=>s.id),exs=()=>S.sk.filter(s=>s.t==='e'&&s.on);
@@ -2907,7 +3105,7 @@ function AC(){
   const deArt=attCnt('german','500 существительных с артиклем',4,a=>a.pct!==null&&a.pct>=90)?2:attCnt('german','200 существительных с артиклем',4,a=>a.pct!==null&&a.pct>=90)?1:0;
   const deBis=attCnt('german','Текст 25 предл.',4,a=>a.errors!==null&&a.errors<=3)?2:attCnt('german','Текст 10 предл.',4,a=>a.errors!==null&&a.errors<=3)?1:0;
 
-  const baseSoc=(S.screen&&S.screen.baseline&&S.screen.baseline.social)||820;
+  const bs0=(S.screen&&S.screen.baseline)||{},baseSoc=bs0.no||(bs0.own&&!bs0.social)?FREE_WEEK:bs0.social||820;
   const tgtAlw=(S.settings&&S.settings.allowanceTarget)||60;
   const scrKeys=Object.keys((S.screen&&S.screen.weeks)||{}).map(mon).sort();
   const scrWks=scrKeys.length?weekSpan(scrKeys[0],scrKeys[scrKeys.length-1]):[];
@@ -3481,9 +3679,11 @@ function weekSummaryLine(wk){
   return`Неделя ${wk.slice(5)}: ${w.g}/5 зелёных дней · ${w.x} XP · ${scrTxt}`;
 }
 
+/* Замер, вписанный при первом запуске, помечен own:1 (берётся как есть), пропущенный — no:1. Без меток — как раньше */
 function baselineProgressBlock(w,base){
-  const baseLeisure=(base.social||820)+(base.video||739);
-  const baseNonWork=(base.total||3178)-(base.work||265);
+  if(base.no)return`<div class="row" style="margin-top:6px;gap:8px"><span class="mu">Стартовый замер не указан. С ним видно, сколько часов ты отыграл у телефона.</span><button class="bt n sm" style="flex:none" onclick="obBase()">Указать</button></div>`;
+  const own=!!base.own,baseLeisure=own?(+base.social||0)+(+base.video||0):(base.social||820)+(base.video||739);
+  const noTot=own&&!base.total,baseNonWork=own?(+base.total||0)-(+base.work||0):(base.total||3178)-(base.work||265);
   if(w&&w.entered){
     const effVi=Math.max(0,(w.video||0)-(w.studyVideo||0));
     const curLeisure=(w.social||0)+effVi;
@@ -3493,7 +3693,7 @@ function baselineProgressBlock(w,base){
     const pos=savedLeisureHrs>=0;
     return`<div style="background:var(--bg);border:1px solid ${pos?'var(--g)':'var(--a)'};border-radius:10px;padding:8px 10px;margin-top:8px">
       <div class="row"><span style="font-size:13px;font-weight:600">⏳ Прогресс от старта</span><span class="bdg ${pos?'g':'a'}">${savedLeisureHrs>=0?'+'+savedLeisureHrs:savedLeisureHrs} ч/нед развлечений</span></div>
-      <div class="mu" style="margin-top:4px">Отыграно у лент и развлекательного видео: <b>${savedLeisureHrs} ч/нед</b> (${w.total?`общий экран без рабочих: <b>${savedTotalHrs} ч/нед</b>, `:''}старт ${r1(baseLeisure/60)} ч).</div>
+      <div class="mu" style="margin-top:4px">Отыграно у лент и развлекательного видео: <b>${savedLeisureHrs} ч/нед</b> (${w.total&&!noTot?`общий экран без рабочих: <b>${savedTotalHrs} ч/нед</b>, `:''}старт ${r1(baseLeisure/60)} ч).</div>
     </div>`;
   }
   const enteredList=Object.values(S.screen.weeks).filter(x=>x&&x.entered);
@@ -3505,7 +3705,7 @@ function baselineProgressBlock(w,base){
       <div class="mu" style="margin-top:4px">В среднем по сверенным неделям отыграно <b>${savedAvgHrs} ч/нед</b> от стартового замера (${r1(baseLeisure/60)} ч/нед развлечений).</div>
     </div>`;
   }
-  return`<div class="mu" style="margin-top:6px">Стартовый замер: ${r1(baseLeisure/60)} ч/нед лент и видео (${r1(baseNonWork/60)} ч всего без рабочих). После сверки недели покажем, сколько часов в неделю отыграно у телефона.</div>`;
+  return`<div class="mu" style="margin-top:6px">Стартовый замер: ${r1(baseLeisure/60)} ч/нед лент и видео${noTot?'':` (${r1(baseNonWork/60)} ч всего без рабочих)`}. После сверки недели покажем, сколько часов в неделю отыграно у телефона.</div>`;
 }
 
 function scrInner(wk){
@@ -4504,9 +4704,39 @@ function stt(){
       const up=woCodeLoad(woCodeParse('Вот код: {"programs":[{"name":"тренировка а","exercises":[{"name":"Отжимания","sets":5,"reps":"20"}]},{"name":"Новая","exercises":[{"name":"Бег","sets":1,"reps":"5 км"}]}]} удачи').pr);
       const ld=up.add===1&&up.upd===1&&S.wo.pr.find(p=>p.id===idA).ex.length===1&&S.wo.pr.find(p=>p.id===idA).n==='Тренировка А'&&S.wo.pr.some(p=>p.n==='Новая')&&JSON.stringify(S.wo.log)===log0;
       const bk80=unpackBackup(packBackup(S)).wo,bkOk=bk80.log[0].own===1&&bk80.pr.length===S.wo.pr.length;
-      woEd={id:'pe',src:'',n:'x',sub:'',dur:'',ex:[woX({b:1})],nw:1};const ev80=woEdView();woEd=null;
+      woEd={id:'pe',src:'',n:'x',sub:'',dur:'',ex:[woX({b:1,n:'Своё'})],nw:1};const ev80=woEdView();woEd=null;
       const known=!!woKnown(' гоблет-присед ')&&!woKnown('нет такого')&&ev80.includes('list="woExN"')&&ev80.includes('<datalist id="woExN">');
       T('80. Своя тренировка (сегодня или вчера, в журнале ✍️, отмечает «Тренировку»), сохранение как готовой, готовые упражнения в редакторе, код тренировок: инструкция для Claude читается, ошибки понятные, загрузка обновляет по названию и не трогает журнал',()=>ownOk&&tooOld&&ready&&parsed&&errs&&same&&ld&&bkOk&&known);
+    }
+    /* 87. Первый запуск (beta.19): только без данных; старые данные без новых полей не меняются */
+    {
+      const z={raw:null,broken:false,mirror:null,fail:false,copies:0,gh:null,up:0};
+      const only=obNew(z)&&[{raw:'x'},{broken:true},{mirror:'x'},{fail:true},{copies:1},{gh:{repo:'a/b'}},{up:1}].every(q=>!obNew(Object.assign({},z,q)));
+      const o=Object.assign(obBlank(),{sk:{namaz:'b',turkish:'b',english:'e'},own:[{n:'Чтение',t:'b'}],wo:'own',so:'7,5',vi:'',to:''});
+      const okB=obBaseOk(o)&&!obBaseOk(Object.assign(obBlank(),{sk:{namaz:'b',english:'e'}}));
+      S=unpackBackup(packBackup(obMake(o)));const d=ens(t);
+      const mine=JSON.stringify(d.nb.map(i=>S.sk.find(x=>x.id===i).n))===JSON.stringify(['Намаз','Турецкий','Чтение'])&&exs().map(x=>x.n).join()==='Английский'&&S.wo.pr.length===0&&S.wo.cfg.start===t&&S.screen.baseline.social===450&&S.screen.baseline.video===0;
+      const scr=baselineProgressBlock(null,S.screen.baseline).includes('7.5 ч/нед')&&baselineProgressBlock(null,obBaseOf({})).includes('не указан')&&obBaseOf({so:'много'})===null&&obBaseOf({so:'200'})===null;
+      const view=!vW().includes('Неделя 1 плана')&&vW().includes('Тренировок пока нет');
+      const abc=obMake(Object.assign(obBlank(),{wo:'abc'})).wo.pr.length===3;
+      const old=norm({version:4,days:{'2026-12-10':mkd(1)}}),oldOk=old.wo.pr.map(p=>p.src).join()==='A,B,C'&&JSON.stringify(old.sk)===JSON.stringify(mk().sk)&&JSON.stringify(old.screen.baseline)===JSON.stringify({social:820,video:739,total:3178,work:265})&&baselineProgressBlock(null,old.screen.baseline).includes('26 ч/нед');
+      T('87. Первый запуск: настройка только на устройстве без данных; своя база, допы, пустые тренировки и замер переживают бэкап; старые данные и программы А/Б/С как были',()=>only&&okB&&mine&&scr&&view&&abc&&oldOk);
+    }
+    /* 88. Упражнения из списка или вписанные самому (beta.19) */
+    {
+      S=mk();S.days[t]=Object.assign(mkd(0),{rv:4});
+      const cat=WO_CAT.length>70&&new Set(WO_CAT.map(q=>q[0].toLowerCase())).size===WO_CAT.length&&WO_CAT.every(q=>{const m=woCatMu(q[1]);return woMuEq(m,woMuNorm(m))&&(q[6]===undefined||!!WO_SIDES[q[6]])});
+      woEdit('');const id=woEd.ex[0].id,e0=woEdView().includes('Выбрать упражнение');
+      const L=woPkList();woPkPut('ed',0,L.find(x=>x.n==='Жим ногами'));const x=woEd.ex[0],ed=e0&&x.id===id&&x.mu.quads===2&&x.reps==='10–12'&&x.rest===120&&woEdView().includes('Жим ногами');
+      woMdTo('ed',0,'m','Мостик на руках');const man=woEdMd(woEd.ex[0])==='m'&&woEd.ex[0].n==='Мостик на руках';woEd=null;
+      const first=L[0].my===1&&L.filter(q=>q.n==='Гоблет-присед').length===1;
+      const legs=L.filter(q=>woInGr(q,'leg')).some(q=>q.n==='Жим ногами')&&!L.filter(q=>woInGr(q,'leg')).some(q=>q.n==='Планка')&&L.filter(q=>woInGr(q,'oth')).some(q=>q.n==='Бег');
+      woBegin(S.wo.pr[0].id);const nid=woRep('',{n:'Качели с гирей',sets:3,reps:'15',w:'16 кг',rest:60,mu:{glutes:2,hams:1}});
+      const rep=woFind(S.wo.cur,nid).mu.glutes===2&&woMuOf('Качели с гирей','').glutes===2;S.wo.cur=null;
+      woOwnAdd({d:t,n:'Т88',m:20,ex:[{n:'Моё упражнение',s:4,r:'10',w:'',mu:{calves:2}},{n:'Отжимания',s:1,r:'10',w:'',mu:woMuGuess('Отжимания')}],sv:1});
+      const own=woMuSets(t,t).calves===4&&S.wo.mx.length===2&&S.wo.pr.find(p=>p.n==='Т88').ex[0].mu.calves===2;
+      const bk=unpackBackup(packBackup(S)).wo.mx,keep=bk.length===2&&bk.some(q=>q.n==='Моё упражнение'&&q.mu.calves===2)&&norm({version:4,wo:{mx:'x'}}).wo.mx.length===0;
+      T('88. Упражнения: выбор из списка ставит мышцы, подходы, повторы и отдых; можно вписать своё с мышцами; карта мышц их помнит, и они входят в бэкап',()=>cat&&ed&&man&&first&&legs&&rep&&own&&keep);
     }
     T('73. Медальон: шаг за новое дело, без поворота при смене уровня, отмене, смене дня и открытой карточке',()=>
       fxWheelStep(45,true,true,1,2)===90&&fxWheelStep(45,true,true,2,2)===45&&
@@ -4591,6 +4821,76 @@ function setScr(){
   const stg=S.settings;
   return scrCard()+`<h3>Магазин и экран</h3><div class="cd" style="padding:4px 14px">${setTg('strict','Режим строгости','Если штраф за экран упёрся в потолок 30%, на следующую неделю закрываются реальные траты')}${setStp('realCap','Реальных трат в неделю',stg.realCap)}${setStp('allowanceTarget','Цель лимита экрана, мин/день',stg.allowanceTarget)}</div>`;
 }
+/* ---- beta.19: первый запуск. Настройка своей базы, допов, тренировок и стартового экрана ----
+   Показывается, только если на устройстве нет вообще никаких данных: ни основных, ни старых ключей, ни зеркала, ни служебных копий, ни ключа GitHub,
+   и память при этом читается без ошибок. До кнопки «Готово» ничего не сохраняется. mk() и norm() не меняются: старые данные и бэкапы читаются как раньше */
+let obOn=false,ob=null;
+const obNew=q=>!q.raw&&!q.broken&&!q.mirror&&!q.fail&&!q.copies&&!q.gh&&!q.up;
+const obBlank=()=>({st:0,sk:{},own:[],wo:'own',so:'',vi:'',to:'',nn:''});
+const OB_GR=[['Вера',['namaz','quran','religion','sira']],['Тело',['workout']],['Языки',['english','arabic','turkish','german']],['Знания и навыки',['python','typing','geopolitics']]];
+const OB_NM={english:'Английский'};
+const OB_WO=[['own','Создать свою программу','После настройки сразу откроется редактор: выбери упражнения из списка или впиши свои'],['code','Вставить код программы','Если программу составил Claude или у тебя есть код из другого трекера'],['abc','Взять готовые А, Б и С','Три домашние тренировки с гантелями по 80–90 минут, их можно менять'],['no','Пока без тренировок','Добавишь позже на вкладке «Спорт»']];
+/* Ввод не теряется, если экран перерисуется (например, человек вышел посмотреть экранное время и вернулся) */
+function obRead(){const r=$('.obx');if(!r||!ob)return;r.querySelectorAll('[data-ob]').forEach(i=>ob[i.dataset.ob]=i.value)}
+function obRender(){if(!ob)ob=obBlank();obRead();$('#nv').innerHTML='';const m=$('#mini');if(m)m.classList.remove('o');$('#app').innerHTML=`<div class="obx">${obView()}</div>`}
+function obGo(n){obRead();if(n===2&&!obBaseOk(ob))return toast('Выбери в базу хотя бы одно дело'+(ob.sk.namaz==='b'?', кроме намаза':''));ob.st=n;rd();window.scrollTo(0,0)}
+/* Намаз не входит в закрытие базы, поэтому в базе нужно ещё хотя бы одно дело */
+const obBaseOk=o=>Object.keys(o.sk).some(k=>k!=='namaz'&&o.sk[k]==='b')||o.own.some(q=>q.t==='b');
+function obSk(id,t){obRead();if(t)ob.sk[id]=t;else delete ob.sk[id];rd()}
+function obAdd(t){obRead();const n=ob.nn.trim();if(!n)return toast('Впиши название');if(ob.own.some(q=>woSame(q.n,n)))return toast('Такое уже есть');ob.own.push({n:n.slice(0,60),t});$('.obx [data-ob="nn"]').value='';ob.nn='';rd()}
+function obDel(i){obRead();ob.own.splice(i,1);rd()}
+const obBtns=(b,n)=>`<div class="row stkr" style="gap:8px;margin-top:12px;bottom:0;padding-bottom:calc(8px + env(safe-area-inset-bottom,0px))"><button class="bt n" style="flex:1" onclick="obGo(${ob.st-1})">Назад</button><button class="bt" style="flex:2" onclick="${b}">${n}</button></div>`;
+function obView(){
+  if(ob.st===0){
+    const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)&&!navigator.standalone;
+    return`<div style="text-align:center"><div style="display:flex;justify-content:center">${med(96,1,1,38)}</div><h1>Путь Дисциплины</h1><p>Отмечай каждый день то, что для тебя важно, и расти в уровнях. Сначала настроим трекер под тебя, это пара минут.</p></div>
+    ${ios?'<div class="cd"><b>Сначала добавь на экран «Домой»</b><div class="mu" style="margin-top:4px">В Safari нажми «Поделиться» → «На экран „Домой“», открой трекер с иконки и настраивай уже там. У Safari и у иконки данные раздельные.</div></div>':''}
+    <button class="bt" style="width:100%;min-height:52px;margin-top:8px" onclick="obGo(1)">Настроить</button><button class="bt n" style="width:100%;margin-top:8px" onclick="obRest()">📥 У меня уже есть бэкап</button>`;
+  }
+  const hd=(t,p)=>`<div class="lbl">Шаг ${ob.st} из 3</div><h2>${t}</h2><p>${p}</p>`;
+  if(ob.st===1){
+    const D=mk().sk,seg=(id,v,L)=>`<span class="obS">${L.map(q=>`<button class="${v===q[0]?'on':''}" aria-pressed="${v===q[0]}" onclick="obSk('${id}','${v===q[0]?'':q[0]}')">${q[1]}</button>`).join('')}</span>`;
+    return hd('База и допы','<b>База</b> — главное, что делаешь каждый день: лучше 2–5 дел. <b>Допы</b> — остальное, чему хочешь уделять время. Что не нужно, просто не отмечай.')+
+      OB_GR.map(([g,ids])=>`<h3>${g}</h3><div class="cd" style="padding:4px 14px">${ids.map(id=>{const x=D.find(q=>q.id===id);return x?`<div class="obR"><b>${esc(OB_NM[id]||x.n)}</b>${seg(id,ob.sk[id],id==='namaz'?[['b','База']]:[['b','База'],['e','Доп']])}</div>`:''}).join('')}</div>`).join('')+
+      `<h3>Своё</h3><div class="cd">${ob.own.map((q,i)=>`<div class="obR"><b>${esc(q.n)}<span class="mu"> · ${q.t==='b'?'база':'доп'}</span></b><button class="bt n sm" aria-label="Убрать ${esc(q.n)}" onclick="obDel(${i})">✕</button></div>`).join('')}<input class="in" data-ob="nn" maxlength="60" placeholder="Например: Чтение, Учёба, Испанский" value="${esc(ob.nn)}"><div class="row" style="gap:6px;margin-top:8px"><button class="bt n" style="flex:1" onclick="obAdd('b')">В базу</button><button class="bt n" style="flex:1" onclick="obAdd('e')">В допы</button></div></div><div class="mu" style="margin:0 4px">Всё можно поменять потом: Настройки → Трекер.</div>`+obBtns('obGo(2)','Дальше');
+  }
+  if(ob.st===2)return hd('Тренировки','Какие тренировки будут на вкладке «Спорт»?')+OB_WO.map(q=>`<button class="rw obC${ob.wo===q[0]?' on':''}" aria-pressed="${ob.wo===q[0]}" onclick="ob.wo='${q[0]}';rd()"><span><b>${q[1]}</b><span class="mu">${q[2]}</span></span></button>`).join('')+obBtns('obGo(3)','Дальше');
+  return hd('Экранное время','Сколько часов в неделю уходит сейчас? Потом будет видно, сколько ты отыграл. Смотри в iPhone: Настройки → Экранное время → Неделя. Не знаешь — оставь пустым.')+obScr(ob)+obBtns('obEnd()','Готово');
+}
+const obScr=o=>`<div class="cd">${[['so','Instagram, часов в неделю'],['vi','YouTube, часов в неделю'],['to','Весь телефон, часов в неделю (необязательно)']].map(q=>`<label class="mu" style="display:block;margin-bottom:8px">${q[1]}<input class="in" data-ob="${q[0]}" inputmode="decimal" autocomplete="off" placeholder="например 7,5" value="${esc(o[q[0]])}"></label>`).join('')}</div>`;
+/* Часы из полей → стартовый замер в минутах. Пусто = замера нет; null = в поле не число */
+function obBaseOf(o){
+  const h=v=>{const s=String(v||'').trim();if(!s||/^0+([.,]0+)?$/.test(s))return 0;const n=woMsNum(s);return n<=168?Math.round(n*60):NaN},so=h(o.so),vi=h(o.vi),to=h(o.to);
+  if([so,vi,to].some(Number.isNaN))return null;
+  return so||vi?{social:so,video:vi,total:to,work:0,own:1}:{social:0,video:0,total:0,work:0,no:1};
+}
+const OB_BAD='Часы в неделю: число от 0 до 168, например 7,5';
+/* Новое состояние из ответов (без экрана, его проверяет самопроверка) */
+function obMake(o){
+  const s=mk();
+  s.sk.forEach(x=>{if(x.t==='c')return;const v=o.sk[x.id];x.on=v?1:0;if(v)x.t=v;if(x.id!=='namaz')x.a='';if(OB_NM[x.id])x.n=OB_NM[x.id]});
+  o.own.forEach(q=>s.sk.push({id:uid('s'),n:q.n,t:q.t,a:'',l:GEN,x:1,on:1}));
+  if(o.wo!=='abc')s.wo.pr=[];
+  s.wo.cfg.start=ds();
+  s.screen.baseline=obBaseOf(o)||obBaseOf({});
+  return s;
+}
+function obEnd(){
+  obRead();if(!obBaseOf(ob))return toast(OB_BAD);
+  const w=ob.wo;fxSnap=null;S=obMake(ob);obOn=false;ob=null;
+  sel=cur=ds();sw=defWeek();ens(sel);save();tab=w==='own'||w==='code'?'w':'t';rd();window.scrollTo(0,0);
+  if(w==='own')woEdit('');if(w==='code')woCodeOpen();
+  toast('Готово, трекер настроен');
+}
+function obRest(){om(`<b>📥 У меня уже есть бэкап</b><p class="mu" style="margin:6px 0 12px">Данные вернутся как были, настраивать заново не нужно.</p><button class="bt" style="width:100%" onclick="openRestoreModal()">Код или файл бэкапа</button><button class="bt n" style="width:100%;margin-top:8px" onclick="ghSetup()">☁️ Из GitHub</button>`)}
+/* Вписать стартовый замер позже, если при первом запуске его пропустили */
+function obBase(){om(`<div class="obB"><b>Стартовый замер</b><p class="mu" style="margin:6px 0 10px">Сколько часов в неделю уходило, когда ты начал.</p>${obScr({so:'',vi:'',to:''})}<button class="bt" style="width:100%" onclick="obBaseSave(this)">Сохранить</button></div>`)}
+function obBaseSave(b){
+  const o={};b.closest('.obB').querySelectorAll('[data-ob]').forEach(i=>o[i.dataset.ob]=i.value);const r=obBaseOf(o);
+  if(!r)return toast(OB_BAD);if(r.no)return toast('Впиши часы Instagram или YouTube');
+  S.screen.baseline=r;save();cm();rd();toast('Замер сохранён');
+}
+
 function setData(){
   const stInfo=storageStats();
   return`<div class="cd"><div class="mu" style="${stInfo.bkWarn?'color:var(--r);font-weight:600':''}">${stInfo.bkText}${nDot('s.data')}</div><div class="mu" style="margin:4px 0 0">Память устройства: ${stInfo.kb} КБ / 5120 КБ (${stInfo.pct}%)</div>${ghCard()}<div class="row" style="gap:6px;margin-top:10px"><button class="bt" style="flex:1" onclick="dl()">Сохранить бэкап</button><button class="bt n" style="flex:1" onclick="openRestoreModal()">Восстановить</button></div>${hasPrev()?'<button class="bt n" style="width:100%;margin-top:6px" onclick="undoRestore()">↩️ Вернуть данные до замены или сброса</button>':''}${copyKeys().length?'<button class="bt n" style="width:100%;margin-top:6px" onclick="openCopies()">🗂 Служебные копии ('+copyKeys().length+')</button>':''}<button class="bt n" style="width:100%;margin-top:6px" onclick="stt()">Самопроверка</button></div>`+
@@ -4624,6 +4924,7 @@ function setAbout(){
 
 function rd(){
   if(!TS)thApply();
+  if(!TS&&obOn)return obRender();
   ev();
   const v={t:vT,w:vW,p:vP,r:vR,a:vA,s:vS}[tab];
   /* На вкладке тренировок шапки трекера нет: она ни на что там не влияет */
@@ -5343,7 +5644,7 @@ function ap(){
   savePrev();
   fxSnap=null;
   S=pend;
-  pend=null;
+  pend=null;obOn=false;
   save();
   cm();
   rd();
@@ -5447,6 +5748,8 @@ async function ghSave(btn){
     if(j.permissions&&!j.permissions.push)throw new Error('У ключа нет права записи');
     ghSet({repo,tok,auto:true,at:old&&old.repo===repo?old.at:0,day:old&&old.repo===repo?old.day:''});
     cm();rd();toast('☁️ GitHub подключён');
+    /* Первый запуск: ключ вводят, чтобы забрать данные, а не чтобы записать пустые */
+    if(obOn)return ghRestore();
     ghBackup();
   }catch(e){btn.disabled=false;btn.textContent='Проверить и сохранить';toast(e&&e.message||'Нет связи')}
 }
@@ -5487,6 +5790,7 @@ if(initRaw&&!broken){
     else if(raw){try{localStorage.setItem(LK+'_mirror',raw)}catch(e){}}
     if(copy)S=copy;
     mirrorHold=false;
+    obOn=obNew({raw:initRaw,broken,mirror:raw,fail:idbFail,copies:copyKeys().length,gh:ghCfg(),up:S.up});
     start();
     if(copy){persist();toast('Данные восстановлены из резервной памяти')}
     else if(broken)toast('⚠️ Данные повреждены. Восстанови их из бэкапа');
