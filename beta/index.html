@@ -130,7 +130,7 @@ h3.row{margin:24px 4px 8px}
 .nzc i{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--tr);background:none}
 .nzc.on{color:var(--tx)}
 .nzc.on i{background:var(--a) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2314100A' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/20px no-repeat;border-color:var(--a)}
-.nz2{display:flex;gap:8px;margin-top:16px}.nz2 .bt{flex:1;min-height:44px;font-size:14px}
+.nz2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}.nz2 .bt{min-height:48px;font-size:14px;padding:8px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px}.nz2 small{font-size:12px;font-weight:500;opacity:.8;white-space:nowrap}
 .bgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
 .tlw{position:relative}
 .tl,.tk{position:relative;overflow:hidden}
@@ -222,6 +222,34 @@ h3.row{margin:24px 4px 8px}
 .obS{display:flex;gap:4px;flex:none}.obS button{background:var(--bg);border:1px solid var(--hl);color:var(--mu);border-radius:10px;min-height:44px;min-width:50px;padding:4px 8px;font-size:13px;font-weight:600}.obS button.on{background:var(--gs);border-color:var(--al);color:var(--a)}
 .obC{border:1px solid var(--hl)}.obC.on{border-color:var(--a);background:var(--gs)}
 
+.obM{display:flex;justify-content:center}
+.obV{display:block;width:100%;text-align:left;background:var(--cd);border:1px solid var(--hl);border-radius:16px;padding:16px;margin-top:8px}.obV.on{border-color:var(--al);background:var(--gs)}
+.obV b{display:block;font-size:16px;line-height:1.3}.obV span{display:block;margin-top:4px;font-size:13px;color:var(--mu)}
+.obPv{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--s2);border-radius:12px;padding:8px 8px 8px 12px;margin-bottom:16px;font-size:13px;color:var(--mu)}
+.obP{display:flex;gap:4px;margin-bottom:12px}.obP i{flex:1;height:4px;border-radius:2px;background:var(--tr)}.obP i.on{background:var(--a)}
+.obSk{background:none;color:var(--mu);font-size:13px;font-weight:600;min-height:44px;padding:0 0 0 12px;margin:-8px 0}
+.obF{gap:8px;margin-top:12px;bottom:0;padding-bottom:calc(8px + env(safe-area-inset-bottom,0px))}
+.obD{background:var(--cd);border:1px solid var(--hl);border-radius:20px;padding:16px;margin-bottom:12px}
+.obC2{justify-content:flex-end;margin-bottom:12px}.obC2 b{min-width:14px;text-align:center}
+#obN{min-height:66px}.obD .tl{min-height:76px;height:auto}.obD .lvo{min-height:56px;padding:8px 16px}
+.obHint{animation:obHint 1.6s ease-in-out infinite}@keyframes obHint{50%{border-color:var(--a);background:var(--gs)}}
+.obT2{display:flex;align-items:center;justify-content:space-between;background:var(--s2);border:1px solid transparent;border-radius:12px;padding:10px 12px;margin-bottom:8px;font-size:15px;transition:border-color .25s}.obT2.on{border-color:var(--al)}
+.obT2 i{width:28px;height:28px;border-radius:50%;border:1.5px solid var(--tr);display:grid;place-items:center;color:transparent}.obT2.on i{background:var(--a);border-color:var(--a);color:var(--ad)}
+.obWk{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:16px 0}.obWk span{text-align:center;font-size:11px;color:var(--mu)}.obWk i{display:block;height:24px;border-radius:6px;background:var(--tr);margin-top:4px;transition:background-color .25s}.obWk i.on{background:var(--a)}.obWk i.ms{background:none;border:1.5px dashed var(--mu2)}
+.obFr{display:flex;align-items:center;justify-content:center;gap:8px;color:var(--mu);font-size:14px}.obFr svg{width:32px;height:32px;fill:none;stroke:var(--a);stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}.obFr b{font:600 32px/1 var(--hf);color:var(--tx);min-width:28px;text-align:center}
+.obRk{display:flex;align-items:center;gap:16px}.obRk>span:last-child{flex:1;min-width:0}.obRk b{display:block;font:600 18px/1.2 var(--hf)}.obRk .bar{display:block;height:8px;border-radius:4px;margin:8px 0}.obRk .mu{display:block}
+.obSh{border-top:1px solid var(--hl);margin-top:16px;padding-top:16px}
+.obBy{display:flex;align-items:center;justify-content:space-between;background:var(--s2);border:1px solid transparent;border-radius:12px;padding:12px;margin-top:8px;font-size:15px;transition:border-color .25s,background-color .25s}.obBy span:last-child{font:600 14px var(--hf);color:var(--mu)}.obBy.on{border-color:var(--al);background:var(--gs)}.obBy.on span:last-child{color:var(--a)}
+/* ---------- обучение: окошко и карточка ---------- */
+#gd{position:fixed;inset:0;z-index:48;touch-action:none;overscroll-behavior:contain}
+#gdh{position:fixed;border-radius:20px;box-shadow:0 0 0 200vmax var(--gdv);outline:2px solid var(--a);outline-offset:0;transition:left .32s var(--e),top .32s var(--e),width .32s var(--e),height .32s var(--e);pointer-events:none}
+:root{--gdv:rgba(3,8,6,.78)}:root[data-th="l"]{--gdv:rgba(27,40,33,.62)}
+#gdc{position:fixed;left:12px;right:12px;max-width:496px;margin:0 auto;background:var(--cd);border:1px solid var(--al);border-radius:20px;padding:12px 16px 16px;outline:none}
+#gdc>b{display:block;font:600 18px/1.25 var(--hf);margin-top:4px}#gdc p{font-size:15px;line-height:1.45;margin:8px 0 12px}
+.gdD{display:flex;gap:4px;margin-bottom:12px}.gdD i{flex:1;height:3px;border-radius:2px;background:var(--tr)}.gdD i.on{background:var(--a)}
+.gdM{display:flex;justify-content:center;padding:8px 0}
+@media (prefers-reduced-motion:reduce){.obHint{animation:none;border-color:var(--al)}#gdh{transition:none}}
+
 /* ---------- напоминания ---------- */
 .nd{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--a);margin-left:8px;vertical-align:middle;text-decoration:none}
 .segc .nd{position:absolute;top:4px;right:8px;margin:0}.segc button.on .nd{background:var(--a)}
@@ -280,16 +308,44 @@ body{overflow-x:clip}
 .nzc i .ink{position:absolute;inset:-1px;border-radius:50%;background:var(--a);display:grid;place-items:center}
 .nzRay{position:absolute;width:2px;border-radius:4px;background:linear-gradient(#ffefd1,#e0b65c);pointer-events:none}
 #mini .med{overflow:visible}
+/* ---------- азкары ---------- */
+/* Scheherazade New (SIL Open Font License 1.1): показывает все знаки огласовки и остановки одинаково на любом телефоне */
+@font-face{font-family:'ScheherazadeNew';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/scheherazade-arabic.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+.azr{margin-bottom:8px}.azl{display:flex;align-items:center;gap:16px}.azl>span{display:flex;flex-direction:column;align-items:flex-end;gap:8px;color:var(--mu)}.azl small{font-size:12px;font-weight:500}.azl .on{color:var(--a)}
+#az,#azf{display:none;position:fixed;inset:0;background:var(--bg)}#az.o{display:block}
+#az{z-index:40;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.azp{max-width:520px;min-height:calc(100% + 1px);margin:0 auto;padding:0 16px calc(env(safe-area-inset-bottom,0px) + 32px)}
+.azh{position:sticky;top:0;z-index:2;background:var(--bg);margin:0 -16px 8px;padding:calc(env(safe-area-inset-top,0px) + 8px) 16px 12px;border-bottom:1px solid var(--hl)}.azh>.row>b{font:600 17px/1.2 var(--hf);text-align:center}
+.azc{display:flex;align-items:center;gap:16px;width:100%;text-align:left;background:var(--cd);border:1px solid var(--hl);border-radius:20px;padding:20px 16px;margin-top:12px}.azc.on{border-color:var(--al)}.azc>span:nth-child(2){flex:1;min-width:0}.azc b{display:block;font:600 17px/1.3 var(--hf)}.azc .mu{display:block;margin-top:4px}
+.azq{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:13px;color:var(--a);font-weight:600}
+.azar{font:400 29px/1.95 'ScheherazadeNew','Geeza Pro','Noto Naskh Arabic',serif;margin:8px 0 4px;text-align:right;overflow-wrap:break-word}
+.aztb{background:none;color:var(--mu);font-size:14px;font-weight:600;min-height:44px;padding:0;text-decoration:underline;text-decoration-color:var(--tr);text-underline-offset:4px}
+.azru{font-size:15px;line-height:1.55;margin:0 0 12px}
+.azb{display:flex;gap:8px;margin-top:4px}.azb .sq{height:56px;width:52px;font-size:22px}
+.azb .azbg{width:80px;flex-direction:column;gap:4px;font-size:12px;font-weight:600}
+.azn{flex:1;min-width:0;min-height:56px;display:flex;align-items:center;justify-content:center;gap:8px}.azn b{font:600 20px var(--hf)}.azn span{font-weight:500;font-size:14px;opacity:.75}.bt.azn.g:disabled{background:var(--gs);color:var(--a);box-shadow:inset 0 0 0 1px var(--al)}
+.azi.ok{border-color:var(--al)}.azi.ok .azar{opacity:.55}
+#azf.o{display:flex;flex-direction:column}
+#azf{z-index:45;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:pointer;padding:calc(env(safe-area-inset-top,0px) + 8px) 16px calc(env(safe-area-inset-bottom,0px) + 40px)}
+.azft{display:flex;justify-content:space-between}
+.azfb{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;max-width:480px;width:100%;margin:0 auto}
+.azfa{font:400 25px/1.8 'ScheherazadeNew','Geeza Pro',serif;color:var(--mu);max-height:5.4em;overflow:hidden}
+.azfn{font:600 min(42vw,200px)/1.1 var(--hf);margin-top:16px}.azfs{font-size:20px;color:var(--mu);font-weight:600}.azfb .bar{width:100%;height:8px;border-radius:4px;margin-top:32px}
+.azfc{flex:none;min-width:56px;text-align:center;font:600 20px/1.2 var(--hf);color:var(--a)}.azc .azea{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.azst{display:grid;grid-template-columns:minmax(0,1fr) 56px 60px 64px;gap:4px;align-items:center;padding:8px 0;border-top:1px solid var(--hl);font-size:14px}.azst.mu{border:0;padding:0 0 4px;font-size:12px}.azst>:not(:first-child){text-align:right}.azst>:first-child{overflow-wrap:anywhere}
+#azf.ok{background:var(--a);color:var(--ad)}#azf.ok .azfa,#azf.ok .azfs{color:var(--ad)}#azf.ok .bar{visibility:hidden}
+.aze{display:flex;align-items:center;gap:8px;padding:12px}.azeb{flex:1;min-width:0;background:none;padding:0;text-align:left}.azeb>span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.azea{font:400 21px/1.9 'ScheherazadeNew','Geeza Pro',serif}.azem{display:flex;gap:4px}
+.azfm label{display:block;margin-top:12px}.azfm .in{margin-top:4px;color:var(--tx)}.azin{font:400 24px/1.8 'ScheherazadeNew','Geeza Pro',serif!important}
 </style></head><body><div id="app"></div><nav id="nv"></nav><div id="ov" onclick="if(event.target===this)cm()"><div id="mb"></div></div><div id="ts"></div><script>
 /* ПУТЬ ДИСЦИПЛИНЫ: автономная сборка (GitHub Pages / iOS PWA), схема данных v4, миграция v1/v2/v3, IndexedDB-зеркало, метрики направлений, журнал достижений, аттестации 0–7, прогнозы, сверка Экранного времени и движок ачивок Этапа 3.1. */
-let TS=0;const APP_VER='the-way-of-discipline_v0.0.24-beta.19';
+let TS=0;const APP_VER='the-way-of-discipline_v0.0.24-beta.20';
 /* ТЕСТОВАЯ ВЕРСИЯ (папка beta): свои ключи хранения, рабочие ключи (pult_v3, pult_gh, put_discipliny_db) не читаются и не трогаются */
 const BETA=1,IDB_NAME='beta_put_discipliny_db';
 const LK='beta_pult_v3',OLD_KEYS=[],MAX_BK_BYTES=65536,LS_LIMIT_BYTES=5242880;
 const BX=[0,1,2,3],EX=[0,1.5,3,5],CX=[0,1.5,3,5,7.5,10,15,30],TH=[0,15,45,100,200,350,600],LB=['—','Мин','Сред','Макс'],CL=['—','15м','30м','60м','1.5ч','2ч','3ч','5ч+'];
 const REL_IDS=['namaz','quran','religion'];
-/* Намаз с v0.0.12: 5 кружков (nz, биты), суннаты sn (0 нет, 1 минимум, 2 максимум), мечеть ms. Сами фарды XP не дают */
-const NZ_NAMES=['Фаджр','Зухр','Аср','Магриб','Иша'],SN_XP=[0,3,10],MS_XP=5,SN_LB=['—','минимум','максимум'];
+/* Намаз с v0.0.12: 5 кружков (nz, биты), суннаты sn (0 нет, 1 минимум, 2 максимум), мечеть ms, с v0.0.32 (правила v6) тахаджуд tj. Сами фарды XP не дают */
+const NZ_NAMES=['Фаджр','Зухр','Аср','Магриб','Иша'],SN_XP=[0,3,10],MS_XP=5,TJ_XP=10,TJ_RV=6;
 /* Отжимания: 1 XP за каждые полные 50 за день, не больше 4 (засчитываются первые 200) */
 const PU_STEP=50,PU_MAX=4,PU_GOAL=100;
 /* Экран с v0.0.12: YouTube и Instagram, по 90 мин в день бесплатно на каждое, штраф только за недельную сумму выше 630 */
@@ -302,7 +358,9 @@ const RR={tired:'Очень устал',busy:'Был занят',sick:'Забо�
 const RULES=[{v:1,d:'2026-12-14',t:'Правила на 14.12.2026: база закрывается без намаза, бонус +2 за базу, суннаты и мечеть платят'},
   {v:2,d:'2026-12-15',t:'Строка «Тренировка» отмечается сама по вкладке «Спорт»: 30+ отжиманий за день = Мин, 60+ = Сред, завершённая тренировка (даже досрочно) = Макс'},
   {v:3,d:'2026-12-16',t:'Уровни складываются: Средне = Минимум + Средне, Максимум = все три. База 1 / 3 / 6 XP, допы 1,5 / 4,5 / 9,5 XP, монеты так же'},
-  {v:4,d:'2026-12-20',t:'Щадящий день без лимита в неделю, но только с причиной (ставится в Настройках → Трекер). Отжимания из тренировок (упражнения со словом «отжимание» в названии) сами прибавляются к отжиманиям за день'}];
+  {v:4,d:'2026-12-20',t:'Щадящий день без лимита в неделю, но только с причиной (ставится в Настройках → Трекер). Отжимания из тренировок (упражнения со словом «отжимание» в названии) сами прибавляются к отжиманиям за день'},
+  {v:5,d:'2026-12-23',t:'Азкары: утренние и вечерние награждаются отдельно, минимум +3, максимум +12 (минимум уже внутри). Долгие считаются общим счётом за день. На базу, допы и серию не влияют'},
+  {v:6,d:'2026-12-23',t:'Тахаджуд: +10 за ночь, отмечается в тот день, чьё утро наступает. На базу и серию не влияет'}];
 const RV=RULES[RULES.length-1].v;
 /* beta.6, правила версии 3: уровни складываются. Средне = Минимум + Средне, Максимум = все три (база 1/3/6, допы 1,5/4,5/9,5). Выбирается по-прежнему один уровень.
    Только дни с rv >= 3 (с 16.12.2026, решение владельца); старые дни считаются как раньше: XP только выбранного уровня */
@@ -404,7 +462,7 @@ const $=s=>document.querySelector(s),r1=n=>Math.round(n*10)/10;
 const nf=n=>String(r1(n)).replace('.',',');
 const MS=['янв','фев','мар','апр','мая','июн','июл','авг','сен','окт','ноя','дек'],sdt=k=>+k.slice(8)+' '+MS[+k.slice(5,7)-1];
 function plu(n,f){n=Math.abs(+n||0);if(n%1)return f[1];const a=n%100,b=n%10;return a>10&&a<20?f[2]:b===1?f[0]:b>1&&b<5?f[1]:f[2]}
-const UNIT_F={'дней':['день','дня','дней'],'недель':['неделя','недели','недель'],'книг':['книга','книги','книг'],'отчётов':['отчёт','отчёта','отчётов'],'прогнозов':['прогноз','прогноза','прогнозов'],'целей':['цель','цели','целей'],'уровн.':['уровень','уровня','уровней']};
+const UNIT_F={'ночей':['ночь','ночи','ночей'],'дней':['день','дня','дней'],'недель':['неделя','недели','недель'],'книг':['книга','книги','книг'],'отчётов':['отчёт','отчёта','отчётов'],'прогнозов':['прогноз','прогноза','прогнозов'],'целей':['цель','цели','целей'],'уровн.':['уровень','уровня','уровней']};
 function unitFor(n,u){const w=String(u||'').split(' '),f=UNIT_F[w[0]];if(!f)return u;w[0]=plu(n,f);return w.join(' ')}
 const ds=(d=new Date())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const pd=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
@@ -457,7 +515,8 @@ const mk=()=>({
   anti:{since:'',got:{},seen:[]},
   chal:{},
   wo:woBlank(),
-  settings:{coinsForReligion:true,realCap:2,strict:false,allowanceTarget:60,fajrTrack:false,quranMem:false,antiEmbellish:false,coinFx:2,theme:'d'}
+  az:azDef(),fz:{},
+  settings:{coinsForReligion:true,realCap:2,strict:false,allowanceTarget:60,fajrTrack:false,quranMem:false,antiEmbellish:false,coinFx:2,theme:'d',scrOn:true}
 });
 
 const CAT_MAP={'Мелочи':'small','Выход':'out','Вечер и день':'rest','Желания':'wish'};
@@ -516,6 +575,8 @@ function norm(r){
   const o=mk();
   if(!r||typeof r!=='object')return o;
   if(Array.isArray(r.sk)&&r.sk.length)o.sk=r.sk.map(x=>Object.assign({x:0,on:1},x,{id:sid(x&&x.id,'s')}));
+  /* Счёт азкаров с галочкой «в статистику» в старых днях не выбрасываем */
+  const azLists=azNorm(r.az),azKeep=azKeepIds(azLists);
   if(r.days&&typeof r.days==='object'){
     for(const k in r.days){
       const d=r.days[k]||{};
@@ -534,11 +595,14 @@ function norm(r){
         nz:Math.max(0,Math.min(31,(+d.nz||0)|0)),
         sn:[0,1,2].includes(+d.sn)?+d.sn:0,
         ms:d.ms?1:0,
+        tj:d.tj?1:0,
         rr:RR[d.rr]?d.rr:'',
         rt:String(d.rt||'').slice(0,RT_MAX),
         /* Версия правил дня: у дней до v0.0.16 её нет, это версия 1 */
         rv:Math.min(RV,Math.max(rvToday(k),(+d.rv||1)|0))
       };
+      /* Азкары (правила v5): поле есть только у дней, где что-то прочитано */
+      const az=azDayNorm(d.az,k,azKeep);if(az)o.days[k].az=az;
     }
   }
   o.buys=Array.isArray(r.buys)?r.buys.map(mapBuy):[];
@@ -572,8 +636,12 @@ function norm(r){
     /* beta.7: вид анимации монет (1 Россыпь, 2 Как опыт, 3 Чеканка, 4 Струя), только вид */
     coinFx:[1,2,3,4].includes(+rs.coinFx)?+rs.coinFx:2,
     /* beta.13: тема оформления ('d' тёмная, 'l' светлая, 's' как в системе телефона), только вид */
-    theme:['d','l','s'].includes(rs.theme)?rs.theme:'d'
+    theme:['d','l','s'].includes(rs.theme)?rs.theme:'d',
+    /* beta.20: учёт экранного времени по желанию; в старых данных поля нет, значит включён */
+    scrOn:rs.scrOn!==undefined?!!rs.scrOn:true
   };
+  /* beta.20: после «Сбросить всё» выбор на стартовом экране ещё не сделан */
+  if(rs.obp)o.settings.obp=1;
   o.screen.allowance.target=o.settings.allowanceTarget;
   const ks=Object.keys(o.days).sort();
   const fallbackStart=ks.length?mon(ks[0]):mon(ds());
@@ -585,6 +653,7 @@ function norm(r){
     const scrKs=Object.keys(o.screen.weeks).sort();
     const earliest=scrKs.length&&scrKs[0]<fallbackStart?mon(scrKs[0]):fallbackStart;
     o.screen.startMon=r.screen.startMon?mon(r.screen.startMon):earliest;
+    if(Array.isArray(r.screen.off)){const dk=x=>typeof x==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(x),L=r.screen.off.filter(x=>x&&dk(x.a)).map(x=>({a:x.a,b:dk(x.b)?x.b:''}));if(L.length)o.screen.off=L}
   }else if(r.scr&&typeof r.scr==='object'){
     for(const wk in r.scr){
       const w=r.scr[wk];
@@ -609,6 +678,10 @@ function norm(r){
   if(r.chal&&typeof r.chal==='object')for(const k in r.chal)if(/^\d{4}-\d{2}$/.test(k)&&r.chal[k]&&typeof r.chal[k].d==='string')o.chal[k]={d:r.chal[k].d};
   /* Тренировки (с v0.0.18): в старых данных их нет, тогда программы из плана */
   o.wo=woNorm(r.wo);
+  /* Списки азкаров (с v0.0.31): в старых данных их нет, тогда исходные */
+  o.az=azLists;
+  /* Свободный зикр (с v0.0.32): что сейчас на счётчиках */
+  o.fz=fzNorm(r.fz);
   return o;
 }
 
@@ -1704,6 +1777,452 @@ function woEdView(){
 }
 setInterval(woTick,250);
 
+/* ===== Азкары (v0.0.31, правила версии 5) =====
+   Своя строка на самом верху «Сегодня»: не база и не допы, закрытие базы и серия от неё не зависят.
+   Списки: S.az = {m: утренние, e: вечерние}, строка {id, n сколько раз, p 0 обычный / 1 долгий, ar, ru}. У исходных азкаров id = ключ в AZ_T,
+   а ar / ru хранятся, только если владелец поправил текст (так данные и бэкап не растут).
+   День: d.az = {m: {id: сколько прочитано}, e: {…}, u закрыты обычные (1 утро, 2 вечер), l засчитан максимум (1 утро, 2 вечер)}.
+   u и l сохраняются в дне, поэтому правка списка не меняет уже закрытое.
+   Свободный зикр: d.az.f = {id: сколько}, в награды не идёт; число на счётчике — S.fz = {id: сколько}, сброс его обнуляет, а d.az.f не трогает.
+   Галочка «в статистику»: x.k (0/1) хранится, только если отличается от исходной (AZ_KD). S.az.x — удалённые азкары с галочкой, нужны только статистике.
+   Долгие считаются общим счётом за день: одна полная норма (все долгие по 100) = один максимум, две = два; 50 утром + 50 вечером = одна */
+const AZ_XP=[0,3,12],AZ_RV=5,AZ_SL=['m','e'],AZ_N={m:'Утренние',e:'Вечерние'},AZ_WHEN={m:'утром',e:'вечером'},AZ_LB=['—','Минимум','Максимум'],AZ_MAXN=9999;
+/* Тексты прислал владелец 22.12.2026, перенесены дословно: [сколько раз, оригинал, перевод]. nimaM — утренний вариант nimaE («أصبح» вместо «أمسى») */
+const AZ_T={
+  start:[1,"الْحَمْدُ لِلَّهِ وَحْدَهُ, وَالصَّلَاةُ وَالسَّلَامُ عَلَى مَنْ لَا نَبِيَّ بَعْدَهُ","Хвала одному лишь Аллаху, благословение и мир тому, после кого уже не будет [другого] пророка."],
+  kursi:[1,"أَعُوذُ بِٱللَّهِ مِنَ ٱلشَّيۡطَٰنِ ٱلرَّجِيمِ ﴿ ٱللَّهُ لَآ إِلَـٰهَ إِلَّا هُوَ ٱلْحَىُّ ٱلْقَيُّومُ ۚ لَا تَأْخُذُهُۥ سِنَةٌ وَلَا نَوْمٌ ۚ لَّهُۥ مَا فِى ٱلسَّمَـٰوَٰتِ وَمَا فِى ٱلْأَرْضِ ۗ مَن ذَا ٱلَّذِى يَشْفَعُ عِنْدَهُۥٓ إِلَّا بِإِذْنِهِۦ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَىْءٍۢ مِّنْ عِلْمِهِۦٓ إِلَّا بِمَا شَآءَ ۚ وَسِعَ كُرْسِيُّهُ ٱلسَّمَـٰوَٰتِ وَٱلْأَرْضَ ۖ وَلَا يَـُٔودُهُۥ حِفْظُهُمَا ۚ وَهُوَ ٱلْعَلِىُّ ٱلْعَظِيمُ ﴾","Прибегаю к защите Аллаха от проклятого шайтана. «Аллах — нет бога, кроме Него, Живого, Вседержителя. Не овладевает Им ни дремота, ни сон, и Ему принадлежит то, что в небесах, и то, что на земле. Кто заступится пред Ним, иначе как с Его позволения? Ему известно, что [ждёт] их в будущем и что [было] с ними прежде, а они постигают из Его знания лишь то, что Он пожелает. Подножие Его престола объемлет небеса и землю, и не тяготит Его оберегание их. Поистине, Он — Высокий, Великий»."],
+  ikhlas:[3,"بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ ﴿ قُلْ هُوَ ٱللَّهُ أَحَدٌ ۞ ٱللَّهُ ٱلصَّمَدُ ۞ لَمْ يَلِدْ وَلَمْ يُولَدْ ۞ وَلَمْ يَكُن لَّهُۥ كُفُوًا أَحَدٌ ﴾","Скажи: «Он — Аллах Единый, Аллах, к Которому [все] обращаются со своими нуждами. Не рождал Он и не был рождён, и нет никого, равного Ему»."],
+  falaq:[3,"بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ ﴿ قُلْ أَعُوذُ بِرَبِّ ٱلْفَلَقِ ۞ مِن شَرِّ مَا خَلَقَ ۞ وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ ۞ وَمِن شَرِّ ٱلنَّفَّـٰثَٰتِ فِى ٱلْعُقَدِ ۞ وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ ﴾","Скажи: «Прибегаю к защите Господа рассвета от зла того, что Он создал, от зла ночного мрака, когда он покрывает [всё], от зла дующих на узлы, от зла зависти завистника»."],
+  nas:[3,"بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ ﴿ قُلْ أَعُوذُ بِرَبِّ ٱلنَّاسِ ۞ مَلِكِ ٱلنَّاسِ ۞ إِلَـٰهِ ٱلنَّاسِ ۞ مِن شَرِّ ٱلْوَسْوَاسِ ٱلْخَنَّاسِ ۞ ٱلَّذِى يُوَسْوِسُ فِى صُدُورِ ٱلنَّاسِ ۞ مِنَ ٱلْجِنَّةِ وَٱلنَّاسِ ﴾","Скажи: «Прибегаю к защите Господа людей, Царя людей, Бога людей, от зла искусителя отступающего, который наущает сердца людей [и может быть] из [числа] джиннов или людей»."],
+  mulkM:[1,"أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ, وَالْحَمْدُ لِلَّهِ, لَا إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ, لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ, رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي هَذَا الْيَوْمِ وَخَيرَ مَا بَعْدَهُ, وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِي هَذَا الْيَوْمِ وَشَرِّ مَا بَعْدَهُ, رَبِّ أَعُوذُ بِكَ مِنَ الْكَسَلِ وَسُوءِ الْكِبَرِ, رَبِّ أَعُوذُ بِكَ مِنْ عَذَابٍ فِي النَّارِ وَعَذَابٍ فِي الْقَبْرِ","Мы дожили до утра, и утром власть принадлежит Аллаху, хвала же Аллаху! Нет бога, кроме одного лишь Аллаха, у Которого нет сотоварища; Ему принадлежит владычество, Ему — хвала, и Он всё может. Господь мой! Прошу Тебя о благе этого дня и благе того, что [будет] после него, и прибегаю к Твоей защите от зла этого дня и зла того, что [будет] после него. Господь мой! Прибегаю к Твоей защите от нерадения и злополучия старости. Господь мой! Прибегаю к Твоей защите от мучений в Огне и мучений в могиле."],
+  bikaM:[1,"اللَّهُمَّ بِكَ أَصْبَحْنَا, وَبِكَ أَمْسَيْنَا, وَبِكَ نَحْيَا, وَبِكَ نَمُوتُ وَإِلَيْكَ النُّشُورُ","О Аллах! По [воле] Твоей мы дожили до утра и по [воле] Твоей мы дожили до вечера, по [воле] Твоей мы живём, и по [воле] Твоей умираем, и к Тебе [мы вернёмся после] воскрешения."],
+  sayyid:[1,"اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ, خَلَقْتَنِي وَأَنَا عَبْدُكَ, وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ, أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ, أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ, وَأَبُوءُ بِذَنْبِي فَاغْفِرْ لِي فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ","О Аллах! Ты — Господь мой, и нет бога, кроме Тебя; Ты создал меня, а я — Твой раб, и я буду верен договору, [заключённому] с Тобой, и обещанию, [данному] Тебе, пока у меня хватит сил. Прибегаю к Твоей защите от зла того, что я сделал, признаю милость, оказанную Тобой мне, и признаю грех свой, прости же меня, ибо, поистине, никто не простит грехов, кроме Тебя."],
+  ushhidM:[4,"اللَّهُمَّ إِنِّي أَصْبَحْتُ أُشْهِدُكَ, وَأُشْهِدُ حَمَلَةَ عَرْشِكَ, وَمَلَائِكَتَكَ, وَجَمِيعَ خَلْقِكَ, أَنَّكَ أَنْتَ اللَّهُ لَا إِلَهَ إِلَّا أَنْتَ وَحْدَكَ لَا شَرِيكَ لَكَ, وَأَنَّ مُحَمَّداً عَبْدُكَ وَرَسُولُكَ","О Аллах! Поистине, этим утром я призываю Тебя, тех, кто будет нести Твой трон, [других] Твоих ангелов и всех, кого Ты создал, засвидетельствовать, что Ты — Аллах, и нет бога, кроме одного лишь Тебя, не имеющего сотоварища, и что Мухаммад — Твой раб и Твой посланник."],
+  nimaM:[1,"اللَّهُمَّ مَا أَصْبَحَ بِي مِنْ نِعْمَةٍ أَوْ بِأَحَدٍ مِنْ خَلْقِكَ فَمِنْكَ وَحْدَكَ لَا شَرِيكَ لَكَ, فَلَكَ الْحَمْدُ وَلَكَ الشُّكْرُ","О Аллах! [Все] милости, [плодами которых] этим утром [могу пользоваться] я, как и любое из Твоих созданий, [были оказаны] лишь Тобой, и нет у Тебя сотоварища. Хвала же и благодарность [только] Тебе!"],
+  afini:[3,"اللَّهُمَّ عَافِنِي فِي بَدَنِي, اللَّهُمَّ عَافِنِي فِي سَمْعِي, اللَّهُمَّ عَافِنِي فِي بَصَرِي, لَا إِلَهَ إِلَّا أَنْتَ. اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْكُفْرِ, وَالفَقْرِ, وَأَعُوذُ بِكَ مِنْ عَذَابِ القَبْرِ, لَا إِلَهَ إِلَّا أَنْتَ","О Аллах, убереги [от всего дурного] моё тело, о Аллах, убереги [от всего дурного] мой слух, о Аллах, убереги [от всего дурного] моё зрение — нет бога, кроме Тебя! О Аллах, поистине, я прибегаю к Твоей защите от неверия и бедности и я прибегаю к Твоей защите от мук могилы — нет бога, кроме Тебя!"],
+  hasbi:[7,"حَسْبِيَ اللَّهُ لَا إِلَهَ إِلَّا هُوَ عَلَيْهِ تَوَكَّلْتُ وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ","Достаточно мне Аллаха, помимо Которого нет иного бога; на Него я уповаю, и Он — Господь великого трона."],
+  afwa:[1,"اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي الدُّنْيَا وَالآخِرَةِ, اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ: فِي دِينِي وَدُنْيَايَ وَأَهْلِي, وَمَالِي, اللَّهُمَّ اسْتُرْ عَوْرَاتِي, وَآمِنْ رَوْعَاتِي, اللَّهُمَّ احْفَظْنِي مِنْ بَينِ يَدَيَّ, وَمِنْ خَلْفِي, وَعَنْ يَمِينِي, وَعَنْ شِمَالِي, وَمِنْ فَوْقِي, وَأَعُوذُ بِعَظَمَتِكَ أَنْ أُغْتَالَ مِنْ تَحْتِي","О Аллах! Поистине, я прошу Тебя простить [меня] и избавить [от бедствий] в мире дольнем и в мире вечном. О Аллах! Поистине, я прошу Тебя простить [меня] и избавить [от бедствий] во [всём, что касается] моей религии, моих мирских дел, моей семьи и моего имущества. О Аллах! Скрой мою слабость и огради меня от [всего, что внушает] страх. О Аллах! Защити меня спереди, сзади, справа, слева и сверху, и я прибегаю к защите Твоего величия от того, чтобы оказаться поглощённым [землёй] снизу."],
+  ghayb:[1,"اللَّهُمَّ عَالِمَ الغَيْبِ وَالشَّهَادَةِ فَاطِرَ السَّمَوَاتِ وَالْأَرْضِ, رَبَّ كُلِّ شَيْءٍ وَمَلِيكَهُ, أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا أَنْتَ, أَعُوذُ بِكَ مِنْ شَرِّ نَفْسِي, وَمِنْ شَرِّ الشَّيْطَانِ وَشِرْكِهِ, وَأَنْ أَقْتَرِفَ عَلَى نَفْسِي سُوءاً, أَوْ أَجُرَّهُ إِلَى مُسْلِمٍ","О Аллах, Знающий сокрытое и явное, Творец небес и земли, Господь и Владыка всего! Свидетельствую, что нет бога, кроме Тебя, прибегаю к Твоей защите от зла собственной души, от зла и многобожия шайтана и от того, чтобы причинить зло самому себе или навлечь его на какого-нибудь мусульманина."],
+  bismi:[3,"بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ","С именем Аллаха, с именем Которого ничто не причинит вреда ни на земле, ни на небе, [ведь] Он — Слышащий, Знающий."],
+  raditu:[3,"رَضِيتُ بِاللَّهِ رَبَّاً, وَبِالْإِسْلَامِ دِيناً, وَبِمُحَمَّدٍ - صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ - نَبِيّاً","Доволен я Аллахом как Господом, исламом — как религией и Мухаммадом ﷺ — как Пророком."],
+  hayy:[1,"يَا حَيُّ يَا قَيُّومُ بِرَحْمَتِكَ أَسْتَغِيثُ أَصْلِحْ لِي شَأْنِي كُلَّهُ وَلَا تَكِلْنِي إِلَى نَفْسِي طَرْفَةَ عَيْنٍ","О Живой, о Вседержитель, ищу спасения у Твоего милосердия! Приведи же в порядок все мои дела и не вверяй меня душе моей ни на мгновение!"],
+  fathM:[1,"أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ رَبِّ الْعَالَمِينَ, اللَّهُـمَّ إِنِّي أَسْأَلُكَ خَيْرَ هَذَا الْيَوْمِ: فَتْحَهُ, وَنَصْرَهُ, وَنورَهُ, وَبَرَكَتَهُ, وَهُدَاهُ, وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِيهِ وَشَرِّ مَا بَعْدَهُ","Мы дожили до утра, и утром власть принадлежит Аллаху, Господу миров. О Аллах! Поистине, я прошу Тебя о благе этого дня: о достижении [желаемого] и победе [над врагами, а также] о свете, благословении и руководстве в этот день — и я прибегаю к Твоей защите от зла того, что [случится] этим днем, и зла того, что за ним [последует]."],
+  fitraM:[1,"أَصْبَحْنَا عَلَى فِطْرَةِ الْإِسْلَامِ, وَعَلَى كَلِمَةِ الْإِخْلَاصِ, وَعَلَى دِينِ نَبِيِّنَا مُحَمَّدٍ - صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ - وَعَلَى مِلَّةِ أَبِينَا إِبْرَاهِيمَ, حَنِيفاً مُسْلِماً وَمَا كَانَ مِنَ الْمُشرِكِينَ","Мы встретили утро, придерживаясь ислама, искреннего слова, религии нашего пророка Мухаммада (ﷺ) и религии нашего отца Ибрахима, ханифа, предавшегося [Аллаху] и не относившегося к многобожникам."],
+  subhan:[100,"سُبْحَانَ اللَّهِ وَبِحَمْدِهِ","Пречист Аллах и хвала Ему."],
+  tahlil:[100,"لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ, لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ, وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ","Нет бога, кроме одного лишь Аллаха, у Которого нет сотоварища; Ему принадлежит власть, Ему — хвала, и Он всё может."],
+  adada:[3,"سُبْحَانَ اللَّهِ وَبِحَمْدِهِ: عَدَدَ خَلْقِهِ, وَرِضَا نَفْسِهِ, وَزِنَةَ عَرْشِهِ, وَمِدَادَ كَلِمَاتِهِ","Пречист Аллах, и хвала Ему [столько раз, сколько существует] Его творений, и [столько раз, сколько будет] Ему угодно, и [пусть вес этих славословий и похвал будет равен] весу Его трона, и пусть [количество слов хвалы будет] равно количеству Его слов."],
+  ilman:[1,"اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْماً نَافِعاً, وَرِزْقاً طَيِّباً, وَعَمَلاً مُتَقَبَّلاً","О Аллах! Поистине, я прошу Тебя [наделить меня] полезным знанием, [даровать] благой удел и [указать на] такое дело, которое будет принято."],
+  istighfar:[100,"أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ","Прошу прощения у Аллаха и приношу Ему покаяние."],
+  salawat:[10,"اللَّهُــمَّ صَـلِّ وَسَـلِّمْ عَلَـى نَبِيِّنَـا مُحمَّد","О Аллах! Благослови и приветствуй нашего пророка Мухаммада."],
+  mulkE:[1,"أَمْسَيْنَا وأمْسَى الْمُلْكُ لِلَّهِ, وَالْحَمْدُ لِلَّهِ, لَا إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ, لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ, رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي هَذِهِ اللَّيْلَةِ وَخَيْرَ مَا بَعْدَهَا, وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِي هَذِهِ اللَّيْلَةِ وَ شَرِّ مَا بَعْدَهَا, رَبِّ أَعُوذُ بِكَ مِنَ الْكَسَلِ وَسُوءِ الْكِبَرِ, رَبِّ أَعُوذُ بِكَ مِنْ عَذَابٍ فِي النَّارِ وَعَذَابٍ فِي الْقَبْرِ","Мы дожили до вечера, и вечером власть принадлежит Аллаху, хвала же Аллаху! Нет бога, кроме одного лишь Аллаха, у Которого нет сотоварища; Ему принадлежит владычество, Ему — хвала, и Он всё может. Господь мой! Прошу Тебя о благе этой ночи и благе того, что [будет] после неё, и прибегаю к Твоей защите от зла этой ночи и зла того, что [будет] после неё. Господь мой! Прибегаю к Твоей защите от нерадения и злополучия старости. Господь мой! Прибегаю к Твоей защите от мучений в Огне и мучений в могиле."],
+  bikaE:[1,"اللَّهُمَّ بِكَ أَمْسَيْنَا, وَبِكَ أَصْبَحْنَا, وَبِكَ نَحْيَا, وَبِكَ نَمُوتُ وَإِلَيْكَ الْمَصِيرُ","О Аллах! По [воле] Твоей мы дожили до вечера и по [воле] Твоей мы дожили до утра, по [воле] Твоей мы живём, и по [воле] Твоей умираем, и к Тебе [предстоит] возвращение."],
+  ushhidE:[4,"اللَّهُمَّ إِنِّي أَمْسَيْتُ أُشْهِدُكَ, وَأُشْهِدُ حَمَلَةَ عَرْشِكَ, وَمَلَائِكَتَكَ, وَجَمِيعَ خَلْقِكَ, أَنَّكَ أَنْتَ اللَّهُ لَا إِلَهَ إِلَّا أَنْتَ وَحْدَكَ لَا شَرِيكَ لَكَ, وَأَنَّ مُحَمَّداً عَبْدُكَ وَرَسُولُكَ","О Аллах! Поистине, этим вечером я призываю Тебя, тех, кто будет нести Твой трон, [других] Твоих ангелов и всех, кого Ты создал, засвидетельствовать, что Ты — Аллах, и нет бога, кроме одного лишь Тебя, не имеющего сотоварища, и что Мухаммад — Твой раб и Твой посланник."],
+  nimaE:[1,"اللَّهُمَّ مَا أَمْسَى بِي مِنْ نِعْمَةٍ أَوْ بِأَحَدٍ مِنْ خَلْقِكَ فَمِنْكَ وَحْدَكَ لَا شَرِيكَ لَكَ, فَلَكَ الْحَمْدُ وَلَكَ الشُّكْرُ","О Аллах! [Все] милости, [плодами которых] этим вечером [могу пользоваться] я, как и любое из Твоих созданий, [были оказаны] лишь Тобой, и нет у Тебя сотоварища. Хвала же и благодарность [только] Тебе!"],
+  fathE:[1,"أَمْسَيْنَا وأمْسَى الْمُلْكُ لِلَّهِ رَبِّ الْعَالَمِينَ, اللَّهُـمَّ إِنِّي أَسْأَلُكَ خَيْرَ هَذِهِ اللَّيْلَةِ: فَتْحَهَا وَنَصْرَهَا وَنُورَهَا, وَبَرَكَتَهَا, وَهُدَاهَا, وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِيهَا وَشَرِّ مَا بَعْدَهَا","Мы дожили до вечера, и вечером власть принадлежит Аллаху, Господу миров. О Аллах! Поистине, я прошу Тебя о благе этой ночи: о достижении [желаемого] и победе [над врагами, а также] о свете, благословении и руководстве в эту ночь — и я прибегаю к Твоей защите от зла того, что [случится] этой ночью, и зла того, что за ней [последует]."],
+  fitraE:[1,"أَمْسَيْنَا عَلَى فِطْرَةِ الْإِسْلَامِ, وَعَلَى كَلِمَةِ الْإِخْلَاصِ, وَعَلَى دِينِ نَبِيِّنَا مُحَمَّدٍ - صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ - وَعَلَى مِلَّةِ أَبِينَا إِبْرَاهِيمَ, حَنِيفاً مُسْلِماً وَمَا كَانَ مِنَ الْمُشْرِكِينَ","Мы встретили вечер, придерживаясь ислама, искреннего слова, религии нашего пророка Мухаммада ﷺ и религии нашего отца Ибрахима, ханифа, предавшегося [Аллаху] и не относившегося к многобожникам."],
+  kalimat:[3,"أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ","Прибегаю к защите совершенных слов Аллаха от зла того, что Он создал."]
+};
+const AZ_DEF={m:'start kursi ikhlas falaq nas mulkM bikaM sayyid ushhidM nimaM afini hasbi afwa ghayb bismi raditu hayy fathM fitraM subhan tahlil adada ilman istighfar salawat',e:'start kursi ikhlas falaq nas mulkE bikaE sayyid ushhidE nimaE afini hasbi afwa ghayb bismi raditu hayy fathE fitraE subhan tahlil istighfar kalimat salawat'};
+const azBit=s=>s==='m'?1:2,azOt=s=>s==='m'?'e':'m';
+function azDefList(s){return AZ_DEF[s].split(' ').map(k=>({id:k,n:AZ_T[k][0],p:AZ_T[k][0]>=100?1:0}))}
+function azDef(){return{m:azDefList('m'),e:azDefList('e')}}
+/* Азкары с галочкой «в статистику» по умолчанию: короткие, которые читают много */
+const AZ_KD={istighfar:'Истигфар',subhan:'Субханаллахи ва бихамдихи',tahlil:'Ля иляха илляллаху вахдаху…',salawat:'Салават'};
+const azHas=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
+const azCnt=x=>x.k!==undefined?!!x.k:azHas(AZ_KD,x.id);
+function azSetCnt(x,v){if(!!v===azHas(AZ_KD,x.id))delete x.k;else x.k=v?1:0}
+function azNorm(a){
+  if(!a||typeof a!=='object')return azDef();
+  const o={},rows=L=>{
+    const seen={},out=[];
+    L.forEach(q=>{
+      if(!q||typeof q!=='object')return;
+      const id=sid(q.id,'z'),t=azHas(AZ_T,id)?AZ_T[id]:null,x={id,n:woInt(q.n,1,AZ_MAXN,t?t[0]:1),p:q.p?1:0};
+      if(seen[id])return;
+      if(typeof q.ar==='string'&&(!t||q.ar!==t[1]))x.ar=q.ar.slice(0,5000);
+      if(typeof q.ru==='string'&&(!t||q.ru!==t[2]))x.ru=q.ru.slice(0,5000);
+      if(!t&&!((x.ar||'')+(x.ru||'')).trim())return;
+      if(q.k!==undefined)azSetCnt(x,q.k);
+      seen[id]=1;out.push(x);
+    });
+    return out;
+  };
+  AZ_SL.forEach(s=>{o[s]=Array.isArray(a[s])?rows(a[s]):azDefList(s)});
+  if(Array.isArray(a.x)){const x=rows(a.x);if(x.length)o.x=x}
+  return o;
+}
+const azAll=a=>a.m.concat(a.e,a.x||[]);
+const azKeepIds=a=>new Set(azAll(a).filter(azCnt).map(x=>x.id));
+/* Счётчики {id: сколько} из данных: только целые больше нуля и безопасные id */
+function azNums(c,max,out={}){if(c&&typeof c==='object')for(const id in c){const v=woInt(c[id],0,max,0);if(v&&/^[\w-]+$/.test(id))out[id]=v}return out}
+const FZ_MAX=9999999,fzNorm=a=>azNums(a,FZ_MAX);
+/* Счёт дня. У дней вне окна правки, где всё закрыто, храним только счёт азкаров с галочкой (keep) и свободный: результат лежит в u и l */
+function azDayNorm(a,k,keep){
+  if(!a||typeof a!=='object')return null;
+  const o={m:{},e:{},u:(+a.u||0)&3,l:(+a.l||0)&3},old=k<ad(ds(),-EDIT_BACK);
+  AZ_SL.forEach(s=>{
+    const c=azNums(a[s],AZ_MAXN*2),cut=old&&(o.u&azBit(s))&&o.l===3;
+    for(const id in c)if(!cut||(keep&&keep.has(id)))o[s][id]=c[id];
+  });
+  const f=azNums(a.f,FZ_MAX);if(Object.keys(f).length)o.f=f;
+  return o.u||o.l||o.f||AZ_SL.some(s=>Object.keys(o[s]).length)?o:null;
+}
+const azTx=x=>{const t=AZ_T[x.id]||[1,'',''];return{ar:x.ar!==undefined?x.ar:t[1],ru:x.ru!==undefined?x.ru:t[2]}};
+/* Один и тот же долгий азкар в двух списках узнаём по буквам текста (без огласовок и знаков) */
+const azKey=x=>{const t=azTx(x);return(t.ar||t.ru).normalize('NFC').replace(/[\p{M}ـ]/gu,'').replace(/[^\p{L}\p{N}]+/gu,'').toLowerCase()};
+const azPart=(s,p)=>S.az[s].filter(x=>x.p===p);
+const azGet=(d,s,id)=>(d&&d.az&&d.az[s]&&d.az[s][id])||0;
+/* Долгие одного вида в одном списке: сколько нужно и сколько прочитано */
+function azSum(d,s,key){let n=0,v=0;azPart(s,1).forEach(x=>{if(azKey(x)===key){n+=x.n;v+=azGet(d,s,x.id)}});return{n,v}}
+/* Что показывает счётчик: v из n; own прочитано здесь, o в другом списке; can можно нажимать; more можно начать вторую норму */
+function azView(d,s,x,two){
+  const own=azGet(d,s,x.id);
+  if(!x.p)return{v:Math.min(own,x.n),n:x.n,own,o:0,can:own<x.n,ok:own>=x.n,more:false};
+  const q=azSum(d,azOt(s),azKey(x)),T=own+q.v,all=x.n+q.n;
+  let v,n;
+  if(!q.n){v=own;n=x.n}
+  else if(q.v>=q.n){v=T-q.n;n=x.n}
+  else if(T<x.n||(T===x.n&&!two)){v=T;n=x.n}
+  else{v=T-x.n;n=q.n}
+  v=Math.min(v,n);
+  return{v,n,own,o:q.v,can:v<n&&T<all,ok:v>=n,more:v>=n&&T<all};
+}
+function azCalc(d,u0){
+  const one=s=>{const L=azPart(s,1);return L.length>0&&L.every(x=>{const k=azKey(x),a=azSum(d,s,k);return a.v+azSum(d,azOt(s),k).v>=a.n})};
+  let u=0;
+  AZ_SL.forEach(s=>{const L=azPart(s,0);if(L.length?L.every(x=>azGet(d,s,x.id)>=x.n):one(s))u|=azBit(s)});
+  const uu=u0===undefined?u:u0(u);
+  const both=AZ_SL.every(s=>azPart(s,1).length>0&&azPart(s,1).every(x=>{const k=azKey(x),a=azSum(d,s,k),b=azSum(d,azOt(s),k);return a.v+b.v>=a.n+b.n}));
+  if(both)return{u:uu,l:3};
+  /* Норма одна: сначала тому, у кого закрыты обычные, потом тому, кто набрал её сам, иначе вечеру */
+  const own=s=>azPart(s,1).every(x=>azGet(d,s,x.id)>=x.n),w=s=>(uu&azBit(s)?4:0)+(own(s)?2:0)+(s==='e'?1:0);
+  const c=AZ_SL.filter(one).sort((a,b)=>w(b)-w(a));
+  return{u:uu,l:c.length?azBit(c[0]):0};
+}
+const azPop=n=>(n&1)+(n>>1&1);
+/* add: прибавили (закрытое не открывается, даже если список с тех пор вырос); иначе убавили в списке s */
+function azSync(d,add,s){
+  if(!d.az)return;
+  const old=d.az,c=azCalc(d,u=>add?old.u|u:(old.u&~azBit(s))|(u&azBit(s)));
+  old.u=c.u;old.l=add&&azPop(c.l)<azPop(old.l)?old.l:c.l;
+}
+const azLv=(d,s)=>d&&d.az&&(d.az.u&azBit(s))?((d.az.l&azBit(s))?2:1):0;
+const azXp=d=>d&&d.az&&rvOf(d)>=AZ_RV?AZ_XP[azLv(d,'m')]+AZ_XP[azLv(d,'e')]:0;
+/* Прибавить или убавить один раз. Возвращает true, если счёт изменился */
+function azAdd(k,s,id,by,two){
+  if(!canEdit(k))return false;
+  const x=S.az[s].find(q=>q.id===id);if(!x)return false;
+  const d=ens(k);if(rvOf(d)<AZ_RV)return false;
+  if(by>0?!azView(d,s,x,two).can:!azGet(d,s,id))return false;
+  if(!d.az)d.az={m:{},e:{},u:0,l:0};
+  const v=azGet(d,s,id)+by;if(v>0)d.az[s][id]=v;else delete d.az[s][id];
+  azSync(d,by>0,s);
+  return true;
+}
+function azMove(s,id,to){
+  const L=S.az[s],i=L.findIndex(x=>x.id===id);if(i<0)return false;
+  const x=L[i],same=L.map((q,j)=>q.p===x.p?j:-1).filter(j=>j>=0),at=same.indexOf(i);
+  const j=to==='top'?0:to==='end'?same.length-1:at+to;
+  if(j<0||j>=same.length||j===at)return false;
+  const P=L.filter(q=>q.p===x.p);P.splice(at,1);P.splice(j,0,x);
+  same.forEach((pos,n)=>{L[pos]=P[n]});
+  return true;
+}
+
+/* ---- Статистика азкаров и тахаджуда ---- */
+/* Азкары с галочкой: одинаковые по тексту или id из утра, вечера и удалённых — одна строка. live: есть в списках сейчас */
+function azGroups(){
+  const g=[],keys={},ids={};
+  ['m','e','x'].forEach(s=>(S.az[s]||[]).forEach(x=>{
+    if(!azCnt(x)||ids[x.id])return;
+    const k=azKey(x)||x.id;let q=keys[k];
+    if(!q){q=keys[k]={id:x.id,x,ids:[],live:s!=='x'};g.push(q)}
+    q.ids.push(x.id);ids[x.id]=1;
+  }));
+  return g;
+}
+const azName=x=>{const t=azTx(x),n=x.ru===undefined&&x.ar===undefined&&AZ_KD[x.id]||t.ru||t.ar;return n.length>48?n.slice(0,46).trim()+'…':n};
+/* Серия строгая: пропущенный день обрывает; сегодня ещё не отмечено — не обрывает. ks по порядку */
+function strictRun(ks,t){
+  let run=0,best=0,prev='';
+  ks.forEach(k=>{run=prev&&ad(prev,1)===k?run+1:1;if(run>best)best=run;prev=k});
+  return{best,cur:prev&&prev>=ad(t,-1)?run:0};
+}
+/* Все числа тройками: за 7 дней, за 30 дней (вместе с сегодня), за всё время */
+function azStats(t=ds()){
+  const G=azGroups(),of={},z=()=>[0,0,0],w7=ad(t,-6),w30=ad(t,-29),o={m:[z(),z()],e:[z(),z()],g:G,z:G.map(z),tot:z(),tj:z(),fort:null,run:null};
+  G.forEach((g,i)=>g.ids.forEach(id=>{of[id]=i}));
+  const add=(a,k,n)=>{a[2]+=n;if(k>=w30&&k<=t)a[1]+=n;if(k>=w7&&k<=t)a[0]+=n},both=[],nights=[];
+  Object.keys(S.days).sort().forEach(k=>{
+    const d=S.days[k],rv=rvOf(d);
+    if(d.tj&&rv>=TJ_RV){add(o.tj,k,1);nights.push(k)}
+    if(!d.az||rv<AZ_RV)return;
+    const l=AZ_SL.map(s=>{const v=azLv(d,s);if(v)add(o[s][0],k,1);if(v>1)add(o[s][1],k,1);return v});
+    if(l[0]&&l[1])both.push(k);
+    ['m','e','f'].forEach(s=>{const c=d.az[s];for(const id in c||{})if(of[id]!==undefined){add(o.z[of[id]],k,c[id]);add(o.tot,k,c[id])}});
+  });
+  o.fort=strictRun(both,t);o.run=strictRun(nights,t);
+  return o;
+}
+const nsp=n=>String(n).replace(/\B(?=(\d{3})+$)/g,'\u00a0');
+function azStatRows(){
+  const q=azStats();
+  return`<h3>Азкары и тахаджуд</h3><button class="rw" onclick="azStatOpen()"><span><b>Азкары</b><span class="mu">За 7 дней: утро ${q.m[0][0]} из 7, вечер ${q.e[0][0]} из 7</span></span>${chev()}</button>`+
+  `<div class="cd"><div class="row"><b style="font-size:14px">Тахаджуд</b><span class="mu" style="font-size:12px">за 30 дней ${q.tj[1]}</span></div><div class="stt2" style="margin-top:10px"><div><b>${q.tj[2]}</b><span>всего ночей</span></div><div><b>${q.run.best}</b><span>рекорд подряд</span></div></div>${q.run.cur?`<div class="mu" style="margin-top:8px;font-size:12px">Сейчас подряд: ${q.run.cur}</div>`:''}</div>`;
+}
+function azStatOpen(){
+  const q=azStats(),hd=`<div class="azst mu"><span></span><span>7 дней</span><span>30 дней</span><span>всего</span></div>`,ln=(n,a)=>`<div class="azst"><span>${n}</span>${a.map(v=>`<b>${nsp(v)}</b>`).join('')}</div>`;
+  const G=q.g.map((g,i)=>[g,q.z[i]]).filter(r=>r[0].live||r[1][2]);
+  om(`<b style="font:600 17px/1.25 var(--hf)">Азкары</b>
+  <h3>Минимум закрыт</h3><div class="cd">${hd}${ln('Утро',q.m[0])}${ln('Вечер',q.e[0])}</div>
+  <h3>Максимум закрыт</h3><div class="cd">${hd}${ln('Утро',q.m[1])}${ln('Вечер',q.e[1])}</div>
+  <div class="mu" style="margin:8px 4px 0;font-size:12px">День с максимумом считается и в минимуме. Утро и вечер вместе подряд: сейчас ${q.fort.cur}, рекорд ${q.fort.best}.</div>
+  <h3>Сколько раз прочитано</h3><div class="cd">${G.length?hd+ln('Все вместе',q.tot)+G.map(r=>ln(esc(azName(r[0].x)),r[1])).join(''):'<div class="mu">Пока нет азкаров с галочкой «Учитывать в статистике». Поставить её можно карандашом на странице азкаров.</div>'}</div>
+  <div class="mu" style="margin:8px 4px 0;font-size:12px">Утро, вечер и свободный зикр вместе. Какие азкары считать, выбирается галочкой: страница азкаров, карандаш, нужный азкар.</div>
+  <button class="lvx" onclick="cm()">Закрыть</button>`);
+}
+
+/* ---- Звук на каждые 50: на 50 один удар, на 100 два. Громкость и беззвучный режим: тип звука playback, как у плеера,
+   поэтому iPhone играет его и с выключенным звонком (WebKit: тип playback = категория Playback). Включаем только там, где счёт дойдёт до 50 ---- */
+const azBell=n=>n>0&&n%50===0?(n%100?1:2):0;
+let azAC=null,azACt=0;
+function azSndOn(){
+  if(TS)return;
+  clearTimeout(azACt);
+  try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
+  try{if(!azAC){const A=window.AudioContext||window.webkitAudioContext;if(A)azAC=new A()}if(azAC&&azAC.state!=='running'){const p=azAC.resume();if(p&&p.catch)p.catch(()=>{})}}catch(e){}
+}
+/* Ушли со счётчика: даём звуку дозвучать и отпускаем его, чтобы не мешать музыке и сигналам тренировки */
+function azSndOff(){
+  if(!azAC)return;
+  clearTimeout(azACt);
+  azACt=setTimeout(()=>{try{azAC.suspend().catch(()=>{});if(navigator.audioSession)navigator.audioSession.type=S.wo.cur?'transient':'auto'}catch(e){}},1800);
+}
+function azDing(n){
+  if(TS||!n||!azAC)return;
+  const play=()=>{try{
+    for(let i=0;i<n;i++){
+      const t0=azAC.currentTime+0.02+i*0.32;
+      [[880,.5,.9],[1760,.22,.6],[2640,.1,.35]].forEach(([f,v,len])=>{
+        const o=azAC.createOscillator(),g=azAC.createGain();o.type='sine';o.frequency.value=f;
+        g.gain.setValueAtTime(0.0001,t0);g.gain.exponentialRampToValueAtTime(v,t0+0.008);g.gain.exponentialRampToValueAtTime(0.0001,t0+len);
+        o.connect(g).connect(azAC.destination);o.start(t0);o.stop(t0+len+0.05);
+      });
+    }
+  }catch(e){}};
+  if(azAC.state==='running')play();else try{azAC.resume().then(play,()=>{})}catch(e){}
+}
+
+/* ---- Экран азкаров: отдельная страница поверх «Сегодня» (как режим тренировки). azS живёт только в памяти ---- */
+let azS=null,azLock=null;
+const azIcM='<path d="M9 3H3v6M15 21h6v-6M3 3l7 7M21 21l-7-7"/>';
+const azSeg=l=>`<span class="sg">${[1,2].map(x=>`<i class="${x<=l?'on':''}"></i>`).join('')}</span>`;
+function azRow(d){
+  if(rvOf(d)<AZ_RV)return'';
+  const l=AZ_SL.map(s=>azLv(d,s));
+  return`<button class="tk azr${l[0]||l[1]?' on':''}" data-k="az" onclick="azOpen()"><span><b>Азкары</b><span class="mu">${l[0]===2&&l[1]===2?'Утренние и вечерние прочитаны':'Утренние и вечерние'}</span></span><span class="azl">${AZ_SL.map((s,i)=>`<span class="${l[i]?'on':''}"><small>${s==='m'?'Утро':'Вечер'}</small>${azSeg(l[i])}</span>`).join('')}${chev()}</span></button>`;
+}
+function azEl(id){let e=document.getElementById(id);if(!e){e=document.createElement('div');e.id=id;document.body.appendChild(e)}return e}
+/* День запоминаем при открытии: если полночь наступит во время чтения, счёт останется в том же дне */
+function azOpen(){if(roDay())return;const d=ens(sel);if(rvOf(d)<AZ_RV)return;azS={d:sel,live:sel===ds(),v:'home',s:'m',tr:{},two:{},f:''};azRd()}
+function azClose(){if(!azS)return;azS=null;const e=azEl('az');e.classList.remove('o');e.innerHTML='';fxTile='az';azSndOff();rd()}
+function azGo(v,s){if(!azS)return;azS.v=v;if(s)azS.s=s;azRd();azEl('az').scrollTop=0}
+const azIsOpen=()=>!!azS;
+function azHead(t,back,right){return`<div class="azh"><div class="row"><button class="sq" aria-label="Назад" onclick="${back}">${ico('l')}</button><b>${t}</b>${right||'<span style="width:44px"></span>'}</div>`}
+function azRd(){
+  if(!azS)return;
+  const e=azEl('az'),y=e.scrollTop;
+  e.innerHTML=`<div class="azp">${{home:azHome,pick:azHome,list:azList,edit:azEdit,free:azFree}[azS.v]()}</div>`;
+  e.classList.add('o');e.scrollTop=y;
+}
+function azProg(d,s){
+  const U=azPart(s,0),L=azPart(s,1),f=a=>a.filter(x=>azView(d,s,x,azS&&azS.two[s+x.id]).ok).length;
+  return{u:f(U),un:U.length,l:f(L),ln:L.length};
+}
+function azHome(){
+  const d=peek(azS.d),pick=azS.v==='pick';
+  let h=azHead(pick?'Что изменить?':'Азкары',pick?"azGo('home')":'azClose()',pick?'':`<button class="sq" aria-label="Изменить списки азкаров" onclick="azGo('pick')"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${EI_P.pen}</svg></button>`)+`</div>`;
+  if(azS.d!==ds())h+=`<div class="mu" style="text-align:center;margin:8px 0">${fd(azS.d)}</div>`;
+  h+=AZ_SL.map(s=>{
+    const l=azLv(d,s),p=azProg(d,s);
+    return`<button class="azc${!pick&&l?' on':''}" onclick="azGo('${pick?'edit':'list'}','${s}')">${`<span class="sti"><svg viewBox="0 0 24 24" aria-hidden="true">${EI_P[s==='m'?'sun':'moon']}</svg></span>`}<span><b>${AZ_N[s]}</b><span class="mu">${pick?`Обычных ${p.un}, долгих ${p.ln}`:`Обычные ${p.u} из ${p.un} · долгие ${p.l} из ${p.ln}`}</span>${pick?'':`<span class="azq">${azSeg(l)}<span>${l?AZ_LB[l]+' · +'+AZ_XP[l]:'Ещё не закрыто'}</span></span>`}</span>${chev()}</button>`;
+  }).join('');
+  if(!pick){const n=Object.values((d.az&&d.az.f)||{}).reduce((a,v)=>a+v,0);
+    h+=`<button class="azc" onclick="azGo('free')"><span class="sti"><svg viewBox="0 0 24 24" aria-hidden="true">${EI_P.rep}</svg></span><span><b>Свободный зикр</b><span class="mu">${n?'За день '+nsp(n)+' '+plu(n,['раз','раза','раз']):'Без нормы и предела'}</span></span>${chev()}</button>`}
+  if(!pick)h+=`<div class="mu" style="margin:16px 4px">Обычные закрывают минимум (+${AZ_XP[1]}), обычные вместе с долгими — максимум (+${AZ_XP[2]}). Утро и вечер считаются отдельно.<br><br>Долгие можно растянуть на день: 50 раз утром и 50 вечером — это одна норма и один максимум. По 100 утром и вечером — два.<br><br>Свободный зикр награды не даёт, но идёт в статистику и ачивки.</div>`;
+  return h;
+}
+/* Свободный зикр: азкары с галочкой, счёт без предела */
+const azFreeIds=()=>azGroups().filter(g=>g.live).map(g=>g.id);
+function azFree(){
+  const d=peek(azS.d),L=azGroups().filter(g=>g.live);
+  return azHead('Свободный зикр',"azGo('home')")+`</div>`+(L.length?L.map(g=>{const n=S.fz[g.id]||0,q=azGet(d,'f',g.id),t=azTx(g.x);
+    return`<button class="azc" data-fz="${g.id}" onclick="azFull('${g.id}',1)"><span class="azfc">${nsp(n)}</span><span><b>${esc(azName(g.x))}</b>${t.ar?`<span class="azea" dir="rtl" lang="ar">${esc(t.ar)}</span>`:''}<span class="mu">${q?'За день '+nsp(q):'За день пока нет'}</span></span>${chev()}</button>`}).join(''):'<div class="cd mu" style="margin-top:12px">Здесь будут азкары с галочкой «Учитывать в статистике». Поставить её можно карандашом на странице азкаров.</div>')+
+  `<div class="mu" style="margin:16px 4px">Выбери азкар и считай без предела. На 50 прозвучит один удар, на 100 два, и так дальше по кругу. Сброс обнуляет счётчик, прочитанное в статистике остаётся.</div><button class="bt n" style="width:100%" onclick="azSndOn();azDing(1)">Проверить звук</button>`;
+}
+function fzAdd(k,id,by){
+  if(!canEdit(k))return false;
+  const d=ens(k);if(rvOf(d)<AZ_RV)return false;
+  const n=(S.fz[id]||0)+by,q=azGet(d,'f',id)+by;
+  if(n<0||q<0||n>FZ_MAX)return false;
+  if(!d.az)d.az={m:{},e:{},u:0,l:0};
+  if(!d.az.f)d.az.f={};
+  if(q)d.az.f[id]=q;else delete d.az.f[id];
+  if(!Object.keys(d.az.f).length)delete d.az.f;
+  if(n)S.fz[id]=n;else delete S.fz[id];
+  return true;
+}
+function fzReset(){
+  const id=azS&&azS.fr&&azS.f;if(!id||!S.fz[id])return;
+  ask('Сбросить счётчик на ноль? Прочитанное останется в статистике.',()=>{delete S.fz[id];save();if(azS&&azS.f===id)azFRd()},null,'Сбросить');
+}
+function azHeadIn(d,s){
+  const p=azProg(d,s),l=azLv(d,s),a=p.un+p.ln;
+  return`<div class="row" style="margin-top:8px"><span class="mu">Обычные ${p.u} из ${p.un} · долгие ${p.l} из ${p.ln}</span><span class="azq" style="margin:0">${azSeg(l)}<span>${l?'+'+AZ_XP[l]:''}</span></span></div><div class="bar"><i style="width:${a?(p.u+p.l)/a*100:0}%"></i></div>`;
+}
+function azCard(d,s,x){
+  const t=azTx(x),v=azView(d,s,x,azS.two[s+x.id]),no=azPart(s,x.p).indexOf(x)+1,op=azS.tr[x.id];
+  let note='';
+  if(x.p&&v.o){
+    note=`${s==='m'?'Утром':'Вечером'} ${v.own}, ${AZ_WHEN[azOt(s)]} ${v.o}`;
+    if(v.ok&&v.own+v.o<x.n*2&&v.more)note+='. Вместе это одна норма';
+  }
+  return`<div class="cd azi${v.ok?' ok':''}" data-az="${x.id}"><div class="row"><span class="mu">${no}</span><span class="mu">${x.n} ${plu(x.n,['раз','раза','раз'])}</span></div>
+  ${t.ar?`<div class="azar" dir="rtl" lang="ar">${esc(t.ar)}</div>`:''}
+  ${t.ru?(t.ar?`<button class="aztb" aria-expanded="${op?'true':'false'}" onclick="azTr('${x.id}')">${op?'Скрыть перевод':'Перевод'}</button>${op?`<div class="azru">${esc(t.ru)}</div>`:''}`:`<div class="azru">${esc(t.ru)}</div>`):''}
+  <div class="azb"><button class="sq" aria-label="Отменить одно нажатие" onclick="azTap('${x.id}',-1)"${v.own?'':' disabled'}>−</button><button class="bt azn ${v.ok?'g':'n'}" onclick="azTap('${x.id}',1)"${v.can?'':' disabled'} aria-label="Прочитал, ${v.v} из ${v.n}">${v.ok?'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>':''}<b>${v.v}</b><span>из ${v.n}</span></button><button class="sq azbg" aria-label="Увеличить: счётчик на весь экран" onclick="azFull('${x.id}')"${v.can?'':' disabled'}><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${azIcM}</svg><span>Увеличить</span></button></div>
+  ${note?`<div class="mu" style="margin-top:8px">${note}</div>`:''}${v.more?`<button class="ghost" style="margin-top:8px" onclick="azTwo('${x.id}')">Начать вторую норму</button>`:''}</div>`;
+}
+function azList(){
+  const s=azS.s,d=peek(azS.d),sec=(p,t,r)=>{const L=azPart(s,p);return`<h3 class="row"><span>${t}</span><span class="mu">${r}</span></h3>`+(L.length?L.map(x=>azCard(d,s,x)).join(''):'<div class="mu" style="margin:0 4px">Пока пусто. Добавить можно через карандаш.</div>')};
+  return azHead(AZ_N[s]+' азкары',"azGo('home')")+`<div id="azhi">${azHeadIn(d,s)}</div></div>`+sec(0,'Обычные','минимум +'+AZ_XP[1])+sec(1,'Долгие','максимум +'+AZ_XP[2])+`<button class="bt n" style="width:100%;margin-top:16px" onclick="azGo('home')">Назад к выбору</button>`;
+}
+/* После нажатия меняем только эту карточку: страница не прыгает */
+function azUp(id){
+  const s=azS.s,d=peek(azS.d),x=S.az[s].find(q=>q.id===id),c=[...document.querySelectorAll('#az .azi')].find(q=>q.dataset.az===id);
+  if(c&&x)c.outerHTML=azCard(d,s,x);
+  const h=$('#azhi');if(h)h.innerHTML=azHeadIn(d,s);
+}
+function azTr(id){azS.tr[id]=!azS.tr[id];azUp(id)}
+function azTwo(id){azS.two[azS.s+id]=1;azUp(id)}
+function azTap(id,by){
+  if(!azS)return false;
+  const s=azS.s,b=AZ_SL.map(q=>azLv(S.days[azS.d],q));
+  if(!canEdit(azS.d)){toast('Этот день уже закрыт для правки');return false}
+  if(!azAdd(azS.d,s,id,by,azS.two[s+id]))return false;
+  const d=S.days[azS.d];
+  /* Начал читать до полуночи и закончил после — это не правка задним числом */
+  if(!(azS.live&&azS.d<ds()))markEdit(d,azS.d);
+  save();
+  const x=S.az[s].find(q=>q.id===id);
+  if(by>0&&x.n>=50){azSndOn();azDing(azBell(azView(d,s,x,azS.two[s+id]).v))}
+  if(!azS.f)azUp(id);
+  if(by>0)AZ_SL.forEach((q,i)=>{const l=azLv(d,q);if(l>b[i])toast(AZ_N[q]+': '+AZ_LB[l].toLowerCase()+' закрыт, +'+AZ_XP[l])});
+  return true;
+}
+
+/* ---- Счётчик на весь экран: считает касание в любом месте, кроме двух кнопок вверху ---- */
+let azLast=0;
+/* fr: свободный зикр, без предела и со сбросом */
+function azFull(id,fr){
+  if(!azS)return;
+  azS.f=id;azS.fr=fr?1:0;const e=azEl('azf');azLast=0;
+  if(fr||S.az[azS.s].find(q=>q.id===id).n>=50)azSndOn();
+  e.innerHTML=`<div class="azft"><button class="bt n" onclick="azFUndo()">−1</button>${fr?'<button class="bt n" onclick="fzReset()">Сбросить</button>':''}<button class="bt n" onclick="azFClose()">Свернуть</button></div><div class="azfb"></div>`;
+  e.onpointerdown=v=>{if(v.target.closest('button'))return;v.preventDefault();azFTap()};
+  /* iPhone разрешает включить звук только на отпускание пальца: если его прервал звонок или блокировка, вернётся со следующим нажатием */
+  e.onpointerup=()=>{if(azAC&&azS&&azS.f&&azAC.state!=='running')azSndOn()};
+  e.classList.add('o');azFRd();azWake();
+}
+/* Два касания почти одновременно (ладонь, второй палец) — это одно нажатие */
+function azFTap(now=Date.now()){
+  if(!azS||!azS.f||now-azLast<90)return;
+  if(!(azS.fr?fzTap(1):azTap(azS.f,1)))return;
+  azLast=now;azFRd(1);
+}
+function fzTap(by){
+  if(!canEdit(azS.d)){toast('Этот день уже закрыт для правки');return false}
+  if(!fzAdd(azS.d,azS.f,by))return false;
+  if(!(azS.live&&azS.d<ds()))markEdit(S.days[azS.d],azS.d);
+  save();
+  if(by>0)azDing(azBell(S.fz[azS.f]||0));
+  return true;
+}
+function azFUndo(){if(azS&&azS.f&&(azS.fr?fzTap(-1):azTap(azS.f,-1)))azFRd()}
+function azFRd(pop){
+  const e=azEl('azf'),fr=azS.fr,g=fr&&azGroups().find(q=>q.id===azS.f),x=fr?g.x:S.az[azS.s].find(q=>q.id===azS.f),d=S.days[azS.d],t=azTx(x),n=S.fz[azS.f]||0,day=azGet(d,'f',azS.f);
+  const v=fr?{v:n,ok:false,own:n&&day}:azView(d,azS.s,x,azS.two[azS.s+x.id]);
+  e.classList.toggle('ok',v.ok);
+  const B=e.querySelectorAll('.azft button');B[0].disabled=!v.own;if(fr)B[1].disabled=!n;
+  const b=e.querySelector('.azfb');
+  b.innerHTML=`<div class="azfa"${t.ar?' dir="rtl" lang="ar"':''}>${esc(t.ar||t.ru)}</div><div class="azfn"${v.v>99?` style="font-size:min(${v.v>99999?13:v.v>9999?16:v.v>999?21:28}vw,140px)"`:''}>${v.v}</div><div class="azfs">${fr?'за день '+nsp(day):v.ok?'Готово. Больше не считаю':'из '+v.n}</div>${fr?'':`<div class="bar"><i style="width:${v.v/v.n*100}%"></i></div>`}`;
+  if(pop&&motionOK())b.querySelector('.azfn').animate({transform:['scale(1.08)','none']},{duration:140,easing:'ease-out'});
+}
+function azFClose(){const id=azS&&azS.f,fr=azS&&azS.fr;if(azS){azS.f='';azS.fr=0}const e=azEl('azf');e.classList.remove('o','ok');e.innerHTML='';azSleep();azSndOff();if(fr)azRd();else if(id)azUp(id)}
+async function azWake(){
+  if(TS||!azS||!azS.f||document.hidden)return;
+  try{if(navigator.wakeLock&&(!azLock||azLock.released))azLock=await navigator.wakeLock.request('screen');if(!azS||!azS.f)azSleep()}catch(e){}
+}
+function azSleep(){try{if(azLock)azLock.release()}catch(e){}azLock=null}
+
+/* ---- Правка списков ---- */
+function azEdit(){
+  const s=azS.s;
+  const sec=(p,t)=>{const L=azPart(s,p);return`<h3 class="row"><span>${t}</span><span class="mu">${L.length}</span></h3>`+L.map((x,i)=>{const q=azTx(x);return`<div class="cd aze"><button class="azeb" onclick="azForm('${x.id}')">${q.ar?`<span class="azea" dir="rtl" lang="ar">${esc(q.ar)}</span>`:''}<span class="mu azer">${esc(q.ru||'Без перевода')}</span><span class="mu" style="color:var(--a)">${x.n} ${plu(x.n,['раз','раза','раз'])}${azCnt(x)?' · в статистике':''} · изменить</span></button><span class="azem"><button class="sq" aria-label="Выше" onclick="azMv('${x.id}',-1)"${i?'':' disabled'}>↑</button><button class="sq" aria-label="Ниже" onclick="azMv('${x.id}',1)"${i<L.length-1?'':' disabled'}>↓</button></span></div>`}).join('')+`<button class="ghost" onclick="azForm('',${p})">+ Добавить в ${p?'долгие':'обычные'}</button>`};
+  return azHead('Изменить: '+AZ_N[s].toLowerCase(),"azGo('pick')")+`</div>`+sec(0,'Обычные')+sec(1,'Долгие')+`<button class="bt n" style="width:100%;margin-top:24px" onclick="azReset()">Вернуть исходный список</button>`;
+}
+function azMv(id,to){if(azMove(azS.s,id,to)){save();azRd()}}
+function azForm(id,p=0){
+  const s=azS.s,x=id?S.az[s].find(q=>q.id===id):{id:'',n:p?100:1,p};if(!x)return;
+  const t=id?azTx(x):{ar:'',ru:''},seg=(f,o,v)=>`<div class="segc" data-f="${f}" data-v="${v}" style="margin:4px 0 0">${o.map(q=>`<button class="${String(q[0])===String(v)?'on':''}" data-k="${q[0]}" onclick="azSegTap(this)">${q[1]}</button>`).join('')}</div>`;
+  om(`<div class="azfm"><b>${id?'Изменить азкар':'Новый азкар'} · ${AZ_N[s].toLowerCase()}</b>
+  <label class="mu">Оригинал на арабском<textarea class="in azin" rows="4" dir="rtl" lang="ar" data-f="ar">${esc(t.ar)}</textarea></label>
+  <label class="mu">Перевод<textarea class="in" rows="3" data-f="ru">${esc(t.ru)}</textarea></label>
+  <label class="mu">Сколько раз<input class="in" type="number" inputmode="numeric" min="1" max="${AZ_MAXN}" data-f="n" value="${x.n}"></label>
+  <div class="mu" style="margin-top:12px">Раздел</div>${seg('p',[[0,'Обычные'],[1,'Долгие']],x.p)}
+  <div class="mu" style="margin-top:12px">Место в разделе</div>${seg('to',(id?[['','Не менять']]:[]).concat([['top','В начало'],['end','В конец']]),id?'':'end')}
+  <div class="strow" style="margin-top:12px"><span>Учитывать в статистике<span class="mu" style="display:block;font-size:12px;margin-top:2px">Сколько раз прочитан, плюс появится в свободном зикре</span></span><button class="tgl${id&&azCnt(x)?' on':''}" role="switch" data-f="k" aria-checked="${id&&azCnt(x)?'true':'false'}" aria-label="Учитывать в статистике" onclick="this.setAttribute('aria-checked',this.classList.toggle('on'))"></button></div>
+  <button class="bt" style="width:100%;margin-top:16px" onclick="azFormSave(this,'${x.id}')">Сохранить</button>
+  ${id?`<button class="bt r" style="width:100%;margin-top:8px" onclick="azDel('${x.id}')">Удалить азкар</button>`:''}</div>`);
+}
+function azSegTap(b){const g=b.parentNode;g.dataset.v=b.dataset.k;[...g.children].forEach(q=>q.classList.toggle('on',q===b))}
+/* Возвращает текст ошибки или пустую строку */
+function azPut(s,id,o){
+  const ar=String(o.ar||'').trim(),ru=String(o.ru||'').trim(),n=+o.n,p=+o.p?1:0;
+  if(!ar&&!ru)return'Впиши текст азкара';
+  if(!Number.isInteger(n)||n<1||n>AZ_MAXN)return'Сколько раз: целое число от 1 до '+AZ_MAXN;
+  const L=S.az[s];let x=id?L.find(q=>q.id===id):null;
+  if(id&&!x)return'Этого азкара уже нет в списке';
+  if(!x){x={id:uid('z')};L.push(x)}
+  else if(x.p!==p){L.splice(L.indexOf(x),1);L.push(x)}
+  const t=AZ_T[x.id];
+  x.n=n;x.p=p;
+  if(t&&ar===t[1])delete x.ar;else x.ar=ar.slice(0,5000);
+  if(t&&ru===t[2])delete x.ru;else x.ru=ru.slice(0,5000);
+  /* Галочка общая для этого азкара во всех списках: статистика складывает утро и вечер */
+  if(o.k!==undefined){azSetCnt(x,o.k);const key=azKey(x);azAll(S.az).forEach(q=>{if(q.id===x.id||azKey(q)===key)azSetCnt(q,o.k)})}
+  if(o.to)azMove(s,x.id,o.to);
+  return'';
+}
+/* Список изменился: если непрочитанного больше не осталось, день закрывается. Уже закрытое не открывается */
+function azAfterEdit(){if(azS&&canEdit(azS.d))azSync(ens(azS.d),true);save();azRd()}
+function azFormSave(btn,id){
+  const b=btn.closest('.azfm'),f=q=>b.querySelector('[data-f="'+q+'"]');
+  const e=azPut(azS.s,id,{ar:f('ar').value,ru:f('ru').value,n:f('n').value,p:f('p').dataset.v,to:f('to').dataset.v,k:f('k').classList.contains('on')});
+  if(e)return toast(e);
+  cm();azAfterEdit();toast(id?'Азкар изменён':'Азкар добавлен');
+}
+/* Азкар с галочкой, которого больше нет ни в одном списке, помним в S.az.x: прочитанное остаётся в статистике */
+function azRemove(s,id){
+  const x=S.az[s].find(q=>q.id===id);if(!x)return;
+  S.az[s]=S.az[s].filter(q=>q!==x);
+  if(azCnt(x)&&!azAll(S.az).some(q=>q.id===id))(S.az.x=S.az.x||[]).push(x);
+}
+function azDel(id){ask('Удалить этот азкар из списка «'+AZ_N[azS.s]+'»?',()=>{azRemove(azS.s,id);azAfterEdit()},()=>azForm(id))}
+/* Исходные азкары встают на свои места, добавленные владельцем остаются в конце */
+function azResetList(s){S.az[s]=azDefList(s).concat(S.az[s].filter(x=>!AZ_T[x.id]))}
+function azReset(){ask('Вернуть исходный список? Исходные азкары, их порядок и количество станут как вначале. Добавленные тобой останутся.',()=>{azResetList(azS.s);azAfterEdit()},null,'Вернуть')}
+
 /* Сжатие и распаковка бэкапа (DPV4) */
 function packBackup(state){
   const s=norm(state);
@@ -1718,7 +2237,7 @@ function packBackup(state){
     const c=(d.c||[]).filter(x=>x.t||x.l);
     const hasM=d.m&&Object.keys(d.m).length>0;
     /* С v0.0.12: 11-й элемент строки дня — новые поля (намаз, суннаты, мечеть, причина отдыха) */
-    const x={};['nv','nz','sn','ms','rr','rt'].forEach(f=>{if(d[f])x[f]=d[f]});
+    const x={};['nv','nz','sn','ms','tj','rr','rt','az'].forEach(f=>{if(d[f])x[f]=d[f]});
     /* Версию правил храним, только если она не 1: так старые строки не растут */
     if(rvOf(d)>1)x.rv=rvOf(d);
     const hasX=Object.keys(x).length>0;
@@ -1729,7 +2248,7 @@ function packBackup(state){
     }
     days[k]=row;
   }
-  const payload={v:4,d:dict,sk:s.sk,days,buys:s.buys,wishes:s.wishes,ex:s.ex,att:s.att,logs:s.logs,preds:s.preds,geoSummaries:s.geoSummaries,bk:s.bk,up:s.up,goal:s.goal,screen:s.screen,ach:s.ach,achLastOpened:s.achLastOpened||'',anti:s.anti,chal:s.chal,wo:woPack(s.wo),settings:s.settings};
+  const payload={v:4,d:dict,sk:s.sk,days,buys:s.buys,wishes:s.wishes,ex:s.ex,att:s.att,logs:s.logs,preds:s.preds,geoSummaries:s.geoSummaries,bk:s.bk,up:s.up,goal:s.goal,screen:s.screen,ach:s.ach,achLastOpened:s.achLastOpened||'',anti:s.anti,chal:s.chal,wo:woPack(s.wo),az:s.az,fz:s.fz||{},settings:s.settings};
   return 'DPV4:'+JSON.stringify(payload);
 }
 
@@ -1764,7 +2283,7 @@ function unpackBackup(raw){
         m:Object.assign({},row[9]||{})
       };
       const x=row[10];
-      if(x&&typeof x==='object'&&!Array.isArray(x))['nv','nz','sn','ms','rr','rt','rv'].forEach(f=>{if(x[f]!==undefined)days[k][f]=x[f]});
+      if(x&&typeof x==='object'&&!Array.isArray(x))['nv','nz','sn','ms','tj','rr','rt','rv','az'].forEach(f=>{if(x[f]!==undefined)days[k][f]=x[f]});
     }
     return norm(Object.assign({},p,{days}));
   }
@@ -1820,7 +2339,7 @@ function ens(k){
   let d=S.days[k];
   if(!d){
     const E=exs(),n=Math.floor(pd(k)/864e5);
-    d=S.days[k]={r:{},c:[{t:'',l:0}],n:'',rest:0,nb:bids(),pk:E.length?[0,1,2].map(i=>E[(n*3+i)%E.length].id).filter((v,i,a)=>a.indexOf(v)===i):[],m:{},fj:0,cl:'',ed:0,nv:1,nz:0,sn:0,ms:0,rr:'',rt:'',rv:RV};
+    d=S.days[k]={r:{},c:[{t:'',l:0}],n:'',rest:0,nb:bids(),pk:E.length?[0,1,2].map(i=>E[(n*3+i)%E.length].id).filter((v,i,a)=>a.indexOf(v)===i):[],m:{},fj:0,cl:'',ed:0,nv:1,nz:0,sn:0,ms:0,tj:0,rr:'',rt:'',rv:RV};
   }
   if(!d.c||!d.c.length)d.c=[{t:'',l:0}];
   if(!d.r)d.r={};
@@ -1829,10 +2348,10 @@ function ens(k){
 }
 
 /* Прошлый день вне окна правки только показываем, запись о нём не создаём */
-function peek(k){return S.days[k]||{r:{},c:[{t:'',l:0}],n:'',rest:0,nb:bids(),pk:[],m:{},fj:0,cl:'',ed:0,nv:1,nz:0,sn:0,ms:0,rr:'',rt:'',rv:RV}}
+function peek(k){return S.days[k]||{r:{},c:[{t:'',l:0}],n:'',rest:0,nb:bids(),pk:[],m:{},fj:0,cl:'',ed:0,nv:1,nz:0,sn:0,ms:0,tj:0,rr:'',rt:'',rv:RV}}
 
-/* Награда за намаз нового вида (суннаты и мечеть) и за отжимания */
-const nmXp=d=>d&&d.nv?(SN_XP[d.sn]||0)+(d.ms?MS_XP:0):0;
+/* Награда за намаз нового вида (суннаты, мечеть, тахаджуд) и за отжимания */
+const nmXp=d=>d&&d.nv?(SN_XP[d.sn]||0)+(d.ms?MS_XP:0)+(d.tj&&rvOf(d)>=TJ_RV?TJ_XP:0):0;
 const puXp=d=>{const pu=Math.max(0,+(d&&d.m&&d.m.workout&&d.m.workout.pushups)||0);return Math.min(PU_MAX,Math.floor(pu/PU_STEP))};
 /* Уровень намаза для старых проверок и ачивок: все 5 кружков = Мин, с суннатами минимум = Сред, максимум = Макс */
 function nmSync(d){
@@ -1841,7 +2360,7 @@ function nmSync(d){
 }
 
 function st(d){
-  const z={bo:0,bx:0,relBx:0,e:0,ex:0,xp:0,coinXp:0,bc:0,nb:0,nbl:[],ok:0,gr:0,b2:0,nmx:0,pux:0};
+  const z={bo:0,bx:0,relBx:0,e:0,ex:0,xp:0,coinXp:0,bc:0,nb:0,nbl:[],ok:0,gr:0,b2:0,nmx:0,pux:0,azx:0};
   if(!d)return z;
   const nb=d.nb||bids(),R=d.r||{},nv=!!d.nv;
   let bx=0,relBx=0,bc=0,e=0,ex=0;
@@ -1858,13 +2377,13 @@ function st(d){
   const bo=nbc.length>0&&bc===nbc.length;
   /* Бонус +2 за закрытую базу (в днях нового вида без намаза) */
   const b2=bo?2:0;
-  const nmx=nmXp(d),pux=puXp(d);
-  relBx+=nmx;
-  const xp=bx+b2+ex+nmx+pux;
+  const nmx=nmXp(d),pux=puXp(d),azx=azXp(d);
+  relBx+=nmx+azx;
+  const xp=bx+b2+ex+nmx+pux+azx;
   const coinXp=S&&S.settings&&!S.settings.coinsForReligion?Math.max(0,xp-relBx):xp;
   /* rest: 1 бесплатный щадящий, 2 «Полный день отдыха», 3 «Выходной от допов» (засчитывается только с закрытой базой) */
   const rz=d.rest===1||d.rest===2||(d.rest===3&&bo)?1:0;
-  return{rv:rvOf(d),bo,bx,relBx,e,ex,xp,coinXp,bc,nb:nbc.length,nbl:nb,rz,ok:bo||rz?1:0,gr:(bo&&e>=3)||rz?1:0,b2,nmx,pux};
+  return{rv:rvOf(d),bo,bx,relBx,e,ex,xp,coinXp,bc,nb:nbc.length,nbl:nb,rz,ok:bo||rz?1:0,gr:(bo&&e>=3)||rz?1:0,b2,nmx,pux,azx};
 }
 
 /* Правило «подряд» для дней: 1 пропуск не обрывает, 2 подряд обрывают; rest:1 сохраняет серию без инкремента, rest:2 не обрывает */
@@ -2133,13 +2652,15 @@ function askNo(){const b=askBack;askFn=askBack=null;if(b)b();else cm()}
 function toast(m){if(TS)return;const e=document.createElement('div');e.className='ti';e.textContent=m;$('#ts').appendChild(e);setTimeout(()=>e.remove(),3200)}
 function om(h){$('#mb').innerHTML='<button class="mbx" aria-label="Закрыть" onclick="cm()">✕</button>'+h;$('#ov').classList.add('o')}let rdOnClose=0;function cm(){$('#ov').classList.remove('o');if(rdOnClose){rdOnClose=0;rd()}}
 
-/* Намаз: 5 кружков, под ними суннаты (по кругу) и мечеть */
+/* Намаз: 5 кружков, под ними суннаты мин / макс (одно из двух), мечеть и тахаджуд */
 function nmRow(n,sub,d){
   const nz=d.nz||0,old=!d.nv&&(d.r.namaz||0),cnt=NZ_NAMES.filter((_,j)=>nz&(1<<j)).length,done=cnt===5;
   const circ=NZ_NAMES.map((nm,j)=>{const on=!!(nz&(1<<j));return`<button class="nzc${on?' on':''}" onclick="tgNz(${j})" aria-label="${nm}"><i></i><span>${nm}</span></button>`}).join('');
   let h=`<div class="nzbox${done?' on':''}"><div class="row"><b style="font-size:16px">${esc(n)}</b><span class="mu" style="font-weight:600">${done?'все 5 ✓':cnt+' из 5'}</span></div>${sub?`<div class="mu" style="font-size:12px">${esc(sub)}</div>`:''}<div class="nzrow">${circ}</div>`;
   if(old)h+=`<div class="mu" style="margin-top:2px">Старая отметка этого дня: ${LB[old]}. Тап по кружку переведёт день на новый вид.</div>`;
-  h+=`<div class="nz2"><button class="bt ${d.sn?'g':'n'}" onclick="tgSn();snHint()">Суннаты${d.sn?': '+SN_LB[d.sn]:''}</button><button class="bt ${d.ms?'g':'n'}" onclick="tgMs()">${d.ms?'Мечеть ✓':'Мечеть'}</button></div>`;
+  /* Четыре равные кнопки; тахаджуд — в днях правил v6 */
+  const nb=(on,f,t,xp)=>`<button class="bt ${on?'g':'n'}" aria-pressed="${on?'true':'false'}" onclick="${f}"><b>${t}</b><small>+${xp}</small></button>`;
+  h+=`<div class="nz2">${nb(d.sn===1,'tgSn(1)','Суннаты мин',SN_XP[1])}${nb(d.sn===2,'tgSn(2)','Суннаты макс',SN_XP[2])}${nb(d.ms,'tgMs()','Мечеть',MS_XP)}${rvOf(d)>=TJ_RV?nb(d.tj,'tgTj()','Тахаджуд',TJ_XP):''}</div>`;
   if(S.settings.fajrTrack)h+=`<button class="bt ${d.fj?'g':'n'} sm" style="width:100%;margin-top:8px" onclick="tgFajr()">${d.fj?'🌅 Фаджр вовремя ✓':'🌅 Фаджр вовремя?'}</button>`;
   return h+`</div>`;
 }
@@ -2161,12 +2682,11 @@ function lvOpen(i){
   om(`<div style="padding:4px 4px 6px"><b style="display:block;font:600 17px/1.25 var(--hf)">${esc(x.n)}</b><span class="mu" style="font-size:13px">${sel===ds()?'Сколько сделал сегодня?':'Сколько сделал в этот день?'}${rvOf(d)>=3?' · награды уровней складываются':''}</span></div>`+[1,2,3].map(k=>`<button class="lvo${k===l?' on':''}" onclick="lvSet('${i}',${k})"><b>${['','Минимум','Средне','Максимум'][k]}${k>1&&rvOf(d)>=3?`<small>${X.slice(1,k+1).map(nf).join(' + ')}</small>`:''}</b><span>+${nf(lvX(X,k,d))} XP</span></button>`).join('')+`<button class="lvx" onclick="${l?`lvSet('${i}',0)`:'cm()'}">${l?'Снять отметку':'Закрыть'}</button>`);
 }
 function lvSet(i,l){if(roDay())return;const d=ens(sel);if(i==='workout'&&rvOf(d)>=2)return;d.r[i]=l;fxTile=l?i:'';markEdit(d);save();cm();rd()}
-function snHint(){if(TS||!canEdit(sel))return;const v=peek(sel).sn||0;toast(v?'Суннаты: '+SN_LB[v]+(v<2?' · ещё раз — '+SN_LB[v+1]:' · ещё раз — снять'):'Суннаты сняты')}
-function tgSn(){
+function tgSn(v){
   if(roDay())return;
   const d=ens(sel);
   if(!d.nv){d.nv=1;d.nz=0;delete d.r.namaz}
-  d.sn=((d.sn||0)+1)%3;
+  d.sn=d.sn===v?0:v;
   nmSync(d);markEdit(d);save();rd();
 }
 function tgMs(){
@@ -2175,6 +2695,15 @@ function tgMs(){
   if(!d.nv){d.nv=1;d.nz=0;delete d.r.namaz}
   d.ms=d.ms?0:1;
   nmSync(d);markEdit(d);save();rd();
+}
+function tgTj(){
+  if(roDay())return;
+  const d=ens(sel);if(rvOf(d)<TJ_RV)return;
+  const wasNew=!!d.nv;
+  if(!d.nv){d.nv=1;d.nz=0;delete d.r.namaz;nmSync(d)}
+  d.tj=d.tj?0:1;
+  /* Как и кружки намаза: отметка за прошлый день не ставит «правку задним числом» (просьба владельца) */
+  if(!(wasNew&&sel<ds()))markEdit(d);save();rd();
 }
 /* Отжимания под тренировкой: поля читаем из своего блока, без id */
 function puBox(d,k){
@@ -2359,7 +2888,7 @@ function hd(){
   const risk=g.run>0&&!st(S.days[t]).ok&&!st(S.days[ad(t,-1)]).ok;
   /* «Осталось N дел» — только подсказка по базе сегодняшнего дня, на расчёт не влияет */
   const dT=S.days[t],sT=st(dT),left=dT?sT.nb-sT.bc:bids().filter(i=>i!=='namaz').length;
-  const leftT=left>0?'Осталось '+left+' '+plu(left,['дело','дела','дел'])+' в базе':'База на сегодня закрыта';
+  const leftT=dT&&!sT.nb||!dT&&!left?'База пока пустая':left>0?'Осталось '+left+' '+plu(left,['дело','дела','дел'])+' в базе':'База на сегодня закрыта';
   /* beta.17: строки недели и дня недели наверху нет (день и дата есть в переключателе дня ниже) */
   return`<div class="topr"><span id="ck" hidden></span><span></span>${pills(g)}</div>
   <div class="hero"><button class="lvh" onclick="openLv()">${med(100,g.ri+1,1,38,'РАНГ')}<span style="min-width:0"><h1>${esc(r[1])}</h1><span class="mu" style="display:block;margin-top:5px">${g.xp} XP${nx?' · до «'+esc(nx[1])+'» ещё '+r1(nx[0]-g.xp):''}</span><span style="display:block;margin-top:8px;color:var(--a);font-weight:600;font-size:14px">${leftT}</span></span></button><div class="s10">${[...Array(10)].map((_,i)=>`<i class="${i<Math.floor(pc/10)?'on':''}"></i>`).join('')}</div></div>
@@ -2380,15 +2909,17 @@ function vT(){
   ${metaBadges.length?`<div style="display:flex;justify-content:center;flex-wrap:wrap;gap:6px;margin:2px 0 8px">${metaBadges.join('')}</div>`:''}`+(scrDue()?`<button class="ban" onclick="openScrDue()">📱 Внеси экранное время за прошлую неделю<span>YouTube и Instagram, минуты из «Экранного времени» iPhone. Тап, чтобы открыть сверку.</span></button>`:'')+gb(G());
   h+=fs;
   const nbL=d.nb||[];
-  if(nbL.includes('namaz')){const x=S.sk.find(q=>q.id==='namaz')||{n:'Намаз',a:''};h+=tk('namaz',d.r.namaz||0,x.n,x.a,d)}
-  h+=`<h3 class="row"><span>База</span><span class="mu">${s.bc} из ${s.nb}${s.b2?' · бонус +2 ✓':''}</span></h3><div class="bgrid">`;
+  /* v0.0.31: сверху азкары, намаз между базой и допами */
+  h+=azRow(d);
+  h+=`<h3 class="row"><span>База</span><span class="mu">${s.nb?`${s.bc} из ${s.nb}`:''}${s.b2?' · бонус +2 ✓':''}</span></h3>`+(s.nb||!isT?'':obEmpty())+`<div class="bgrid">`;
   nbL.filter(i=>i!=='namaz').forEach(i=>{const x=S.sk.find(q=>q.id===i)||{n:i,a:''};h+=tk(i,d.r[i]||0,x.n,x.a,d,1)});
-  h+=`</div></fieldset><button class="bt n" style="width:100%;margin:2px 0 0" onclick="tb('r')">Купить время</button>`+fs;
+  h+=`</div></fieldset>${scrOn()?`<button class="bt n" style="width:100%;margin:2px 0 0" onclick="tb('r')">Купить время</button>`:''}`+fs;
+  if(nbL.includes('namaz')){const x=S.sk.find(q=>q.id==='namaz')||{n:'Намаз',a:''};h+='<div style="height:16px"></div>'+tk('namaz',d.r.namaz||0,x.n,x.a,d)}
   const E=S.sk.filter(x=>x.t==='e'&&(x.on||d.r[x.id])),pk=d.pk||[];
-  h+=`<h3 class="row"><span>Допы дня</span><span class="mu">${s.e} из 3</span></h3>`+E.filter(x=>all||pk.includes(x.id)||d.r[x.id]).map(x=>tk(x.id,d.r[x.id]||0,x.n,x.a,d)).join('')+`<button class="ghost" onclick="ta()">${all?'Скрыть остальные':'Показать все направления'}</button>`;
-  h+=`<h3>Фокус и свои задачи</h3><div class="cd"><div class="row"><b style="font-size:16px">Фокус</b><button class="bt n sm" onclick="openDirDetail('custom')">📊 ${focusTag?esc(focusTag):'Журнал'}</button></div>`;
+  h+=`<div data-gd="ex"><h3 class="row"><span>Допы дня</span><span class="mu">${s.e} из 3</span></h3>`+E.filter(x=>all||pk.includes(x.id)||d.r[x.id]).map(x=>tk(x.id,d.r[x.id]||0,x.n,x.a,d)).join('')+`<button class="ghost" onclick="ta()">${all?'Скрыть остальные':'Показать все направления'}</button></div>`;
+  h+=`<div data-gd="fo"><h3>Фокус и свои задачи</h3><div class="cd"><div class="row"><b style="font-size:16px">Фокус</b><button class="bt n sm" onclick="openDirDetail('custom')">📊 ${focusTag?esc(focusTag):'Журнал'}</button></div>`;
   d.c.forEach((c,i)=>{h+=`<div style="margin-top:12px${i?';border-top:1px solid var(--ln);padding-top:12px':''}"><div class="row" style="gap:6px"><input class="in" placeholder="Своя задача: книга, поручение, проект…" value="${esc(c.t)}" oninput="ct(${i},this.value)"><button class="sq" title="Удалить строку" aria-label="Удалить строку" onclick="delRow(${i})">✕</button></div><div class="cgrid">${[1,2,3,4,5,6,7].map(l=>`<button class="bt ${c.l===l?'g':'n'} sm" onclick="cc(${i},${l})">${CL[l]}<br><span>${String(CX[l]).replace('.',',')} 🪙</span></button>`).join('')}</div></div>`});
-  h+=`<button class="ghost" style="margin-top:12px" onclick="ca()">+ ещё строка</button></div><h3>Итог дня</h3><textarea class="in" rows="3" placeholder="Что сделал, что понял…" oninput="cn(this.value)">${esc(d.n||'')}</textarea>
+  h+=`<button class="ghost" style="margin-top:12px" onclick="ca()">+ ещё строка</button></div></div><h3>Итог дня</h3><textarea data-gd="it" class="in" rows="3" placeholder="Что сделал, что понял…" oninput="cn(this.value)">${esc(d.n||'')}</textarea>
   </fieldset>`;
   return h;
 }
@@ -2596,7 +3127,7 @@ function vPw(){
   const dm=k=>(+k.slice(8))+' '+MN[+k.slice(5,7)-1],rng=pw.slice(5,7)===e.slice(5,7)?(+pw.slice(8))+' – '+dm(e):dm(pw)+' – '+dm(e);
   let h=`<div class="wnav"><button class="sq" aria-label="Прошлая неделя" onclick="pwGo(-1)">${ico('l')}</button><b>${rng}</b><button class="sq" aria-label="Следующая неделя" onclick="pwGo(1)"${cur?' disabled':''}>${ico('r')}</button></div>`;
   h+=`<div class="cd"><b style="font-size:14px">Как прошла неделя</b><div class="wd7">${W.c.map((x,i)=>`<span>${names[i]}<i class="${x.k>t?'f':x.c}${x.k===t?' td':''}"></i></span>`).join('')}</div><div class="st3"><div><b>${W.g}</b><span>${plu(W.g,['зелёный день','зелёных дня','зелёных дней'])}</span></div><div><b>${nf(W.x)}</b><span>XP за неделю</span></div><div><b>${bo}/7</b><span>база закрыта</span></div></div></div>`;
-  h+=`<div class="cd"${due?' style="border-color:var(--a)"':''}><div class="row"><b style="font-size:14px">Экранное время${scrNeedWk()===pw?nDot('p.w.scr'):''}</b>${due?'<span style="font-size:12px;font-weight:600;color:var(--a)">Пора сверить</span>':wr.entered?'<span style="font-size:12px;font-weight:600;color:var(--mu)">Сверено</span>':''}</div><div class="mu" style="margin-top:6px;font-size:12px">Бесплатно ${nf(FREE_WEEK/60)} часов за неделю на каждое приложение</div>`+
+  if(scrOn())h+=`<div class="cd"${due?' style="border-color:var(--a)"':''}><div class="row"><b style="font-size:14px">Экранное время${scrNeedWk()===pw?nDot('p.w.scr'):''}</b>${due?'<span style="font-size:12px;font-weight:600;color:var(--a)">Пора сверить</span>':wr.entered?'<span style="font-size:12px;font-weight:600;color:var(--mu)">Сверено</span>':''}</div><div class="mu" style="margin-top:6px;font-size:12px">Бесплатно ${nf(FREE_WEEK/60)} часов за неделю на каждое приложение</div>`+
   (wr.entered?`<div class="st3" style="grid-template-columns:1fr 1fr;margin-top:10px"><div><b style="font-size:17px">${hm(wr.video)}</b><span>YouTube</span></div><div><b style="font-size:17px">${hm(wr.social)}</b><span>Instagram</span></div></div><div class="mu" style="margin-top:8px;font-size:12px">Списано ${wr.fee||0} монет</div>`:'')+
   `<button class="bt${due?'':' n'}" style="width:100%;margin-top:10px" onclick="sw=pw;openSundayReview()">${wr.entered?'Открыть обзор недели':'Сверить неделю'}</button></div>`;
   if(skOn('geopolitics')){const gt=String(S.geoSummaries[pw]||''),gd=geoNeedWk()===pw;
@@ -2616,6 +3147,7 @@ function vPs(){
   for(let i=0;i<56;i++){const k=ad(m0,i),d=S.days[k],s=st(d);hm+=`<i style="background:${k>t?'transparent':s.rz?'var(--b)':s.gr?'var(--a)':s.ok?'var(--a2)':d&&s.xp>0?'var(--r)':'var(--tr)'}"></i>`}
   {const W=met.workout,pc=Math.min(100,W.maxSet/PU_GOAL*100);
   h+=`<h3 class="row"><span>Отжимания</span><span class="mu">за месяц ${W.pushupsMonth}</span></h3><div class="cd"><div class="stt2"><div><b>${W.pushupsTotal}</b><span>за всё время</span></div><div><b>${W.maxSet} / ${PU_GOAL}</b><span>рекорд за подход</span></div></div><div class="bar" style="margin-top:12px"><i style="width:${pc}%"></i></div><div class="mu" style="margin-top:6px;font-size:12px">${W.maxSet>=PU_GOAL?'Цель 100 за подход достигнута 🏆':'До цели 100 за подход: '+(PU_GOAL-W.maxSet)}</div></div>`}
+  h+=azStatRows();
   h+=`<h3>8 недель</h3><div class="cd"><div class="hm">${hm}</div><div class="lg"><span><i style="background:var(--a)"></i>база + 3 допа</span><span><i style="background:var(--a2)"></i>только база</span><span><i style="background:var(--b)"></i>отдых</span><span><i style="background:var(--r)"></i>база не закрыта</span><span><i style="background:var(--tr)"></i>пусто</span></div></div>`;
   const M=[['7 дней серии',g.best>=7],['30 дней серии',g.best>=30],['Неделя в плане (5 зелёных)',g.gwk>=1],['4 недели в плане',g.gwk>=4],['Идеальная база: всё на Макс',g.pf],['День на 25+ XP',g.mxd>=25]];
   return h+`<h3 class="row"><span>Вехи</span><span class="mu">${M.filter(q=>q[1]).length} из ${M.length}</span></h3><div class="cd">${M.map(q=>`<div class="chk${q[1]?' ok':''}"><i>${q[1]?ico('ok','','width:15px;height:15px;stroke-width:2.6'):''}</i>${q[0]}</div>`).join('')}</div>`;
@@ -2628,7 +3160,25 @@ let sw=mon(ds()),pend2=null;
 const bp=(k,n)=>n>2?0:[[5,10,15],[8,16,24]][k==='video'?0:1][n];
 const tdb=()=>S.buys.filter(b=>b.category==='screen'&&b.d===ds()).length;
 const rcnt=(wk=mon(ds()))=>S.buys.filter(b=>b.real&&mon(b.d)===wk).length;
-const isStrictLocked=(wk=mon(ds()))=>!!(S.settings.strict&&S.screen.weeks[ad(wk,-7)]&&S.screen.weeks[ad(wk,-7)].hitCap);
+/* beta.20: учёт экранного времени можно выключить (S.settings.scrOn). S.screen.off — отрезки, когда он был выключен ({a с какого дня, b по какой, '' = до сих пор}):
+   за эти недели нет ни напоминаний, ни «Забытой сверки», ни условий испытания месяца. Уже сверенные недели и списания не меняются */
+const scrOn=()=>!(S&&S.settings&&S.settings.scrOn===false);
+const scrSkip=wk=>((S.screen&&S.screen.off)||[]).some(o=>o.a<=ad(wk,6)&&(!o.b||o.b>wk));
+const scrOffAll=wk=>((S.screen&&S.screen.off)||[]).some(o=>o.a<=wk&&(!o.b||o.b>=ad(wk,7)));
+function scrSet(on,t=ds()){
+  if(on===scrOn())return;
+  const L=S.screen.off=S.screen.off||[],l=L[L.length-1];
+  S.settings.scrOn=on;
+  if(!on){L.push({a:t,b:''});return}
+  if(l&&!l.b){
+    /* Выключил и включил в тот же день — как будто не трогал */
+    if(l.a>=t)L.pop();
+    else{l.b=t;if(!Object.keys(S.screen.weeks).length)S.screen.startMon=mon(t)}
+  }
+  if(!L.length)delete S.screen.off;
+}
+function scrTog(){scrSet(!scrOn());sw=defWeek();save();rd();toast(scrOn()?'Экранное время учитывается':'Экранное время больше не учитывается')}
+const isStrictLocked=(wk=mon(ds()))=>!!(scrOn()&&S.settings.strict&&S.screen.weeks[ad(wk,-7)]&&S.screen.weeks[ad(wk,-7)].hitCap);
 
 const avgInc=()=>{
   const v=Object.keys(S.days).sort().map(k=>st(S.days[k]).coinXp).filter(x=>x>0).slice(-14);
@@ -2772,8 +3322,8 @@ function vR(){
   /* Бета: кнопка цены золотая, если хватает; если нет — тёмная «ещё N» */
   const pb=(cost,ok,on,lack)=>`<button class="bt price"${ok?'':' disabled'} onclick="${on}">${ok?cost:lack||cost}</button>`;
   let h=`<div class="hero" style="display:flex;align-items:center;gap:14px">${med(84,COIN_G)}<div><div class="mu" style="font-weight:600">У тебя монет</div><div class="big">${g.coins}</div><div class="mu" style="font-size:12px;margin-top:2px">${strictOff?'🔒 Реальные траты на этой неделе закрыты режимом строгости':'Реальных трат за неделю: '+rc+' из '+S.settings.realCap}</div></div></div>`+gb(g)+`<button class="bt n" style="width:100%;margin-bottom:4px" onclick="gm()">${S.goal?'Изменить цель-копилку':'Закрепить цель-копилку'}</button>`;
-  h+=`<h3 class="row"><span>Время в экране · блок 15 мин</span><span class="mu">${n} из 3</span></h3><div class="cd">`;
-  h+=[['video','Видео (YouTube)'],['social','Ленты (Instagram)']].map((q,i)=>{const p=bp(q[0],n),ok=p&&g.coins>=p;return`<div class="irow"${i?' style="border-top:1px solid var(--ln);margin-top:10px;padding-top:10px"':''}><span><b>${q[1]}</b><span class="mu">${p?'дальше дороже':'лимит 3 блока на сегодня'}</span></span>${p?pb(p,ok,`bs('${q[0]}')`,'ещё '+(p-g.coins)):'<button class="bt price" disabled>—</button>'}</div>`}).join('')+`</div>`;
+  if(scrOn()){h+=`<h3 class="row"><span>Время в экране · блок 15 мин</span><span class="mu">${n} из 3</span></h3><div class="cd">`;
+  h+=[['video','Видео (YouTube)'],['social','Ленты (Instagram)']].map((q,i)=>{const p=bp(q[0],n),ok=p&&g.coins>=p;return`<div class="irow"${i?' style="border-top:1px solid var(--ln);margin-top:10px;padding-top:10px"':''}><span><b>${q[1]}</b><span class="mu">${p?'дальше дороже':'лимит 3 блока на сегодня'}</span></span>${p?pb(p,ok,`bs('${q[0]}')`,'ещё '+(p-g.coins)):'<button class="bt price" disabled>—</button>'}</div>`}).join('')+`</div>`}
   [...new Set(SHOP.map(s=>s[5]))].forEach(c=>{
     h+=`<h3>${c}</h3><div class="cd">`;
     h+=SHOP.filter(s=>s[5]===c).map((s,i)=>{
@@ -3137,6 +3687,7 @@ function AC(){
     L.push(o);
   });
 
+  const azq=azStats(t);
   addA([
     ['ar_words','Корнеплод','prof','[метр]',[100,300,800,1500],[0,1,2,3],'слов',met.words.arabic,0,'Слов в активе по арабскому','Арабский'],
     ['ar_jahiz','Сам себе Аль-Джахиз','prof','[журн]',[1,2,3,4],[1,2,3,4],'уровн.',arJahiz,0,'Текст 15/40 предл. без ошибок (оценка ≥4)','Арабский'],
@@ -3200,6 +3751,14 @@ function AC(){
     ['fc_deep','Глубокая вода','prof','[метр]',[1,10,50],[0,1,2],'сессий',met.custom.sessions90,0,'Сумма фокус-сессий 90+ мин','Фокус'],
     ['fc_3h','Трёхчасовой поток','prof','[метр]',[1,10],[2,3],'дней',focus3hDays,0,'Дни с суммарным фокусом ≥180 мин','Фокус'],
 
+    ['az_m','Хранитель утра','az','[авто]',[7,30,100,200,365],[0,1,2,3,4],'дней',azq.m[0][2],0,'Дни, когда утренние азкары закрыты хотя бы на минимум'],
+    ['az_e','Хранитель вечера','az','[авто]',[7,30,100,200,365],[0,1,2,3,4],'дней',azq.e[0][2],0,'Дни, когда вечерние азкары закрыты хотя бы на минимум'],
+    ['az_fort','Неприступная крепость','az','[авто]',[7,30,100,200,365],[0,1,2,3,4],'дней подряд',azq.fort.best,0,'И утренние, и вечерние азкары закрыты дни подряд, без пропусков'],
+    ['az_full','Полной мерой','az','[авто]',[10,50,150,365],[1,2,3,4],'раз',azq.m[1][2]+azq.e[1][2],0,'Утренние или вечерние азкары закрыты на максимум'],
+    ['az_zikr','Не умолкающий в зикре','az','[авто]',[5000,25000,50000,100000,200000],[0,1,2,3,4],'раз',azq.tot[2],0,'Сколько раз прочитаны азкары с галочкой «Учитывать в статистике»'],
+    ['tj_n','Стоящий в ночи','az','[авто]',[1,10,40,100,200],[0,1,2,3,4],'ночей',azq.tj[2],0,'Ночи с тахаджудом'],
+    ['tj_run','Пока мир спит','az','[авто]',[3,7,14,30],[1,2,3,4],'ночей подряд',azq.run.best,0,'Тахаджуд ночь за ночью, без пропусков'],
+
     ['sc_noshorts','Неделя без шортсов ♻️','screen','[экран]',[1,2,3,4],[0,1,2,3],'уровн.',nsStage,1,'Ленты ≤50%/25%/10% от старта, 4 нед. подряд ≤25%','Экран',nsTrigs],
     ['sc_word','Сдержал слово','screen','[экран]',[1,4,12,26],[0,1,2,3],'недель подряд',wordBest,0,'Сверенные недели подряд в лимите без списаний','Экран'],
     ['sc_half','Полсуток на обратной стороне','screen','[экран]',[1,2,3,4,5],[0,1,2,3,4],'уровн.',halfStage,0,'Средний экран без рабочих ≤6ч · ≤5ч · ≤4ч · ≤3ч · ≤2ч/день','Экран'],
@@ -3259,7 +3818,7 @@ function chalEval(ym,L){
   const P=(lbl,v,need)=>({lbl,v:r1(v),need,ok:v>=need});
   let parts=[],any=false,need=[],endOnly=false;
   switch(idx){
-    case 0:{const ws=sunWeeks();parts=[P('Зелёных дней (дни отдыха не в счёт)',green(),25),P('Недель в лимите экрана',okScr(ws),ws.length)];break}
+    case 0:{const ws=sunWeeks().filter(w=>!scrSkip(w));parts=[P('Зелёных дней (дни отдыха не в счёт)',green(),25)];if(ws.length)parts.push(P('Недель в лимите экрана',okScr(ws),ws.length));break}
     case 1:need=['quran'];any=true;parts=[P('Хатм в журнале',logs('quran',['khatm']),1),P('Страниц повторения',sum('quran','pagesRep'),15)];break;
     case 2:need=['python'];parts=[P('Задач по Python',sum('python','tasks'),30),P('Проект или скрипт в журнале',logs('python',['project_done','auto_script']),1)];break;
     case 3:{const ls=['arabic','turkish','german'].filter(skOn);need=ls.length?[]:['arabic'];
@@ -3267,7 +3826,7 @@ function chalEval(ym,L){
     case 4:{need=['workout'];const ws=weeksBy(m=>inM(m)&&inM(ad(m,6)));
       const okW=ws.filter(m=>[0,1,2,3,4,5,6].filter(i=>{const d=D(ad(m,i));return d&&d.r&&d.r.workout>0}).length>=5).length;
       parts=[P('Отжиманий',sum('workout','pushups'),2000),P('Полных недель с ≥5 тренировками',okW,ws.length)];break}
-    case 5:{endOnly=true;const ws=sunWeeks();parts=[P('Недель без перерасхода',okScr(ws),ws.length),P('Ни одного купленного блока экрана',S.buys.some(b=>b.category==='screen'&&inM(b.d))?0:1,1)];break}
+    case 5:{endOnly=true;const ws=sunWeeks().filter(w=>!scrSkip(w));if(!ws.length)need=['_scr'];parts=[P('Недель без перерасхода',okScr(ws),ws.length),P('Ни одного купленного блока экрана',S.buys.some(b=>b.category==='screen'&&inM(b.d))?0:1,1)];break}
     case 6:{need=['geopolitics'];let run=0,best=0;
       weeksBy(inM).forEach(w=>{if(((S.geoSummaries||{})[w]||'').trim().length>=300){run++;if(run>best)best=run}else run=0});
       parts=[P('Недельных сводок подряд',best,4),P('Досье на ≥4',atts.filter(a=>a.skId==='geopolitics'&&a.kind==='Досье по стране'&&attG(a)>=4).length,5),P('Новых прогнозов',(S.preds||[]).filter(p=>inM(p.dateCreated)).length,3)];break}
@@ -3326,6 +3885,8 @@ function antiList(){
   /* Серия из need дней после from: день отдыха и незаконченное сегодня не обрывают и не засчитываются */
   const runAfter=(from,pred,need)=>{let run=0;for(let c=ad(from,1);c<=t;c=ad(c,1)){const d=S.days[c];if(pred(d)){run++;if(run>=need)return{d:c,v:run}}else if(c!==t&&!st(d).rz)run=0}return{d:'',v:run}};
   const W=(S.screen&&S.screen.weeks)||{};
+  /* beta.20: пока учёт экрана выключен, открытые анти-ачивки про экран не показываются: искупить их было бы нельзя */
+  const noScr=!scrOn();
   const scrBuy=wk=>S.buys.some(b=>b.category==='screen'&&mon(b.d)===wk);
 
   /* 1. Цифровой срыв */
@@ -3334,6 +3895,7 @@ function antiList(){
     const w=W[wk];
     if(!w||!w.entered||ad(wk,6)<S0||!(w.allowance>0)||!(w.excess>0.5*7*w.allowance))return;
     const fix=wks.find(x=>x>wk&&W[x]&&W[x].entered&&W[x].excess===0&&!scrBuy(x));
+    if(noScr&&!fix)return;
     add('scr',wk,ad(wk,6),'неделя с '+fdm(wk),fix?ad(fix,6):'');
   });
 
@@ -3389,12 +3951,13 @@ function antiList(){
     const ent=wk=>!!(W[wk]&&W[wk].entered);
     const lateOver=wk=>t>ad(wk,7*SCR_BACK+6);
     for(let wk=start;lateOver(wk);wk=ad(wk,7)){
-      if(ad(wk,6)<S0||ent(wk))continue;
+      if(ad(wk,6)<S0||ent(wk)||scrSkip(wk))continue;
       let run=0,fix='';
       for(let x=ad(wk,7);x<=t;x=ad(x,7)){
         if(ent(x)){run++;if(run>=4){fix=ad(x,6);break}}
-        else if(lateOver(x))run=0;
+        else if(lateOver(x)&&!scrSkip(x))run=0;
       }
+      if(noScr&&!fix)continue;
       add('sverka',wk,ad(wk,7*SCR_BACK+7),'неделя с '+fdm(wk),fix,run+'/4');
     }
   }
@@ -3463,7 +4026,7 @@ function renderChal(L){
   const e=chalEval(ym,L),rec=S.chal&&S.chal[ym],pts=chalPtsFor(ym);
   const cal=CH_NAMES.map((n,i)=>`<div${i===e.idx?' style="color:var(--tx);font-weight:600"':''}>${['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'][i]}: ${esc(n)}</div>`).join('');
   let h=`<h3 class="row"><span>Испытание месяца</span>${e.skip?'':`<span class="mu">${rec?'пройдено':'осталось '+e.left+' дн.'}</span>`}</h3><div class="cd" style="border-color:${rec?'var(--g)':'var(--a)'}"><div class="row"><b style="font-size:16px">${esc(e.n)}</b><span class="row" style="gap:6px"><span class="chip">${rec?'✅ ':''}+${pts} ОС</span>${ib()}</span></div><div class="inf"><div>${esc(CH_ABOUT[e.idx])}</div><div class="mu" style="margin-top:6px">Одно испытание на календарный месяц, каждый год то же самое. Первое прохождение +60 ОС, повтор в другой год +25. Если нужное направление выключено, месяц пропускается без награды и без минуса.</div><div class="mu" style="margin-top:6px">${cal}</div></div>`;
-  if(e.skip)h+=`<div class="mu" style="margin-top:6px">Направление для этого испытания выключено. Месяц пропускается без награды и без минуса.</div>`;
+  if(e.skip)h+=`<div class="mu" style="margin-top:6px">То, что нужно для этого испытания, выключено. Месяц пропускается без награды и без минуса.</div>`;
   else{
     if(e.any)h+=`<div class="mu" style="margin-top:4px">Достаточно одного из условий</div>`;
     h+=e.parts.map(p=>{const w=p.need?Math.min(100,p.v/p.need*100):100;return`<div class="row" style="margin-top:10px;font-size:14px"><span>${p.ok?'✅ ':''}${esc(p.lbl)}</span><span style="font-weight:600${p.ok?';color:var(--g)':''}">${p.v} из ${p.need}</span></div><div class="bar"><i style="width:${Math.max(2,w)}%${p.ok?';background:var(--g)':''}"></i></div>`}).join('');
@@ -3517,7 +4080,7 @@ function ev(){
       changed=true;
       if(nw++<2){
         if(newS>prev.s){
-          toast(TI[l.ti[newS-1]]+' '+l.n+': '+l.st[newS-1]+' '+l.u);
+          toast(TI[l.ti[newS-1]]+' '+l.n+': '+l.st[newS-1]+' '+unitFor(l.st[newS-1],l.u));
         }else if(l.rep&&newCount>prev.count){
           const curTi=l.ti[Math.max(0,newS-1)];
           toast(TI[curTi]+' '+l.n+' (×'+newCount+', +'+PT[curTi]+' ОС)');
@@ -3546,6 +4109,13 @@ const ABOUT={
   omb:'День, когда отмечены вся база и все включённые допы. Работает, если включено 5 допов или больше.',
   piggy:'Умение копить. Серебро: на счету 300 🪙 и 14 дней подряд без покупок. Золото: 1000 🪙 и 30 дней подряд. Штраф за экран покупкой не считается.',
   goal_done:'Купил желание из магазина и за 5 дней до этого не покупал время в экране. Даёт очки за каждое такое желание.',
+  az_m:'Утро, начатое с поминания Аллаха. Считаются все дни с закрытыми утренними азкарами, минимум или максимум. Подряд не обязательно.',
+  az_e:'День, завершённый поминанием Аллаха. Считаются все дни с закрытыми вечерними азкарами, минимум или максимум. Подряд не обязательно.',
+  az_fort:'Защита с двух сторон: утром и вечером, день за днём. Пропустил утро или вечер, и счёт начинается заново, но рекорд остаётся. Щадящий день серию не держит.',
+  az_full:'Прочитаны и обычные, и долгие. Утро и вечер считаются отдельно, за день можно закрыть два.',
+  az_zikr:'Все прочитанные азкары с галочкой: утренние, вечерние и свободный зикр вместе.',
+  tj_n:'Ночи, когда ты встал ради намаза, пока никто не видит. Подряд не обязательно.',
+  tj_run:'Тахаджуд несколько ночей подряд. Пропущенная ночь обрывает счёт, но рекорд остаётся. Щадящий день серию не держит.',
   sc_noshorts:'Отказ от лент. Неделя сравнивается с твоим стартовым замером Instagram: в 2 раза меньше, в 4 раза меньше, в 10 раз меньше, и 4 недели подряд в 4 раза меньше.',
   sc_word:'Сверенные недели подряд, когда ни одно приложение не вышло за бесплатный лимит и не было штрафа. Недели замера не считаются.',
   sc_half:'Сколько в среднем за день телефон занят не работой. Нужно вписывать общее время телефона в сверке. Ступени: 6, 5, 4, 3 и 2 часа в день.',
@@ -3622,7 +4192,8 @@ function achTg(k,b){
   if(gh)b.textContent=achOpen[k]?'Скрыть':b.dataset.all;else b.classList.toggle('op',achOpen[k]);
 }
 function vA(){
-  const L=AC(),antiL=antiList();let pts=chalPts()+antiPts(),unlockedLines=0;
+  /* Учёт экрана выключен: ачивки про экран видны, только если уже получены */
+  const L=AC().filter(l=>scrOn()||(l.cat!=='screen'&&l.id!=='sun')||normAchEntry(S.ach[l.id]).s>0),antiL=antiList();let pts=chalPts()+antiPts(),unlockedLines=0;
   L.forEach(l=>{
     const o=normAchEntry(S.ach[l.id]);
     if(o.s>0)unlockedLines++;
@@ -3646,9 +4217,11 @@ function vA(){
   h+=renderAnti(antiL);
   h+=`<h3 class="row"><span>Дисциплина: общие</span><span class="mu">${genList.length}</span></h3>`+genList.slice(0,4).map(renderAchCard).join('')+(genList.length>4?`<div class="more${achOpen.gen?' o':''}">${genList.slice(4).map(renderAchCard).join('')}</div><button class="ghost" style="margin-bottom:4px" data-all="Показать все ${genList.length}" onclick="achTg('gen',this)">${achOpen.gen?'Скрыть':'Показать все '+genList.length}</button>`:'');
   h+=`<h3>Остальные разделы</h3>`;
+  const ibList=achSort(L.filter(x=>x.cat==='az'));
+  h+=sec('az','Азкары и тахаджуд',ibList.length,ibList.map(renderAchCard).join(''));
   h+=sec('dir','По направлениям: базовые',dirList.length,dirList.map(renderAchCard).join(''));
   h+=sec('prof','Профильные по направлениям',profList.length,profGroups);
-  h+=sec('scr','Экранное время и цифровая среда',scrList.length,scrList.map(renderAchCard).join(''));
+  if(scrList.length)h+=sec('scr','Экранное время и цифровая среда',scrList.length,scrList.map(renderAchCard).join(''));
   h+=sec('sec','Тайные ачивки',secUnlocked+' из '+secList.length,secList.map(renderAchCard).join(''));
   return h;
 }
@@ -3676,7 +4249,7 @@ function weekAchPts(wk){
 function weekSummaryLine(wk){
   const w=WK(wk),scr=S.screen.weeks[wk];
   const scrTxt=scr&&scr.entered?(scr.allowance===0?'неделя замера':scr.fee>0?`излишек ${scr.excess} мин, списано ${scr.fee} 🪙`:'экран в лимите'):'экран не сверен';
-  return`Неделя ${wk.slice(5)}: ${w.g}/5 зелёных дней · ${w.x} XP · ${scrTxt}`;
+  return`Неделя ${wk.slice(5)}: ${w.g}/5 зелёных дней · ${w.x} XP${scrOn()?' · '+scrTxt:''}`;
 }
 
 /* Замер, вписанный при первом запуске, помечен own:1 (берётся как есть), пропущенный — no:1. Без меток — как раньше */
@@ -3726,7 +4299,7 @@ function openSundayReview(){
   const ap=weekAchPts(sw);
   om(`<b>📊 Обзор недели</b>
   <div class="cd" style="margin-top:8px"><div class="row"><span>Очки славы за неделю</span><b>+${ap.pts} 🏅 (${ap.cnt} ачив.)</b></div><div class="mu" style="margin-top:6px">${esc(weekSummaryLine(sw))}</div></div>
-  <div class="cd">${scrInner(sw)}</div>
+  ${scrOn()?`<div class="cd">${scrInner(sw)}</div>`:''}
   <div class="cd">${geoWeeklySummaryCard(sw)}</div>
   <button class="bt n" style="width:100%;margin-top:6px" onclick="cm()">Закрыть</button>`);
 }
@@ -3742,6 +4315,8 @@ function sx(n){
 
 /* v4 (20.12.2026): сверка недели открывается в понедельник после неё, чтобы в статистику попало всё воскресенье */
 function reconcileBlock(wk,t=ds()){
+  if(!scrOn())return'Учёт экранного времени выключен';
+  if(scrOffAll(wk))return'Всю эту неделю учёт экранного времени был выключен';
   const nextMon=ad(wk,7);
   if(t<nextMon)return'Неделя ещё не закончилась. Сверка откроется в понедельник, '+nextMon.slice(8)+'.'+nextMon.slice(5,7);
   if(wk<ad(mon(t),-7*SCR_BACK))return'Неделя слишком старая: сверить можно только прошлую (с понедельника до воскресенья)';
@@ -4272,11 +4847,11 @@ function stt(){
       tgNz(4);const five=st(S.days[t]);
       const others=()=>{['quran','english','religion','workout'].forEach(i=>S.days[t].r[i]=1)};
       others();const full=st(S.days[t]);
-      tgSn();const snMin=st(S.days[t]),lvMin=S.days[t].r.namaz;tgSn();const lvMax=S.days[t].r.namaz;const snMax=st(S.days[t]);tgSn();const snOff=st(S.days[t]);
+      tgSn(1);const snMin=st(S.days[t]),lvMin=S.days[t].r.namaz;tgSn(2);const lvMax=S.days[t].r.namaz;const snMax=st(S.days[t]);tgSn(2);const snOff=st(S.days[t]);
       tgMs();const ms=st(S.days[t]);
       tgNz(0);const missed=st(S.days[t]);
       T('46. Намаз: кружки без XP и не входят в базу; база и бонус +2 закрываются остальными пунктами, с намазом и без',()=>!four.bc&&five.bc===0&&five.xp===0&&!five.bo&&full.bo&&full.nb===4&&full.xp===4+2&&full.b2===2&&missed.b2===2&&missed.bo&&missed.xp===4+2+5);
-      T('47. Суннаты по кругу: минимум +3, максимум +10, снова ничего; мечеть +5 за день',()=>snMin.xp===full.xp+3&&lvMin===2&&lvMax===3&&snMax.xp===full.xp+10&&snOff.xp===full.xp&&ms.xp===full.xp+5);
+      T('47. Суннаты двумя кнопками: минимум +3, максимум +10 (вместо минимума), повторный тап снимает; мечеть +5 за день',()=>snMin.xp===full.xp+3&&lvMin===2&&lvMax===3&&snMax.xp===full.xp+10&&snOff.xp===full.xp&&ms.xp===full.xp+5);
       S.days[t].sn=2;nmSync(S.days[t]);
       S.settings.coinsForReligion=false;const relOff=st(S.days[t]);S.settings.coinsForReligion=true;
       const old=st(Object.assign(mkd(1),{r:{namaz:3,quran:1,english:1,religion:1,workout:1}}));
@@ -4635,13 +5210,14 @@ function stt(){
       const y=ad(t,-1);S=mk();sel=y;
       S.days[y]=Object.assign(mkd(0),{nv:1,nz:15,rv:RV});
       tgNz(4);const nz1=S.days[y].nz===31&&!S.days[y].ed;tgNz(4);const nz2=S.days[y].nz===15&&!S.days[y].ed;
-      tgSn();const sn1=S.days[y].ed===1;
+      tgTj();const tj76=S.days[y].tj===1&&!S.days[y].ed;tgTj();const tj76b=!S.days[y].tj&&!S.days[y].ed;
+      tgSn(1);const sn1=S.days[y].ed===1;
       S.days[y].ed=0;tgMs();const ms1=S.days[y].ed===1;
       S.days[y].ed=0;lvSet('quran',2);const lv1=S.days[y].ed===1;
       S.days[y]=Object.assign(mkd(0),{r:{namaz:2}});tgNz(0);const old1=S.days[y].ed===1&&S.days[y].nv===1;
       sel=t;S.days[t]=Object.assign(mkd(0),{nv:1,rv:RV});tgNz(4);const td1=S.days[t].nz===16&&!S.days[t].ed;
       sel=keepSel;
-      T('76. Намаз за прошлый день: отметка кружка не ставит «правку задним числом»; суннаты, мечеть, база и перевод старого дня ставят',()=>nz1&&nz2&&sn1&&ms1&&lv1&&old1&&td1);
+      T('76. Намаз за прошлый день: отметка кружка и тахаджуд не ставят «правку задним числом»; суннаты, мечеть, база и перевод старого дня ставят',()=>nz1&&nz2&&tj76&&tj76b&&sn1&&ms1&&lv1&&old1&&td1);
     }
     {
       /* 77. v4: магазин и вкладка «Настройки» — новые названия, старые покупки читаются, разделы как в настройках телефона */
@@ -4708,6 +5284,89 @@ function stt(){
       const known=!!woKnown(' гоблет-присед ')&&!woKnown('нет такого')&&ev80.includes('list="woExN"')&&ev80.includes('<datalist id="woExN">');
       T('80. Своя тренировка (сегодня или вчера, в журнале ✍️, отмечает «Тренировку»), сохранение как готовой, готовые упражнения в редакторе, код тренировок: инструкция для Claude читается, ошибки понятные, загрузка обновляет по названию и не трогает журнал',()=>ownOk&&tooOld&&ready&&parsed&&errs&&same&&ld&&bkOk&&known);
     }
+    {
+      /* 81. Азкары: награда отдельно за утро и вечер, общий счёт долгих за день, база и серия не затронуты, старые дни без азкаров */
+      const D=(rv=RV)=>{S=mk();sel=t;S.days[t]=Object.assign(mkd(0),{nv:1,rv});return S.days[t]};
+      const usual=s=>azPart(s,0).forEach(x=>{for(let i=azGet(S.days[t],s,x.id);i<x.n;i++)azAdd(t,s,x.id,1)});
+      const long=(s,n,two)=>azPart(s,1).forEach(x=>{for(let i=0;i<n;i++)azAdd(t,s,x.id,1,two)});
+      const X=()=>st(S.days[t]).azx,LV=()=>AZ_SL.map(s=>azLv(S.days[t],s)).join('');
+      D();const cnt=[azPart('m',0).length,azPart('m',1).length,azPart('e',0).length,azPart('e',1).length].join()==='22,3,21,3'&&AZ_T.kalimat[0]===3&&AZ_T.nimaM[1].includes('أَصْبَحَ')&&S.az.m[9].id==='nimaM';
+      usual('m');const a1=X()===3&&LV()==='10'&&G().coins===3&&!st(S.days[t]).bo&&!st(S.days[t]).e;
+      const s0=azPart('m',0)[0];azAdd(t,'m',s0.id,-1);const a2=X()===0;azAdd(t,'m',s0.id,1);
+      const over=azAdd(t,'m',s0.id,1)===false&&azGet(S.days[t],'m',s0.id)===s0.n;
+      long('m',100);const a3=X()===12&&LV()==='20'&&azAdd(t,'m','subhan',1)===false;
+      usual('e');const a4=X()===15&&LV()==='21';
+      long('e',100);const a5=X()===24&&LV()==='22'&&azAdd(t,'e','subhan',1,1)===false;
+      D();long('m',50);const b0=X()===0;usual('m');usual('e');const vE=azView(S.days[t],'e',S.az.e.find(x=>x.id==='subhan'));
+      long('e',50);const b1=X()===15&&LV()==='12'&&vE.v===50&&vE.n===100&&azAdd(t,'e','subhan',1)===false;
+      long('e',99,1);const b2=X()===15;azPart('e',1).forEach(x=>azAdd(t,'e',x.id,1,1));const b3=X()===24;
+      D();long('e',100);const c0=X()===0;usual('m');const c1=LV()==='20'&&X()===12;
+      D();usual('m');S.settings.coinsForReligion=false;const rel=G().xp===3&&G().coins===0;
+      D(4);const old=azAdd(t,'m','start',1)===false&&X()===0&&azRow(S.days[t])==='';
+      D();const v=vT(),iA=v.indexOf('azOpen()'),iB=v.indexOf('<span>База</span>'),iN=v.indexOf('class="nzbox'),iE=v.indexOf('Допы дня'),ord=iA>0&&iA<iB&&iB<iN&&iN<iE;
+      T('81. Азкары: минимум +3, максимум +12 отдельно за утро и вечер; 50 + 50 долгих = один максимум, по 100 = два; лишнее не считается; база и допы не затронуты; строка сверху, намаз между базой и допами',()=>cnt&&a1&&a2&&over&&a3&&a4&&a5&&b0&&b1&&b2&&b3&&c0&&c1&&rel&&old&&ord);
+
+      /* 82. Азкары: свои, правка, порядок, закрытое не открывается; norm и бэкап; старые данные получают исходные списки */
+      D();usual('m');const n0=S.az.m.length;
+      const e1=!!azPut('m','',{ar:' ',ru:'',n:1,p:0})&&!!azPut('m','',{ar:'x',n:0,p:0})&&!!azPut('m','',{ar:'x',n:'2.5',p:0})&&S.az.m.length===n0;
+      const ad82=azPut('m','',{ar:'ذِكْر <b>',ru:'Мой',n:2,p:0,to:'top'})===''&&azPart('m',0)[0].ru==='Мой';const my=azPart('m',0)[0];
+      azSync(S.days[t],true);const keep82=LV()==='10';
+      azPut('m','start',{ar:AZ_T.start[1],ru:'Другой перевод',n:2,p:0,to:''});const st82=S.az.m.find(x=>x.id==='start'),ed82=st82.n===2&&st82.ar===undefined&&st82.ru==='Другой перевод'&&azTx(st82).ar===AZ_T.start[1];
+      const mv82=azMove('m','subhan',1)&&azPart('m',1).map(x=>x.id).join()==='tahlil,subhan,istighfar'&&!azMove('m','tahlil',-1)&&azMove('m','istighfar','top')&&azPart('m',1)[0].id==='istighfar';
+      azPut('m','adada',{ar:AZ_T.adada[1],ru:AZ_T.adada[2],n:100,p:1,to:''});const pt82=azPart('m',1).length===4&&azPart('m',1)[3].id==='adada';
+      azAdd(t,'e','subhan',1);
+      const bk82=unpackBackup(packBackup(S)),bkOk=JSON.stringify(bk82.az)===JSON.stringify(S.az)&&JSON.stringify(bk82.days[t].az)===JSON.stringify(S.days[t].az)&&st(bk82.days[t]).azx===3;
+      azS={d:t,live:true,v:'list',s:'m',tr:{},two:{},f:''};const hl=azList();azS.v='edit';const he=azEdit();azS=null;
+      const safe=hl.includes('ذِكْر &lt;b&gt;')&&he.includes('ذِكْر &lt;b&gt;')&&!hl.includes('Другой перевод')&&hl.includes('Перевод</button>');
+      azResetList('m');const rs82=S.az.m.length===n0+1&&S.az.m[0].id==='start'&&S.az.m[n0].id===my.id&&!S.az.m[0].ru;
+      const od=norm({version:4,days:{}}),df82=JSON.stringify(od.az)===JSON.stringify(azDef())&&norm({version:4,az:{m:[],e:[{id:'constructor',n:1},{id:'subhan',n:-5,p:1},{id:'subhan'}]}}).az.e.length===1;
+      const o82=ad(t,-5),pr=norm({version:4,days:{[o82]:{rv:5,az:{m:{start:1},e:{},u:3,l:3}},[ad(t,-4)]:{rv:5,az:{m:{start:1,'"x':1},e:{},u:0,l:0}},[ad(t,-3)]:{rv:5}}}).days,pr82=st(pr[o82]).azx===24&&!pr[o82].az.m.start&&pr[ad(t,-4)].az.m.start===1&&Object.keys(pr[ad(t,-4)].az.m).length===1&&!('az' in pr[ad(t,-3)]);
+      T('82. Азкары: добавить, изменить, переместить, вернуть исходный список; закрытое не открывается от правки списка; всё переживает бэкап, старые данные получают исходные списки',()=>e1&&ad82&&keep82&&ed82&&mv82&&pt82&&bkOk&&safe&&rs82&&df82&&pr82);
+
+      /* 83. Счётчик на весь экран: считает касание, двойное касание за один раз, останавливается на последнем */
+      D();S.az.m.find(x=>x.id==='bismi').n=3;azS={d:t,live:true,v:'list',s:'m',tr:{},two:{},f:''};azRd();azFull('bismi');
+      azFTap(1000);azFTap(1040);const f1=azGet(S.days[t],'m','bismi')===1;azFTap(2000);azFTap(3000);azFTap(4000);
+      const f2=azGet(S.days[t],'m','bismi')===3&&azEl('azf').classList.contains('ok');azFUndo();const f3=azGet(S.days[t],'m','bismi')===2&&!azEl('azf').classList.contains('ok');
+      azFClose();const f4=!azEl('azf').classList.contains('o')&&azEl('az').classList.contains('o');
+      azS=null;azEl('az').classList.remove('o');azEl('az').innerHTML='';sel=keepSel;
+      T('83. Счётчик азкара на весь экран: касание в любом месте, двойное касание — один раз, на последнем останавливается, «−1» отменяет',()=>f1&&f2&&f3&&f4);
+    }
+    {
+      const D=(k=t,rv=RV)=>{S.days[k]=Object.assign(mkd(0),{nv:1,rv});return S.days[k]};
+      /* 84. Тахаджуд: +10, дни до правил v6 не затронуты, четыре кнопки, бэкап, строгая серия с рекордом */
+      S=mk();sel=t;D();tgTj();const a1=st(S.days[t]).xp===10&&G().coins===10&&!st(S.days[t]).bo&&G().sx.namaz===10;
+      const bt=nmRow('Намаз','',S.days[t]),a2=(bt.match(/aria-pressed/g)||[]).length===4&&bt.includes('Тахаджуд')&&bt.includes('Суннаты мин')&&bt.includes('Суннаты макс');
+      const a3=unpackBackup(packBackup(S)).days[t].tj===1;S.settings.coinsForReligion=false;const a4=G().coins===0;tgTj();const a5=st(S.days[t]).xp===0;
+      D(t,5);tgTj();const a6=!S.days[t].tj&&st(Object.assign(D(t,5),{tj:1})).xp===0&&!nmRow('Намаз','',S.days[t]).includes('Тахаджуд');
+      S=mk();[-9,-8,-7,-6,-4,-2,-1].forEach(n=>{D(ad(t,n)).tj=1});D();let q=azStats(t);const b1=q.tj.join()==='4,7,7'&&q.run.best===4&&q.run.cur===2;
+      S.days[t].tj=1;const b2=azStats(t).run.cur===3;S.days[t].tj=0;S.days[ad(t,-1)].tj=0;const b3=azStats(t).run.cur===0,L84=AC(),A=id=>L84.find(l=>l.id===id).v;
+      T('84. Тахаджуд: +10 опыта и монет, базу не трогает, старые дни без него; четыре кнопки в намазе; серия строгая, сегодня её не обрывает, рекорд остаётся; переживает бэкап',()=>a1&&a2&&a3&&a4&&a5&&a6&&b1&&b2&&b3&&A('tj_n')===6&&A('tj_run')===4);
+
+      /* 85. Статистика азкаров: минимумы, максимумы, счёт с галочкой; старые дни не теряют счёт; удалённый азкар остаётся в счёте */
+      S=mk();sel=t;const o1=ad(t,-3),o2=ad(t,-20);
+      D(o1).az={m:{subhan:100,tahlil:100,istighfar:100,salawat:10,start:1},e:{subhan:100,tahlil:100,istighfar:100,salawat:10},u:3,l:3};
+      D(o2).az={m:{subhan:40},e:{},u:1,l:0};D(ad(t,-2)).az={m:{},e:{salawat:10},u:3,l:1};
+      S=norm(JSON.parse(JSON.stringify(S)));q=azStats(t);
+      const Z=(q,id)=>q.z[q.g.findIndex(g=>g.id===id)].join(),c1=q.m[0].join()==='2,3,3'&&q.m[1].join()==='2,2,2'&&q.e[0].join()==='2,2,2'&&q.e[1].join()==='1,1,1'&&q.fort.best===2;
+      const c2=q.g.map(g=>g.id).join()==='subhan,tahlil,istighfar,salawat'&&Z(q,'subhan')==='200,240,240'&&Z(q,'salawat')==='30,30,30'&&q.tot[2]===670&&S.days[o1].az.m.start===undefined;
+      const x85=S.az.m.find(x=>x.id==='salawat'),pt=(k,s='m')=>azPut(s,'salawat',{ar:azTx(x85).ar,ru:azTx(x85).ru,n:10,p:0,to:'',k});
+      pt(false);const c3=azStats(t).g.length===3&&!azCnt(S.az.e.find(x=>x.id==='salawat'))&&norm(JSON.parse(JSON.stringify(S))).az.m.find(x=>x.id==='salawat').k===0;pt(true);const c4=x85.k===undefined&&azStats(t).g.length===4;
+      azPut('m','',{ar:'',ru:'Мой зикр',n:5,p:0,k:true});const my=S.az.m.find(x=>x.ru==='Мой зикр');D();azAdd(t,'m',my.id,1);azRemove('m',my.id);
+      const bk85=unpackBackup(packBackup(S)),keepS=S;S=bk85;const c5=Z(azStats(t),my.id)==='1,1,1'&&!azFreeIds().includes(my.id);S=keepS;
+      azPut('e','',{ar:'',ru:'мой  зикр!',n:5,p:0,k:true});const c6=azStats(t).g.length===5&&!!azStatRows().includes('утро 2 из 7')&&(L=>L.find(l=>l.id==='az_zikr').v===671&&L.find(l=>l.id==='az_full').v===3&&L.find(l=>l.id==='az_m').v===3)(AC());
+      T('85. Статистика азкаров: минимумы и максимумы за 7, 30 дней и всего; считаются азкары с галочкой, утро и вечер вместе; счёт старых дней и удалённого азкара не теряется; ачивки берут те же числа',()=>c1&&c2&&c3&&c4&&c5&&c6);
+
+      /* 86. Свободный зикр: без предела, без награды, сброс обнуляет только счётчик; звук на каждые 50 */
+      S=mk();sel=t;D();azS={d:t,live:true,v:'free',s:'m',tr:{},two:{},f:''};azRd();azFull('subhan',1);
+      for(let i=1;i<=130;i++)azFTap(i*1000);const d1=S.fz.subhan===130&&azGet(S.days[t],'f','subhan')===130&&st(S.days[t]).xp===0&&azEl('azf').textContent.includes('130');
+      azFUndo();const d2=S.fz.subhan===129&&azGet(S.days[t],'f','subhan')===129;
+      const bk86=unpackBackup(packBackup(S)),d3=bk86.fz.subhan===129&&bk86.days[t].az.f.subhan===129;
+      fzReset();const asked=typeof askFn==='function';askYes();const d4=asked&&!S.fz.subhan&&azGet(S.days[t],'f','subhan')===129&&azStats(t).tot[2]===129&&azEl('azf').querySelector('.azfn').textContent==='0'&&azFTap(900000)===undefined&&S.fz.subhan===1;
+      azFClose();azS.v='list';azRd();azFull('subhan');const d5=!azEl('azf').textContent.includes('Сбросить');azFClose();
+      azS=null;azEl('az').classList.remove('o');azEl('az').innerHTML='';sel=keepSel;
+      const d6=[1,49,50,51,99,100,150,200].map(azBell).join()==='0,0,1,0,0,2,1,2'&&JSON.stringify(norm({version:4,days:{},fz:{a:5,'"b':3,c:-1}}).fz)==='{"a":5}';
+      T('86. Свободный зикр: считает без предела, награды не даёт, сброс не трогает статистику, внутри утренних и вечерних сброса нет; звук на 50 и 100',()=>d1&&d2&&d3&&d4&&d5&&d6);
+    }
     /* 87. Первый запуск (beta.19): только без данных; старые данные без новых полей не меняются */
     {
       const z={raw:null,broken:false,mirror:null,fail:false,copies:0,gh:null,up:0};
@@ -4737,6 +5396,55 @@ function stt(){
       const own=woMuSets(t,t).calves===4&&S.wo.mx.length===2&&S.wo.pr.find(p=>p.n==='Т88').ex[0].mu.calves===2;
       const bk=unpackBackup(packBackup(S)).wo.mx,keep=bk.length===2&&bk.some(q=>q.n==='Моё упражнение'&&q.mu.calves===2)&&norm({version:4,wo:{mx:'x'}}).wo.mx.length===0;
       T('88. Упражнения: выбор из списка ставит мышцы, подходы, повторы и отдых; можно вписать своё с мышцами; карта мышц их помнит, и они входят в бэкап',()=>cat&&ed&&man&&first&&legs&&rep&&own&&keep);
+    }
+    /* 89. Экранное время по желанию (beta.20): выключено — нет сверки, напоминаний, списаний и «Забытой сверки»; старые данные = включено */
+    {
+      const w=mon(t),keepSel=sel,old=norm({version:4,days:{}});sel=t;
+      S=mk();S.days[t]=mkd(0);S.screen.startMon=ad(w,-28);S.anti.since=ad(w,-28);
+      const forg=()=>antiList().filter(x=>x.type==='sverka').length;
+      const f0=forg(),on=scrOn()&&old.settings.scrOn===true&&old.screen.off===undefined&&f0>0&&scrNeedWk()===ad(w,-7)&&vT().includes('Купить время')&&vR().includes('Время в экране');
+      S.settings.strict=true;S.screen.weeks[ad(w,-7)]={entered:true,hitCap:true,allowance:90,excess:5,fee:3};const lock=isStrictLocked();
+      scrSet(false);const kp=setPg;setPg='scr';const sv=vS();setPg='rules';const ru=vS();setPg=kp;
+      const off=!scrOn()&&lock&&!isStrictLocked()&&!!reconcileBlock(ad(w,-7))&&!scrNeedWk()&&!scrDue(w)&&!forg()&&!vT().includes('Купить время')&&!vR().includes('Время в экране')&&!sv.includes('Сверить неделю')&&sv.includes('Учитывать экранное время')&&ru.includes('Сейчас выключен')&&!vPw().includes('Экранное время')&&S.screen.weeks[ad(w,-7)].fee===3;
+      const bk=unpackBackup(packBackup(S)),b1=bk.settings.scrOn===false&&bk.screen.off.length===1&&bk.screen.off[0].a===t;
+      scrSet(true);const same=scrOn()&&S.screen.off===undefined&&S.screen.startMon===ad(w,-28);
+      /* Был выключен три недели: эти недели не «забыты», отсчёт замера без сверок начинается заново */
+      S=mk();S.anti.since=ad(w,-28);S.screen.startMon=ad(w,-28);scrSet(false,ad(w,-28));scrSet(true,t);
+      const back=scrOn()&&!forg()&&S.screen.startMon===w&&S.screen.off[0].b===t&&scrSkip(ad(w,-14))&&!scrSkip(ad(w,7));
+      /* Испытания: январь без недель экрана, июнь пропускается */
+      S=mk();S.settings.scrOn=false;S.screen.off=[{a:'2026-12-01',b:''}];const L=AC(),j=chalEval('2027-01',L),n=chalEval('2027-06',L);S.screen.off=undefined;S.settings.scrOn=true;const j2=chalEval('2027-01',L),n2=chalEval('2027-06',L);
+      const chl=j.parts.length===1&&!j.skip&&n.skip&&!n.done&&j2.parts.length===2&&!n2.skip;
+      sel=keepSel;
+      T('89. Экранное время по желанию: выключено — нет сверки, напоминаний, списаний и покупки времени, недели не «забыты»; переживает бэкап; в старых данных включено',()=>on&&off&&b1&&same&&back&&chl);
+    }
+    /* 90. Стартовый экран: три варианта; пустой трекер работает и сразу принимает первые дела; готовый набор = mk() */
+    {
+      const keepSel=sel,keepOb=ob;sel=t;
+      ob=obBlank();const v0=obView(),three=['Пройти обучение','Пропустить','Готовый трекер Макса'].every(x=>v0.includes(x));
+      const steps=[11,12,13,1,2,3].every(n=>{ob.st=n;return obView().includes('Назад')});ob.pv=1;ob.st=0;const pv=obView().includes('данные не изменятся')&&!obView().includes('бэкап');ob=keepOb;
+      S=unpackBackup(packBackup(obSkipS()));ens(t);
+      const e0=!bids().length&&!exs().length&&!S.wo.pr.length&&!scrOn()&&!S.settings.obp&&vT().includes('Настроить по шагам')&&hd().includes('База пока пустая')&&!st(S.days[t]).bo&&[vW,vP,vR,vA,vS].every(f=>f().length>100);
+      const q=S.sk.findIndex(x=>x.id==='quran'),a=S.sk.findIndex(x=>x.id==='arabic');S.sk[q].on=1;S.sk[a].on=1;dayFill();
+      const e1=S.days[t].nb.join()==='quran'&&S.days[t].pk.join()==='arabic'&&!vT().includes('Настроить по шагам');
+      S.days[t].r.quran=1;S.days[t].n='заметка';
+      S=obMake(Object.assign(obBlank(),{sk:{quran:'b',english:'b'},own:[{n:'Чтение',t:'e'}],wo:'abc',sc:1,so:'5'}),S);dayFill();
+      const e2=S.days[t].nb.join()==='quran,english'&&S.days[t].r.quran===1&&S.days[t].n==='заметка'&&S.wo.pr.length===3&&scrOn()&&S.screen.off===undefined&&S.screen.baseline.social===300;
+      /* У того, кто уже пользуется, новое дело по-прежнему действует со следующего дня */
+      S=mk();S.days[ad(t,-1)]=mkd(1);S.days[t]=mkd(1);const nb=S.days[t].nb.join();S.sk.push({id:'new1',n:'Новое',t:'b',a:'',l:GEN,x:1,on:1});dayFill();const e3=S.days[t].nb.join()===nb;
+      const o=mk();o.settings.obp=1;const e4=unpackBackup(packBackup(o)).settings.obp===1&&mk().settings.obp===undefined;
+      sel=keepSel;
+      T('90. Первый запуск: обучение, «Пропустить» и готовый набор; пустой трекер открывается на всех вкладках и сразу принимает первые дела; у остальных день не меняется',()=>three&&steps&&pv&&e0&&e1&&e2&&e3&&e4);
+    }
+    /* 91. Обучение: подсказки есть для каждой вкладки, у каждой есть место на экране, лишние скрыты */
+    {
+      S=mk();S.days[t]=mkd(0);S.days[t].rv=RV;const kt=tab,ks=sel;sel=t;
+      const box=document.createElement('div');box.id='app';const real=$('#app');real.id='app0';document.body.appendChild(box);
+      const V={t:()=>hd()+vT(),w:vW,p:vP,r:()=>hd1()+vR(),a:()=>hd1()+vA(),s:vS},kp=pTab,kpw=pw;let miss=[];
+      for(const c of 'twpras'){tab=c;setPg='';for(const q of GD.filter(x=>x.c===c)){pTab=c==='p'&&q.q[0]==='.bars'?'s':c==='p'&&q.q[0]==='.wd7'?'w':'d';box.innerHTML=V[c]();if(!q.q.some(z=>box.querySelector(z)))miss.push(q.t);if(q.x().length<40)miss.push(q.t+' (текст)')}}
+      box.remove();real.id='app';pTab=kp;pw=kpw;tab=kt;sel=ks;
+      const all6=[...'twpras'].every(c=>gdList(c).length>=2&&gdList('').some(q=>q.c===c)),short=gdList('').length<=13;
+      const full=gdList('t').length;S.sk.find(x=>x.id==='namaz').on=0;const less=gdList('t').length===full-2;
+      T('91. Обучение: подсказки на каждой вкладке находят своё место'+(miss.length?' (нет: '+miss.join(', ')+')':'')+', короткий проход не длиннее 13, без намаза его подсказок нет',()=>!miss.length&&all6&&short&&less&&vS().includes('Обучение'));
     }
     T('73. Медальон: шаг за новое дело, без поворота при смене уровня, отмене, смене дня и открытой карточке',()=>
       fxWheelStep(45,true,true,1,2)===90&&fxWheelStep(45,true,true,2,2)===45&&
@@ -4774,6 +5482,7 @@ const SETP=[
   ['trk','Трекер','Щадящий день, направления, религия','target'],
   ['scr','Экран и магазин','Обзор недели, сверка экрана, траты','phone'],
   ['data','Данные и бэкап','GitHub, сохранить, восстановить, сброс','cloud'],
+  ['guide','Обучение','Показать, где что находится','cap'],
   ['rules','Правила','Как устроен трекер и что за что даётся','doc'],
   ['priv','Политика конфиденциальности','Что мы делаем с твоими данными','lock'],
   ['about','О приложении','Версия, обновление, авторы','spark']
@@ -4784,10 +5493,10 @@ const sIco=k=>`<span class="sti"><svg viewBox="0 0 24 24" aria-hidden="true">${E
 function vS(){
   if(!setPg){
     const grp=L=>`<div class="setl">`+L.map(p=>`<button class="setr" onclick="setGo('${p[0]}')">${sIco(p[3])}<span><b>${p[1]}${p[0]==='data'?nDot('s.data'):''}</b><span class="mu">${p[2]}</span></span>${chev()}</button>`).join('')+`</div>`;
-    return grp(SETP.slice(0,4))+grp(SETP.slice(4,5))+grp(SETP.slice(5))+`<div class="mu" style="text-align:center;margin-top:16px;font-size:12px">${APP_VER}</div>`;
+    return grp(SETP.slice(0,4))+grp(SETP.slice(4,6))+grp(SETP.slice(6))+`<div class="mu" style="text-align:center;margin-top:16px;font-size:12px">${APP_VER}</div>`;
   }
   let h=`<button class="bt n" style="min-width:120px;margin-bottom:6px" onclick="setGo('')">‹ Настройки</button>`;
-  return h+({gen:setGen,trk:setTrk,scr:setScr,data:setData,rules:setRules,priv:setPriv,about:setAbout}[setPg])();
+  return h+({gen:setGen,trk:setTrk,scr:setScr,data:setData,guide:setGuide,rules:setRules,priv:setPriv,about:setAbout}[setPg])();
 }
 const setTg=(k,t,sub)=>{const stg=S.settings;return`<div class="strow"><span>${t}${sub?`<span class="mu" style="display:block;font-size:12px;margin-top:2px">${sub}</span>`:''}</span><button class="tgl${stg[k]?' on':''}" role="switch" aria-checked="${stg[k]?'true':'false'}" aria-label="${t}" onclick="tgSet('${k}')"></button></div>`};
 const setStp=(k,t,v)=>`<div class="strow"><span>${t}</span><span class="stp"><button class="sq" aria-label="Меньше" onclick="sv('${k}',-1)">−</button><b>${v}</b><button class="sq" aria-label="Больше" onclick="sv('${k}',1)">+</button></span></div>`;
@@ -4818,36 +5527,60 @@ function setTrk(){
   return h;
 }
 function setScr(){
-  const stg=S.settings;
-  return scrCard()+`<h3>Магазин и экран</h3><div class="cd" style="padding:4px 14px">${setTg('strict','Режим строгости','Если штраф за экран упёрся в потолок 30%, на следующую неделю закрываются реальные траты')}${setStp('realCap','Реальных трат в неделю',stg.realCap)}${setStp('allowanceTarget','Цель лимита экрана, мин/день',stg.allowanceTarget)}</div>`;
+  const stg=S.settings,on=scrOn();
+  const sw0=`<div class="cd" style="padding:4px 14px"><div class="strow"><span>Учитывать экранное время<span class="mu" style="display:block;font-size:12px;margin-top:2px">${on?'Раз в неделю вписываешь минуты YouTube и Instagram. Выключить можно в любой момент':'Выключено: нет сверки, напоминаний, списаний и покупки времени. Прошлые недели сохранены'}</span></span><button class="tgl${on?' on':''}" role="switch" aria-checked="${on?'true':'false'}" aria-label="Учитывать экранное время" onclick="scrTog()"></button></div></div>`;
+  if(!on)return sw0+`<h3>Магазин</h3><div class="cd" style="padding:4px 14px">${setStp('realCap','Реальных трат в неделю',stg.realCap)}</div>`;
+  return sw0+scrCard()+`<h3>Магазин и экран</h3><div class="cd" style="padding:4px 14px">${setTg('strict','Режим строгости','Если штраф за экран упёрся в потолок 30%, на следующую неделю закрываются реальные траты')}${setStp('realCap','Реальных трат в неделю',stg.realCap)}${setStp('allowanceTarget','Цель лимита экрана, мин/день',stg.allowanceTarget)}</div>`;
 }
-/* ---- beta.19: первый запуск. Настройка своей базы, допов, тренировок и стартового экрана ----
+/* ---- Первый запуск (beta.19, с beta.20 три варианта) ----
    Показывается, только если на устройстве нет вообще никаких данных: ни основных, ни старых ключей, ни зеркала, ни служебных копий, ни ключа GitHub,
-   и память при этом читается без ошибок. До кнопки «Готово» ничего не сохраняется. mk() и norm() не меняются: старые данные и бэкапы читаются как раньше */
+   и память при этом читается без ошибок; ещё после «Сбросить всё» (метка S.settings.obp).
+   1 «Пройти обучение и настроить»: шаги 11–13 объясняют правила, 1–3 настройка, потом подсказки поверх трекера (gdStart).
+   2 «Пропустить»: пустой трекер (obSkip). 3 «Готовый трекер Макса»: набор владельца из mk() (obDev), им же удобно проверять новое.
+   До кнопки «Готово» ничего не сохраняется. mk() и norm() не меняются: старые данные и бэкапы читаются как раньше.
+   ob.pv — просмотр из Настроек (данные не трогает), ob.ed — настройка по шагам в уже начатом пустом трекере */
 let obOn=false,ob=null;
 const obNew=q=>!q.raw&&!q.broken&&!q.mirror&&!q.fail&&!q.copies&&!q.gh&&!q.up;
-const obBlank=()=>({st:0,sk:{},own:[],wo:'own',so:'',vi:'',to:'',nn:''});
+const obBlank=()=>({st:0,sk:{},own:[],wo:'own',sc:1,so:'',vi:'',to:'',nn:'',lv:0});
 const OB_GR=[['Вера',['namaz','quran','religion','sira']],['Тело',['workout']],['Языки',['english','arabic','turkish','german']],['Знания и навыки',['python','typing','geopolitics']]];
 const OB_NM={english:'Английский'};
-const OB_WO=[['own','Создать свою программу','После настройки сразу откроется редактор: выбери упражнения из списка или впиши свои'],['code','Вставить код программы','Если программу составил Claude или у тебя есть код из другого трекера'],['abc','Взять готовые А, Б и С','Три домашние тренировки с гантелями по 80–90 минут, их можно менять'],['no','Пока без тренировок','Добавишь позже на вкладке «Спорт»']];
+const OB_WO=[['own','Создать свою программу','В конце сразу откроется редактор: выбери упражнения из списка или впиши свои'],['code','Вставить код программы','Если программу составил Claude или у тебя есть код из другого трекера'],['abc','Взять готовые А, Б и С','Три домашние тренировки с гантелями по 80–90 минут, их можно менять'],['no','Пока без тренировок','Добавишь позже на вкладке «Спорт»']];
+const OB_ST=[11,12,13,1,2,3];
 /* Ввод не теряется, если экран перерисуется (например, человек вышел посмотреть экранное время и вернулся) */
 function obRead(){const r=$('.obx');if(!r||!ob)return;r.querySelectorAll('[data-ob]').forEach(i=>ob[i.dataset.ob]=i.value)}
-function obRender(){if(!ob)ob=obBlank();obRead();$('#nv').innerHTML='';const m=$('#mini');if(m)m.classList.remove('o');$('#app').innerHTML=`<div class="obx">${obView()}</div>`}
-function obGo(n){obRead();if(n===2&&!obBaseOk(ob))return toast('Выбери в базу хотя бы одно дело'+(ob.sk.namaz==='b'?', кроме намаза':''));ob.st=n;rd();window.scrollTo(0,0)}
+function obRender(){if(!ob)ob=obBlank();obRead();$('#nv').innerHTML='';const m=$('#mini');if(m){m.classList.remove('o');m.innerHTML=''}$('#app').innerHTML=`<div class="obx">${obView()}</div>`;obPlay()}
+function obGo(n){
+  obRead();
+  if(n===2&&!obBaseOk(ob))return toast('Выбери в базу хотя бы одно дело'+(ob.sk.namaz==='b'?', кроме намаза':''));
+  if(ob.ed&&(n===0||n>10))return obClose();
+  ob.st=n;ob.lv=0;rd();window.scrollTo(0,0);
+  if(motionOK())fxMove($('.obx'),{opacity:[0,1],transform:['translateY(14px)','none']},320);
+}
 /* Намаз не входит в закрытие базы, поэтому в базе нужно ещё хотя бы одно дело */
 const obBaseOk=o=>Object.keys(o.sk).some(k=>k!=='namaz'&&o.sk[k]==='b')||o.own.some(q=>q.t==='b');
 function obSk(id,t){obRead();if(t)ob.sk[id]=t;else delete ob.sk[id];rd()}
 function obAdd(t){obRead();const n=ob.nn.trim();if(!n)return toast('Впиши название');if(ob.own.some(q=>woSame(q.n,n)))return toast('Такое уже есть');ob.own.push({n:n.slice(0,60),t});$('.obx [data-ob="nn"]').value='';ob.nn='';rd()}
 function obDel(i){obRead();ob.own.splice(i,1);rd()}
-const obBtns=(b,n)=>`<div class="row stkr" style="gap:8px;margin-top:12px;bottom:0;padding-bottom:calc(8px + env(safe-area-inset-bottom,0px))"><button class="bt n" style="flex:1" onclick="obGo(${ob.st-1})">Назад</button><button class="bt" style="flex:2" onclick="${b}">${n}</button></div>`;
+const obBtns=(b,n)=>{const p=OB_ST[OB_ST.indexOf(ob.st)-1]||0;return`<div class="row stkr obF"><button class="bt n" style="flex:1" onclick="obGo(${p})">${ob.ed&&ob.st===1?'Отмена':'Назад'}</button><button class="bt" style="flex:2" onclick="${b}">${n}</button></div>`};
 function obView(){
+  const pv=ob.pv?`<div class="obPv"><span>Просмотр. Твои данные не изменятся</span><button class="bt n sm" onclick="obClose()">Закрыть</button></div>`:'';
   if(ob.st===0){
     const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)&&!navigator.standalone;
-    return`<div style="text-align:center"><div style="display:flex;justify-content:center">${med(96,1,1,38)}</div><h1>Путь Дисциплины</h1><p>Отмечай каждый день то, что для тебя важно, и расти в уровнях. Сначала настроим трекер под тебя, это пара минут.</p></div>
-    ${ios?'<div class="cd"><b>Сначала добавь на экран «Домой»</b><div class="mu" style="margin-top:4px">В Safari нажми «Поделиться» → «На экран „Домой“», открой трекер с иконки и настраивай уже там. У Safari и у иконки данные раздельные.</div></div>':''}
-    <button class="bt" style="width:100%;min-height:52px;margin-top:8px" onclick="obGo(1)">Настроить</button><button class="bt n" style="width:100%;margin-top:8px" onclick="obRest()">📥 У меня уже есть бэкап</button>`;
+    return pv+`<div style="text-align:center"><div class="obM">${med(104,1,1,38)}</div><h1>Путь Дисциплины</h1><p>Отмечай каждый день то, что для тебя важно, получай за это опыт и монеты и расти в уровнях.</p></div>
+    ${ios?'<div class="cd"><b>Сначала добавь на экран «Домой»</b><div class="mu" style="margin-top:4px">В Safari нажми «Поделиться» → «На экран „Домой“», открой трекер с иконки и начинай уже там. У Safari и у иконки данные раздельные.</div></div>':''}
+    <button class="obV on" onclick="obGo(11)"><b>Пройти обучение и настроить под себя</b><span>Покажу, как всё устроено, и вместе выберем твои дела. Около 5 минут</span></button>
+    <button class="obV" onclick="obSkip()"><b>Пропустить</b><span>Откроется пустой трекер. Настроить его и пройти обучение можно позже</span></button>
+    <button class="obV" onclick="obDev()"><b>Готовый трекер Макса</b><span>Для разработчика: его база, допы и тренировки сразу на месте, без прогресса</span></button>
+    ${ob.pv?'':`<button class="lvx" onclick="obRest()">📥 У меня уже есть бэкап</button>${hasPrev()?'<button class="lvx" onclick="undoRestore()">↩️ Вернуть данные до сброса</button>':''}`}`;
   }
-  const hd=(t,p)=>`<div class="lbl">Шаг ${ob.st} из 3</div><h2>${t}</h2><p>${p}</p>`;
+  const L=ob.ed?[1,2,3]:OB_ST,at=L.indexOf(ob.st),intro=ob.st>10;
+  const hd=(t,p,id)=>pv+`<div class="obP" aria-hidden="true">${L.map((_,i)=>`<i class="${i<=at?'on':''}"></i>`).join('')}</div><div class="row"><span class="lbl">${intro?`Как это работает · ${ob.st-10} из 3`:`Настройка · шаг ${ob.st} из 3`}</span>${intro?'<button class="obSk" onclick="obGo(1)">Сразу к настройке</button>':''}</div><h2>${t}</h2><p${id?` id="${id}" aria-live="polite"`:''}>${p}</p>`;
+  if(ob.st===11)return hd('Отмечай, сколько сделал','У каждого дела три уровня. Что считать минимумом, а что максимумом, решаешь сам. Попробуй: нажми любой, это пример.','obN')+
+    `<div class="obD"><div class="row obC2"><span class="pill"><b id="obXp">0</b> XP</span><span class="pill"><svg viewBox="0 0 24 24" stroke="currentColor" aria-label="монеты">${IC.coin}</svg><b id="obCn">0</b></span></div><div class="tl" id="obT"><b>Чтение</b><span class="lv">${segs(0)}<span>${LB[0]}</span></span></div>${[1,2,3].map(k=>`<button class="lvo${k===2?' obHint':''}" data-l="${k}" onclick="obTry(${k},this)"><b>${['','Минимум','Средне','Максимум'][k]}<small>${['','10 минут','30 минут','час'][k]}</small></b><span>+${nf(lvSum(k))} XP</span></button>`).join('')}</div>`+obBtns('obGo(12)','Дальше');
+  if(ob.st===12)return hd('Закрывай базу каждый день','<b>База</b> — несколько главных дел. Сделал все хотя бы на минимум — база закрыта и серия растёт.')+
+    `<div class="obD" id="obB">${['Английский','Чтение','Тренировка'].map(n=>`<div class="obT2"><b>${n}</b><i>${ico('ok','','width:16px;height:16px;stroke-width:2.6')}</i></div>`).join('')}<div class="obWk">${['Пн','Вт','Ср','Чт','Пт','Сб','Вс'].map((n,i)=>`<span>${n}<i class="${i===3?'ms':''}"></i></span>`).join('')}</div><div class="obFr"><svg viewBox="0 0 24 24" aria-hidden="true">${IC.fire}</svg><b id="obR">0</b><span>серия, дней</span></div></div><p>Один пропуск серию не обрывает, два подряд обрывают. <b>Допы</b> — остальные дела: каждый день трекер предлагает три.</p>`+obBtns('obGo(13)','Дальше');
+  if(ob.st===13)return hd('Опыт растёт, монеты тратятся','За каждое дело приходит и то и другое.')+
+    `<div class="obD" id="obG"><div class="obRk"><span id="obMd">${med(76,1,1,38)}</span><span><b id="obRn">${RK[0][1]}</b><span class="bar"><i id="obBr"></i></span><span class="mu">Опыт поднимает ранг и не тратится</span></span></div><div class="obSh"><div class="row"><span class="mu">Монеты тратишь на награды</span><span class="pill" id="obPl"><svg viewBox="0 0 24 24" stroke="currentColor" aria-label="монеты">${IC.coin}</svg><b id="obCo">0</b></span></div>${SHOP.filter(q=>['dr','mov'].includes(q[0])).map(q=>`<div class="obBy" data-c="${q[3]}"><b>${q[1]} ${q[2]}</b><span>${q[3]}</span></div>`).join('')}</div></div><p>Чай, фильм или свободный вечер без угрызений: на них уже заработано. Свои награды тоже можно добавить.</p>`+obBtns('obGo(1)','Понятно, к настройке');
   if(ob.st===1){
     const D=mk().sk,seg=(id,v,L)=>`<span class="obS">${L.map(q=>`<button class="${v===q[0]?'on':''}" aria-pressed="${v===q[0]}" onclick="obSk('${id}','${v===q[0]?'':q[0]}')">${q[1]}</button>`).join('')}</span>`;
     return hd('База и допы','<b>База</b> — главное, что делаешь каждый день: лучше 2–5 дел. <b>Допы</b> — остальное, чему хочешь уделять время. Что не нужно, просто не отмечай.')+
@@ -4855,9 +5588,65 @@ function obView(){
       `<h3>Своё</h3><div class="cd">${ob.own.map((q,i)=>`<div class="obR"><b>${esc(q.n)}<span class="mu"> · ${q.t==='b'?'база':'доп'}</span></b><button class="bt n sm" aria-label="Убрать ${esc(q.n)}" onclick="obDel(${i})">✕</button></div>`).join('')}<input class="in" data-ob="nn" maxlength="60" placeholder="Например: Чтение, Учёба, Испанский" value="${esc(ob.nn)}"><div class="row" style="gap:6px;margin-top:8px"><button class="bt n" style="flex:1" onclick="obAdd('b')">В базу</button><button class="bt n" style="flex:1" onclick="obAdd('e')">В допы</button></div></div><div class="mu" style="margin:0 4px">Всё можно поменять потом: Настройки → Трекер.</div>`+obBtns('obGo(2)','Дальше');
   }
   if(ob.st===2)return hd('Тренировки','Какие тренировки будут на вкладке «Спорт»?')+OB_WO.map(q=>`<button class="rw obC${ob.wo===q[0]?' on':''}" aria-pressed="${ob.wo===q[0]}" onclick="ob.wo='${q[0]}';rd()"><span><b>${q[1]}</b><span class="mu">${q[2]}</span></span></button>`).join('')+obBtns('obGo(3)','Дальше');
-  return hd('Экранное время','Сколько часов в неделю уходит сейчас? Потом будет видно, сколько ты отыграл. Смотри в iPhone: Настройки → Экранное время → Неделя. Не знаешь — оставь пустым.')+obScr(ob)+obBtns('obEnd()','Готово');
+  return hd('Экранное время','Раз в неделю можно вписывать минуты YouTube и Instagram из «Экранного времени» iPhone. Всё, что выше '+FREE_DAY+' минут в день на каждое, списывает монеты.')+
+    [[1,'Учитывать','Помогает меньше сидеть в телефоне'],[0,'Не учитывать','Без сверки, напоминаний и списаний']].map(q=>`<button class="rw obC${ob.sc===q[0]?' on':''}" aria-pressed="${ob.sc===q[0]}" onclick="obRead();ob.sc=${q[0]};rd()"><span><b>${q[1]}</b><span class="mu">${q[2]}</span></span></button>`).join('')+
+    (ob.sc?`<h3>Сколько уходит сейчас</h3><div class="mu" style="margin:0 4px 8px">Потом будет видно, сколько времени удалось вернуть. Смотри в iPhone: Настройки → Экранное время → Неделя. Не знаешь — оставь пустым.</div>`+obScr(ob):'')+
+    `<div class="mu" style="margin:8px 4px 0">Включить или выключить можно в любой день: Настройки → Экран и магазин.</div>`+obBtns('obEnd()','Готово');
 }
 const obScr=o=>`<div class="cd">${[['so','Instagram, часов в неделю'],['vi','YouTube, часов в неделю'],['to','Весь телефон, часов в неделю (необязательно)']].map(q=>`<label class="mu" style="display:block;margin-bottom:8px">${q[1]}<input class="in" data-ob="${q[0]}" inputmode="decimal" autocomplete="off" placeholder="например 7,5" value="${esc(o[q[0]])}"></label>`).join('')}</div>`;
+const lvSum=k=>BX.slice(1,k+1).reduce((a,b)=>a+b,0);
+/* Пример «отметь дело»: числа как в настоящей базе, но живут только на экране */
+function obTry(l,btn){
+  if(!ob||ob.st!==11)return;
+  const was=lvSum(ob.lv||0),now=lvSum(l);ob.lv=l;
+  const t=$('#obT');if(!t)return;
+  t.classList.add('on');t.querySelector('.lv').innerHTML=segs(l)+`<span>${LB[l]}</span>`;
+  document.querySelectorAll('.obD .lvo').forEach(b=>{b.classList.toggle('on',+b.dataset.l===l);b.classList.remove('obHint')});
+  const put=()=>{const a=$('#obXp'),b=$('#obCn');if(a)a.textContent=nf(now);if(b)b.textContent=nf(now)};
+  $('#obN').innerHTML=['','<b>Минимум тоже считается.</b> В тяжёлый день его хватит, чтобы не сорваться.','<b>Средне</b> даёт больше: награды уровней складываются.','<b>Максимум.</b> Больше всего опыта и монет за одно дело.'][l];
+  if(!motionOK()||now<=was)return put();
+  t.classList.remove('fxf');void t.offsetWidth;t.classList.add('fxf');
+  const r=btn.getBoundingClientRect();
+  [['#obXp','+'+nf(now-was)+' XP'],['#obCn','+'+nf(now-was)]].forEach(([q,tx],i)=>{
+    const h=$(q).getBoundingClientRect(),e=document.createElement('span');e.className='fxp';e.textContent=tx;
+    setTimeout(()=>fxFly(e,[r.left+r.width*(i?.62:.3)-30,r.top],[h.left+h.width/2-30,h.top-8],900),i*110);
+  });
+  const st0=ob;setTimeout(()=>{if(ob!==st0||ob.st!==11)return;put();document.querySelectorAll('.obC2 .pill').forEach(p=>fxMove(p,{transform:['scale(1)','scale(1.14)','scale(1)']},340))},820);
+}
+/* Показ на шагах 12 и 13. Номер запуска obTk останавливает старый показ, когда экран сменился. Без анимаций сразу виден итог */
+let obTk=0;
+function obPlay(){
+  const k=++obTk,st0=ob&&ob.st;if(st0!==12&&st0!==13)return;
+  const go=motionOK(),wait=ms=>new Promise(r=>setTimeout(r,ms)),live=()=>k===obTk&&obOn&&ob&&ob.st===st0;
+  const pop=e=>e&&fxMove(e,{transform:['scale(1)','scale(1.18)','scale(1)']},380);
+  const num=(q,v)=>{const e=$(q);if(e)e.textContent=v};
+  if(st0===12){
+    const T=[...document.querySelectorAll('.obT2')],W=[...document.querySelectorAll('.obWk i')];
+    if(!go){T.forEach(e=>e.classList.add('on'));W.forEach((e,i)=>{if(i!==3)e.classList.add('on')});num('#obR',6);return}
+    (async()=>{while(live()){
+      T.concat(W).forEach(e=>e.classList.remove('on'));num('#obR',0);await wait(500);
+      for(const e of T){if(!live())return;e.classList.add('on');pop(e.querySelector('i'));await wait(420)}
+      let n=0;
+      for(let i=0;i<7;i++){if(!live())return;if(i!==3){W[i].classList.add('on');num('#obR',++n);pop($('.obFr svg'))}await wait(i===3?700:330)}
+      await wait(3200);
+    }})();
+  }else{
+    const buy=[...document.querySelectorAll('.obBy')],bar=$('#obBr');
+    const rank=r=>{$('#obMd').innerHTML=med(76,r+1,1,38);$('#obRn').textContent=RK[r][1]};
+    if(!go){rank(1);bar.style.width='35%';num('#obCo',5);buy[0].classList.add('on');return}
+    (async()=>{while(live()){
+      bar.style.transition='none';bar.style.width='0';rank(0);num('#obCo',0);buy.forEach(e=>e.classList.remove('on'));await wait(500);
+      if(!live())return;bar.style.transition='width .9s var(--e)';
+      for(const [w,c] of [[40,20],[75,50],[100,80]]){if(!live())return;bar.style.width=w+'%';num('#obCo',c);pop($('#obPl'));await wait(900)}
+      if(!live())return;rank(1);fxMove($('#obMd .med'),{transform:['rotate(-90deg) scale(.8)','rotate(0) scale(1)']},700);bar.style.transition='none';bar.style.width='0';await wait(900);
+      let c=80;
+      for(const e of buy){if(!live())return;c-=+e.dataset.c;const a=$('#obPl').getBoundingClientRect(),b=e.getBoundingClientRect();
+        for(let i=0;i<4;i++){const m=document.createElement('span');m.className='fxc';setTimeout(()=>{if(live())fxFly(m,[a.left+14,a.top+4],[b.right-40,b.top+10],620)},i*70)}
+        num('#obCo',c);await wait(640);if(!live())return;e.classList.add('on');pop(e);await wait(700)}
+      await wait(3000);
+    }})();
+  }
+}
 /* Часы из полей → стартовый замер в минутах. Пусто = замера нет; null = в поле не число */
 function obBaseOf(o){
   const h=v=>{const s=String(v||'').trim();if(!s||/^0+([.,]0+)?$/.test(s))return 0;const n=woMsNum(s);return n<=168?Math.round(n*60):NaN},so=h(o.so),vi=h(o.vi),to=h(o.to);
@@ -4865,23 +5654,53 @@ function obBaseOf(o){
   return so||vi?{social:so,video:vi,total:to,work:0,own:1}:{social:0,video:0,total:0,work:0,no:1};
 }
 const OB_BAD='Часы в неделю: число от 0 до 168, например 7,5';
-/* Новое состояние из ответов (без экрана, его проверяет самопроверка) */
-function obMake(o){
-  const s=mk();
-  s.sk.forEach(x=>{if(x.t==='c')return;const v=o.sk[x.id];x.on=v?1:0;if(v)x.t=v;if(x.id!=='namaz')x.a='';if(OB_NM[x.id])x.n=OB_NM[x.id]});
+/* Новое состояние из ответов (без экрана, его проверяет самопроверка). from — начатый пустой трекер: его отметки, свои дела и программы остаются */
+function obMake(o,from){
+  const s=from||mk(),ids=OB_GR.flatMap(q=>q[1]);
+  s.sk.forEach(x=>{if(!ids.includes(x.id))return;const v=o.sk[x.id];x.on=v?1:0;if(v)x.t=v;if(x.id!=='namaz')x.a='';if(OB_NM[x.id])x.n=OB_NM[x.id]});
   o.own.forEach(q=>s.sk.push({id:uid('s'),n:q.n,t:q.t,a:'',l:GEN,x:1,on:1}));
-  if(o.wo!=='abc')s.wo.pr=[];
+  if(!from)s.wo.pr=o.wo==='abc'?s.wo.pr:[];
+  else if(o.wo==='abc')WO_ORDER.forEach(c=>{if(!s.wo.pr.some(p=>p.src===c))s.wo.pr.push(woPlan(c))});
   s.wo.cfg.start=ds();
-  s.screen.baseline=obBaseOf(o)||obBaseOf({});
+  const sc=o.sc!==0;
+  if(from){const L=S;S=s;scrSet(sc);S=L}
+  else if(!sc){s.settings.scrOn=false;s.screen.off=[{a:ds(),b:''}]}
+  s.screen.baseline=(sc&&obBaseOf(o))||obBaseOf({});
   return s;
 }
-function obEnd(){
-  obRead();if(!obBaseOf(ob))return toast(OB_BAD);
-  const w=ob.wo;fxSnap=null;S=obMake(ob);obOn=false;ob=null;
-  sel=cur=ds();sw=defWeek();ens(sel);save();tab=w==='own'||w==='code'?'w':'t';rd();window.scrollTo(0,0);
-  if(w==='own')woEdit('');if(w==='code')woCodeOpen();
-  toast('Готово, трекер настроен');
+/* Пустой трекер: ни дел, ни программ, учёт экрана выключен. Всё включается в Настройках */
+const obSkipS=()=>obMake(Object.assign(obBlank(),{wo:'no',sc:0}));
+function obDone(){obOn=false;ob=null;obTk++;fxSnap=null;sel=cur=ds();sw=defWeek();pw=mon(ds());tab='t';setPg='';woSel='';woEd=null;woTab='t';all=0}
+function obClose(){const pv=ob&&ob.pv;obDone();if(pv){tab='s';setPg='guide'}rd();window.scrollTo(0,0)}
+const obPvT=()=>toast('Это просмотр: данные не изменились');
+function obSkip(){
+  if(ob&&ob.pv){obClose();return obPvT()}
+  S=obSkipS();obDone();ens(sel);save();rd();window.scrollTo(0,0);
 }
+function obDev(){
+  if(ob&&ob.pv){obClose();return obPvT()}
+  S=mk();obDone();ens(sel);save();rd();window.scrollTo(0,0);toast('Готовый трекер загружен');
+}
+function obEnd(){
+  obRead();if(ob.sc&&!obBaseOf(ob))return toast(OB_BAD);
+  const w=ob.wo,pv=ob.pv,ed=ob.ed;
+  if(!pv)S=ed?obMake(ob,S):obMake(ob);
+  obDone();
+  if(!pv){ens(sel);if(ed)dayFill();save()}
+  rd();window.scrollTo(0,0);
+  /* Редактор программы открывается после подсказок, чтобы не перебивать их */
+  const next=()=>{if(pv){tab='s';setPg='guide';rd();window.scrollTo(0,0);return obPvT()}if(w==='own'||w==='code'){tb('w');if(w==='own')woEdit('');else woCodeOpen()}};
+  if(ed){next();toast('Готово, трекер настроен')}else gdStart('',next);
+}
+/* Пустая база на «Сегодня» */
+function obEmpty(){return`<div class="cd" id="obE"><b>Здесь будут твои главные дела</b><div class="mu" style="margin:4px 0 12px">Выбери, что хочешь делать каждый день: 2–5 дел достаточно.</div><button class="bt" style="width:100%" onclick="obSteps()">Настроить по шагам</button><button class="bt n" style="width:100%;margin-top:8px" onclick="obHand()">Добавить вручную</button></div>`}
+function obHand(){tb('s');skOpen=true;setGo('trk');const e=$('#app .rw.op');if(e)window.scrollTo(0,scrollY+e.getBoundingClientRect().top-90)}
+function obSteps(){
+  ob=obBlank();ob.ed=1;ob.st=1;ob.sc=scrOn()?1:0;ob.wo=S.wo.pr.length?'no':'own';
+  S.sk.forEach(x=>{if(x.t!=='c'&&x.on)ob.sk[x.id]=x.t});
+  obOn=true;rd();window.scrollTo(0,0);
+}
+function obPreview(){ob=obBlank();ob.pv=1;obOn=true;rd();window.scrollTo(0,0)}
 function obRest(){om(`<b>📥 У меня уже есть бэкап</b><p class="mu" style="margin:6px 0 12px">Данные вернутся как были, настраивать заново не нужно.</p><button class="bt" style="width:100%" onclick="openRestoreModal()">Код или файл бэкапа</button><button class="bt n" style="width:100%;margin-top:8px" onclick="ghSetup()">☁️ Из GitHub</button>`)}
 /* Вписать стартовый замер позже, если при первом запуске его пропустили */
 function obBase(){om(`<div class="obB"><b>Стартовый замер</b><p class="mu" style="margin:6px 0 10px">Сколько часов в неделю уходило, когда ты начал.</p>${obScr({so:'',vi:'',to:''})}<button class="bt" style="width:100%" onclick="obBaseSave(this)">Сохранить</button></div>`)}
@@ -4889,6 +5708,98 @@ function obBaseSave(b){
   const o={};b.closest('.obB').querySelectorAll('[data-ob]').forEach(i=>o[i.dataset.ob]=i.value);const r=obBaseOf(o);
   if(!r)return toast(OB_BAD);if(r.no)return toast('Впиши часы Instagram или YouTube');
   S.screen.baseline=r;save();cm();rd();toast('Замер сохранён');
+}
+
+/* ---- beta.20: обучение, подсказки поверх трекера ----
+   Затемнение с окошком вокруг нужного места и карточка с текстом. Приложение под ним не нажимается, данные не меняются.
+   GD — все подсказки: c вкладка, m:1 входит в короткий проход при первом запуске, q что подсветить (первое найденное; нет ничего — карточка по центру),
+   if когда показывать, pre что открыть перед показом. Новая подсказка = строка в GD */
+const GD=[
+  {c:'t',m:1,q:['.hero'],t:'Ранг, серия и монеты',x:()=>'За каждое дело шкала растёт, и открывается новый ранг. Справа сверху серия дней и монеты. Нажми на ранг, чтобы увидеть все уровни.'},
+  {c:'t',q:['.dnav'],t:'Вчерашний день',x:()=>'Стрелка влево открывает вчера: отмечать дела можно за сегодня и за вчера. Более старые дни только для просмотра.'},
+  {c:'t',m:1,q:['.azr'],if:()=>skOn('namaz'),t:'Азкары',x:()=>'Утренние и вечерние, со счётчиком и переводом. Награда за них отдельная, на закрытие базы они не влияют.'},
+  {c:'t',m:1,q:['#obE','.bgrid'],t:'База',x:()=>st(S.days[ds()]).nb?'Главные дела на каждый день. Нажми на дело и выбери уровень. Когда отмечены все, база закрыта и серия растёт.':'Здесь появятся главные дела на каждый день. Когда отмечены все, база закрыта и серия растёт.'},
+  {c:'t',m:1,q:['.nzbox'],if:()=>skOn('namaz'),t:'Намаз',x:()=>'Пять кружков — пять намазов. Они обязательны, поэтому очков за них нет. Суннаты, мечеть и тахаджуд дают опыт и монеты.'},
+  {c:'t',m:1,q:['[data-gd="ex"]'],t:'Допы дня',x:()=>'Дополнительные дела, трекер предлагает до трёх в день. База и три допа вместе дают зелёный день.'},
+  {c:'t',m:1,q:['[data-gd="fo"]'],t:'Свои задачи',x:()=>'Разовое дело впиши сюда и отметь, сколько времени ушло: от 15 минут до 5 часов. За него тоже придут опыт и монеты.'},
+  {c:'t',q:['[data-gd="it"]'],t:'Итог дня',x:()=>'Пара строк о том, что удалось и что понял. Необязательно, но потом интересно перечитать.'},
+  {c:'w',m:1,q:['.gcard','.segc'],t:'Тренировки',x:()=>'Трекер ведёт по подходам и сам считает отдых. Свою программу можно собрать из списка упражнений. После тренировки дело на «Сегодня» отметится само.'},
+  {c:'w',q:['.pubox'],t:'Отжимания',x:()=>`Впиши, сколько сделано за день: ${WO_PU_MIN} и больше — это минимум для строки «Тренировка», ${WO_PU_MID} и больше — средне.`},
+  {c:'w',q:['.segc'],t:'Мышцы и замеры',x:()=>'«Мышцы» показывают, что нагружено, а что отстаёт. В «Замерах» хранятся объёмы тела и вес.'},
+  {c:'p',m:1,q:['.segc'],t:'Прогресс',x:()=>'Уровень каждого дела, графики и итоги недели. Сюда приятно заглядывать раз в несколько дней.'},
+  {c:'p',q:['.sgrid'],t:'Уровни направлений',x:()=>'У каждого дела свой уровень, он растёт от отметок. Нажми на звезду, чтобы увидеть подробности.'},
+  {c:'p',q:['.bars'],up:'.cd',pre:()=>{pTab='s';rd()},t:'Статистика',x:()=>'Опыт за последние 14 дней. Ниже карта за 8 недель: золотые клетки — дни, закрытые полностью.'},
+  {c:'p',q:['.wd7'],up:'.cd',pre:()=>{pTab='w';pw=mon(ds());rd()},t:'Неделя',x:()=>'Как прошла неделя: сколько зелёных дней, опыта и закрытых баз. Стрелками можно листать назад.'},
+  {c:'r',m:1,q:['.hero'],t:'Магазин',x:()=>'Монеты тратятся на награды: чай, фильм, свободный вечер. Ранг и опыт от покупок не уменьшаются.'},
+  {c:'r',q:['[onclick^="bs("]'],up:'.cd',if:()=>scrOn(),t:'Время в экране',x:()=>'Нужно больше YouTube или Instagram? Купи блок по 15 минут, не больше трёх в день. Каждый следующий дороже.'},
+  {c:'r',q:['[onclick="wm()"]'],t:'Своё желание',x:()=>'Добавь награду, ради которой стоит стараться, и назначь цену. Её можно закрепить как цель-копилку.'},
+  {c:'a',m:1,q:['.hero'],t:'Ачивки',x:()=>'Выдаются сами: за серии, рекорды и упорство. Кнопка (i) на карточке расскажет, за что она.'},
+  {c:'a',q:['.hero + .mu + h3 + .inf + .cd','.hero + .mu + h3 + .cd'],t:'Испытание месяца',x:()=>'Каждый месяц новое. Условия и шкала видны на карточке, за прохождение дают очки славы.'},
+  {c:'s',m:1,q:['[onclick="setGo(\'trk\')"]'],t:'Настройка дел',x:()=>'Здесь дела добавляют и убирают. Тут же «Щадящий день»: если болеешь или очень устал, серия сохранится.'},
+  {c:'s',q:['[onclick="setGo(\'scr\')"]'],t:'Экран и магазин',x:()=>'Учёт экранного времени включается и выключается здесь. '+(scrOn()?'По понедельникам тут вписывают минуты за прошлую неделю.':'Сейчас он выключен.')},
+  {c:'s',m:1,q:['[onclick="setGo(\'data\')"]'],t:'Бэкап',x:()=>'Все данные хранятся только на этом устройстве. Раз в неделю сохраняй бэкап: с ним прогресс вернётся и на новом телефоне.'},
+  {c:'s',q:['[onclick="setGo(\'rules\')"]'],t:'Правила',x:()=>'Все подробности: за что сколько даётся и как считается серия.'}
+];
+const gdTab=c=>c==='t'?'Сегодня':TABN[c];
+const gdList=ch=>GD.filter(q=>(ch?q.c===ch:q.m)&&(!q.if||q.if()));
+let gd=null;
+function gdEl(q){for(const s of q.q||[]){const e=document.querySelector('#app '+s);if(e&&e.getBoundingClientRect().height)return q.up?e.closest(q.up)||e:e}return null}
+/* ch — одна вкладка или '' (короткий проход по всем). end вызывается после закрытия */
+function gdStart(ch,end){
+  if(TS)return;
+  if(gd)gdOff();
+  cm();
+  const L=gdList(ch).slice();
+  if(!ch)L.push({c:'t',fin:1,t:'Можно начинать',x:()=>'Отметь первое дело прямо сейчас. Обучение по каждой вкладке всегда лежит в Настройках.'});
+  gd={L,i:0,ch,end};
+  const e=document.createElement('div');e.id='gd';e.innerHTML='<div id="gdh"></div><div id="gdc" role="dialog" aria-modal="true" aria-labelledby="gdt" tabindex="-1"></div>';
+  document.body.appendChild(e);
+  ['app','nv','mini'].forEach(i=>{const x=document.getElementById(i);if(x)x.inert=true});
+  gdGo(0);
+}
+function gdOff(){const e=document.getElementById('gd');if(e)e.remove();['app','nv','mini'].forEach(i=>{const x=document.getElementById(i);if(x)x.inert=false});gd=null}
+function gdEnd(skip){
+  if(!gd)return;const g=gd;gdOff();
+  if(g.ch){tab='s';setPg='guide'}else{tab='t';setPg='';sel=ds()}
+  pTab='d';rd();window.scrollTo(0,0);
+  if(skip&&!g.ch)toast('Обучение можно пройти в Настройках');
+  if(g.end)g.end();
+}
+function gdGo(n){
+  if(!gd)return;if(n>=gd.L.length)return gdEnd();if(n<0)return;
+  gd.i=n;const q=gd.L[n],last=n===gd.L.length-1;
+  /* Экран всегда рисуется заново: подсказка попадает в начало вкладки, что бы ни было открыто раньше */
+  const ch=tab!==q.c;tab=q.c;setPg='';if(q.c==='t')sel=ds();if(q.c==='p'&&!q.pre)pTab='d';if(q.c==='w'){woTab='t';if(!S.wo.cur&&!woEd&&!woOwnD)woSel=''}
+  rd();if(q.pre)q.pre();
+  if(ch&&motionOK())fxMove($('#app'),{opacity:[0,1]},260);
+  const c=document.getElementById('gdc');
+  c.innerHTML=`${q.fin?`<div class="gdM">${med(88,1,1,38)}</div>`:''}<div class="row"><span class="lbl">${q.fin?'Обучение пройдено':'Вкладка «'+gdTab(q.c)+'»'}</span>${q.fin?'':`<button class="obSk" onclick="gdEnd(1)">${gd.ch?'Закрыть':'Пропустить'}</button>`}</div><b id="gdt">${q.t}</b><p>${q.x()}</p><div class="gdD" aria-hidden="true">${gd.L.map((_,i)=>`<i class="${i<=n?'on':''}"></i>`).join('')}</div><div class="row" style="gap:8px">${n?`<button class="bt n" style="flex:1" onclick="gdGo(${n-1})">Назад</button>`:''}<button class="bt" style="flex:2" onclick="gdGo(${n+1})">${q.fin?'Начать':last?'Готово':'Дальше'}</button></div>`;
+  const e=q.fin?null:gdEl(q);
+  if(e){const r=e.getBoundingClientRect(),room=innerHeight-c.offsetHeight-40,y=scrollY+r.top-Math.max(84,Math.min(120,(room-r.height)/2));window.scrollTo(0,Math.max(0,y))}else window.scrollTo(0,0);
+  gdPos();c.focus({preventScroll:true});
+  if(motionOK()){fxMove(c,{opacity:[0,1],transform:['translateY(10px)','none']},300);if(q.fin)fxMove(c.querySelector('.med'),{transform:['rotate(-180deg) scale(.4)','rotate(0) scale(1)']},900)}
+}
+/* Окошко и карточка: карточка под окошком, если помещается, иначе над ним. Высокий блок подсвечивается сверху, чтобы карточка его не закрыла */
+function gdPos(){
+  if(!gd)return;
+  const q=gd.L[gd.i],h=document.getElementById('gdh'),c=document.getElementById('gdc'),e=q.fin?null:gdEl(q),H=innerHeight,ch=c.offsetHeight;
+  if(!e){h.style.cssText='left:50%;top:50%;width:0;height:0';c.style.top=Math.max(12,(H-ch)/2)+'px';return}
+  const r=e.getBoundingClientRect(),p=6,top=Math.max(4,r.top-p),mx=H-ch-36,above=r.top-p-ch-14;
+  let ht=r.bottom+p-top,cy;
+  if(top+ht+14+ch<=H-8)cy=top+ht+14;
+  else if(above>=8)cy=above;
+  else{ht=Math.max(48,mx-top);cy=Math.min(top+ht+14,H-ch-8)}
+  h.style.cssText=`left:${Math.max(4,r.left-p)}px;top:${top}px;width:${Math.min(innerWidth-8,r.width+p*2)}px;height:${ht}px`;
+  c.style.top=cy+'px';
+}
+window.addEventListener('resize',()=>gdPos());
+window.addEventListener('scroll',()=>{if(gd)gdPos()},{passive:true});
+document.addEventListener('keydown',e=>{if(!gd)return;if(e.key==='Escape')gdEnd(1);else if(e.key==='ArrowRight')gdGo(gd.i+1);else if(e.key==='ArrowLeft')gdGo(gd.i-1)});
+function setGuide(){
+  const T=[['t','t'],['w','w'],['p','p'],['r','rr'],['a','a'],['s','s']];
+  return`<div class="cd"><b>Обучение целиком</b><div class="mu" style="margin:4px 0 12px">Короткий проход по всем вкладкам, около двух минут. Ничего не отмечает и не меняет.</div><button class="bt" style="width:100%" onclick="gdStart('')">Начать</button></div>
+  <h3>Подробнее по вкладкам</h3><div class="setl">${T.map(([k,i])=>{const n=gdList(k).length;return`<button class="setr" onclick="gdStart('${k}')"><span class="sti"><svg viewBox="0 0 24 24" aria-hidden="true">${IC[i]}</svg></span><span><b>${gdTab(k)}</b><span class="mu">${n} ${plu(n,['подсказка','подсказки','подсказок'])}</span></span>${chev()}</button>`}).join('')}</div>
+  <h3>Первый запуск</h3><div class="cd"><div class="mu" style="margin-bottom:12px">Экран, который видит новый человек: три варианта, объяснение и настройка. Твои данные не изменятся.</div><button class="bt n" style="width:100%" onclick="obPreview()">Посмотреть первый запуск</button></div>`;
 }
 
 function setData(){
@@ -4903,12 +5814,13 @@ function setRules(){
   let h=`<div class="mu" style="margin:0 4px 8px">Сейчас действуют правила версии ${RV} (с ${fdm(cur.d)}). Новые правила действуют только вперёд: прошлые дни, монеты и серии не пересчитываются.</div>`;
   h+=sec('Как устроен трекер',`<p>Каждый день ты отмечаешь, что сделал. Есть <b>база</b> — главное, что нужно делать каждый день, и <b>допы</b> — дополнительные направления (в день предлагаются 3). У каждого дела три уровня: Минимум, Средне, Максимум. Тап по плитке открывает выбор уровня.</p><p>За отметки ты получаешь <b>опыт (XP)</b> и <b>монеты</b>. Опыт поднимает ранг и уровни направлений, монеты тратятся в Магазине. Отмечать и править можно только сегодня и вчера, старые дни только для просмотра.</p>`);
   h+=sec('Опыт и монеты',`<p>Уровни складываются: Средне = Минимум + Средне, Максимум = все три. База: ${BX[1]} / ${BX[1]+BX[2]} / ${BX[1]+BX[2]+BX[3]} XP. Допы: ${n(EX[1])} / ${n(EX[1]+EX[2])} / ${n(EX[1]+EX[2]+EX[3])} XP. За всю закрытую базу ещё +2.</p><p>Монет столько же, сколько опыта (в настройках можно не давать монеты за религиозную базу). Свои задачи и фокус платят по времени: от ${n(CX[1])} за 15 минут до ${CX[7]} за 5 часов и больше. Отжимания: +1 за каждые ${PU_STEP} за день, не больше ${PU_MAX}.</p>`);
-  h+=sec('Намаз',`<p>Пять кружков — это обязательное, поэтому за них ничего не даётся и они не входят в закрытие базы (иша бывает поздно). Суннаты: минимум +${SN_XP[1]}, максимум +${SN_XP[2]}, мечеть +${MS_XP} за день.</p>`);
+  h+=sec('Намаз',`<p>Пять кружков — это обязательное, поэтому за них ничего не даётся и они не входят в закрытие базы (иша бывает поздно). Суннаты: минимум +${SN_XP[1]}, максимум +${SN_XP[2]}, мечеть +${MS_XP} за день.</p><p><b>Тахаджуд</b>: +${TJ_XP}, сделал или нет. Отмечай его в тот день, чьё утро наступает: встал в ночь на среду — отметка в среду. Серия тахаджуда строгая: пропущенная ночь её обрывает, рекорд остаётся.</p>`);
+  h+=sec('Азкары',`<p>Строка на самом верху. Не база и не допы: базу, серию и зелёный день не трогает. Утренние и вечерние награждаются отдельно: обычные прочитаны — минимум +${AZ_XP[1]}, обычные и долгие — максимум +${AZ_XP[2]} (минимум уже внутри).</p><p>Долгие считаются общим счётом за день. Одна полная норма всех долгих даёт один максимум, даже если читал частями утром и вечером. Две нормы дают два.</p><p>Списки меняются карандашом на странице азкаров. Уже закрытое от правки списка не открывается.</p><p>Свободный зикр — счётчик без предела. Награды не даёт, но идёт в статистику (Прогресс → Статистика) и в ачивки. В статистике считаются азкары с галочкой «Учитывать в статистике».</p>`);
   h+=sec('Серия и зелёный день',`<p>Серия — дни подряд с закрытой базой. Один пропуск серию не обрывает, два подряд обрывают. Зелёный день — закрыта база и 3 допа (или засчитанный отдых).</p>`);
   h+=sec('Щадящий день и отдых',`<p><b>Щадящий день</b> (Настройки → Трекер) сохраняет серию и неделю. С версии 4 его можно ставить сколько угодно раз, например если болеешь несколько дней подряд. Обязательно выбрать причину (${Object.values(RR).join(', ').toLowerCase()}) и коротко пояснить. Ограничение — твоя честность.</p><p><b>Полный день отдыха</b> покупается в Магазине: день отмечается синим, отметки не трогаются. Оплаченный отдых не снимается случайным тапом.</p>`);
   h+=sec('Тренировки',`<p>Строка «Тренировка» на главной отмечается сама из вкладки «Спорт»: ${WO_PU_MIN}+ отжиманий за день = Минимум, ${WO_PU_MID}+ = Средне, любая записанная тренировка (даже досрочно или «своя») = Максимум.</p><p>Упражнения со словом «отжимание» в названии сами прибавляют сделанные повторы к отжиманиям за день. Программы, журнал и замеры ни на что больше не влияют и входят в бэкап.</p>`);
-  h+=sec('Экранное время',`<p>Каждый понедельник вписываешь минуты YouTube и Instagram за прошлую неделю (из «Экранного времени» iPhone). В понедельник на «Сегодня» висит напоминание. Сверить можно только прошлую неделю: с понедельника до воскресенья.</p><p>Бесплатно по ${FREE_DAY} минут в день на каждое приложение (${FREE_WEEK} за неделю). Штраф только за то, что выше: 24 монеты за 15 минут Instagram и 15 за 15 минут YouTube, не больше 30% заработка недели и не в минус. Купленные в Магазине блоки прибавляются к бесплатному.</p>`);
-  h+=sec('Магазин',`<p>Монеты тратятся на награды и время в экране. Реальные траты (то, что стоит денег) ограничены: не больше ${S.settings.realCap} в неделю. Купленное лежит в «Моих наградах», пока не отметишь «Использовал». Вернуть монеты можно, пока неделя покупки не сверена.</p>`);
+  h+=sec('Экранное время',`<p>Учёт по желанию: включается и выключается в Настройках → Экран и магазин. ${scrOn()?'Сейчас включён.':'Сейчас выключен, поэтому правила ниже не действуют.'}</p><p>Каждый понедельник вписываешь минуты YouTube и Instagram за прошлую неделю (из «Экранного времени» iPhone). В понедельник на «Сегодня» висит напоминание. Сверить можно только прошлую неделю: с понедельника до воскресенья.</p><p>Бесплатно по ${FREE_DAY} минут в день на каждое приложение (${FREE_WEEK} за неделю). Штраф только за то, что выше: 24 монеты за 15 минут Instagram и 15 за 15 минут YouTube, не больше 30% заработка недели и не в минус. Купленные в Магазине блоки прибавляются к бесплатному.</p>`);
+  h+=sec('Магазин',`<p>Монеты тратятся на награды${scrOn()?' и время в экране':''}. Реальные траты (то, что стоит денег) ограничены: не больше ${S.settings.realCap} в неделю. Купленное лежит в «Моих наградах», пока не отметишь «Использовал». Вернуть монеты можно, пока неделя покупки не сверена.</p>`);
   h+=sec('Ачивки',`<p>Ачивки выдаются сами по отметкам, показателям и журналу. Полученное сегодня снимается, если отметку убрали в тот же день; после полуночи закрепляется навсегда. Есть испытание месяца (+60 очков славы за первое прохождение) и анти-ачивки: они не отнимают очки, а висят, пока их не искупишь.</p>`);
   h+=`<h3>Версии правил</h3><div class="cd rul">${RULES.slice().reverse().map(r=>`<p><b>${r.v}.</b> ${esc(r.t)} <span class="mu">· с ${fdm(r.d)}</span></p>`).join('')}</div>`;
   return h;
@@ -4934,7 +5846,7 @@ function rd(){
   $('#app').innerHTML=(tab==='t'?hd():plain?'':hd1()+`<h1 class="ptitle">${tab==='s'?setTitle():TABN[tab]}</h1>`)+v();
   $('#nv').innerHTML=[['t','t','Сегодня'],['w','w','Спорт'],['p','p','Прогресс'],['r','rr','Магазин'],['a','a','Ачивки'],['s','s','Настройки']].map(q=>`<button class="nb${tab===q[0]?' a':''}" onclick="tb('${q[0]}')"><svg viewBox="0 0 24 24" aria-hidden="true">${IC[q[1]]}</svg>${q[2]}${noteTab(q[0])?'<u></u>':''}</button>`).join('');
   tick();
-  if(!TS){miniRd();fxRun();fxWheel();fxWorkout()}
+  if(!TS){miniRd();fxRun();fxWheel();fxWorkout();if(gd)gdPos()}
 }
 let skOpen=false;
 /* beta.4: анимации (только вид). Сравнивается снимок до и после действия: ранг, монеты, XP и база выбранного дня. Ничего не сохраняется */
@@ -5330,9 +6242,16 @@ function rf(i){
   save();
   rd();
 }
-function tg(i){S.sk[i].on=!S.sk[i].on;save();rd()}
+/* beta.20: пока нет ни одного прошлого дня с отметками (человек только настраивает трекер), новые дела сразу попадают в сегодня, а не со следующего дня */
+function dayFill(t=ds()){
+  const d=S.days[t];if(!d||Object.keys(S.days).some(k=>k<t&&st(S.days[k]).xp>0))return;
+  d.nb=S.sk.filter(x=>x.t==='b'&&(x.on||d.r[x.id])).map(x=>x.id);
+  const E=exs().map(x=>x.id);d.pk=(d.pk||[]).filter(i=>E.includes(i));E.forEach(i=>{if(d.pk.length<3&&!d.pk.includes(i))d.pk.push(i)});
+  markEdit(d,t);
+}
+function tg(i){S.sk[i].on=!S.sk[i].on;dayFill();save();rd()}
 /* Поле читаем из своего блока (без id) */
-function addSk(t,btn){const inp=btn&&btn.closest('.cd').querySelector('input[data-f="nn"]'),v=inp?inp.value.trim():'';if(!v)return;S.sk.push({id:'s'+Date.now().toString(36),n:v,t,a:'',l:GEN,x:1,on:1});save();rd();toast('Добавлено: '+v)}
+function addSk(t,btn){const inp=btn&&btn.closest('.cd').querySelector('input[data-f="nn"]'),v=inp?inp.value.trim():'';if(!v)return;S.sk.push({id:'s'+Date.now().toString(36),n:v,t,a:'',l:GEN,x:1,on:1});dayFill();save();rd();toast('Добавлено: '+v)}
 
 /* Модальное окно расширенного журнала аттестаций 0–7 */
 let attDraft={skId:'',grade:5,parentId:null};
@@ -5638,7 +6557,8 @@ async function copyText(){
   try{await navigator.clipboard.writeText(ta.value);toast('Скопировано')}catch(e){ta.focus();ta.select();toast('Выдели текст и скопируй вручную')}
 }
 function restoreCopy(sfx){const p=copyParse(sfx);if(p)confirmRestore(p);else toast('Копия не читается')}
-function wipe(){savePrev();fxSnap=null;S=mk();sw=defWeek();save();cm();rd()}
+/* beta.20: после сброса снова стартовый экран с тремя вариантами; метка obp держит его и после перезапуска, пока выбор не сделан */
+function wipe(){savePrev();fxSnap=null;S=mk();S.settings.obp=1;sw=defWeek();save();cm();ob=null;obOn=true;rd();window.scrollTo(0,0)}
 function ap(){
   if(!pend)return;
   savePrev();
@@ -5718,7 +6638,7 @@ async function ghRestore(){
     confirmRestore(unpackBackup(cur.text));
   }catch(e){toast('☁️ Не удалось загрузить: '+(e&&e.message||'нет связи'))}
 }
-function ghAuto(){if(!TS&&ghNeedAuto(ghCfg(),ds()))ghBackup('auto')}
+function ghAuto(){if(!TS&&!obOn&&ghNeedAuto(ghCfg(),ds()))ghBackup('auto')}
 function ghCard(){
   const cfg=ghCfg();
   if(!cfg)return`<div style="border-top:1px solid var(--ln);margin-top:10px;padding-top:10px"><button class="bt n" style="width:100%" onclick="ghSetup()">☁️ Настроить бэкап в GitHub</button><div class="mu" style="margin-top:4px">Бэкап одной кнопкой и сам раз в день, в твой приватный репозиторий.</div></div>`;
@@ -5777,6 +6697,7 @@ sel=cur;
 function start(){sw=defWeek();ens(sel);rd()}
 
 if(initRaw&&!broken){
+  obOn=!!S.settings.obp;
   start();
   idbSet(JSON.stringify(S));
 }else{
@@ -5791,6 +6712,7 @@ if(initRaw&&!broken){
     if(copy)S=copy;
     mirrorHold=false;
     obOn=obNew({raw:initRaw,broken,mirror:raw,fail:idbFail,copies:copyKeys().length,gh:ghCfg(),up:S.up});
+    if(copy&&S.settings.obp)obOn=true;
     start();
     if(copy){persist();toast('Данные восстановлены из резервной памяти')}
     else if(broken)toast('⚠️ Данные повреждены. Восстанови их из бэкапа');
@@ -5803,5 +6725,5 @@ setInterval(()=>{tick();newDayCheck()},30000);
 /* Офлайн-режим: только на сайте (http/https), из файла не работает */
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{});
 setTimeout(ghAuto,4000);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden){newDayCheck();woWake();tick();setTimeout(ghAuto,1500);if(tab==='t'&&!$('#ov').classList.contains('o'))rd()}});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){newDayCheck();woWake();azWake();tick();setTimeout(ghAuto,1500);if(tab==='t'&&!azIsOpen()&&!$('#ov').classList.contains('o'))rd()}});
 </script></body></html>
