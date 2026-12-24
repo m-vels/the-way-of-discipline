@@ -250,6 +250,8 @@ h3.row{margin:24px 4px 8px}
 :root{--gdv:rgba(3,8,6,.78)}:root[data-th="l"]{--gdv:rgba(27,40,33,.62)}
 #gdc{position:fixed;left:12px;right:12px;max-width:496px;margin:0 auto;background:var(--cd);border:1px solid var(--al);border-radius:20px;padding:12px 16px 16px;outline:none}
 #gdc>b{display:block;font:600 18px/1.25 var(--hf);margin-top:4px}#gdc p{font-size:15px;line-height:1.45;margin:8px 0 12px}
+.woAsI .sti{width:88px;height:88px;border-radius:28px;margin:0}.woAsI svg{width:44px;height:44px}
+.gdO{list-style:none;margin:8px 0 12px;padding:0;max-height:calc(100dvh - 250px);overflow-y:auto;touch-action:pan-y;font-size:14px;line-height:1.4}.gdO li{padding:6px 0;border-top:1px solid var(--ln);color:var(--mu)}.gdO li:first-child{border:0}.gdO b{color:var(--tx);font-weight:600}
 .gdD{display:flex;gap:4px;margin-bottom:12px}.gdD i{flex:1;height:3px;border-radius:2px;background:var(--tr)}.gdD i.on{background:var(--a)}
 .gdM{display:flex;justify-content:center;padding:8px 0}
 @media (prefers-reduced-motion:reduce){.obHint{animation:none;border-color:var(--al)}#gdh,#gdh.tap{transition:none;animation:none}}
@@ -342,7 +344,7 @@ body{overflow-x:clip}
 .azfm label{display:block;margin-top:12px}.azfm .in{margin-top:4px;color:var(--tx)}.azin{font:400 24px/1.8 'ScheherazadeNew','Geeza Pro',serif!important}
 </style></head><body><div id="app"></div><nav id="nv"></nav><div id="ov" onclick="if(event.target===this)cm()"><div id="mb"></div></div><div id="ts"></div><script>
 /* ПУТЬ ДИСЦИПЛИНЫ: автономная сборка (GitHub Pages / iOS PWA), схема данных v4, миграция v1/v2/v3, IndexedDB-зеркало, метрики направлений, журнал достижений, аттестации 0–7, прогнозы, сверка Экранного времени и движок ачивок Этапа 3.1. */
-let TS=0;const APP_VER='the-way-of-discipline_v0.0.24-beta.21';
+let TS=0;const APP_VER='the-way-of-discipline_v0.0.24-beta.22';
 /* ТЕСТОВАЯ ВЕРСИЯ (папка beta): свои ключи хранения, рабочие ключи (pult_v3, pult_gh, put_discipliny_db) не читаются и не трогаются */
 const BETA=1,IDB_NAME='beta_put_discipliny_db';
 const LK='beta_pult_v3',OLD_KEYS=[],MAX_BK_BYTES=65536,LS_LIMIT_BYTES=5242880;
@@ -646,6 +648,8 @@ function norm(r){
   };
   /* beta.20: после «Сбросить всё» выбор на стартовом экране ещё не сделан */
   if(rs.obp)o.settings.obp=1;
+  /* beta.22: предложение обучения на вкладке «Спорт» уже закрыто */
+  if(rs.woHi)o.settings.woHi=1;
   o.screen.allowance.target=o.settings.allowanceTarget;
   const ks=Object.keys(o.days).sort();
   const fallbackStart=ks.length?mon(ks[0]):mon(ds());
@@ -778,6 +782,12 @@ function woNormPr(p){
   if(!p||typeof p!=='object')return null;
   return{id:sid(p.id,'p'),src:WO_ORDER.includes(p.src)?p.src:'',n:woStr(p.n,60)||'Тренировка',sub:woStr(p.sub,120),dur:woStr(p.dur,30),ex:Array.isArray(p.ex)?p.ex.map(x=>{const y=woNormX(x);if(y&&x.ad===undefined&&WO_ORDER.includes(p.src))y.ad=woAdGuess(p.src,y.n);return y}).filter(Boolean):[]};
 }
+/* beta.22: чем продолжить досрочно завершённую: l.c = {ex упражнения (по порядку строк l.x), cx текущее, wn, lt} */
+function woNormC(l){
+  const c=l.c;if(!c||typeof c!=='object'||l.own||!Array.isArray(c.ex)||!Array.isArray(l.x)||c.ex.length!==l.x.length)return{};
+  const ex=c.ex.map(woNormX);if(!ex.length||ex.some(x=>!x))return{};
+  return{c:{ex,cx:ex.some(x=>x.id===c.cx)?c.cx:'',wn:woInt(c.wn,0,999,0),lt:c.lt?1:0}};
+}
 function woNorm(w){
   const o={pr:[],log:[],cur:null,cfg:null,ms:[],mx:[]};
   if(!w||typeof w!=='object')return woBlank();
@@ -787,7 +797,7 @@ function woNorm(w){
   o.pr=Array.isArray(w.pr)?w.pr.map(p=>p&&p.def&&WO_ORDER.includes(p.src)?Object.assign(woPlan(p.src),{id:sid(p.id,'p')}):woNormPr(p)).filter(Boolean):woDefault();
   o.ms=woMsNorm(w.ms);
   o.mx=woMxNorm(w.mx);
-  if(Array.isArray(w.log))o.log=w.log.filter(l=>l&&typeof l==='object').map(l=>({id:sid(l.id,'wl'),p:woStr(l.p,40),n:woStr(l.n,60),d:/^\d{4}-\d{2}-\d{2}$/.test(l.d)?l.d:ds(),s:+l.s||0,e:+l.e||0,pz:Math.max(0,+l.pz||0),ok:l.ok?1:0,x:Array.isArray(l.x)?l.x.filter(Array.isArray).map(r=>[woStr(r[0],80),woInt(r[1],0,30,0),woInt(r[2],1,30,1),woStr(r[3],80),woStr(r[4],160)]):[],...(+l.pu>0?{pu:woInt(l.pu,0,99999,0)}:{}),...(l.own?{own:1}:{})}));
+  if(Array.isArray(w.log))o.log=w.log.filter(l=>l&&typeof l==='object').map(l=>({id:sid(l.id,'wl'),p:woStr(l.p,40),n:woStr(l.n,60),d:/^\d{4}-\d{2}-\d{2}$/.test(l.d)?l.d:ds(),s:+l.s||0,e:+l.e||0,pz:Math.max(0,+l.pz||0),ok:l.ok?1:0,x:Array.isArray(l.x)?l.x.filter(Array.isArray).map(r=>[woStr(r[0],80),woInt(r[1],0,30,0),woInt(r[2],1,30,1),woStr(r[3],80),woStr(r[4],160)]):[],...(+l.pu>0?{pu:woInt(l.pu,0,99999,0)}:{}),...(l.own?{own:1}:{}),...woNormC(l)}));
   const c=w.cur;
   if(c&&typeof c==='object'&&Array.isArray(c.ex)){
     const ex=c.ex.map(woNormX).filter(Boolean);
@@ -795,6 +805,7 @@ function woNorm(w){
       const dn={};ex.forEach(x=>{dn[x.id]=woInt(c.dn&&c.dn[x.id],0,30,0)});
       const has=id=>ex.some(x=>x.id===id);
       o.cur={p:woStr(c.p,40),n:woStr(c.n,60),s:+c.s||Date.now(),ex,dn,cx:has(c.cx)?c.cx:'',re:+c.re||0,rt:+c.rt||0,we:+c.we||0,wx:has(c.wx)?c.wx:'',pa:+c.pa||0,pz:+c.pz||0,wn:woInt(c.wn,0,999,0),lt:c.lt?1:0,rs:{},h:Array.isArray(c.h)?c.h.filter(has).slice(-200):[]};
+      if(c.lid)o.cur.lid=sid(c.lid,'wl');
       if(c.rs&&typeof c.rs==='object')for(const id in c.rs)if(has(id)&&c.rs[id])o.cur.rs[id]={r:woStr(c.rs[id].r,80),w:woStr(c.rs[id].w,160)};
     }
   }
@@ -1123,10 +1134,26 @@ function woFinish(now=Date.now()){
   S.wo.cur=null;
   if(!dn)return null;
   /* В журнал пишется копия: названия и подходы на момент тренировки. Правки программы журнал не меняют */
-  const l={id:uid('wl'),p:c.p,n:c.n,d:ds(new Date(c.s)),s:c.s,e:now,pz:c.pz||0,ok:dn>=all?1:0,x:c.ex.map(x=>{const r=c.rs&&c.rs[x.id]||{};return[x.n,c.dn[x.id]||0,x.sets,r.r!=null?r.r:x.reps,r.w!=null?r.w:x.w]})};
-  S.wo.log.unshift(l);
+  const old=c.lid?S.wo.log.find(q=>q.id===c.lid):null;
+  const l={id:old?old.id:uid('wl'),p:c.p,n:c.n,d:old?old.d:ds(new Date(c.s)),s:c.s,e:now,pz:c.pz||0,ok:dn>=all?1:0,x:c.ex.map(x=>{const r=c.rs&&c.rs[x.id]||{};return[x.n,c.dn[x.id]||0,x.sets,r.r!=null?r.r:x.reps,r.w!=null?r.w:x.w]})};
+  /* Продолженная тренировка заменяет свою запись: вторая не появляется, отжимания прибавляются только на разницу */
+  if(old){if(old.pu)l.pu=old.pu;S.wo.log[S.wo.log.indexOf(old)]=l}else S.wo.log.unshift(l);
+  if(!l.ok)l.c={ex:c.ex,cx:c.cx,wn:c.wn||0,lt:c.lt||0};
+  /* Упражнения хранятся, только пока тренировку ещё можно продолжить: бэкап не растёт */
+  S.wo.log.forEach(q=>{if(q.c&&!inWindow(q.d))delete q.c});
   woPuApply(l);woSync(l.d);
   return l;
+}
+/* beta.22: продолжить досрочно завершённую, пока её день открыт для правок (сегодня и вчера).
+   Запись остаётся в журнале до нового завершения; перерыв не входит в длительность; правки результата в журнале сохраняются */
+const woCan=l=>!!(l&&!l.ok&&!l.own&&l.c&&inWindow(l.d)&&l.x.some(r=>r[1]<r[2]));
+function woCont(id,now=Date.now()){
+  const l=S.wo.log.find(q=>q.id===id);if(S.wo.cur||!woCan(l))return false;
+  const ex=l.c.ex.map(x=>Object.assign({},x)),dn={},rs={};
+  ex.forEach((x,i)=>{const q=l.x[i];dn[x.id]=q[1];if(q[3]!==x.reps||q[4]!==x.w)rs[x.id]={r:q[3],w:q[4]}});
+  const c=S.wo.cur={p:l.p,n:l.n,s:l.s,ex,dn,cx:l.c.cx,re:0,rt:0,we:0,wx:'',pa:0,pz:(l.pz||0)+Math.max(0,now-l.e),wn:l.c.wn,lt:l.c.lt,rs,h:[],lid:l.id};
+  const x=woFind(c,c.cx);if(!x||woLeft(c,x)<=0)c.cx=woNext(c);
+  return true;
 }
 /* Пауза: таймеры замирают, время паузы не входит в длительность */
 function woPause(now=Date.now()){const c=S.wo.cur;if(!c||c.pa)return;c.pa=now}
@@ -1267,6 +1294,7 @@ function woTick(){
 /* ---- Действия с экрана ---- */
 function woPick(pid){woSel=pid;rd();window.scrollTo(0,0)}
 function woStart(pid){if(S.wo.cur)return;woUnlock();if(woBegin(pid)){woSel='';save();rd();window.scrollTo(0,0)}}
+function woContUI(id){woUnlock();if(!woCont(id))return toast('Эту тренировку уже не продолжить');woSel='';tab='w';woTab='t';save();cm();rd();window.scrollTo(0,0);toast('Продолжаем с того же места')}
 function woDone(){woUnlock();const c=S.wo.cur;if(!c)return;if(c.pa)return woResumeUI();const x=woFind(c,c.cx);if(x&&x.wk&&!c.we&&woLeft(c,x)>0){c.we=Date.now()+x.wk*1000;c.wx=x.id;c.re=0}else woMark();save();rd()}
 function woSkip(){const c=S.wo.cur;if(!c)return;c.re=0;c.we=0;c.wx='';save();rd()}
 function woAdd(s){const c=S.wo.cur;if(!c||!c.re)return;c.re+=s*1000;c.rt+=s;save();rd()}
@@ -1278,14 +1306,17 @@ function woMoveUI(b,d){woMove(b,d);save();rd()}
 function woEnd(){
   const c=S.wo.cur;if(!c)return;
   const [dn,all]=woTotal(c);
-  if(!dn)return ask('Выйти из тренировки? Ни одного подхода не сделано, в журнал ничего не запишется.',()=>{woFinish();woSleep();save();rd()},null,'Выйти');
-  if(dn<all)return ask('Завершить досрочно? Сделано '+dn+' из '+all+' подходов. Тренировка сохранится как незаконченная.',()=>{woFinish();woSleep();save();rd();toast('Тренировка сохранена как незаконченная')},null,'Завершить');
+  if(!dn)return ask('Выйти из тренировки? '+(c.lid?'Запись в журнале останется прежней.':'Ни одного подхода не сделано, в журнал ничего не запишется.'),()=>{woFinish();woSleep();save();rd()},null,'Выйти');
+  if(dn<all)return ask('Завершить досрочно? Сделано '+dn+' из '+all+' подходов. Она сохранится в журнале, и её можно будет продолжить '+(ds(new Date(c.s))<ds()?'до конца дня':'сегодня или завтра')+'.',()=>{woFinish();woSleep();save();rd();toast('Сохранено. Продолжить можно из журнала')},null,'Завершить','');
   woFinish();woSleep();save();rd();toast('💪 Тренировка записана');
 }
 function woLogOpen(id){
   const l=S.wo.log.find(q=>q.id===id);if(!l)return;
-  const m=woDur(l);
-  om(`<b>${esc(l.n)} · ${fd(l.d)}</b><div class="mu" style="margin:4px 0 8px">${m} мин · ${l.own?'записана вручную':l.ok?'выполнена полностью':'завершена досрочно'}${l.pu?' · +'+l.pu+' отжиманий':''} · тап по упражнению — правка</div>${l.x.map((r,i)=>{const pv=woPrev(l,r[0]);return`<button style="display:block;width:100%;text-align:left;background:none;padding:6px 0;border-top:1px solid var(--ln)" onclick="woResOpen('',${JSON.stringify(l.id).replace(/"/g,"'")},${i})"><span class="row"><b style="font-weight:600">${esc(r[0])}</b><span class="${r[1]>=r[2]?'':'mu'}">${r[1]}/${r[2]} ✏️</span></span>${r[1]&&(r[3]||r[4])?`<span class="mu" style="display:block">${esc([r[3],r[4]].filter(Boolean).join(' · '))}</span>`:''}${pv?`<span class="mu" style="display:block;font-size:13px">Прошлый раз (${pv.d.slice(8,10)}.${pv.d.slice(5,7)}): ${pv.r[1]}/${pv.r[2]}${pv.r[3]?' · '+esc(pv.r[3]):''}${pv.r[4]?' · '+esc(pv.r[4]):''}</span>`:''}</button>`}).join('')}<button class="bt n" style="width:100%;margin-top:12px" onclick="woLogToPr('${l.id}')">💾 Сохранить как готовую тренировку</button><div class="row" style="gap:8px;margin-top:8px"><button class="bt r" style="flex:1" onclick="woLogDel('${l.id}')">Удалить запись</button><button class="bt n" style="flex:1" onclick="cm()">Закрыть</button></div>`);
+  om(woLogView(l));
+}
+function woLogView(l){
+  const m=woDur(l),left=l.x.reduce((a,q)=>a+Math.max(0,q[2]-q[1]),0);
+  return`<b>${esc(l.n)} · ${fd(l.d)}</b><div class="mu" style="margin:4px 0 8px">${m} мин · ${l.own?'записана вручную':l.ok?'выполнена полностью':'завершена досрочно'}${l.pu?' · +'+l.pu+' отжиманий':''} · тап по упражнению — правка</div>${woCan(l)?`<button class="bt" data-gd="cont" style="width:100%;min-height:52px;margin-bottom:10px" onclick="woContUI('${l.id}')">▶ Продолжить · ${plu(left,['остался','осталось','осталось'])} ${left} ${plu(left,['подход','подхода','подходов'])}</button>`:''}${l.x.map((r,i)=>{const pv=woPrev(l,r[0]);return`<button style="display:block;width:100%;text-align:left;background:none;padding:6px 0;border-top:1px solid var(--ln)" onclick="woResOpen('',${JSON.stringify(l.id).replace(/"/g,"'")},${i})"><span class="row"><b style="font-weight:600">${esc(r[0])}</b><span class="${r[1]>=r[2]?'':'mu'}">${r[1]}/${r[2]} ✏️</span></span>${r[1]&&(r[3]||r[4])?`<span class="mu" style="display:block">${esc([r[3],r[4]].filter(Boolean).join(' · '))}</span>`:''}${pv?`<span class="mu" style="display:block;font-size:13px">Прошлый раз (${pv.d.slice(8,10)}.${pv.d.slice(5,7)}): ${pv.r[1]}/${pv.r[2]}${pv.r[3]?' · '+esc(pv.r[3]):''}${pv.r[4]?' · '+esc(pv.r[4]):''}</span>`:''}</button>`}).join('')}<button class="bt n" style="width:100%;margin-top:12px" onclick="woLogToPr('${l.id}')">💾 Сохранить как готовую тренировку</button><div class="row" style="gap:8px;margin-top:8px"><button class="bt r" style="flex:1" onclick="woLogDel('${l.id}')">Удалить запись</button><button class="bt n" style="flex:1" onclick="cm()">Закрыть</button></div>`;
 }
 /* Окно правки результата: во время тренировки (id упражнения) или в журнале (id записи и номер строки) */
 function woResOpen(id,lid,i){
@@ -1677,13 +1708,29 @@ function vW(){
   /* beta.21: пока в журнале пусто, обучение под рукой; потом оно в Настройках */
   if(!S.wo.log.length)h+=`<h3>Впервые здесь?</h3>`+gdWoRows();
   h+=woPuCard();
-  const lg=S.wo.log.slice(0,15);
-  if(lg.length){
-    h+=`<h3>Журнал</h3><div class="cd">`+lg.map(l=>{const [a,b]=l.x.reduce((s,r)=>[s[0]+r[1],s[1]+r[2]],[0,0]);return`<button class="row" style="width:100%;background:none;padding:7px 0;border-bottom:1px solid var(--ln);text-align:left" onclick="woLogOpen('${l.id}')"><span>${l.own?'✍️':l.ok?'✅':'⏹'} ${esc(l.n)}<span class="mu"> · ${fd(l.d)}</span></span><span class="mu">${a}/${b} · ${woDur(l)} мин</span></button>`}).join('')+`<div class="mu" style="margin-top:6px">Всего тренировок: ${S.wo.log.length}. ✅ полностью, ⏹ досрочно, ✍️ записана вручную.</div></div>`;
-  }
+  h+=woLogCard(S.wo.log);
   h+=`<div class="mu" style="margin:10px 4px 0;font-size:12px">Тренировка (даже завершённая досрочно или записанная вручную) и отжимания отмечают строку «Тренировка» на главной. Упражнения со словом «отжимание» сами прибавляются к отжиманиям за день. Программы и журнал входят в бэкап.</div>`;
   return h;
 }
+/* Журнал: ⏸ — завершена досрочно, и её ещё можно продолжить */
+const woMk=l=>l.own?'✍️':l.ok?'✅':woCan(l)?'⏸':'⏹';
+function woLogCard(L){
+  if(!L.length)return'';
+  return`<h3>Журнал</h3><div class="cd">`+L.slice(0,15).map(l=>{const [a,b]=l.x.reduce((s,r)=>[s[0]+r[1],s[1]+r[2]],[0,0]);return`<button class="row" data-l="${l.id}" style="width:100%;background:none;padding:7px 0;border-bottom:1px solid var(--ln);text-align:left" onclick="woLogOpen('${l.id}')"><span>${woMk(l)} ${esc(l.n)}<span class="mu"> · ${fd(l.d)}</span>${woCan(l)?'<span style="display:block;font-size:13px;font-weight:600;color:var(--a)">Можно продолжить</span>':''}</span><span class="mu">${a}/${b} · ${woDur(l)} мин</span></button>`}).join('')+`<div class="mu" style="margin-top:6px">Всего тренировок: ${L.length}. ✅ полностью, ⏸ досрочно, можно продолжить до конца следующего дня, ⏹ досрочно, ✍️ записана вручную.</div></div>`;
+}
+/* ---- beta.22: первое открытие «Спорта» — предложение на весь экран: обучение или разобраться самому ---- */
+let woAskD={};
+const woAsk=()=>!gd&&tab==='w'&&!S.settings.woHi&&!S.wo.log.length&&!S.wo.cur&&!woEd&&!woOwnD&&!woSel;
+function woAskView(){
+  const any=woAskD.we||woAskD.wr;
+  const L=[['we','Как настроить свои тренировки','Собрать из списка упражнений или получить кодом от Claude'],['wr','Как проходит тренировка','Подходы, отдых, замена упражнений, досрочное завершение']],nx=(L.find(q=>!woAskD[q[0]])||[])[0];
+  return`<div style="text-align:center"><div class="obM"><span class="woAsI">${sIco('dumb')}</span></div><h1>Спорт</h1><p>Здесь твои программы, тренировка с таймером отдыха, журнал, карта мышц и замеры тела.</p></div>
+  ${L.map(q=>`<button class="obV${q[0]===nx?' on':''}" onclick="woAskGo('${q[0]}')"><b>${woAskD[q[0]]?'✓ ':''}${q[1]}</b><span>${q[2]}</span><span>${woAskD[q[0]]?'Пройдено, можно повторить':'Обучение, '+gdDur(q[0])}</span></button>`).join('')}
+  <button class="obV" onclick="woAskEnd()"><b>${any?'Перейти к тренировкам':'Разобраться самому'}</b><span>Обучение останется в Настройках</span></button>
+  <button class="lvx" onclick="tb('t')">‹ На «Сегодня»</button>`;
+}
+function woAskGo(k){gdStart(k,skip=>{if(skip)return;woAskD[k]=1;if(woAskD.we&&woAskD.wr)woAskEnd();else rd()})}
+function woAskEnd(){S.settings.woHi=1;woAskD={};save();rd();window.scrollTo(0,0)}
 function woPrView(p0){
   const p=woAdjP(p0),wn=woWeek();
   let h=`<button class="bt n" style="min-width:110px" onclick="woPick('')">‹ Назад</button><div class="cd" style="margin-top:8px"><b style="font-size:18px">${esc(p.n)}</b><div class="mu">${esc(p.sub)}</div><div style="margin-top:6px">${p.ex.length} упражнений · ${woSets(p)} подходов · ≈ ${woMins(p)} мин по таймеру${p.dur?' <span class="mu">(по плану '+esc(p.dur)+')</span>':''}</div></div>`;
@@ -1769,7 +1816,7 @@ function woEdReset(){const src=woEd&&woEd.src;if(!src)return;ask('Вернуть
 function woEdDel(){const id=woEd&&woEd.id;ask('Удалить программу «'+woEd.n+'»? Журнал прошлых тренировок останется.',()=>{S.wo.pr=S.wo.pr.filter(x=>x.id!==id);woEd=null;woSel='';save();rd()},()=>{cm();rd()})}
 function woEdView(){
   const p=woEd,v=s=>esc(s==null?'':s);
-  let h=`<div id="woEd"><div class="cd woEh"><div class="row"><b>✏️ Программа</b><button class="obSk" onclick="woRead();gdStart('we')">Как заполнить?</button></div><label class="mu" style="display:block;margin-top:6px">Название<input class="in" data-f="n" maxlength="60" value="${v(p.n)}"></label><label class="mu" style="display:block;margin-top:6px">Что тренирует<input class="in" data-f="sub" maxlength="120" value="${v(p.sub)}"></label><label class="mu" style="display:block;margin-top:6px">Длительность по плану<input class="in" data-f="dur" maxlength="30" value="${v(p.dur)}" placeholder="например 80–90 мин"></label></div>`;
+  let h=`<div id="woEd"><div class="cd woEh"><div class="row"><b>✏️ Программа</b><button class="obSk" onclick="woRead();gdStart('we')">Как заполнить? ${gdMin('we')} мин</button></div><label class="mu" style="display:block;margin-top:6px">Название<input class="in" data-f="n" maxlength="60" value="${v(p.n)}"></label><label class="mu" style="display:block;margin-top:6px">Что тренирует<input class="in" data-f="sub" maxlength="120" value="${v(p.sub)}"></label><label class="mu" style="display:block;margin-top:6px">Длительность по плану<input class="in" data-f="dur" maxlength="30" value="${v(p.dur)}" placeholder="например 80–90 мин"></label></div>`;
   h+=`<div class="mu" style="margin:0 2px 8px">Галочка «в паре с предыдущим» ставит упражнения парой: они будут чередоваться подход за подходом.</div>`;
   h+=p.ex.map((x,i)=>`<div class="cd woE" data-id="${x.id}"><div class="row"><b>${i+1}.</b><span class="row" style="gap:4px"><button class="bt n sm" onclick="woEdOp('up',${i})" ${i?'':'disabled'}>↑</button><button class="bt n sm" onclick="woEdOp('dn',${i})" ${i<p.ex.length-1?'':'disabled'}>↓</button><button class="bt r sm" onclick="woEdOp('del',${i})">✕</button></span></div>
   ${i?`<label class="row" style="justify-content:flex-start;margin-top:6px"><input type="checkbox" data-f="pp" ${x.b===p.ex[i-1].b?'checked':''}> в паре с предыдущим</label>`:''}
@@ -2655,7 +2702,7 @@ function save(){S.up=Date.now();persist()}
 
 /* Подтверждение перед удалением: back() возвращает в окно, откуда пришли */
 let askFn=null,askBack=null;
-function ask(msg,fn,back,btn='Удалить'){askFn=fn;askBack=back||null;om(`<b>${esc(msg)}</b><p class="mu" style="margin:6px 0">Отменить это действие будет нельзя.</p><div class="row" style="gap:8px;margin-top:12px"><button class="bt n" style="flex:1" onclick="askNo()">Отмена</button><button class="bt r" style="flex:1" onclick="askYes()">${esc(btn)}</button></div>`)}
+function ask(msg,fn,back,btn='Удалить',note='Отменить это действие будет нельзя.'){askFn=fn;askBack=back||null;om(`<b>${esc(msg)}</b>${note?`<p class="mu" style="margin:6px 0">${esc(note)}</p>`:''}<div class="row" style="gap:8px;margin-top:12px"><button class="bt n" style="flex:1" onclick="askNo()">Отмена</button><button class="bt r" style="flex:1" onclick="askYes()">${esc(btn)}</button></div>`)}
 function askYes(){const f=askFn;askFn=askBack=null;cm();if(f)f()}
 function askNo(){const b=askBack;askFn=askBack=null;if(b)b();else cm()}
 function toast(m){if(TS)return;const e=document.createElement('div');e.className='ti';e.textContent=m;$('#ts').appendChild(e);setTimeout(()=>e.remove(),3200)}
@@ -5430,7 +5477,7 @@ function stt(){
     {
       const keepSel=sel,keepOb=ob;sel=t;
       ob=obBlank();const v0=obView(),three=['Пройти обучение','Пропустить','Готовый трекер Макса'].every(x=>v0.includes(x));
-      const steps=[11,12,13,1,2,3].every(n=>{ob.st=n;return obView().includes('Назад')});ob.pv=1;ob.st=0;const pv=obView().includes('данные не изменятся')&&!obView().includes('бэкап');ob=keepOb;
+      const steps=[10,11,12,13,1,2,3].every(n=>{ob.st=n;return obView().includes('Назад')});ob.pv=1;ob.st=0;const pv=obView().includes('данные не изменятся')&&!obView().includes('бэкап');ob=keepOb;
       S=unpackBackup(packBackup(obSkipS()));ens(t);
       const e0=!bids().length&&!exs().length&&!S.wo.pr.length&&!scrOn()&&!S.settings.obp&&vT().includes('Настроить по шагам')&&hd().includes('База пока пустая')&&!st(S.days[t]).bo&&[vW,vP,vR,vA,vS].every(f=>f().length>100);
       const q=S.sk.findIndex(x=>x.id==='quran'),a=S.sk.findIndex(x=>x.id==='arabic');S.sk[q].on=1;S.sk[a].on=1;dayFill();
@@ -5465,6 +5512,30 @@ function stt(){
       const L=gdList('we').length>=8&&gdList('wr').length>=8&&!gdList('w').some(q=>q.k)&&!gdList('').some(q=>q.k);
       const row=vW().includes("gdStart('we')");S.wo.log=[{id:'l1',p:'pA',n:'А',d:t,s:0,e:6e5,ok:1,x:[]}];const gone=!vW().includes("gdStart('we')")&&setGuide().includes("gdStart('wr')");
       T('92. Обучение по тренировкам: каждая подсказка находит место на примере'+(miss.length?' (нет: '+miss.join(', ')+')':'')+', данные и черновик программы не меняются, вход есть в «Спорте» и в Настройках',()=>!miss.length&&same&&L&&row&&gone);
+    }
+    /* 93. Продолжение досрочно завершённой тренировки (beta.22) */
+    {
+      S=mk();const d=ens(t);d.rv=RV;S.wo.pr=[{id:'p93',n:'Т93',ex:[{id:'a',n:'Отжимания',b:1,sets:3,reps:'10',rest:60,tip:'x'},{id:'b',n:'Тяга',b:2,sets:2,reps:'8',w:'10 кг',rest:45,wk:30}]}];S.wo=woNorm(S.wo);
+      const T0=Date.now()-36e5;woBegin('p93',T0);woMark(T0+6e4);woMark(T0+12e4);const l1=woFinish(T0+18e4),pu1=d.m.workout.pushups;
+      const a=woCan(l1)&&woMk(l1)==='⏸'&&woLogCard(S.wo.log).includes('Можно продолжить')&&woLogView(l1).includes('осталось 3 подхода')&&pu1===20&&d.r.workout===3;
+      woLogRes(l1.id,0,2,'10, 9','');S=unpackBackup(packBackup(S));
+      const id=S.wo.log[0].id,ok1=woCont(id,T0+30*6e4)&&!woCont(id),c=S.wo.cur;
+      const b=ok1&&c.cx==='a'&&c.dn.a===2&&c.rs.a.r==='10, 9'&&c.ex[1].wk===30&&c.ex[0].rest===60&&Math.round(woElapsed(c,T0+30*6e4))===180&&S.wo.log.length===1;
+      S=unpackBackup(packBackup(S));const kept=S.wo.cur&&S.wo.cur.lid===id;
+      woMark(T0+31*6e4);woMark(T0+32*6e4);woMark(T0+33*6e4);const l2=woFinish(T0+34*6e4),D=S.days[t];
+      const e=l2.ok===1&&l2.id===id&&S.wo.log.length===1&&!l2.c&&!woCan(l2)&&woDur(l2)===7&&woMk(l2)==='✅'&&l2.pu===19&&D.m.workout.pushups===19;
+      /* Старый день закрыт: продолжить нельзя, лишние данные убираются при следующем завершении */
+      const o=Object.assign({},l2,{id:'old',ok:0,d:ad(t,-5),c:{ex:woNorm({pr:S.wo.pr,log:[],cfg:{}}).pr[0].ex,cx:'',wn:0,lt:0},x:l2.x.map(r=>[r[0],1,r[2],r[3],r[4]])});S.wo.log.push(o);
+      const f=!woCan(o)&&woMk(o)==='⏹'&&!woCont('old');woBegin('p93');woMark();woFinish();const g=!o.c&&!!S.wo.log[0].c&&norm({version:4,wo:{log:[{x:[['А',1,2]],c:{ex:'x'}}]}}).wo.log[0].c===undefined;
+      T('93. Досрочно завершённую тренировку можно продолжить с того же подхода: запись одна, перерыв не в длительности, отжимания не двоятся, переживает бэкап; через два дня уже нельзя',()=>a&&b&&kept&&e&&f&&g);
+    }
+    /* 94. Обзор в начале каждого обучения, время, предложение на «Спорте» (beta.22) */
+    {
+      S=mk();S.days[t]=mkd(0);const kt=tab;tab='w';
+      const ov=['',...'twpras','we','wr'].every(k=>GD_OV[k][1]().length>=3&&gdOv(k).includes('<li>')&&gdSec(k)>10&&gdDur(k)),gd1=['t','w','p','r','a','s','we','wr'].every(k=>setGuide().includes("gdStart('"+k+"')"))&&setGuide().includes('мин');
+      const as=woAsk()&&woAskView().includes('Разобраться самому')&&woAskView().includes('Обучение, ');S.settings.woHi=1;const no=!woAsk()&&unpackBackup(packBackup(S)).settings.woHi===1&&mk().settings.woHi===undefined;
+      delete S.settings.woHi;S.wo.log=[{id:'l',p:'',n:'А',d:t,s:0,e:0,ok:1,x:[]}];const lg=!woAsk();tab=kt;
+      T('94. Обучение: в начале каждого краткий обзор, везде указано время; «Спорт» предлагает обучение один раз и только пока журнал пуст',()=>ov&&gd1&&as&&no&&lg);
     }
     T('73. Медальон: шаг за новое дело, без поворота при смене уровня, отмене, смене дня и открытой карточке',()=>
       fxWheelStep(45,true,true,1,2)===90&&fxWheelStep(45,true,true,2,2)===45&&
@@ -5555,7 +5626,7 @@ function setScr(){
 /* ---- Первый запуск (beta.19, с beta.20 три варианта) ----
    Показывается, только если на устройстве нет вообще никаких данных: ни основных, ни старых ключей, ни зеркала, ни служебных копий, ни ключа GitHub,
    и память при этом читается без ошибок; ещё после «Сбросить всё» (метка S.settings.obp).
-   1 «Пройти обучение и настроить»: шаги 11–13 объясняют правила, 1–3 настройка, потом подсказки поверх трекера (gdStart).
+   1 «Пройти обучение и настроить»: шаги 10–13 объясняют правила, 1–3 настройка, потом подсказки поверх трекера (gdStart).
    2 «Пропустить»: пустой трекер (obSkip). 3 «Готовый трекер Макса»: набор владельца из mk() (obDev), им же удобно проверять новое.
    До кнопки «Готово» ничего не сохраняется. mk() и norm() не меняются: старые данные и бэкапы читаются как раньше.
    ob.pv — просмотр из Настроек (данные не трогает), ob.ed — настройка по шагам в уже начатом пустом трекере */
@@ -5564,15 +5635,15 @@ const obNew=q=>!q.raw&&!q.broken&&!q.mirror&&!q.fail&&!q.copies&&!q.gh&&!q.up;
 const obBlank=()=>({st:0,sk:{},own:[],wo:'own',sc:1,so:'',vi:'',to:'',nn:'',lv:0});
 const OB_GR=[['Вера',['namaz','quran','religion','sira']],['Тело',['workout']],['Языки',['english','arabic','turkish','german']],['Знания и навыки',['python','typing','geopolitics']]];
 const OB_NM={english:'Английский'};
-const OB_WO=[['own','Создать свою программу','В конце сразу откроется редактор: выбери упражнения из списка или впиши свои'],['code','Вставить код программы','Если программу составил Claude или у тебя есть код из другого трекера'],['abc','Взять готовые А, Б и С','Три домашние тренировки с гантелями по 80–90 минут, их можно менять'],['no','Пока без тренировок','Добавишь позже на вкладке «Спорт»']];
-const OB_ST=[11,12,13,1,2,3];
+const OB_WO=[['own','Свои тренировки','Настроишь на вкладке «Спорт»: собрать из списка или вставить код. Там же будет обучение'],['abc','Взять готовые А, Б и С','Три домашние тренировки с гантелями по 80–90 минут, их можно менять'],['no','Пока без тренировок','Добавишь позже на вкладке «Спорт»']];
+const OB_ST=[10,11,12,13,1,2,3];
 /* Ввод не теряется, если экран перерисуется (например, человек вышел посмотреть экранное время и вернулся) */
 function obRead(){const r=$('.obx');if(!r||!ob)return;r.querySelectorAll('[data-ob]').forEach(i=>ob[i.dataset.ob]=i.value)}
 function obRender(){if(!ob)ob=obBlank();obRead();$('#nv').innerHTML='';const m=$('#mini');if(m){m.classList.remove('o');m.innerHTML=''}$('#app').innerHTML=`<div class="obx">${obView()}</div>`;obPlay()}
 function obGo(n){
   obRead();
   if(n===2&&!obBaseOk(ob))return toast('Выбери в базу хотя бы одно дело'+(ob.sk.namaz==='b'?', кроме намаза':''));
-  if(ob.ed&&(n===0||n>10))return obClose();
+  if(ob.ed&&(n===0||n>=10))return obClose();
   ob.st=n;ob.lv=0;rd();window.scrollTo(0,0);
   if(motionOK())fxMove($('.obx'),{opacity:[0,1],transform:['translateY(14px)','none']},320);
 }
@@ -5588,13 +5659,14 @@ function obView(){
     const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)&&!navigator.standalone;
     return pv+`<div style="text-align:center"><div class="obM">${med(104,1,1,38)}</div><h1>Путь Дисциплины</h1><p>Отмечай каждый день то, что для тебя важно, получай за это опыт и монеты и расти в уровнях.</p></div>
     ${ios?'<div class="cd"><b>Сначала добавь на экран «Домой»</b><div class="mu" style="margin-top:4px">В Safari нажми «Поделиться» → «На экран „Домой“», открой трекер с иконки и начинай уже там. У Safari и у иконки данные раздельные.</div></div>':''}
-    <button class="obV on" onclick="obGo(11)"><b>Пройти обучение и настроить под себя</b><span>Покажу, как всё устроено, и вместе выберем твои дела. Около 5 минут</span></button>
+    <button class="obV on" onclick="obGo(10)"><b>Пройти обучение и настроить под себя</b><span>Покажу, как всё устроено, и вместе выберем твои дела. Около ${3+gdMin('')} минут</span></button>
     <button class="obV" onclick="obSkip()"><b>Пропустить</b><span>Откроется пустой трекер. Настроить его и пройти обучение можно позже</span></button>
     <button class="obV" onclick="obDev()"><b>Готовый трекер Макса</b><span>Для разработчика: его база, допы и тренировки сразу на месте, без прогресса</span></button>
     ${ob.pv?'':`<button class="lvx" onclick="obRest()">📥 У меня уже есть бэкап</button>${hasPrev()?'<button class="lvx" onclick="undoRestore()">↩️ Вернуть данные до сброса</button>':''}`}`;
   }
-  const L=ob.ed?[1,2,3]:OB_ST,at=L.indexOf(ob.st),intro=ob.st>10;
-  const hd=(t,p,id)=>pv+`<div class="obP" aria-hidden="true">${L.map((_,i)=>`<i class="${i<=at?'on':''}"></i>`).join('')}</div><div class="row"><span class="lbl">${intro?`Как это работает · ${ob.st-10} из 3`:`Настройка · шаг ${ob.st} из 3`}</span>${intro?'<button class="obSk" onclick="obGo(1)">Сразу к настройке</button>':''}</div><h2>${t}</h2><p${id?` id="${id}" aria-live="polite"`:''}>${p}</p>`;
+  const L=ob.ed?[1,2,3]:OB_ST,at=L.indexOf(ob.st),intro=ob.st>=10;
+  const hd=(t,p,id)=>pv+`<div class="obP" aria-hidden="true">${L.map((_,i)=>`<i class="${i<=at?'on':''}"></i>`).join('')}</div><div class="row"><span class="lbl">${intro?`Как это работает · ${ob.st-9} из 4`:`Настройка · шаг ${ob.st} из 3`}</span>${intro?'<button class="obSk" onclick="obGo(1)">Сразу к настройке</button>':''}</div><h2>${t}</h2><p${id?` id="${id}" aria-live="polite"`:''}>${p}</p>`;
+  if(ob.st===10)return hd('Что здесь есть','Шесть вкладок. Сначала коротко обо всех, потом покажу главное.')+`<div class="cd">${gdOv('')}</div>`+obBtns('obGo(11)','Дальше');
   if(ob.st===11)return hd('Отмечай, сколько сделал','У каждого дела три уровня. Что считать минимумом, а что максимумом, решаешь сам. Попробуй: нажми любой, это пример.','obN')+
     `<div class="obD"><div class="row obC2"><span class="pill"><b id="obXp">0</b> XP</span><span class="pill"><svg viewBox="0 0 24 24" stroke="currentColor" aria-label="монеты">${IC.coin}</svg><b id="obCn">0</b></span></div><div class="tl" id="obT"><b>Чтение</b><span class="lv">${segs(0)}<span>${LB[0]}</span></span></div>${[1,2,3].map(k=>`<button class="lvo${k===2?' obHint':''}" data-l="${k}" onclick="obTry(${k},this)"><b>${['','Минимум','Средне','Максимум'][k]}<small>${['','10 минут','30 минут','час'][k]}</small></b><span>+${nf(lvSum(k))} XP</span></button>`).join('')}</div>`+obBtns('obGo(12)','Дальше');
   if(ob.st===12)return hd('Закрывай базу каждый день','<b>База</b> — несколько главных дел. Сделал все хотя бы на минимум — база закрыта и серия растёт.')+
@@ -5703,14 +5775,14 @@ function obDev(){
 }
 function obEnd(){
   obRead();if(ob.sc&&!obBaseOf(ob))return toast(OB_BAD);
-  const w=ob.wo,pv=ob.pv,ed=ob.ed;
+  const pv=ob.pv,ed=ob.ed;
   if(!pv)S=ed?obMake(ob,S):obMake(ob);
   obDone();
   if(!pv){ens(sel);if(ed)dayFill();save()}
   rd();window.scrollTo(0,0);
-  /* Редактор программы открывается после подсказок, чтобы не перебивать их */
-  const next=()=>{if(pv){tab='s';setPg='guide';rd();window.scrollTo(0,0);return obPvT()}if(w==='own'||w==='code'){tb('w');if(w==='own')woEdit('');else woCodeOpen()}};
-  if(ed){next();toast('Готово, трекер настроен')}else gdStart('',next);
+  /* После подсказок человек остаётся на «Сегодня». Тренировки предлагает настроить сама вкладка «Спорт» (woAsk) */
+  if(ed)toast('Готово, трекер настроен');
+  else gdStart('',pv?()=>{tab='s';setPg='guide';rd();window.scrollTo(0,0);obPvT()}:null,1);
 }
 /* Пустая база на «Сегодня» */
 function obEmpty(){return`<div class="cd" id="obE"><b>Здесь будут твои главные дела</b><div class="mu" style="margin:4px 0 12px">Выбери, что хочешь делать каждый день: 2–5 дел достаточно.</div><button class="bt" style="width:100%" onclick="obSteps()">Настроить по шагам</button><button class="bt n" style="width:100%;margin-top:8px" onclick="obHand()">Добавить вручную</button></div>`}
@@ -5783,7 +5855,9 @@ const GD=[
   {k:'wr',c:'w',dm:'r2',q:['[onclick^="woRunEd"]'],t:'Изменить на ходу',x:()=>'Болит плечо? Здесь упражнение можно заменить, убрать или добавить новое. Меняется только эта тренировка, программа останется прежней.'},
   {k:'wr',c:'w',dm:'r2',q:['#woTop [onclick="woDone()"]'],tap:1,t:'Упражнение на время',x:()=>'Здесь кнопка запускает отсчёт. Нажми.'},
   {k:'wr',c:'w',dm:'r3',q:['#woTop'],t:'Отсчёт идёт',x:()=>'Когда время выйдет, подход засчитается сам и начнётся отдых. Закончил раньше? Для этого есть своя кнопка.'},
-  {k:'wr',c:'w',dm:'r2',q:['[onclick="woUndoUI()"]'],up:'.row',t:'Ошибся или пора уходить',x:()=>'Лишнее нажатие отменяется. «Завершить досрочно» сохранит всё, что уже сделано.'},
+  {k:'wr',c:'w',dm:'r2',q:['[onclick="woUndoUI()"]'],up:'.row',t:'Ошибся или пора уходить',x:()=>'Лишнее нажатие отменяется. «Завершить досрочно» запишет в журнал всё, что уже сделано.'},
+  {k:'wr',c:'w',dm:'log',q:['[data-l="gdl"]'],tap:1,t:'Досрочно — не значит всё',x:()=>'В журнале такая тренировка отмечена ⏸, а не зелёной галочкой. Нажми на неё.'},
+  {k:'wr',c:'w',dm:'logv',q:['[data-gd="cont"]'],tap:1,t:'Продолжить',x:()=>'Начнёшь с того же подхода, где остановился, а перерыв не войдёт во время. Продолжить можно сегодня и завтра. Нажми.'},
   {k:'wr',c:'w',dm:'r4',q:['#woTop'],t:'Конец',x:()=>'Нажми «Завершить тренировку»: она попадёт в журнал, а «Тренировка» на «Сегодня» отметится на максимум.'}
 ];
 /* beta.21: отдельные обучения по тренировкам. Показывают настоящие экраны, но с примером: S и черновики не меняются, в журнал ничего не пишется */
@@ -5808,6 +5882,10 @@ function gdDemo(k){
     if(k==='pr')return woPrView(gdPr());
     if(k==='code')return`<div class="cd">${woCodeView()}</div>`;
     if(k==='chat')return`<h1 class="ptitle">Чат с Claude</h1><div class="cd gdCh"><div class="me"><span class="mu">Инструкция из трекера…</span><br>Составь две тренировки дома, есть гантели по 10 кг, берегу колени. Сгенерируй код тренировки.</div><div class="ai">Готово, вставь это в трекер:<pre>{"format":"${WO_CODE_FMT}","version":1,"programs":[{"name":"Тренировка А", … }]}</pre></div></div>`;
+    if(k==='log'||k==='logv'){
+      const c=gdRun('r2'),l={id:'gdl',p:c.p,n:c.n,d:ds(),s:c.s,e:Date.now(),pz:0,ok:0,x:c.ex.map(x=>[x.n,c.dn[x.id],x.sets,x.reps,x.w]),c:{ex:c.ex,cx:c.cx,wn:0,lt:0}};
+      return k==='log'?woTabs()+woLogCard([l]):`<div class="cd">${woLogView(l)}</div>`;
+    }
     const c=gdRun(k);if(gd)gd.c=c;return woRun(c);
   }finally{[woEd,woOwnD,woSel,woTab,woRunEd]=keep;if(gd)gd.dm=keep[5]}
 }
@@ -5818,19 +5896,37 @@ setInterval(()=>{
   if(left<=0){left=tot;if(c.re)c.re=now+tot*1000;else c.we=now+tot*1000}
   e.textContent=woMMSS(left);const b=$('#woBar');if(b)b.style.width=Math.min(100,100-left/tot*100)+'%';
 },250);
-const gdWoRows=()=>`<div class="setl">${[['we','Как настроить свои тренировки','Собрать самому или получить кодом от Claude','pen'],['wr','Как проходит тренировка','Подходы, отдых, замена упражнений','dumb']].map(q=>`<button class="setr" onclick="gdStart('${q[0]}')">${sIco(q[3])}<span><b>${q[1]}</b><span class="mu">${q[2]}</span></span>${chev()}</button>`).join('')}</div>`;
+const gdWoRows=()=>`<div class="setl">${[['we','Как настроить свои тренировки','Собрать самому или получить кодом от Claude','pen'],['wr','Как проходит тренировка','Подходы, отдых, замена упражнений','dumb']].map(q=>`<button class="setr" onclick="gdStart('${q[0]}')">${sIco(q[3])}<span><b>${q[1]}</b><span class="mu">${q[2]} · ${gdDur(q[0])}</span></span>${chev()}</button>`).join('')}</div>`;
 
+/* beta.22: что вообще есть в разделе. Первая карточка каждого обучения (в первом запуске — шаг 10) */
+const GD_OV={
+  '':['Что умеет трекер',()=>[['Сегодня','база, допы, '+(skOn('namaz')?'намаз, азкары, ':'')+'свои задачи и итог дня'],['Спорт','свои программы, тренировка с таймером, журнал, карта мышц, замеры тела'],['Прогресс','уровни дел, итоги недели, графики'],['Магазин','награды за монеты, свои желания, день отдыха'],['Ачивки','награды за упорство и испытание месяца'],['Настройки','дела, тема, экранное время, бэкап, правила, обучение']]],
+  t:['Что есть на «Сегодня»',()=>[['Шапка','ранг, опыт, серия и монеты'],['Дни','сегодня можно отмечать, вчера можно поправить'],...(skOn('namaz')?[['Намаз и азкары','пять намазов, суннаты, мечеть, тахаджуд, утренние и вечерние азкары']]:[]),['База','главные дела, от них зависит серия'],['Допы дня','до трёх дополнительных дел'],['Фокус и свои задачи','разовые дела с оплатой по времени'],['Итог дня','короткая запись о дне']]],
+  w:['Что есть в «Спорте»',()=>[['Программы','собрать самому, вставить код, менять в любой день'],['Тренировка','подходы, таймер отдыха, пауза, замена упражнений'],['Журнал','что сделано, правка результата, продолжение незаконченной'],['Своя тренировка','записать сделанное без таймера'],['Отжимания','счёт за день'],['Мышцы','карта нагрузки за неделю и месяц'],['Замеры','вес и объёмы тела']]],
+  p:['Что есть в «Прогрессе»',()=>[['Уровни','у каждого дела свой уровень и подробности'],['Неделя','зелёные дни, опыт, закрытые базы'],['Статистика','опыт по дням и карта за 8 недель']]],
+  r:['Что есть в «Магазине»',()=>[['Награды','чай, фильм, утренний сон, день отдыха'],...(scrOn()?[['Время в экране','блоки по 15 минут']]:[]),['Желания','своя награда, её можно закрепить как цель'],['Мои награды','купленное ждёт здесь, монеты можно вернуть'],['Ранги','все ступени и сколько опыта нужно']]],
+  a:['Что есть в «Ачивках»',()=>[['Испытание месяца','каждый месяц новое'],['Ачивки','за серии, рекорды и упорство, у многих несколько уровней'],['Анти-ачивки','висят, пока их не искупишь, очки не отнимают'],['Очки славы','общий счёт за всё полученное']]],
+  s:['Что есть в «Настройках»',()=>[['Общие','тема и анимация монет'],['Трекер','дела, база и допы, щадящий день'],['Экран и магазин','экранное время, строгость, реальные траты'],['Данные и бэкап','сохранить, восстановить, GitHub, сброс'],['Обучение и правила','всё можно пройти и перечитать']]],
+  we:['Что можно настроить',()=>[['Упражнения','из списка или свои, порядок любой'],['Подходы','сколько, повторы, вес, на каждую ногу или руку'],['Время','отдых после подхода, работа по таймеру, раунды без нажатий'],['Пары','два упражнения по очереди'],['Мышцы','какие работают, для карты мышц'],['Код от Claude','готовая программа одной вставкой']]],
+  wr:['Что умеет режим тренировки',()=>[['Ведёт по подходам','сам считает отдых и подаёт сигнал'],['Пауза','останавливает всё'],['Порядок','любое упражнение можно сделать раньше'],['Замена','убрать, заменить, добавить на ходу'],['Правка','вписать, сколько вышло на самом деле'],['Продолжение','закончил досрочно — вернёшься позже']]]
+};
+const gdOv=k=>`<ul class="gdO">${GD_OV[k][1]().map(q=>`<li><b>${q[0]}</b>: ${q[1]}</li>`).join('')}</ul>`;
+/* Сколько займёт обучение: чтение около 14 знаков в секунду и по 3 секунды на нажатие */
+function gdSec(ch){const L=gdList(ch);return L.reduce((a,q)=>a+3+(q.t+q.x()).length/14,3+GD_OV[ch][1]().join('').length/14)}
+const gdMin=ch=>Math.max(1,Math.round(gdSec(ch)/60));
+const gdDur=ch=>gdSec(ch)<45?'меньше минуты':'около '+gdMin(ch)+' мин';
 const gdTab=c=>c==='t'?'Сегодня':TABN[c];
 const gdList=ch=>GD.filter(q=>(q.k||GD_K[ch]?q.k===ch:ch?q.c===ch:q.m)&&(!q.if||q.if()));
 let gd=null;
 function gdEl(q){for(const s of q.q||[]){const e=document.querySelector('#app '+s);if(e&&e.getBoundingClientRect().height)return q.up?e.closest(q.up)||e:e}return null}
 /* ch — одна вкладка или '' (короткий проход по всем). end вызывается после закрытия */
-function gdStart(ch,end){
+function gdStart(ch,end,noOv){
   if(TS)return;
   if(GD_K[ch]&&S.wo.cur)return toast('Сначала заверши тренировку');
   if(gd)gdOff();
   cm();
   const L=gdList(ch).slice();
+  if(!noOv)L.unshift({c:L[0].c,k:L[0].k,dm:L[0].dm,ov:1,t:GD_OV[ch][0],x:()=>gdOv(ch)});
   if(!ch)L.push({c:'t',fin:1,t:'Можно начинать',x:()=>'Отметь первое дело прямо сейчас. Обучение по каждой вкладке всегда лежит в Настройках.'});
   gd={L,i:0,ch,end,from:[tab,setPg,woSel,woTab]};
   const e=document.createElement('div');e.id='gd';e.onclick=gdTap;e.innerHTML='<div id="gdh"></div><div id="gdc" role="dialog" aria-modal="true" aria-labelledby="gdt" tabindex="-1"></div>';
@@ -5844,7 +5940,7 @@ function gdEnd(skip){
   if(g.ch){[tab,setPg,woSel,woTab]=g.from}else{tab='t';setPg='';sel=ds()}
   pTab='d';rd();window.scrollTo(0,0);
   if(skip&&!g.ch)toast('Обучение можно пройти в Настройках');
-  if(g.end)g.end();
+  if(g.end)g.end(skip);
 }
 function gdGo(n){
   if(!gd)return;if(n>=gd.L.length)return gdEnd();if(n<0)return;
@@ -5854,7 +5950,7 @@ function gdGo(n){
   gd.dm=q.dm||'';gd.c=null;rd();if(q.pre)q.pre();
   if(ch&&motionOK())fxMove($('#app'),{opacity:[0,1]},260);
   const c=document.getElementById('gdc');
-  c.innerHTML=`${q.fin?`<div class="gdM">${med(88,1,1,38)}</div>`:''}<div class="row"><span class="lbl">${q.fin?'Обучение пройдено':GD_K[q.k]||'Вкладка «'+gdTab(q.c)+'»'}</span>${q.fin?'':`<button class="obSk" onclick="gdEnd(1)">${gd.ch?'Закрыть':'Пропустить'}</button>`}</div><b id="gdt">${q.t}</b><p>${q.x()}</p><div class="gdD" aria-hidden="true">${gd.L.map((_,i)=>`<i class="${i<=n?'on':''}"></i>`).join('')}</div><div class="row" style="gap:8px">${n?`<button class="bt n" style="flex:1" onclick="gdGo(${n-1})">Назад</button>`:''}<button class="bt" style="flex:2" onclick="gdGo(${n+1})">${q.fin?'Начать':last?'Готово':'Дальше'}</button></div>`;
+  c.innerHTML=`${q.fin?`<div class="gdM">${med(88,1,1,38)}</div>`:''}<div class="row"><span class="lbl">${q.fin?'Обучение пройдено':GD_K[q.k]||q.ov&&!gd.ch&&'Обучение'||'Вкладка «'+gdTab(q.c)+'»'}</span>${q.fin?'':`<button class="obSk" onclick="gdEnd(1)">${gd.ch?'Закрыть':'Пропустить'}</button>`}</div><b id="gdt">${q.t}</b>${q.ov?q.x():`<p>${q.x()}</p>`}<div class="gdD" aria-hidden="true">${gd.L.map((_,i)=>`<i class="${i<=n?'on':''}"></i>`).join('')}</div><div class="row" style="gap:8px">${n?`<button class="bt n" style="flex:1" onclick="gdGo(${n-1})">Назад</button>`:''}<button class="bt" style="flex:2" onclick="gdGo(${n+1})">${q.fin?'Начать':last?'Готово':'Дальше'}</button></div>`;
   const e=q.fin?null:gdEl(q);
   if(e){const r=gdRect(q,e),room=innerHeight-c.offsetHeight-40,y=scrollY+r.top-Math.max(84,Math.min(120,(room-r.height)/2));window.scrollTo(0,Math.max(0,y))}else window.scrollTo(0,0);
   gdPos();c.focus({preventScroll:true});
@@ -5890,8 +5986,8 @@ window.addEventListener('scroll',()=>{if(gd)gdPos()},{passive:true});
 document.addEventListener('keydown',e=>{if(!gd)return;if(e.key==='Escape')gdEnd(1);else if(e.key==='ArrowRight')gdGo(gd.i+1);else if(e.key==='ArrowLeft')gdGo(gd.i-1)});
 function setGuide(){
   const T=[['t','t'],['w','w'],['p','p'],['r','rr'],['a','a'],['s','s']];
-  return`<div class="cd"><b>Обучение целиком</b><div class="mu" style="margin:4px 0 12px">Короткий проход по всем вкладкам, около двух минут. Ничего не отмечает и не меняет.</div><button class="bt" style="width:100%" onclick="gdStart('')">Начать</button></div>
-  <h3>Подробнее по вкладкам</h3><div class="setl">${T.map(([k,i])=>{const n=gdList(k).length;return`<button class="setr" onclick="gdStart('${k}')"><span class="sti"><svg viewBox="0 0 24 24" aria-hidden="true">${IC[i]}</svg></span><span><b>${gdTab(k)}</b><span class="mu">${n} ${plu(n,['подсказка','подсказки','подсказок'])}</span></span>${chev()}</button>`}).join('')}</div>
+  return`<div class="cd"><b>Обучение целиком</b><div class="mu" style="margin:4px 0 12px">Короткий проход по всем вкладкам, ${gdDur('')}. Ничего не отмечает и не меняет.</div><button class="bt" style="width:100%" onclick="gdStart('')">Начать</button></div>
+  <h3>Подробнее по вкладкам</h3><div class="setl">${T.map(([k,i])=>{const n=gdList(k).length;return`<button class="setr" onclick="gdStart('${k}')"><span class="sti"><svg viewBox="0 0 24 24" aria-hidden="true">${IC[i]}</svg></span><span><b>${gdTab(k)}</b><span class="mu">${n} ${plu(n,['подсказка','подсказки','подсказок'])} · ${gdDur(k)}</span></span>${chev()}</button>`}).join('')}</div>
   <h3>Тренировки</h3>${gdWoRows()}
   <h3>Первый запуск</h3><div class="cd"><div class="mu" style="margin-bottom:12px">Экран, который видит новый человек: три варианта, объяснение и настройка. Твои данные не изменятся.</div><button class="bt n" style="width:100%" onclick="obPreview()">Посмотреть первый запуск</button></div>`;
 }
@@ -5912,7 +6008,7 @@ function setRules(){
   h+=sec('Азкары',`<p>Строка на самом верху. Не база и не допы: базу, серию и зелёный день не трогает. Утренние и вечерние награждаются отдельно: обычные прочитаны — минимум +${AZ_XP[1]}, обычные и долгие — максимум +${AZ_XP[2]} (минимум уже внутри).</p><p>Долгие считаются общим счётом за день. Одна полная норма всех долгих даёт один максимум, даже если читал частями утром и вечером. Две нормы дают два.</p><p>Списки меняются карандашом на странице азкаров. Уже закрытое от правки списка не открывается.</p><p>Свободный зикр — счётчик без предела. Награды не даёт, но идёт в статистику (Прогресс → Статистика) и в ачивки. В статистике считаются азкары с галочкой «Учитывать в статистике».</p>`);
   h+=sec('Серия и зелёный день',`<p>Серия — дни подряд с закрытой базой. Один пропуск серию не обрывает, два подряд обрывают. Зелёный день — закрыта база и 3 допа (или засчитанный отдых).</p>`);
   h+=sec('Щадящий день и отдых',`<p><b>Щадящий день</b> (Настройки → Трекер) сохраняет серию и неделю. С версии 4 его можно ставить сколько угодно раз, например если болеешь несколько дней подряд. Обязательно выбрать причину (${Object.values(RR).join(', ').toLowerCase()}) и коротко пояснить. Ограничение — твоя честность.</p><p><b>Полный день отдыха</b> покупается в Магазине: день отмечается синим, отметки не трогаются. Оплаченный отдых не снимается случайным тапом.</p>`);
-  h+=sec('Тренировки',`<p>Строка «Тренировка» на главной отмечается сама из вкладки «Спорт»: ${WO_PU_MIN}+ отжиманий за день = Минимум, ${WO_PU_MID}+ = Средне, любая записанная тренировка (даже досрочно или «своя») = Максимум.</p><p>Упражнения со словом «отжимание» в названии сами прибавляют сделанные повторы к отжиманиям за день. Программы, журнал и замеры ни на что больше не влияют и входят в бэкап.</p>`);
+  h+=sec('Тренировки',`<p>Строка «Тренировка» на главной отмечается сама из вкладки «Спорт»: ${WO_PU_MIN}+ отжиманий за день = Минимум, ${WO_PU_MID}+ = Средне, любая записанная тренировка (даже досрочно или «своя») = Максимум.</p><p>Упражнения со словом «отжимание» в названии сами прибавляют сделанные повторы к отжиманиям за день. Тренировку, законченную досрочно (⏸ в журнале), можно продолжить с того же подхода в тот же день или на следующий. Запись останется одна.</p><p>Программы, журнал и замеры ни на что больше не влияют и входят в бэкап.</p>`);
   h+=sec('Экранное время',`<p>Учёт по желанию: включается и выключается в Настройках → Экран и магазин. ${scrOn()?'Сейчас включён.':'Сейчас выключен, поэтому правила ниже не действуют.'}</p><p>Каждый понедельник вписываешь минуты YouTube и Instagram за прошлую неделю (из «Экранного времени» iPhone). В понедельник на «Сегодня» висит напоминание. Сверить можно только прошлую неделю: с понедельника до воскресенья.</p><p>Бесплатно по ${FREE_DAY} минут в день на каждое приложение (${FREE_WEEK} за неделю). Штраф только за то, что выше: 24 монеты за 15 минут Instagram и 15 за 15 минут YouTube, не больше 30% заработка недели и не в минус. Купленные в Магазине блоки прибавляются к бесплатному.</p>`);
   h+=sec('Магазин',`<p>Монеты тратятся на награды${scrOn()?' и время в экране':''}. Реальные траты (то, что стоит денег) ограничены: не больше ${S.settings.realCap} в неделю. Купленное лежит в «Моих наградах», пока не отметишь «Использовал». Вернуть монеты можно, пока неделя покупки не сверена.</p>`);
   h+=sec('Ачивки',`<p>Ачивки выдаются сами по отметкам, показателям и журналу. Полученное сегодня снимается, если отметку убрали в тот же день; после полуночи закрепляется навсегда. Есть испытание месяца (+60 очков славы за первое прохождение) и анти-ачивки: они не отнимают очки, а висят, пока их не искупишь.</p>`);
@@ -5931,6 +6027,7 @@ function setAbout(){
 function rd(){
   if(!TS)thApply();
   if(!TS&&obOn)return obRender();
+  if(!TS&&woAsk()){$('#nv').innerHTML='';const m=$('#mini');if(m){m.classList.remove('o');m.innerHTML=''}$('#app').innerHTML=`<div class="obx">${woAskView()}</div>`;return}
   ev();
   const v={t:vT,w:vW,p:vP,r:vR,a:vA,s:vS}[tab];
   /* На вкладке тренировок шапки трекера нет: она ни на что там не влияет */
