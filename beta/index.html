@@ -240,7 +240,11 @@ h3.row{margin:24px 4px 8px}
 .obRk{display:flex;align-items:center;gap:16px}.obRk>span:last-child{flex:1;min-width:0}.obRk b{display:block;font:600 18px/1.2 var(--hf)}.obRk .bar{display:block;height:8px;border-radius:4px;margin:8px 0}.obRk .mu{display:block}
 .obSh{border-top:1px solid var(--hl);margin-top:16px;padding-top:16px}
 .obBy{display:flex;align-items:center;justify-content:space-between;background:var(--s2);border:1px solid transparent;border-radius:12px;padding:12px;margin-top:8px;font-size:15px;transition:border-color .25s,background-color .25s}.obBy span:last-child{font:600 14px var(--hf);color:var(--mu)}.obBy.on{border-color:var(--al);background:var(--gs)}.obBy.on span:last-child{color:var(--a)}
+.gdCh{display:flex;flex-direction:column;gap:8px}.gdCh div{max-width:86%;border-radius:16px;padding:10px 14px;font-size:14px;line-height:1.45}.gdCh .me{align-self:flex-end;background:var(--gs);border:1px solid var(--al)}.gdCh .ai{align-self:flex-start;background:var(--s2)}.gdCh pre{font:12px/1.5 ui-monospace,Menlo,monospace;background:var(--bg);border-radius:10px;padding:10px;margin-top:8px;white-space:pre-wrap;overflow-wrap:anywhere}
 /* ---------- обучение: окошко и карточка ---------- */
+/* Во время показа карточка тренировки не прилипает к верху, иначе закрывает подсвеченное место */
+#app[inert] .woT{position:relative;top:0}
+#gdh.tap{animation:gdTp 1.3s ease-in-out infinite}@keyframes gdTp{50%{outline-width:5px}}
 #gd{position:fixed;inset:0;z-index:48;touch-action:none;overscroll-behavior:contain}
 #gdh{position:fixed;border-radius:20px;box-shadow:0 0 0 200vmax var(--gdv);outline:2px solid var(--a);outline-offset:0;transition:left .32s var(--e),top .32s var(--e),width .32s var(--e),height .32s var(--e);pointer-events:none}
 :root{--gdv:rgba(3,8,6,.78)}:root[data-th="l"]{--gdv:rgba(27,40,33,.62)}
@@ -248,7 +252,7 @@ h3.row{margin:24px 4px 8px}
 #gdc>b{display:block;font:600 18px/1.25 var(--hf);margin-top:4px}#gdc p{font-size:15px;line-height:1.45;margin:8px 0 12px}
 .gdD{display:flex;gap:4px;margin-bottom:12px}.gdD i{flex:1;height:3px;border-radius:2px;background:var(--tr)}.gdD i.on{background:var(--a)}
 .gdM{display:flex;justify-content:center;padding:8px 0}
-@media (prefers-reduced-motion:reduce){.obHint{animation:none;border-color:var(--al)}#gdh{transition:none}}
+@media (prefers-reduced-motion:reduce){.obHint{animation:none;border-color:var(--al)}#gdh,#gdh.tap{transition:none;animation:none}}
 
 /* ---------- напоминания ---------- */
 .nd{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--a);margin-left:8px;vertical-align:middle;text-decoration:none}
@@ -338,7 +342,7 @@ body{overflow-x:clip}
 .azfm label{display:block;margin-top:12px}.azfm .in{margin-top:4px;color:var(--tx)}.azin{font:400 24px/1.8 'ScheherazadeNew','Geeza Pro',serif!important}
 </style></head><body><div id="app"></div><nav id="nv"></nav><div id="ov" onclick="if(event.target===this)cm()"><div id="mb"></div></div><div id="ts"></div><script>
 /* ПУТЬ ДИСЦИПЛИНЫ: автономная сборка (GitHub Pages / iOS PWA), схема данных v4, миграция v1/v2/v3, IndexedDB-зеркало, метрики направлений, журнал достижений, аттестации 0–7, прогнозы, сверка Экранного времени и движок ачивок Этапа 3.1. */
-let TS=0;const APP_VER='the-way-of-discipline_v0.0.24-beta.20';
+let TS=0;const APP_VER='the-way-of-discipline_v0.0.24-beta.21';
 /* ТЕСТОВАЯ ВЕРСИЯ (папка beta): свои ключи хранения, рабочие ключи (pult_v3, pult_gh, put_discipliny_db) не читаются и не трогаются */
 const BETA=1,IDB_NAME='beta_put_discipliny_db';
 const LK='beta_pult_v3',OLD_KEYS=[],MAX_BK_BYTES=65536,LS_LIMIT_BYTES=5242880;
@@ -1522,12 +1526,14 @@ function woCodeLoad(pr){
   return{add,upd};
 }
 let woCodePend=null;
-function woCodeOpen(){
-  om(`<div class="woCode"><b>📋 Код тренировок</b><div class="mu" style="margin-top:4px">Вставь код от Claude-тренера. Новые тренировки добавятся, тренировки с тем же названием обновятся. Сделанные тренировки в журнале не меняются.</div>
+/* beta.21: содержимое окна отдельно, чтобы обучение показывало его же */
+function woCodeOpen(){om(woCodeView())}
+function woCodeView(){
+  return`<div class="woCode"><b>📋 Код тренировок</b><div class="mu" style="margin-top:4px">Вставь код от Claude-тренера. Новые тренировки добавятся, тренировки с тем же названием обновятся. Сделанные тренировки в журнале не меняются.</div>
   <textarea class="in" data-f="c" rows="6" style="margin-top:8px;font-size:13px" placeholder='{"format":"${WO_CODE_FMT}", "programs":[…]}'></textarea>
   <button class="bt" style="width:100%;margin-top:8px" onclick="woCodeCheck(this)">Проверить код</button>
   <div class="mu" style="margin-top:14px">Как получить код: скопируй инструкцию и отправь её Claude вместе с просьбой. Он ответит кодом, вставь его сюда.</div>
-  <div class="row" style="gap:6px;margin-top:8px"><button class="bt n" style="flex:1" onclick="woCopy(woCodeHelp(),'Инструкция скопирована')">Инструкция для Claude</button><button class="bt n" style="flex:1" onclick="woCopy(woCodeOf(S.wo.pr),'Код программ скопирован')">Мои программы кодом</button></div></div>`);
+  <div class="row" style="gap:6px;margin-top:8px"><button class="bt n" style="flex:1" onclick="woCopy(woCodeHelp(),'Инструкция скопирована')">Инструкция для Claude</button><button class="bt n" style="flex:1" onclick="woCopy(woCodeOf(S.wo.pr),'Код программ скопирован')">Мои программы кодом</button></div></div>`;
 }
 function woCodeCheck(btn){
   const r=woCodeParse(btn.closest('.woCode').querySelector('[data-f="c"]').value);
@@ -1649,6 +1655,7 @@ const woSide=x=>x.sd?' · '+WO_SIDES[x.sd]:'';
 function woExLine(x){return`${x.sets} × ${esc(x.reps||'—')}${woSide(x)}${x.w?' · '+esc(x.w):''}`}
 function woBlocks(ex){const bl=[];ex.forEach(x=>{let g=bl.find(q=>q[0].b===x.b);if(!g)bl.push(g=[]);g.push(x)});return bl}
 function vW(){
+  if(gd&&gd.dm)return gdDemo(gd.dm);
   if(woEd)return woEdView();
   const c=S.wo.cur;
   if(c)return woRun(c);
@@ -1665,8 +1672,10 @@ function vW(){
     if(p.id===nx)return`<div class="cd gcard"><button class="lvh" style="display:block" onclick="woPick('${p.id}')"><span class="lbl">Следующая</span><b style="display:block;font-size:17px;margin-top:4px">${esc(p.n)}</b><span class="mu" style="display:block;margin-top:2px">${esc(p.sub)}</span><span class="mu" style="display:block;margin-top:4px">${stat}</span></button><button class="bt" style="width:100%;margin-top:12px;min-height:50px" onclick="woStart('${p.id}')"${a.ex.length?'':' disabled'}>Начать тренировку</button></div>`;
     return`<button class="rw" onclick="woPick('${p.id}')"><span style="min-width:0"><b>${esc(p.n)}</b><span class="mu">${esc(p.sub)}</span><span class="mu">${stat}</span></span>${chev()}</button>`;
   }).join('')||'<div class="cd mu">Тренировок пока нет. Создай свою: упражнения можно выбрать из списка, мышцы отметятся сами.</div>';
-  h+=`<div class="row" style="gap:6px"><button class="ghost" style="flex:1" onclick="woEdit('')">+ Новая программа</button><button class="ghost" style="flex:1" onclick="woCodeOpen()">📋 Вставить код</button></div>`;
+  h+=`<div class="row" data-gd="wn" style="gap:6px"><button class="ghost" style="flex:1" onclick="woEdit('')">+ Новая программа</button><button class="ghost" style="flex:1" onclick="woCodeOpen()">📋 Вставить код</button></div>`;
   h+=`<button class="rw" style="margin-top:8px" onclick="woOwnOpen('')"><span><b>✍️ Своя тренировка</b><span class="mu">Уже позанимался без таймера? Запиши, что сделал</span></span>${chev()}</button>`;
+  /* beta.21: пока в журнале пусто, обучение под рукой; потом оно в Настройках */
+  if(!S.wo.log.length)h+=`<h3>Впервые здесь?</h3>`+gdWoRows();
   h+=woPuCard();
   const lg=S.wo.log.slice(0,15);
   if(lg.length){
@@ -1760,7 +1769,7 @@ function woEdReset(){const src=woEd&&woEd.src;if(!src)return;ask('Вернуть
 function woEdDel(){const id=woEd&&woEd.id;ask('Удалить программу «'+woEd.n+'»? Журнал прошлых тренировок останется.',()=>{S.wo.pr=S.wo.pr.filter(x=>x.id!==id);woEd=null;woSel='';save();rd()},()=>{cm();rd()})}
 function woEdView(){
   const p=woEd,v=s=>esc(s==null?'':s);
-  let h=`<div id="woEd"><div class="cd woEh"><b>✏️ Программа</b><label class="mu" style="display:block;margin-top:6px">Название<input class="in" data-f="n" maxlength="60" value="${v(p.n)}"></label><label class="mu" style="display:block;margin-top:6px">Что тренирует<input class="in" data-f="sub" maxlength="120" value="${v(p.sub)}"></label><label class="mu" style="display:block;margin-top:6px">Длительность по плану<input class="in" data-f="dur" maxlength="30" value="${v(p.dur)}" placeholder="например 80–90 мин"></label></div>`;
+  let h=`<div id="woEd"><div class="cd woEh"><div class="row"><b>✏️ Программа</b><button class="obSk" onclick="woRead();gdStart('we')">Как заполнить?</button></div><label class="mu" style="display:block;margin-top:6px">Название<input class="in" data-f="n" maxlength="60" value="${v(p.n)}"></label><label class="mu" style="display:block;margin-top:6px">Что тренирует<input class="in" data-f="sub" maxlength="120" value="${v(p.sub)}"></label><label class="mu" style="display:block;margin-top:6px">Длительность по плану<input class="in" data-f="dur" maxlength="30" value="${v(p.dur)}" placeholder="например 80–90 мин"></label></div>`;
   h+=`<div class="mu" style="margin:0 2px 8px">Галочка «в паре с предыдущим» ставит упражнения парой: они будут чередоваться подход за подходом.</div>`;
   h+=p.ex.map((x,i)=>`<div class="cd woE" data-id="${x.id}"><div class="row"><b>${i+1}.</b><span class="row" style="gap:4px"><button class="bt n sm" onclick="woEdOp('up',${i})" ${i?'':'disabled'}>↑</button><button class="bt n sm" onclick="woEdOp('dn',${i})" ${i<p.ex.length-1?'':'disabled'}>↓</button><button class="bt r sm" onclick="woEdOp('del',${i})">✕</button></span></div>
   ${i?`<label class="row" style="justify-content:flex-start;margin-top:6px"><input type="checkbox" data-f="pp" ${x.b===p.ex[i-1].b?'checked':''}> в паре с предыдущим</label>`:''}
@@ -5440,11 +5449,22 @@ function stt(){
       S=mk();S.days[t]=mkd(0);S.days[t].rv=RV;const kt=tab,ks=sel;sel=t;
       const box=document.createElement('div');box.id='app';const real=$('#app');real.id='app0';document.body.appendChild(box);
       const V={t:()=>hd()+vT(),w:vW,p:vP,r:()=>hd1()+vR(),a:()=>hd1()+vA(),s:vS},kp=pTab,kpw=pw;let miss=[];
-      for(const c of 'twpras'){tab=c;setPg='';for(const q of GD.filter(x=>x.c===c)){pTab=c==='p'&&q.q[0]==='.bars'?'s':c==='p'&&q.q[0]==='.wd7'?'w':'d';box.innerHTML=V[c]();if(!q.q.some(z=>box.querySelector(z)))miss.push(q.t);if(q.x().length<40)miss.push(q.t+' (текст)')}}
+      for(const c of 'twpras'){tab=c;setPg='';for(const q of GD.filter(x=>x.c===c&&!x.k)){pTab=c==='p'&&q.q[0]==='.bars'?'s':c==='p'&&q.q[0]==='.wd7'?'w':'d';box.innerHTML=V[c]();if(!q.q.some(z=>box.querySelector(z)))miss.push(q.t);if(q.x().length<40)miss.push(q.t+' (текст)')}}
       box.remove();real.id='app';pTab=kp;pw=kpw;tab=kt;sel=ks;
       const all6=[...'twpras'].every(c=>gdList(c).length>=2&&gdList('').some(q=>q.c===c)),short=gdList('').length<=13;
       const full=gdList('t').length;S.sk.find(x=>x.id==='namaz').on=0;const less=gdList('t').length===full-2;
       T('91. Обучение: подсказки на каждой вкладке находят своё место'+(miss.length?' (нет: '+miss.join(', ')+')':'')+', короткий проход не длиннее 13, без намаза его подсказок нет',()=>!miss.length&&all6&&short&&less&&vS().includes('Обучение'));
+    }
+    /* 92. Обучение по тренировкам (beta.21): пример на настоящих экранах, данные и черновики не меняются */
+    {
+      S=mk();S.days[t]=mkd(0);S.days[t].rv=RV;const was=JSON.stringify(S),kE=woEd,mine={id:'z',n:'Черновик',ex:[woX({n:'Мое'})]};woEd=mine;
+      const box=document.createElement('div'),real=$('#app');box.id='app';real.id='app0';document.body.appendChild(box);const miss=[];
+      GD.filter(q=>q.k).forEach(q=>{box.innerHTML=gdDemo(q.dm);if(!q.q.some(z=>box.querySelector(z))||(q.to&&!box.querySelector(q.to))||(q.up&&!box.querySelector(q.q[0]).closest(q.up))||q.x().length<20)miss.push(q.t)});
+      box.remove();real.id='app';
+      const same=JSON.stringify(S)===was&&woEd===mine&&S.wo.cur===null;woEd=kE;
+      const L=gdList('we').length>=8&&gdList('wr').length>=8&&!gdList('w').some(q=>q.k)&&!gdList('').some(q=>q.k);
+      const row=vW().includes("gdStart('we')");S.wo.log=[{id:'l1',p:'pA',n:'А',d:t,s:0,e:6e5,ok:1,x:[]}];const gone=!vW().includes("gdStart('we')")&&setGuide().includes("gdStart('wr')");
+      T('92. Обучение по тренировкам: каждая подсказка находит место на примере'+(miss.length?' (нет: '+miss.join(', ')+')':'')+', данные и черновик программы не меняются, вход есть в «Спорте» и в Настройках',()=>!miss.length&&same&&L&&row&&gone);
     }
     T('73. Медальон: шаг за новое дело, без поворота при смене уровня, отмене, смене дня и открытой карточке',()=>
       fxWheelStep(45,true,true,1,2)===90&&fxWheelStep(45,true,true,2,2)===45&&
@@ -5713,7 +5733,8 @@ function obBaseSave(b){
 /* ---- beta.20: обучение, подсказки поверх трекера ----
    Затемнение с окошком вокруг нужного места и карточка с текстом. Приложение под ним не нажимается, данные не меняются.
    GD — все подсказки: c вкладка, m:1 входит в короткий проход при первом запуске, q что подсветить (первое найденное; нет ничего — карточка по центру),
-   if когда показывать, pre что открыть перед показом. Новая подсказка = строка в GD */
+   if когда показывать, pre что открыть перед показом. Новая подсказка = строка в GD.
+   beta.21: k — отдельное обучение ('we' своя программа, 'wr' режим тренировки), dm — пример для показа (gdDemo), to — до какого места тянуть окошко, tap:1 — можно нажать прямо на подсвеченное */
 const GD=[
   {c:'t',m:1,q:['.hero'],t:'Ранг, серия и монеты',x:()=>'За каждое дело шкала растёт, и открывается новый ранг. Справа сверху серия дней и монеты. Нажми на ранг, чтобы увидеть все уровни.'},
   {c:'t',q:['.dnav'],t:'Вчерашний день',x:()=>'Стрелка влево открывает вчера: отмечать дела можно за сегодня и за вчера. Более старые дни только для просмотра.'},
@@ -5738,21 +5759,81 @@ const GD=[
   {c:'s',m:1,q:['[onclick="setGo(\'trk\')"]'],t:'Настройка дел',x:()=>'Здесь дела добавляют и убирают. Тут же «Щадящий день»: если болеешь или очень устал, серия сохранится.'},
   {c:'s',q:['[onclick="setGo(\'scr\')"]'],t:'Экран и магазин',x:()=>'Учёт экранного времени включается и выключается здесь. '+(scrOn()?'По понедельникам тут вписывают минуты за прошлую неделю.':'Сейчас он выключен.')},
   {c:'s',m:1,q:['[onclick="setGo(\'data\')"]'],t:'Бэкап',x:()=>'Все данные хранятся только на этом устройстве. Раз в неделю сохраняй бэкап: с ним прогресс вернётся и на новом телефоне.'},
-  {c:'s',q:['[onclick="setGo(\'rules\')"]'],t:'Правила',x:()=>'Все подробности: за что сколько даётся и как считается серия.'}
+  {c:'s',q:['[onclick="setGo(\'rules\')"]'],t:'Правила',x:()=>'Все подробности: за что сколько даётся и как считается серия.'},
+  /* Своя программа */
+  {k:'we',c:'w',dm:'list',q:['[data-gd="wn"]'],t:'Два способа',x:()=>'Программу можно собрать самому или получить кодом от Claude. Начнём с первого: «Новая программа».'},
+  {k:'we',c:'w',dm:'ed',q:['.woEh'],t:'Название',x:()=>'Назови так, чтобы сразу было понятно: «Ноги», «Верх», «Тренировка А». Остальное здесь можно не заполнять.'},
+  {k:'we',c:'w',dm:'ed',q:['.woE .segc'],to:'.woE .woPkB',t:'Упражнение',x:()=>`«Из списка» — ${WO_CAT.length} готовых упражнений с поиском: мышцы, подходы и отдых подставятся сами. Нет нужного? Выбери «Вписать самому».`},
+  {k:'we',c:'w',dm:'ed',q:['.woE [data-f="sets"]'],up:'.row',to:'.woE [data-f="rest"]',t:'Подходы, повторы, отдых',x:()=>'Отдых пишется в секундах: таймер запустится сам после каждого подхода. Если делаешь по очереди на каждую ногу или руку, укажи это в «Сторонах».'},
+  {k:'we',c:'w',dm:'ed',q:['.woE [data-f="wk"]'],up:'.row',t:'Упражнения на время',x:()=>'Для планки или бега впиши секунды работы. С галочкой «раунды идут сами» работа и отдых сменяются без нажатий.'},
+  {k:'we',c:'w',dm:'ed',q:['.woE [data-f="pp"]'],up:'label',t:'Пара',x:()=>'С этой галочкой два упражнения чередуются: подход одного, потом подход другого. Удобно, чтобы одни мышцы отдыхали, пока работают другие.'},
+  {k:'we',c:'w',dm:'ed',q:['[onclick="woEdOp(\'add\')"]'],to:'#woEd .stkr',t:'Добавь ещё и сохрани',x:()=>'После «Сохранить» программа появится на вкладке «Спорт». Изменить её можно в любой день.'},
+  {k:'we',c:'w',dm:'list',q:['[data-gd="wn"] [onclick="woCodeOpen()"]'],tap:1,t:'Или попроси Claude',x:()=>'Он составит программу или переведёт в код твою. Нажми «Вставить код», покажу как.'},
+  {k:'we',c:'w',dm:'code',q:['.woCode [onclick*="woCodeHelp"]'],tap:1,t:'1. Скопируй инструкцию',x:()=>'Кнопка «Инструкция для Claude» копирует готовый текст. Из него Claude поймёт, как превратить тренировку в код.'},
+  {k:'we',c:'w',dm:'chat',q:['.gdCh'],t:'2. Отправь её в чат с Claude',x:()=>'Допиши свою программу или пожелания: сколько дней, что есть из снарядов, что болит. И попроси: «сгенерируй код тренировки».'},
+  {k:'we',c:'w',dm:'code',q:['.woCode textarea'],to:'.woCode [onclick^="woCodeCheck"]',t:'3. Вставь ответ',x:()=>'Скопируй код целиком, вставь сюда и нажми «Проверить код». Трекер сначала покажет, что добавится, и только потом сохранит.'},
+  /* Режим тренировки */
+  {k:'wr',c:'w',dm:'pr',q:['.bt.stk'],tap:1,t:'Начало',x:()=>'Открой программу на вкладке «Спорт»: в ней видны все упражнения. Это пример, в журнал он не попадёт. Нажми «Начать тренировку».'},
+  {k:'wr',c:'w',dm:'r0',q:['#woTop'],t:'Что делать сейчас',x:()=>'Вверху всегда текущее упражнение: какой подход, сколько повторов и с каким весом. Экран во время тренировки не гаснет.'},
+  {k:'wr',c:'w',dm:'r0',q:['#woTop [onclick="woDone()"]'],tap:1,t:'Подход сделан',x:()=>'Закончил подход — нажми эту кнопку. Попробуй.'},
+  {k:'wr',c:'w',dm:'r1',q:['#woTop'],t:'Отдых',x:()=>'Таймер пошёл сам, в конце прозвучит сигнал. Можно добавить 30 секунд или пропустить отдых. Не уходи в другое приложение: там сигнала не будет.'},
+  {k:'wr',c:'w',dm:'r1',q:['#woTop [aria-label="Пауза"]'],t:'Пауза',x:()=>'Кто-то отвлёк? Пауза остановит и таймер, и время тренировки. Потом продолжишь с того же места.'},
+  {k:'wr',c:'w',dm:'r1',q:['.woR:not(.cur)'],up:'.cd',t:'Порядок можно менять',x:()=>'Нажми на другое упражнение, и оно станет текущим. Стрелки двигают его выше или ниже. Это удобно, когда снаряд занят.'},
+  {k:'wr',c:'w',dm:'r2',q:['.woR.ok'],t:'Вышло не по плану?',x:()=>'Нажми на законченное упражнение и впиши, сколько получилось: например «12, 12, 9» и другой вес. В журнале останется правда.'},
+  {k:'wr',c:'w',dm:'r2',q:['[onclick^="woRunEd"]'],t:'Изменить на ходу',x:()=>'Болит плечо? Здесь упражнение можно заменить, убрать или добавить новое. Меняется только эта тренировка, программа останется прежней.'},
+  {k:'wr',c:'w',dm:'r2',q:['#woTop [onclick="woDone()"]'],tap:1,t:'Упражнение на время',x:()=>'Здесь кнопка запускает отсчёт. Нажми.'},
+  {k:'wr',c:'w',dm:'r3',q:['#woTop'],t:'Отсчёт идёт',x:()=>'Когда время выйдет, подход засчитается сам и начнётся отдых. Закончил раньше? Для этого есть своя кнопка.'},
+  {k:'wr',c:'w',dm:'r2',q:['[onclick="woUndoUI()"]'],up:'.row',t:'Ошибся или пора уходить',x:()=>'Лишнее нажатие отменяется. «Завершить досрочно» сохранит всё, что уже сделано.'},
+  {k:'wr',c:'w',dm:'r4',q:['#woTop'],t:'Конец',x:()=>'Нажми «Завершить тренировку»: она попадёт в журнал, а «Тренировка» на «Сегодня» отметится на максимум.'}
 ];
+/* beta.21: отдельные обучения по тренировкам. Показывают настоящие экраны, но с примером: S и черновики не меняются, в журнал ничего не пишется */
+const GD_K={we:'Своя программа',wr:'Режим тренировки'};
+const gdPr=()=>({id:'gdp',src:'',n:'Моя тренировка',sub:'Ноги и корпус',dur:'30 мин',ex:[
+  woX({id:'g1',n:'Приседания с гантелями',b:1,sets:3,reps:'12',w:'Гантели 10 кг',rest:90,mu:{quads:2,glutes:2}}),
+  woX({id:'g2',n:'Планка',b:2,sets:2,reps:'40 сек',w:'Свой вес',rest:45,wk:40,mu:{abs:2}})]});
+/* r0 начало, r1 отдых, r2 первое упражнение сделано, r3 отсчёт работы, r4 всё сделано */
+function gdRun(k,now=Date.now()){
+  const p=gdPr(),dn={r0:[0,0],r1:[1,0],r2:[3,0],r3:[3,0],r4:[3,2]}[k],c={p:p.id,n:p.n,s:now-{r0:5,r1:60,r2:560,r3:560,r4:800}[k]*1000,ex:p.ex,dn:{g1:dn[0],g2:dn[1]},cx:'',re:0,rt:0,we:0,wx:'',pa:0,pz:0,wn:0,lt:0,rs:{},h:Array(dn[0]).fill('g1').concat(Array(dn[1]).fill('g2'))};
+  c.cx=woNext(c);
+  if(k==='r1'){c.rt=90;c.re=now+90000}
+  if(k==='r3'){c.we=now+40000;c.wx='g2'}
+  return c;
+}
+function gdDemo(k){
+  const keep=[woEd,woOwnD,woSel,woTab,woRunEd,gd&&gd.dm];
+  woEd=woOwnD=null;woSel='';woTab='t';woRunEd=false;if(gd)gd.dm='';
+  try{
+    if(k==='list')return vW();
+    if(k==='ed'){woEd=Object.assign(gdPr(),{nw:1,md:{g1:'l',g2:'l'}});return woEdView()}
+    if(k==='pr')return woPrView(gdPr());
+    if(k==='code')return`<div class="cd">${woCodeView()}</div>`;
+    if(k==='chat')return`<h1 class="ptitle">Чат с Claude</h1><div class="cd gdCh"><div class="me"><span class="mu">Инструкция из трекера…</span><br>Составь две тренировки дома, есть гантели по 10 кг, берегу колени. Сгенерируй код тренировки.</div><div class="ai">Готово, вставь это в трекер:<pre>{"format":"${WO_CODE_FMT}","version":1,"programs":[{"name":"Тренировка А", … }]}</pre></div></div>`;
+    const c=gdRun(k);if(gd)gd.c=c;return woRun(c);
+  }finally{[woEd,woOwnD,woSel,woTab,woRunEd]=keep;if(gd)gd.dm=keep[5]}
+}
+/* Таймер примера идёт по-настоящему; дошёл до конца — начинается заново */
+setInterval(()=>{
+  const c=gd&&gd.c,e=c&&(c.re||c.we)&&$('#woClk');if(!e)return;
+  const tot=c.re?c.rt:40,now=Date.now();let left=((c.re||c.we)-now)/1000;
+  if(left<=0){left=tot;if(c.re)c.re=now+tot*1000;else c.we=now+tot*1000}
+  e.textContent=woMMSS(left);const b=$('#woBar');if(b)b.style.width=Math.min(100,100-left/tot*100)+'%';
+},250);
+const gdWoRows=()=>`<div class="setl">${[['we','Как настроить свои тренировки','Собрать самому или получить кодом от Claude','pen'],['wr','Как проходит тренировка','Подходы, отдых, замена упражнений','dumb']].map(q=>`<button class="setr" onclick="gdStart('${q[0]}')">${sIco(q[3])}<span><b>${q[1]}</b><span class="mu">${q[2]}</span></span>${chev()}</button>`).join('')}</div>`;
+
 const gdTab=c=>c==='t'?'Сегодня':TABN[c];
-const gdList=ch=>GD.filter(q=>(ch?q.c===ch:q.m)&&(!q.if||q.if()));
+const gdList=ch=>GD.filter(q=>(q.k||GD_K[ch]?q.k===ch:ch?q.c===ch:q.m)&&(!q.if||q.if()));
 let gd=null;
 function gdEl(q){for(const s of q.q||[]){const e=document.querySelector('#app '+s);if(e&&e.getBoundingClientRect().height)return q.up?e.closest(q.up)||e:e}return null}
 /* ch — одна вкладка или '' (короткий проход по всем). end вызывается после закрытия */
 function gdStart(ch,end){
   if(TS)return;
+  if(GD_K[ch]&&S.wo.cur)return toast('Сначала заверши тренировку');
   if(gd)gdOff();
   cm();
   const L=gdList(ch).slice();
   if(!ch)L.push({c:'t',fin:1,t:'Можно начинать',x:()=>'Отметь первое дело прямо сейчас. Обучение по каждой вкладке всегда лежит в Настройках.'});
-  gd={L,i:0,ch,end};
-  const e=document.createElement('div');e.id='gd';e.innerHTML='<div id="gdh"></div><div id="gdc" role="dialog" aria-modal="true" aria-labelledby="gdt" tabindex="-1"></div>';
+  gd={L,i:0,ch,end,from:[tab,setPg,woSel,woTab]};
+  const e=document.createElement('div');e.id='gd';e.onclick=gdTap;e.innerHTML='<div id="gdh"></div><div id="gdc" role="dialog" aria-modal="true" aria-labelledby="gdt" tabindex="-1"></div>';
   document.body.appendChild(e);
   ['app','nv','mini'].forEach(i=>{const x=document.getElementById(i);if(x)x.inert=true});
   gdGo(0);
@@ -5760,7 +5841,7 @@ function gdStart(ch,end){
 function gdOff(){const e=document.getElementById('gd');if(e)e.remove();['app','nv','mini'].forEach(i=>{const x=document.getElementById(i);if(x)x.inert=false});gd=null}
 function gdEnd(skip){
   if(!gd)return;const g=gd;gdOff();
-  if(g.ch){tab='s';setPg='guide'}else{tab='t';setPg='';sel=ds()}
+  if(g.ch){[tab,setPg,woSel,woTab]=g.from}else{tab='t';setPg='';sel=ds()}
   pTab='d';rd();window.scrollTo(0,0);
   if(skip&&!g.ch)toast('Обучение можно пройти в Настройках');
   if(g.end)g.end();
@@ -5770,12 +5851,12 @@ function gdGo(n){
   gd.i=n;const q=gd.L[n],last=n===gd.L.length-1;
   /* Экран всегда рисуется заново: подсказка попадает в начало вкладки, что бы ни было открыто раньше */
   const ch=tab!==q.c;tab=q.c;setPg='';if(q.c==='t')sel=ds();if(q.c==='p'&&!q.pre)pTab='d';if(q.c==='w'){woTab='t';if(!S.wo.cur&&!woEd&&!woOwnD)woSel=''}
-  rd();if(q.pre)q.pre();
+  gd.dm=q.dm||'';gd.c=null;rd();if(q.pre)q.pre();
   if(ch&&motionOK())fxMove($('#app'),{opacity:[0,1]},260);
   const c=document.getElementById('gdc');
-  c.innerHTML=`${q.fin?`<div class="gdM">${med(88,1,1,38)}</div>`:''}<div class="row"><span class="lbl">${q.fin?'Обучение пройдено':'Вкладка «'+gdTab(q.c)+'»'}</span>${q.fin?'':`<button class="obSk" onclick="gdEnd(1)">${gd.ch?'Закрыть':'Пропустить'}</button>`}</div><b id="gdt">${q.t}</b><p>${q.x()}</p><div class="gdD" aria-hidden="true">${gd.L.map((_,i)=>`<i class="${i<=n?'on':''}"></i>`).join('')}</div><div class="row" style="gap:8px">${n?`<button class="bt n" style="flex:1" onclick="gdGo(${n-1})">Назад</button>`:''}<button class="bt" style="flex:2" onclick="gdGo(${n+1})">${q.fin?'Начать':last?'Готово':'Дальше'}</button></div>`;
+  c.innerHTML=`${q.fin?`<div class="gdM">${med(88,1,1,38)}</div>`:''}<div class="row"><span class="lbl">${q.fin?'Обучение пройдено':GD_K[q.k]||'Вкладка «'+gdTab(q.c)+'»'}</span>${q.fin?'':`<button class="obSk" onclick="gdEnd(1)">${gd.ch?'Закрыть':'Пропустить'}</button>`}</div><b id="gdt">${q.t}</b><p>${q.x()}</p><div class="gdD" aria-hidden="true">${gd.L.map((_,i)=>`<i class="${i<=n?'on':''}"></i>`).join('')}</div><div class="row" style="gap:8px">${n?`<button class="bt n" style="flex:1" onclick="gdGo(${n-1})">Назад</button>`:''}<button class="bt" style="flex:2" onclick="gdGo(${n+1})">${q.fin?'Начать':last?'Готово':'Дальше'}</button></div>`;
   const e=q.fin?null:gdEl(q);
-  if(e){const r=e.getBoundingClientRect(),room=innerHeight-c.offsetHeight-40,y=scrollY+r.top-Math.max(84,Math.min(120,(room-r.height)/2));window.scrollTo(0,Math.max(0,y))}else window.scrollTo(0,0);
+  if(e){const r=gdRect(q,e),room=innerHeight-c.offsetHeight-40,y=scrollY+r.top-Math.max(84,Math.min(120,(room-r.height)/2));window.scrollTo(0,Math.max(0,y))}else window.scrollTo(0,0);
   gdPos();c.focus({preventScroll:true});
   if(motionOK()){fxMove(c,{opacity:[0,1],transform:['translateY(10px)','none']},300);if(q.fin)fxMove(c.querySelector('.med'),{transform:['rotate(-180deg) scale(.4)','rotate(0) scale(1)']},900)}
 }
@@ -5784,13 +5865,25 @@ function gdPos(){
   if(!gd)return;
   const q=gd.L[gd.i],h=document.getElementById('gdh'),c=document.getElementById('gdc'),e=q.fin?null:gdEl(q),H=innerHeight,ch=c.offsetHeight;
   if(!e){h.style.cssText='left:50%;top:50%;width:0;height:0';c.style.top=Math.max(12,(H-ch)/2)+'px';return}
-  const r=e.getBoundingClientRect(),p=6,top=Math.max(4,r.top-p),mx=H-ch-36,above=r.top-p-ch-14;
+  h.classList.toggle('tap',!!q.tap);
+  const r=gdRect(q,e),p=6,top=Math.max(4,r.top-p),mx=H-ch-36,above=r.top-p-ch-14;
   let ht=r.bottom+p-top,cy;
   if(top+ht+14+ch<=H-8)cy=top+ht+14;
   else if(above>=8)cy=above;
   else{ht=Math.max(48,mx-top);cy=Math.min(top+ht+14,H-ch-8)}
   h.style.cssText=`left:${Math.max(4,r.left-p)}px;top:${top}px;width:${Math.min(innerWidth-8,r.width+p*2)}px;height:${ht}px`;
   c.style.top=cy+'px';
+}
+function gdRect(q,e){
+  const r=e.getBoundingClientRect(),b=q.to&&document.querySelector('#app '+q.to);if(!b)return r;
+  const z=b.getBoundingClientRect(),o={left:Math.min(r.left,z.left),top:Math.min(r.top,z.top),right:Math.max(r.right,z.right),bottom:Math.max(r.bottom,z.bottom)};
+  o.width=o.right-o.left;o.height=o.bottom-o.top;return o;
+}
+/* Нажатие на подсвеченную кнопку примера ведёт дальше; сама кнопка под затемнением не срабатывает */
+function gdTap(ev){
+  if(!gd||!gd.L[gd.i].tap||ev.target.closest('#gdc'))return;
+  const r=document.getElementById('gdh').getBoundingClientRect();
+  if(ev.clientX>=r.left&&ev.clientX<=r.right&&ev.clientY>=r.top&&ev.clientY<=r.bottom)gdGo(gd.i+1);
 }
 window.addEventListener('resize',()=>gdPos());
 window.addEventListener('scroll',()=>{if(gd)gdPos()},{passive:true});
@@ -5799,6 +5892,7 @@ function setGuide(){
   const T=[['t','t'],['w','w'],['p','p'],['r','rr'],['a','a'],['s','s']];
   return`<div class="cd"><b>Обучение целиком</b><div class="mu" style="margin:4px 0 12px">Короткий проход по всем вкладкам, около двух минут. Ничего не отмечает и не меняет.</div><button class="bt" style="width:100%" onclick="gdStart('')">Начать</button></div>
   <h3>Подробнее по вкладкам</h3><div class="setl">${T.map(([k,i])=>{const n=gdList(k).length;return`<button class="setr" onclick="gdStart('${k}')"><span class="sti"><svg viewBox="0 0 24 24" aria-hidden="true">${IC[i]}</svg></span><span><b>${gdTab(k)}</b><span class="mu">${n} ${plu(n,['подсказка','подсказки','подсказок'])}</span></span>${chev()}</button>`}).join('')}</div>
+  <h3>Тренировки</h3>${gdWoRows()}
   <h3>Первый запуск</h3><div class="cd"><div class="mu" style="margin-bottom:12px">Экран, который видит новый человек: три варианта, объяснение и настройка. Твои данные не изменятся.</div><button class="bt n" style="width:100%" onclick="obPreview()">Посмотреть первый запуск</button></div>`;
 }
 
@@ -5842,7 +5936,7 @@ function rd(){
   /* На вкладке тренировок шапки трекера нет: она ни на что там не влияет */
   /* Бета: полная шапка только на «Сегодня», на остальных одна строка (ранг, серия, монеты); на «Спорте» шапки нет */
   /* Бета: большая шапка на «Сегодня», компактная с заголовком на остальных; во время тренировки, в программе и редакторе шапки нет */
-  const plain=tab==='w'&&(woEd||S.wo.cur||woSel||woOwnD);
+  const plain=tab==='w'&&(gd&&gd.dm||woEd||S.wo.cur||woSel||woOwnD);
   $('#app').innerHTML=(tab==='t'?hd():plain?'':hd1()+`<h1 class="ptitle">${tab==='s'?setTitle():TABN[tab]}</h1>`)+v();
   $('#nv').innerHTML=[['t','t','Сегодня'],['w','w','Спорт'],['p','p','Прогресс'],['r','rr','Магазин'],['a','a','Ачивки'],['s','s','Настройки']].map(q=>`<button class="nb${tab===q[0]?' a':''}" onclick="tb('${q[0]}')"><svg viewBox="0 0 24 24" aria-hidden="true">${IC[q[1]]}</svg>${q[2]}${noteTab(q[0])?'<u></u>':''}</button>`).join('');
   tick();
