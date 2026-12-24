@@ -1,0 +1,17 @@
+{
+  "name": "Путь Дисциплины",
+  "short_name": "Дисциплина",
+  "description": "Трекер дел, намаза, азкаров и тренировок. Данные хранятся на устройстве.",
+  "id": "./index.html",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0B1814",
+  "theme_color": "#0B1814",
+  "orientation": "portrait",
+  "icons": [
+    {"src": "../icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "../icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "../icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
