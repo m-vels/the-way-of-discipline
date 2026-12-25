@@ -343,7 +343,7 @@ body{overflow-x:clip}
 .azfm label{display:block;margin-top:12px}.azfm .in{margin-top:4px;color:var(--tx)}.azin{font:400 24px/1.8 'ScheherazadeNew','Geeza Pro',serif!important}
 </style></head><body><div id="app"></div><nav id="nv"></nav><div id="ov" onclick="if(event.target===this)cm()"><div id="mb"></div></div><div id="ts"></div><script>
 /* ПУТЬ ДИСЦИПЛИНЫ: автономная сборка (GitHub Pages / iOS PWA), схема данных v4, миграция v1/v2/v3, IndexedDB-зеркало, метрики направлений, журнал достижений, аттестации 0–7, прогнозы, сверка Экранного времени и движок ачивок Этапа 3.1. */
-let TS=0;const APP_VER='the-way-of-discipline_v0.0.35';
+let TS=0;const APP_VER='the-way-of-discipline_v0.0.36';
 /* Рабочая версия: ключи хранения pult_v3, pult_gh и база put_discipliny_db (не менять) */
 const IDB_NAME='put_discipliny_db';
 const LK='pult_v3',OLD_KEYS=['pult_v2','pult_v1','pult','put_discipliny_v2'],MAX_BK_BYTES=65536,LS_LIMIT_BYTES=5242880;
@@ -1811,6 +1811,39 @@ function woEdSave(){
   woEd=null;woSel=p.id;save();rd();toast('Программа сохранена');window.scrollTo(0,0);
 }
 function woEdCancel(){woEd=null;rd()}
+/* ---- beta.23: черновики переживают закрытие трекера ----
+   Телефон может выгрузить страницу, пока человек отошёл. Недописанное (программа woEd, «Своя тренировка» woOwnD, настройка первого запуска ob)
+   лежит отдельно от данных, в LK+'_draft': в бэкап не входит, данные не меняет. Пишется при каждом вводе и перерисовке, удаляется после «Сохранить» или «Отмена» */
+const DR_KEY=LK+'_draft',DR_OPEN=12*36e5;
+let drRaw='';
+const drOf=()=>{const o={};if(woEd)o.ed=woEd;if(woOwnD)o.own=woOwnD;if(ob&&!ob.pv&&(ob.st||ob.ed))o.ob=ob;return Object.keys(o).length?o:null};
+function drSave(){
+  if(TS)return;
+  const o=drOf(),raw=o?JSON.stringify(o):'';if(raw===drRaw)return;
+  try{if(raw)localStorage.setItem(DR_KEY,JSON.stringify({at:Date.now(),d:o}));else localStorage.removeItem(DR_KEY);drRaw=raw}catch(e){}
+}
+/* Прочитать поля с экрана в черновик. Во время обучения на экране пример, его не читаем */
+function drRead(){if(TS||gd)return;if(obOn)obRead();else if(tab==='w'){if(woEd)woRead();else if(woOwnD)woOwnRead()}drSave()}
+/* Разбор сохранённого: null, если там не черновик */
+function drParse(raw){
+  let q;try{q=JSON.parse(raw)}catch(e){return null}
+  const d=q&&q.d,o={at:+(q&&q.at)||0},obj=v=>v&&typeof v==='object'&&!Array.isArray(v);if(!obj(d))return null;
+  if(obj(d.ed)){const p=woNormPr(d.ed);if(d.ed.nw)p.nw=1;p.md=obj(d.ed.md)?d.ed.md:{};o.ed=p}
+  if(obj(d.own)&&Array.isArray(d.own.ex)&&d.own.ex.length&&d.own.ex.every(obj))o.own=Object.assign({},d.own,{ex:d.own.ex.map(r=>Object.assign({},r,{mu:woMuNorm(r.mu)}))});
+  if(obj(d.ob)){const b=Object.assign(obBlank(),d.ob);if(obj(b.sk)&&Array.isArray(b.own)&&b.own.every(obj)&&(OB_ST.includes(b.st)||b.st===0))o.ob=b}
+  return o.ed||o.own||o.ob?o:null;
+}
+/* Один раз при открытии, до первой перерисовки. Свежий черновик программы открывается сразу, старый ждёт на вкладке «Спорт» */
+function drLoad(){
+  let raw=null;try{raw=localStorage.getItem(DR_KEY)}catch(e){}
+  if(!raw)return;drRaw='?';
+  const o=drParse(raw);if(!o)return;
+  if(o.ob&&(obOn||o.ob.ed)){ob=o.ob;obOn=true;return}
+  if(obOn||S.wo.cur)return;
+  if(o.ed)woEd=o.ed;else if(o.own)woOwnD=o.own;
+  if((woEd||woOwnD)&&Date.now()-o.at<DR_OPEN){tab='w';woTab='t';toast('Продолжаем с того места, где остановился')}
+}
+['input','change','click'].forEach(k=>document.addEventListener(k,drRead));
 function woEdReset(){const src=woEd&&woEd.src;if(!src)return;ask('Вернуть «'+woEd.n+'» как в плане? Твои правки в этой программе пропадут.',()=>{woEd=JSON.parse(JSON.stringify(woPlan(src)));rd()},()=>{cm();rd()},'Вернуть')}
 function woEdDel(){const id=woEd&&woEd.id;ask('Удалить программу «'+woEd.n+'»? Журнал прошлых тренировок останется.',()=>{S.wo.pr=S.wo.pr.filter(x=>x.id!==id);woEd=null;woSel='';save();rd()},()=>{cm();rd()})}
 function woEdView(){
@@ -4487,7 +4520,7 @@ function sv(k,n){
 
 /* Встроенная самопроверка */
 function stt(){
-  const keep=S,keepSw=sw,keepSel=sel,R=[],t=ds(),nb=['namaz','quran','english','religion','workout'];
+  const keep=S,keepSw=sw,keepSel=sel,keepDr=[woEd,woOwnD,ob],R=[],t=ds(),nb=['namaz','quran','english','religion','workout'];
   const T=(n,f)=>{try{R.push([n,!!f()])}catch(e){R.push([n+' ('+e.message+')',0])}};
   const mkd=ok=>({r:ok?{namaz:1,quran:1,english:1,religion:1,workout:1}:{},c:[{t:'',l:0}],n:'',rest:0,nb,pk:[],m:{},fj:0,cl:'',ed:0});
   TS=1;
@@ -5533,11 +5566,24 @@ function stt(){
       delete S.settings.woHi;S.wo.log=[{id:'l',p:'',n:'А',d:t,s:0,e:0,ok:1,x:[]}];const lg=!woAsk();tab=kt;
       T('94. Обучение: в начале каждого краткий обзор, везде указано время; «Спорт» предлагает обучение один раз и только пока журнал пуст',()=>ov&&gd1&&as&&no&&lg);
     }
+    /* 95. Черновики (beta.23): недописанное переживает закрытие, мусор не мешает, в бэкап не попадает */
+    {
+      S=mk();const kE=woEd,kO=woOwnD,kB=ob;
+      woOwnD=null;ob=null;woEd={id:'p95',src:'',n:'Моя',sub:'',dur:'',ex:[woX({b:1,n:'Жим ногами',sets:4,reps:'9'}),woX({b:1})],nw:1,md:{}};woEd.md[woEd.ex[0].id]='l';
+      const rt=()=>drParse(JSON.stringify({at:5,d:drOf()})),a=rt(),e1=a&&a.at===5&&JSON.stringify(a.ed.ex)===JSON.stringify(woEd.ex)&&a.ed.nw===1&&a.ed.id==='p95'&&a.ed.md[woEd.ex[0].id]==='l';
+      const bk=!packBackup(S).includes('Моя')&&!JSON.stringify(S).includes('p95');
+      woEd=null;woOwnD={d:t,n:'Своя',p:'',m:30,sv:0,ex:[Object.assign(woOwnRow(),{n:'Планка',mu:{core:2}})]};const b=rt(),e2=b&&!b.ed&&b.own.ex[0].n==='Планка'&&b.own.m===30;
+      woOwnD=null;ob=Object.assign(obBlank(),{st:1,sk:{quran:'b'}});const c=rt(),e3=c&&c.ob.st===1&&c.ob.sk.quran==='b';
+      ob.pv=1;const e4=drOf()===null;ob=null;const e5=drOf()===null;
+      const bad=['','{','null','[]','{"d":1}','{"d":{}}','{"d":{"ob":{"st":77}}}','{"d":{"own":{"ex":[null]}}}'].every(q=>drParse(q)===null);
+      woEd=kE;woOwnD=kO;ob=kB;
+      T('95. Недописанная программа, своя тренировка и настройка первого запуска сохраняются до закрытия трекера; просмотр и мусор не сохраняются, в бэкап черновик не входит',()=>e1&&bk&&e2&&e3&&e4&&e5&&bad);
+    }
     T('73. Медальон: шаг за новое дело, без поворота при смене уровня, отмене, смене дня и открытой карточке',()=>
       fxWheelStep(45,true,true,1,2)===90&&fxWheelStep(45,true,true,2,2)===45&&
       fxWheelStep(45,true,true,2,1)===45&&fxWheelStep(45,true,false,1,2)===45&&
       fxWheelStep(45,false,true,1,2)===45);
-  }finally{S=keep;sw=keepSw;sel=keepSel;TS=0}
+  }finally{S=keep;sw=keepSw;sel=keepSel;[woEd,woOwnD,ob]=keepDr;TS=0}
   rd();
   const ok=R.filter(r=>r[1]).length;
   om(`<b>Самопроверка: ${ok}/${R.length}</b><div style="margin-top:8px">${R.map(r=>`<div style="padding:3px 0">${r[1]?'✅':'❌'} ${esc(r[0])}</div>`).join('')}</div><button class="bt n" style="width:100%;margin-top:10px" onclick="cm()">Закрыть</button>`);
@@ -6022,8 +6068,8 @@ function setAbout(){
 
 function rd(){
   if(!TS)thApply();
-  if(!TS&&obOn)return obRender();
-  if(!TS&&woAsk()){$('#nv').innerHTML='';const m=$('#mini');if(m){m.classList.remove('o');m.innerHTML=''}$('#app').innerHTML=`<div class="obx">${woAskView()}</div>`;return}
+  if(!TS&&obOn){obRender();return drSave()}
+  if(!TS&&woAsk()){$('#nv').innerHTML='';const m=$('#mini');if(m){m.classList.remove('o');m.innerHTML=''}$('#app').innerHTML=`<div class="obx">${woAskView()}</div>`;return drSave()}
   ev();
   const v={t:vT,w:vW,p:vP,r:vR,a:vA,s:vS}[tab];
   /* На вкладке тренировок шапки трекера нет: она ни на что там не влияет */
@@ -6033,7 +6079,7 @@ function rd(){
   $('#app').innerHTML=(tab==='t'?hd():plain?'':hd1()+`<h1 class="ptitle">${tab==='s'?setTitle():TABN[tab]}</h1>`)+v();
   $('#nv').innerHTML=[['t','t','Сегодня'],['w','w','Спорт'],['p','p','Прогресс'],['r','rr','Магазин'],['a','a','Ачивки'],['s','s','Настройки']].map(q=>`<button class="nb${tab===q[0]?' a':''}" onclick="tb('${q[0]}')"><svg viewBox="0 0 24 24" aria-hidden="true">${IC[q[1]]}</svg>${q[2]}${noteTab(q[0])?'<u></u>':''}</button>`).join('');
   tick();
-  if(!TS){miniRd();fxRun();fxWheel();fxWorkout();if(gd)gdPos()}
+  if(!TS){miniRd();fxRun();fxWheel();fxWorkout();if(gd)gdPos();drSave()}
 }
 let skOpen=false;
 /* beta.4: анимации (только вид). Сравнивается снимок до и после действия: ранг, монеты, XP и база выбранного дня. Ничего не сохраняется */
@@ -6881,7 +6927,12 @@ try{S=initRaw?unpackBackup(initRaw):mk()}
 catch(e){broken=true;S=mk();try{localStorage.setItem(LK+'_broken',initRaw)}catch(x){}}
 sel=cur;
 
-function start(){sw=defWeek();ens(sel);rd()}
+function start(){
+  sw=defWeek();ens(sel);
+  /* Испорченный черновик не должен мешать открыть трекер */
+  const on=obOn;
+  try{drLoad();rd()}catch(e){woEd=woOwnD=ob=null;obOn=on;tab='t';rd()}
+}
 
 if(initRaw&&!broken){
   obOn=!!S.settings.obp;
@@ -6912,5 +6963,5 @@ setInterval(()=>{tick();newDayCheck()},30000);
 /* Офлайн-режим: только на сайте (http/https), из файла не работает */
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{});
 setTimeout(ghAuto,4000);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden){newDayCheck();woWake();azWake();tick();setTimeout(ghAuto,1500);if(tab==='t'&&!azIsOpen()&&!$('#ov').classList.contains('o'))rd()}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)drRead();else{newDayCheck();woWake();azWake();tick();setTimeout(ghAuto,1500);if(tab==='t'&&!azIsOpen()&&!$('#ov').classList.contains('o'))rd()}});
 </script></body></html>
