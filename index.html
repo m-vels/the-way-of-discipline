@@ -343,7 +343,7 @@ body{overflow-x:clip}
 .azfm label{display:block;margin-top:12px}.azfm .in{margin-top:4px;color:var(--tx)}.azin{font:400 24px/1.8 'ScheherazadeNew','Geeza Pro',serif!important}
 </style></head><body><div id="app"></div><nav id="nv"></nav><div id="ov" onclick="if(event.target===this)cm()"><div id="mb"></div></div><div id="ts"></div><script>
 /* ПУТЬ ДИСЦИПЛИНЫ: автономная сборка (GitHub Pages / iOS PWA), схема данных v4, миграция v1/v2/v3, IndexedDB-зеркало, метрики направлений, журнал достижений, аттестации 0–7, прогнозы, сверка Экранного времени и движок ачивок Этапа 3.1. */
-let TS=0;const APP_VER='the-way-of-discipline_v0.0.38';
+let TS=0;const APP_VER='the-way-of-discipline_v0.0.39';
 /* Рабочая версия: ключи хранения pult_v3, pult_gh и база put_discipliny_db (не менять) */
 const IDB_NAME='put_discipliny_db';
 const LK='pult_v3',OLD_KEYS=['pult_v2','pult_v1','pult','put_discipliny_v2'],MAX_BK_BYTES=65536,LS_LIMIT_BYTES=5242880;
@@ -5589,11 +5589,11 @@ function stt(){
       const nw=verNew('x_v0.0.38','x_v0.0.37')&&verNew('v0.1.0','v0.0.99')&&!verNew('v0.0.37','v0.0.37')&&!verNew('v0.0.9','v0.0.10')&&!verNew('','v0.0.1')&&!verNew('<html>','v0.0.1');
       const last=NEWS[0][0]===verS(APP_VER)&&NEWS.every((n,i)=>n[1].length&&(!i||verNew(NEWS[i-1][0],n[0])));
       const who=newsFor(verS(APP_VER)).length===0&&newsFor('v0.0.1').length===Math.min(5,NEWS.length)&&newsFor('').length>0;
-      const h=newsHtml(NEWS,{bk:'cloud'}),txt=h.includes('бэкап в GitHub')&&!newsHtml(NEWS,null).includes('Перед обновлением сохран');
+      const h=newsHtml(NEWS,{bk:'cloud'}),txt=h.includes('бэкап в GitHub')&&!newsHtml(NEWS,null).includes('Перед обновлением сохран'),ag=newsHtml(NEWS,null,1),again=setAbout().includes('newsOpen()')&&NEWS.every(n=>ag.includes(n[0]))&&!ag.includes('Трекер обновлён');
       const keepU=copyRaw('_upd');S=mk();S.days[t]=mkd(1);const raw=JSON.stringify(S);
       const cp=updCopy(raw)&&JSON.stringify(copyParse('_upd').days[t].r)===JSON.stringify(S.days[t].r),bad=!updCopy('мусор')&&copyRaw('_upd')===raw;
       try{if(keepU)localStorage.setItem(LK+'_upd',keepU);else localStorage.removeItem(LK+'_upd')}catch(e){}
-      T('97. Обновление: сравнение версий, «Что нового» есть для этой версии и не повторяется, копия перед обновлением читается, а испорченная не затирает хорошую',()=>nw&&last&&who&&txt&&cp&&bad&&updBusy());
+      T('97. Обновление: сравнение версий, «Что нового» есть для этой версии и не повторяется, копия перед обновлением читается, а испорченная не затирает хорошую; «Что нового» открывается снова из настроек',()=>again&&nw&&last&&who&&txt&&cp&&bad&&updBusy());
     }
     T('73. Медальон: шаг за новое дело, без поворота при смене уровня, отмене, смене дня и открытой карточке',()=>
       fxWheelStep(45,true,true,1,2)===90&&fxWheelStep(45,true,true,2,2)===45&&
@@ -5634,7 +5634,7 @@ const SETP=[
   ['guide','Обучение','Показать, где что находится','cap'],
   ['rules','Правила','Как устроен трекер и что за что даётся','doc'],
   ['priv','Политика конфиденциальности','Что мы делаем с твоими данными','lock'],
-  ['about','О приложении','Версия, обновление, авторы','spark']
+  ['about','О приложении','Версия, что нового, обновление','spark']
 ];
 const setTitle=()=>{const p=SETP.find(q=>q[0]===setPg);return p?p[1]:TABN.s};
 function setGo(p){setPg=SETP.some(q=>q[0]===p)?p:'';rd();window.scrollTo(0,0)}
@@ -6079,7 +6079,7 @@ const FIG_SVG=`<img class="fig" src="${FIG_IMG}" alt="Фига" width="512" heig
 function setPriv(){return`<div class="figw">${FIG_SVG}</div>`}
 function setAbout(){
   return`<div class="cd" style="text-align:center;padding:22px 16px">${med(84,G().ri+1,1,38)}<div style="font:600 22px/1.2 var(--hf);margin-top:12px">Путь Дисциплины</div><div class="mu" style="margin-top:6px">Версия ${APP_VER}</div><div class="mu" style="margin-top:12px;font-size:12px">Made with love by Max Vels and Claude</div></div>
-  <div class="cd"><button class="bt" style="width:100%" onclick="forceAppUpdate()">Обновить версию</button><div class="mu" style="margin-top:8px;font-size:12px">Загружает свежую версию приложения. Данные не теряются.</div></div>`;
+  <div class="cd"><button class="bt" style="width:100%" onclick="forceAppUpdate()">Обновить версию</button><div class="mu" style="margin-top:8px;font-size:12px">Загружает свежую версию приложения. Данные не теряются.</div><button class="bt n" style="width:100%;margin-top:14px" onclick="newsOpen()">Что нового</button><div class="mu" style="margin-top:8px;font-size:12px">Что изменилось в этой и прошлых версиях.</div></div>`;
 }
 
 function rd(){
@@ -6934,6 +6934,9 @@ async function ghSave(btn){
    Пока человек чем-то занят (updBusy), обновление ждёт. Служебная запись LK+'_app' = {ver, seen, upd}, не в S и не в бэкапе:
    ver — какая версия запускалась последней, seen — до какой версии показано «Что нового», upd — чем закончилось обновление */
 const NEWS=[
+  ['v0.0.39',[
+    ['«Что нового» в настройках','Закрыл это окно случайно? Открой его снова: Настройки → О приложении → «Что нового».']
+  ]],
   ['v0.0.38',[
     ['Обновляется сам','Когда есть интернет, трекер находит новую версию, делает бэкап и обновляется. Посреди тренировки, азкаров или ввода текста ждёт, пока закончишь.'],
     ['Бэкап перед обновлением','В GitHub, если он настроен. Если нет, копия в памяти телефона: Настройки → Данные и бэкап.'],
@@ -7029,7 +7032,10 @@ function updBoot(raw){
   if(list.length||done)updNews={list,done};
 }
 const newsFor=seen=>NEWS.filter(n=>!seen||verNew(n[0],seen)).slice(0,5);
-const newsHtml=(list,done)=>`<b style="font:600 20px/1.25 var(--hf)">Что нового</b><p class="mu" style="margin:6px 0">Трекер обновлён до ${verS(APP_VER)}. ${done&&done.bk==='cloud'?'Перед обновлением сохранён бэкап в GitHub. ':done&&done.bk==='local'?'Перед обновлением сохранена копия на телефоне. ':''}Твой прогресс на месте.</p>`+list.map(n=>`${list.length>1?`<div class="mu" style="margin-top:12px">${n[0]}</div>`:''}<ul class="gdO">${n[1].map(q=>`<li><b>${esc(q[0])}</b>: ${esc(q[1])}</li>`).join('')}</ul>`).join('')+`<button class="bt" style="width:100%;margin-top:14px" onclick="cm()">Понятно</button>`;
+/* again: открыли сами из настроек, а не после обновления */
+const newsHtml=(list,done,again)=>`<b style="font:600 20px/1.25 var(--hf)">Что нового</b><p class="mu" style="margin:6px 0">${again?`Сейчас у тебя ${verS(APP_VER)}.`:`Трекер обновлён до ${verS(APP_VER)}. ${done&&done.bk==='cloud'?'Перед обновлением сохранён бэкап в GitHub. ':done&&done.bk==='local'?'Перед обновлением сохранена копия на телефоне. ':''}Твой прогресс на месте.`}</p>`+list.map(n=>`${list.length>1?`<div class="mu" style="margin-top:12px">${n[0]}</div>`:''}<ul class="gdO">${n[1].map(q=>`<li><b>${esc(q[0])}</b>: ${esc(q[1])}</li>`).join('')}</ul>`).join('')+`<button class="bt" style="width:100%;margin-top:14px" onclick="cm()">Понятно</button>`;
+/* Настройки → О приложении: все записи NEWS, сколько угодно раз */
+function newsOpen(){om(newsHtml(NEWS,null,1))}
 function newsTry(){
   if(TS)return;
   /* Первый запуск: запоминаем версию молча */
