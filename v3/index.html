@@ -352,8 +352,8 @@ h3,h3.row{font-size:16px;font-weight:700;margin:22px 4px 10px}h3 .mu,h3.row .mu{
 .woMc,.spot{min-height:44px;font-size:14px;padding:6px 12px}
 .woR .mu,.woS{font-size:14px}.msr{min-height:48px}.woPkG button{min-height:44px}
 .obx p{font-size:17px}.obV{border-radius:18px}.obV span{font-size:14px}
-#nv{padding:6px 8px calc(env(safe-area-inset-bottom,0px) + 4px);border-color:var(--ln)}
-.nb{min-height:58px;font-size:13px;font-weight:700;color:var(--mu);padding:0;gap:3px}.nb svg{width:25px;height:25px;stroke-width:1.9}
+#nv{padding:3px 4px calc(env(safe-area-inset-bottom,0px) + 4px);border-color:var(--ln)}
+.nb{min-height:50px;font-size:11px;font-weight:600;color:var(--mu);padding:0;gap:3px;margin:0}.nb svg{width:22px;height:22px;stroke-width:1.8}
 .nb.a{color:var(--gt);font-weight:700}.nb.a svg{stroke:var(--gt)}.nb u{left:calc(50% + 11px);right:auto;top:5px;width:10px;height:10px;background:var(--gf)}
 .nb .lk{position:absolute;top:2px;left:calc(50% + 8px);width:18px;height:18px;border-radius:50%;background:var(--bg);display:grid;place-items:center}.nb .lk svg{width:14px;height:14px}
 #mb{border-radius:26px 26px 0 0;padding:14px 20px calc(24px + env(safe-area-inset-bottom,0px));max-height:90%}#mb::before{margin-bottom:14px}
@@ -366,20 +366,39 @@ h3,h3.row{font-size:16px;font-weight:700;margin:22px 4px 10px}h3 .mu,h3.row .mu{
 .vi{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
 
 /* шапка: звезда с рангом, заголовок, монеты, настройки */
-.vh{position:sticky;top:0;z-index:15;display:flex;align-items:center;gap:12px;background:var(--bg);margin:calc(-12px - env(safe-area-inset-top,0px)) -16px 6px;padding:calc(env(safe-area-inset-top,0px) + 10px) 16px 8px;border-bottom:1px solid transparent}.vh.sc{border-color:var(--ln)}
+.vh{position:sticky;top:0;z-index:15;display:flex;align-items:center;gap:8px;background:var(--bg);margin:calc(-12px - env(safe-area-inset-top,0px)) -16px 6px;padding:calc(env(safe-area-inset-top,0px) + 10px) 16px 8px;border-bottom:1px solid transparent}.vh.sc{border-color:var(--ln)}
 .vhT>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.vh h1{font:600 22px/1.2 var(--hf);margin:0}.vhT{flex:1;min-width:0}.vhT>span{display:block;font-size:14px;color:var(--mu)}
-.vhS{flex:none;background:none;padding:0;width:52px;height:52px}
-.vhC{flex:none;display:flex;align-items:center;gap:7px;height:44px;padding:0 14px;border-radius:22px;background:var(--s2);font-weight:700;white-space:nowrap}
-.vhG{flex:none;position:relative;display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:var(--s2);padding:0}.vhG u{position:absolute;top:4px;right:4px;width:10px;height:10px;border-radius:50%;background:var(--gf)}
+.vh h1{font:600 19px/1.2 var(--hf);margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.vhT{flex:1;min-width:0}.vhT>span{display:block;font-size:14px;color:var(--mu)}
+.vhS{flex:none;background:none;padding:0;width:44px;height:44px;display:grid;place-items:center}
+.vhC{flex:none;display:flex;align-items:center;gap:5px;height:36px;padding:0 11px;border-radius:18px;background:var(--s2);font-size:14px;font-weight:700;white-space:nowrap;position:relative}.vhC::after{content:'';position:absolute;inset:-4px 0}
 .vh.pg{gap:10px;padding-left:10px}.vhB{flex:none;width:44px;height:44px;display:grid;place-items:center;background:none;padding:0}
 
 /* строки и карточки */
-.vsum{position:relative;overflow:hidden;border:2px solid var(--ln);border-radius:20px;background:var(--cd);padding:16px;margin-bottom:10px;transition:background-color .3s var(--e)}
-.vsum .t{display:block;font-size:18px;font-weight:700}.vsum .x{display:block;margin-top:2px;font-size:15px;opacity:.85}
-.vsum .sm{display:flex;gap:5px;margin-top:14px}.vsum .sm i{flex:1;height:8px;border-radius:4px;background:var(--tr)}.vsum .sm i.on{background:var(--gf)}
-.vsum.ok{background:var(--gf);border-color:var(--gf);color:var(--ad)}.vsum.ok .sm i{background:rgba(0,0,0,.25)}.vsum.ok .sm i.on{background:var(--ad)}
-.vfl{display:flex;flex-direction:column;align-items:center;flex:none;font-size:14px}.vfl b{display:flex;align-items:center;gap:4px;font:600 20px/1.3 var(--hf)}
+/* Карточка ранга на «Сегодня» */
+section.hero{border-color:var(--ln);padding:14px 16px 16px;margin-bottom:12px}.hero .n{display:block;font:600 21px/1.2 var(--hf);margin-bottom:4px}.hero .lvh .mu{display:block;font-size:15px}.hero .lvh{gap:14px}
+.hero .s10{margin-top:14px}.hero .s10 i{height:9px;border-radius:3px;background:linear-gradient(90deg,var(--gf) var(--p),var(--tr) var(--p))}
+.hrisk{margin-top:12px;font-size:14px;line-height:1.4;color:var(--rt)}
+@media (max-width:389px){.vh h1{font-size:16px}.vhC{padding:0 9px}}@media (max-width:340px){.vh h1{font-size:14px}.vh{gap:6px}}
+/* Огонь серии: f0 тлеет, f1 оранжевый, дальше ярче, больше, со свечением и искрами */
+.vhF{overflow:visible}.fr{flex:none;overflow:visible}.fr .o{fill:none;stroke:var(--mu);stroke-width:1.8;stroke-linejoin:round}.fr .i{fill:#FFD65C}.fr .s{fill:#FFB640}
+.fr1 .o{fill:rgba(240,138,36,.28);stroke:#F08A24}.fr2 .o{fill:#F08A24;stroke:#F08A24}.fr3 .o,.fr4 .o,.fr5 .o{fill:#F26A1B;stroke:#F26A1B}
+.fr3{filter:drop-shadow(0 0 3px rgba(242,106,27,.65))}.fr4{filter:drop-shadow(0 0 5px rgba(242,96,27,.85))}.fr5{filter:drop-shadow(0 0 6px rgba(255,140,30,.95))}.fr5 .o{fill:#EE4F16;stroke:#FF8A1E}.fr5 .i{fill:#FFE98A}
+.vhF.f3{background:linear-gradient(0deg,rgba(242,106,27,.16),rgba(242,106,27,.16)),var(--s2)}.vhF.f4,.vhF.f5{background:linear-gradient(0deg,rgba(242,106,27,.26),rgba(242,106,27,.26)),var(--s2)}.vhF.f5{box-shadow:inset 0 0 0 1.5px #F08A24}
+@media (prefers-reduced-motion:no-preference){.fr4 .o,.fr5 .o,.fr3 .i,.fr4 .i,.fr5 .i{transform-origin:50% 100%;transform-box:fill-box;animation:frF 1.5s ease-in-out infinite alternate}.fr3 .i,.fr4 .i,.fr5 .i{animation-duration:.9s}.fr5 .s circle{animation:frS 1.8s ease-out infinite}.fr5 .s circle:nth-child(2){animation-delay:.6s}.fr5 .s circle:nth-child(3){animation-delay:1.1s}}
+@keyframes frF{0%{transform:scale(1,1)}40%{transform:scale(.95,1.05) skewX(-2deg)}100%{transform:scale(1.04,.95) skewX(2deg)}}@keyframes frS{0%{opacity:0;transform:translateY(5px)}30%{opacity:1}100%{opacity:0;transform:translateY(-4px)}}
+.frH{display:flex;flex-direction:column;align-items:center;gap:6px;padding-top:10px}.frH b{font:600 24px/1.2 var(--hf);padding:0}.lvo .frR{display:flex;align-items:center;gap:12px}
+/* Квадратики главных дел */
+.bgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:9px}.tl{min-height:112px;border:2px solid var(--ln);border-radius:18px;padding:13px 14px}.tl.on{border-color:var(--al);background:var(--gs)}.tl b{font-size:16px;line-height:1.25;padding-right:26px;overflow-wrap:anywhere}.tl .mu{font-size:13px;line-height:1.35}.tl .lv{font-size:13px}.tl>.vi{position:absolute;top:12px;right:12px;color:var(--mu)}.tl.on>.vi{color:var(--gt)}
+/* Графики «Обзора» */
+.pBig{display:flex;align-items:baseline;gap:12px;margin:2px 0 6px}.pBig b{font:600 38px/1.1 var(--hf)}.pBig span{font-size:14px;line-height:1.35;color:var(--mu)}.pBig .up{color:var(--g);font-weight:600}
+.pHk .bars{height:132px;gap:2px;align-items:stretch}.pHk .bars button{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:3px;background:none;padding:18px 1px 0;border-radius:6px}.pHk .bars button i{display:block;flex:none;width:100%;max-width:22px;background:var(--gf)}.pHk .bars button i.p{background:var(--a2)}.pHk .bars button i.z{background:var(--tr)}.pHk .bars button span{font-size:13px;font-weight:600;white-space:nowrap;margin:-18px -8px 0}.pHk .bars button:active{background:var(--s2)}
+.pHk .bars button{height:100%}.pAx{margin-top:6px;font-size:13px;color:var(--mu)}
+/* Магазин: купленное одной строкой, правка товара, выбор значка */
+.hlk{background:none;color:var(--gt);font-size:15px;font-weight:600;min-height:44px;margin:-12px -4px -12px 0;padding:0 4px}
+.inv{display:flex;gap:9px;overflow-x:auto;margin:0 -16px;padding:0 16px 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.inv::-webkit-scrollbar{display:none}.inv button{position:relative;flex:0 0 116px;min-height:96px;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:8px;padding:12px;border:1px solid var(--al);border-radius:16px;background:var(--cd);text-align:left}.inv .vi{color:var(--gt)}.inv b{font-size:14px;font-weight:600;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}.inv u{position:absolute;top:10px;right:12px;text-decoration:none;font-size:14px;font-weight:700;color:var(--gt)}
+.icg{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:6px}.icg button{aspect-ratio:1;min-height:44px;display:grid;place-items:center;border-radius:12px;background:var(--bg);color:var(--mu);border:2px solid transparent;padding:0}.icg button.on{border-color:var(--gf);color:var(--gt)}.shR{justify-content:flex-start;gap:12px;min-height:44px;margin:14px 0}.shR input{width:22px;height:22px;flex:none}
+/* Отжимания: пояснение за знаком вопроса */
+.pubox{border:1px solid var(--ln);border-radius:20px;padding:14px 16px 16px;margin:0 0 9px}.qm{width:44px;height:44px;margin:-10px -12px -10px 0;background:none;color:var(--mu);font-size:0;display:grid;place-items:center}.qm::after{content:'?';width:26px;height:26px;border-radius:50%;border:1.5px solid currentColor;font:700 15px/23px var(--hf);text-align:center}.puq{margin:8px 0 4px;font-size:15px;line-height:1.45;color:var(--mu)}#mb>.pubox{background:none;border:0;padding:0;margin-right:0}#mb>.pubox .qm{margin-right:44px}#mb>.bt{margin-top:14px}
 .vit{position:relative;overflow:hidden;display:flex;align-items:center;gap:14px;width:100%;min-height:72px;padding:10px 16px;margin-bottom:9px;border:2px solid var(--ln);border-radius:18px;background:var(--cd);text-align:left}
 .vit.on{border-color:var(--al)}.vit>.vi:first-child{color:var(--mu)}.vit.on>.vi:first-child{color:var(--gt)}
 .vit>span:nth-child(2),.vl>span:nth-child(2){flex:1;min-width:0}.vit b{display:block;font-size:17px;font-weight:600;overflow-wrap:anywhere}.vit .mu{display:block}.vit.on .mu{color:var(--gt)}
@@ -403,7 +422,6 @@ h3,h3.row{font-size:16px;font-weight:700;margin:22px 4px 10px}h3 .mu,h3.row .mu{
 
 /* «Прогресс» и «Награды» */
 .sgrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.sgrid button{position:relative;border:1px solid var(--ln);border-radius:20px;padding:14px 4px 12px;gap:6px}.sgrid span{font-size:14px;font-weight:600;color:var(--tx);white-space:normal;line-height:1.2;overflow-wrap:anywhere}.sgrid .bar{width:64px;height:5px;margin:auto 0 0}
-.vrk{display:block;width:100%;text-align:left}.vrk .bar{height:10px;border-radius:5px;margin:12px 0 8px}.vrk .n{font:600 20px/1.2 var(--hf)}
 .wd7 span,.wd7 button{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:14px;color:var(--tx);background:none;padding:0}.wd7{gap:6px}.wd7 i{height:44px;border-radius:10px;border-width:2px}.wd7 .r{background:var(--tr);border-color:var(--tr)}.wd7 .td.r{border-color:var(--tx);background:none}.wd7 .td.g,.wd7 .td.a,.wd7 .td.z{border-color:var(--tx)}
 .wnav b{font-size:17px}.bars{height:104px;gap:5px}.bars i{border-radius:4px 4px 0 0}
 .hm{gap:5px}.hm button{height:36px;border-radius:8px;border:2px solid transparent;padding:0}.hm button:disabled{border-color:var(--ln)}.hm .td{border-color:var(--tx)}.hm span{font-size:13px}
@@ -412,7 +430,6 @@ h3,h3.row{font-size:16px;font-weight:700;margin:22px 4px 10px}h3 .mu,h3.row .mu{
 .vcup{display:grid;place-items:center;flex:none;width:60px;height:60px;border-radius:50%;background:var(--gf);color:var(--ad)}
 .gcard{border-width:2px}.gcard .nm{display:block;font:600 21px/1.25 var(--hf);margin:4px 0}
 
-.bgrid{display:block}
 .vtp .bt.n{background:var(--tr)}
 #nv:empty{display:none}
 #mb .vch+.pubox{margin-top:14px}
@@ -420,10 +437,9 @@ h3,h3.row{font-size:16px;font-weight:700;margin:22px 4px 10px}h3 .mu,h3.row .mu{
 /* старт новичка */
 .obs{min-height:calc(100dvh - 48px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px}.obs h1{font-size:29px;margin:0}.obs p{font-size:18px;margin:0 0 12px;max-width:320px}
 .obg{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:14px 0 10px}.obg button{display:flex;align-items:center;gap:10px;min-height:58px;padding:8px 12px;border:2px solid var(--ln);border-radius:16px;background:var(--cd);font-size:16px;font-weight:600;text-align:left;line-height:1.2;overflow-wrap:anywhere}.obg button.on{border-color:var(--gf);background:var(--gs);color:var(--gt)}
-@media (prefers-reduced-motion:reduce){.vsum{transition:none}}
 </style></head><body><div id="app"></div><nav id="nv"></nav><div id="ov" onclick="if(event.target===this)cm()"><div id="mb"></div></div><div id="ts"></div><script>
 /* ПУТЬ ДИСЦИПЛИНЫ: автономная сборка (GitHub Pages / iOS PWA), схема данных v4, миграция v1/v2/v3, IndexedDB-зеркало, метрики направлений, журнал достижений, аттестации 0–7, прогнозы, сверка Экранного времени и движок ачивок Этапа 3.1. */
-let TS=0;const APP_VER='put-v3_0.1.0';
+let TS=0;const APP_VER='put-v3_0.2.0';
 /* V3 (папка v3): свои ключи хранения. Данные рабочего трекера и беты (pult_v3, beta_pult_v3 и их базы) не читаются и не трогаются */
 const V3=1,IDB_NAME='v3_put_discipliny_db';
 const LK='v3_pult_v3',OLD_KEYS=[],MAX_BK_BYTES=65536,LS_LIMIT_BYTES=5242880;
@@ -585,7 +601,7 @@ const mk=()=>({
   sk:DS.map(s=>({id:s[0],n:s[1],t:s[2],a:s[3],l:s[4],x:s[5]||0,on:1})),
   days:{},
   buys:[],
-  wishes:[],
+  wishes:[],shop:{},
   ex:{},
   att:[],
   logs:[],
@@ -604,6 +620,8 @@ const mk=()=>({
   settings:{coinsForReligion:true,realCap:2,strict:false,allowanceTarget:60,fajrTrack:false,quranMem:false,antiEmbellish:false,coinFx:2,theme:'d',scrOn:true}
 });
 
+/* Значки, из которых владелец выбирает для своих товаров (ключи VI) */
+const SHOP_PIC=['gift','star','tea','candy','dish','wrap','film','game','music','book','bag','heart','bed','sofa','moon','sun','walk','plane','car','tree','umb','cam','phone','dumb','study','globe','home','cup'];
 const CAT_MAP={'Мелочи':'small','Выход':'out','Вечер и день':'rest','Желания':'wish'};
 function mapBuy(b){
   const sh=SHOP.find(x=>x[0]===b.i);
@@ -697,7 +715,9 @@ function norm(r){
     const offD=used('off'),dayD=used('day');
     offD.forEach(k=>{const d=o.days[k];if(d&&d.rest===2&&!dayD.has(k))d.rest=3});
   }
-  o.wishes=Array.isArray(r.wishes)?r.wishes.map(w=>({id:sid(w.id,'w'),t:w.t||w.title||'Желание',c:Math.max(200,+w.c||+w.cost||200),real:!!w.real})):[];
+  o.wishes=Array.isArray(r.wishes)?r.wishes.map(w=>Object.assign({id:sid(w.id,'w'),t:w.t||w.title||'Желание',c:Math.max(1,+w.c||+w.cost||200),real:!!w.real},SHOP_PIC.includes(w.ic)?{ic:w.ic}:{})):[];
+  /* Правки товаров магазина (V3): только известные товары и поля */
+  if(r.shop&&typeof r.shop==='object')SHOP.forEach(([id])=>{const e=r.shop[id],z={};if(!e||typeof e!=='object')return;const n=typeof e.n==='string'?e.n.trim().slice(0,60):'',c=Math.round(+e.c);if(n)z.n=n;if(c>=1&&c<=1e6)z.c=c;if(SHOP_PIC.includes(e.ic))z.ic=e.ic;if(typeof e.real==='boolean')z.real=e.real;if(e.off)z.off=1;if(Object.keys(z).length)o.shop[id]=z});
   o.ex=r.ex||{};
   o.att=Array.isArray(r.att)?r.att.map((a,i)=>normAttItem(a,i)):[];
   o.logs=Array.isArray(r.logs)?r.logs.map(l=>({id:sid(l.id,'lg'),skId:l.skId||'',type:l.type||'',date:l.date||ds(),count:Math.max(1,+l.count||1),note:String(l.note||'')})):[];
@@ -730,7 +750,7 @@ function norm(r){
   /* beta.22: метка рабочего трекера «предложение обучения в «Спорте» закрыто»; здесь не показывается, но в бэкапе не теряется */
   if(rs.woHi)o.settings.woHi=1;
   /* V3: первые шаги новичка (какие вкладки уже открывал) и знакомство на вкладках */
-  ['nu','hi'].forEach(k=>{const q=rs[k];if(!q||typeof q!=='object')return;const z={};['p','r','w'].forEach(t=>{if(q[t])z[t]=1});if(k==='nu'||Object.keys(z).length)o.settings[k]=z});
+  ['nu','hi'].forEach(k=>{const q=rs[k];if(!q||typeof q!=='object')return;const z={};['p','r','w','d'].forEach(t=>{if(q[t]&&(t!=='d'||k==='nu'))z[t]=1});if(k==='nu'||Object.keys(z).length)o.settings[k]=z});
   o.screen.allowance.target=o.settings.allowanceTarget;
   const ks=Object.keys(o.days).sort();
   const fallbackStart=ks.length?mon(ks[0]):mon(ds());
@@ -792,7 +812,7 @@ function woAdGuess(src,n){return n==='Кардио-круги'?(src==='B'?'cardi
 function woPlan0(src){
   const W='Быстрая ходьба или марш на месте 3 мин; суставная разминка 2 мин; ягодичный мост 15 повторов; один лёгкий подход первого упражнения.';
   const warm=(t)=>woX({n:'Разминка',b:0,sets:1,reps:'8–10 мин',rest:0,tip:t||W});
-  const CARD='Бег на месте с высоким подниманием колен → бой с тенью → прыжки «звёздочка» → степ-ап на ступеньку 20–30 см. Темп: можно говорить короткими фразами. Прогрессия: недели 1–2: 8 × 30 сек работа + 60 сек марш; 3–4: 10 × 40 + 40; 5–6: 3 блока по 4 мин + 1 мин отдыха; 7–8: 15–20 мин без остановки; с 9-й: ';
+  const CARD='Бег на месте с высоким подниманием колен → бой с тенью → прыжки «звёздочка» → степ-ап на ступеньку 20–30 см. Темп: можно говорить короткими фразами. Когда станет легко: ';
   const card=(b,end)=>woX({n:'Кардио-круги',b,sets:8,reps:'30 сек работа + 60 сек марш',w:'Свой вес',rest:60,wk:30,ch:1,tip:CARD+end});
   const neck=b=>woX({n:'Изометрия шеи',b,sets:2,reps:'Круг: лоб → затылок → правый бок → левый бок, по 15–20 сек',w:'Рука давит на голову, усилие 50–70%',tip:'Дыхание не задерживать; при боли или головокружении остановиться.'});
   const pull=(b,s)=>woX({n:'Пуловер лёжа на полу',b,sets:s,reps:'10–15',w:'10 кг двумя руками, затем разборная 14–18 кг',tip:'Лёжа на спине, колени согнуты, локти чуть согнуты; опускай гантель за голову до касания локтей пола или растяжения по бокам спины.'});
@@ -1176,9 +1196,8 @@ function woNext(c,after){
 }
 function woBegin(pid,now=Date.now()){
   const p=S.wo.pr.find(x=>x.id===pid);if(!p||!p.ex.length)return false;
-  const wn=woWeek(ds(new Date(now))),lt=woLight(wn)?1:0;
-  const ex=woAdj(p.ex,wn,lt),dn={};if(!ex.length)return false;ex.forEach(x=>dn[x.id]=0);
-  S.wo.cur={p:p.id,n:p.n,s:now,ex,dn,cx:'',re:0,rt:0,we:0,wx:'',pa:0,pz:0,wn,lt,rs:{},h:[]};
+  const ex=p.ex.map(x=>Object.assign({},x)),dn={};ex.forEach(x=>dn[x.id]=0);
+  S.wo.cur={p:p.id,n:p.n,s:now,ex,dn,cx:'',re:0,rt:0,we:0,wx:'',pa:0,pz:0,wn:0,lt:0,rs:{},h:[]};
   S.wo.cur.cx=woNext(S.wo.cur);
   return true;
 }
@@ -1263,28 +1282,7 @@ function woSync(k){
   if(lv)d.r.workout=lv;else delete d.r.workout;
   markEdit(d,k);
 }
-/* ---- Неделя плана (с v0.0.20): S.wo.cfg = {start начало плана, meas следующие замеры, light номера лёгких недель} ---- */
-function woWeek(k=ds()){const d=Math.round((pd(k)-pd(S.wo.cfg.start))/864e5);return d<0?1:Math.floor(d/7)+1}
-const woLight=wn=>S.wo.cfg.light.includes(wn);
-/* Копия упражнений под неделю: кардио по таблице, раунды и сила Германа, прыжки со 2-й недели, в лёгкую неделю вдвое меньше подходов */
-function woAdj(ex,wn,lt){
-  const out=[];
-  ex.forEach(x0=>{
-    const x=Object.assign({},x0);
-    if(x.au&&x.ad){
-      if(x.ad==='jumps'&&wn<2)return;
-      if(x.ad==='cardioA'||x.ad==='cardioB'){
-        const t=wn<=2?[8,30,60,'30 сек работа + 60 сек марш']:wn<=4?[10,40,40,'40 сек работа + 40 сек марш']:wn<=6?[3,240,60,'4 мин без остановки (по 1 мин на упражнение) + 1 мин отдыха']:wn<=8?[1,1080,0,'15–20 мин без остановки, упражнение меняется каждые 2 мин']:x.ad==='cardioA'?[1,1200,0,'20 минут ровно']:[8,20,40,'20 сек на максимум + 40 сек отдыха'];
-        Object.assign(x,{sets:t[0],wk:t[1],rest:t[2],reps:t[3],ch:1,wa:1});
-      }
-      if(x.ad==='german')Object.assign(x,{sets:wn<=4?4:5,reps:'Раунд 2 мин · сила '+(wn<=2?'50–60%':wn<=4?'70–80%':'полная, если нет боли'),wa:1});
-    }
-    if(lt&&x.b>0&&x.ad!=='cardioA'&&x.ad!=='cardioB'&&x.sets>1){x.sets=Math.ceil(x.sets/2);x.wa=1}
-    out.push(x);
-  });
-  return out;
-}
-const woAdjP=p=>Object.assign({},p,{ex:woAdj(p.ex,woWeek(),woLight(woWeek())?1:0)});
+/* Недель плана в V3 нет: тренировка всегда идёт как записана. S.wo.cfg и пометки ad у упражнений остаются в данных, чтобы бэкап рабочего трекера ничего не терял */
 /* Результат упражнения: по умолчанию как в программе. Правится после выполнения (во время тренировки) или в журнале */
 function woResSet(id,n,r,w){
   const c=S.wo.cur;if(!c)return false;const x=woFind(c,id);if(!x)return false;
@@ -1530,7 +1528,7 @@ function woUniqName(n){n=woStr(n,60).trim()||'Тренировка';const has=x=
 let woOwnD=null;
 function woOwnOpen(pid){
   if(S.wo.cur)return toast('Сначала заверши идущую тренировку');
-  const p=pid&&S.wo.pr.find(q=>q.id===pid),a=p&&woAdjP(p);
+  const p=pid&&S.wo.pr.find(q=>q.id===pid),a=p&&p;
   woOwnD={d:ds(),n:p?p.n:'Своя тренировка',p:p?p.id:'',m:a?woMins(a):45,sv:0,ex:a?a.ex.map(woOwnRow):[woOwnRow()]};
   woSel='';rd();window.scrollTo(0,0);
 }
@@ -1546,7 +1544,7 @@ function woOwnOp(op,i){
   woOwnRead();const e=woOwnD.ex;
   if(op==='add')e.push(woOwnRow());
   if(op==='del'&&e.length>1)e.splice(i,1);
-  if(op==='pr'){const p=S.wo.pr.find(q=>q.id===i);if(p){const a=woAdjP(p);woOwnD.p=p.id;woOwnD.n=p.n;woOwnD.m=woMins(a);woOwnD.ex=a.ex.map(woOwnRow)}else woOwnD.p=''}
+  if(op==='pr'){const p=S.wo.pr.find(q=>q.id===i);if(p){const a=p;woOwnD.p=p.id;woOwnD.n=p.n;woOwnD.m=woMins(a);woOwnD.ex=a.ex.map(woOwnRow)}else woOwnD.p=''}
   rd();
 }
 /* Логика записи (для проверки без экрана): o = {d, n, m минут, p программа, ex:[{n, s подходов, r повторы, w вес}], sv сохранить как готовую} */
@@ -1682,13 +1680,6 @@ ${woCodeOf(S.wo.pr)}`;
 }
 
 /* ---- Экран ---- */
-/* Карточка недели плана: номер недели, лёгкая неделя, замеры */
-function woPlanCard(){
-  if(!S.wo.pr.length)return'';
-  const cf=S.wo.cfg,wn=woWeek(ds()),lt=woLight(wn),last=cf.light.filter(v=>v<wn).pop()||0,since=wn-last;
-  return`<div class="vlist"><button class="vl" onclick="woCfgOpen()">${vi('chart')}<span><b>Неделя ${wn} плана${lt?', лёгкая':''}</b><span class="mu">${!lt&&since>=6?`Пора лёгкой неделе: прошло ${since} ${plu(since,['неделя','недели','недель'])}`:lt?'Подходов вдвое меньше':'Лёгкая неделя, начало плана'}</span></span><span class="mu">${vi('next',20)}</span></button></div>`;
-}
-function woLightTg(){const wn=woWeek(),l=S.wo.cfg.light;S.wo.cfg.light=l.includes(wn)?l.filter(v=>v!==wn):l.concat(wn).sort((a,b)=>a-b);save();rd()}
 /* ---- Замеры тела (beta.5) ---- */
 /* Пора записать: дата следующих замеров сегодня или прошла */
 /* v4: замеры без напоминаний (поле S.wo.cfg.meas хранится ради старых бэкапов, но больше ни на что не влияет) */
@@ -1753,11 +1744,6 @@ function woMsDetail(k){
     ch=`<svg class="msch" viewBox="0 0 ${W} ${H}" aria-hidden="true"><polyline fill="none" stroke="var(--a)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="${pts.map((e,i)=>x(i).toFixed(1)+','+y(e.v[k]).toFixed(1)).join(' ')}"/>${pts.map((e,i)=>`<circle cx="${x(i).toFixed(1)}" cy="${y(e.v[k]).toFixed(1)}" r="3.5" fill="var(--a)"/>`).join('')}</svg><div class="row mu" style="font-size:13px"><span>${sdt(pts[0].d)}</span><span>от ${woMsF(mn)} до ${woMsF(mx)} ${q[2]}</span><span>${sdt(pts[pts.length-1].d)}</span></div>`}
   om(`<b>${q[1]}</b><div class="mu" style="margin-top:2px">${L.length} ${plu(L.length,['запись','записи','записей'])}${L.length>1?' · с первой: '+woMsDx(L[0].v[k],L[L.length-1].v[k])+' '+q[2]:''}</div>${ch?'<div style="margin-top:10px">'+ch+'</div>':''}<div style="margin-top:10px">${L.map((e,i)=>{const p=L[i+1];return`<div class="row" style="padding:7px 0;border-top:1px solid var(--ln)"><span>${fd(e.d)}</span><span><b>${woMsF(e.v[k])}</b> <span class="mu">${q[2]}${p?' · '+woMsDx(e.v[k],p.v[k]):''}</span></span></div>`}).join('')}</div><button class="lvx" onclick="cm()">Закрыть</button>`);
 }
-function woCfgOpen(){
-  const wn=woWeek(),lt=woLight(wn);
-  om(`<div class="woCf"><b style="display:block;font:600 21px/1.25 var(--hf)">Неделя ${wn} плана</b><p class="vp" style="margin:4px 0 12px">Раз в 6–8 недель полезна лёгкая: подходов вдвое меньше, а если сон меньше 6 часов, то раньше.${S.wo.pr.some(p=>p.src||p.ex.some(x=>x.ad))?' Кардио, Герман и прыжки подстраиваются под неделю сами.':''}</p><button class="bt ${lt?'g':'n'}" style="width:100%" onclick="woLightTg();woCfgOpen()">${lt?'✓ Эта неделя лёгкая':'Сделать эту неделю лёгкой'}</button><label class="vfd">Начало плана (неделя 1)<input class="in" type="date" data-f="start" value="${S.wo.cfg.start}"></label><button class="bt vbig" style="margin-top:12px" onclick="woCfgSave(this)">Сохранить</button></div>`);
-}
-function woCfgSave(btn){const box=btn.closest('.woCf'),v=f=>box.querySelector('[data-f="'+f+'"]').value,ok=x=>/^\d{4}-\d{2}-\d{2}$/.test(x);if(ok(v('start')))S.wo.cfg.start=v('start');save();cm();rd()}
 /* Отжимания за день (те же данные, что раньше были под строкой «Тренировка» на главной) */
 const woSide=x=>x.sd?' · '+WO_SIDES[x.sd]:'';
 function woExLine(x){return`${x.sets} × ${esc(x.reps||'—')}${woSide(x)}${x.w?' · '+esc(x.w):''}`}
@@ -1773,19 +1759,18 @@ function vW(){
   if(woTab==='z')return hiCard('w')+woMsView();
   /* Если тренировок ещё не было, «Следующей» показываем первую по плану (только вид) */
   const nx=woNextPlan()||(S.wo.pr.find(q=>q.src===WO_ORDER[0])||S.wo.pr[0]||{}).id,t=ds(),pr=S.wo.pr;
-  const stat=p=>{const a=woAdjP(p),s=woSets(a);return`${a.ex.length} ${plu(a.ex.length,['упражнение','упражнения','упражнений'])}, ${s} ${plu(s,['подход','подхода','подходов'])}, около ${woMins(a)} мин`};
+  const stat=p=>{const a=p,s=woSets(a);return`${a.ex.length} ${plu(a.ex.length,['упражнение','упражнения','упражнений'])}, ${s} ${plu(s,['подход','подхода','подходов'])}, около ${woMins(a)} мин`};
   const was=p=>{const l=S.wo.log.find(q=>q.p===p.id);return l?', была '+sdt(l.d):''};
   let h=hiCard('w')+woTabs();
   if(!pr.length)h+=`<section class="cd" style="padding:18px"><b style="font-size:18px;font-weight:700">С чего начнём?</b><p class="mu" style="margin:4px 0 14px;font-size:15px">Готовые тренировки рассчитаны на дом и гантели, их можно менять. Или собери свою из списка упражнений.</p><button class="bt" style="width:100%" onclick="woAbc()">Взять готовые</button><button class="bt n" data-gd="wn" style="width:100%;margin-top:9px" onclick="woNewOpen()">Собрать свою</button></section>`;
   else{
-    const p=pr.find(q=>q.id===nx)||pr[0],a=woAdjP(p);
-    h+=`<div class="cd gcard"><span class="lbl" style="color:var(--a);font-weight:700">Следующая</span><b class="nm">${esc(p.n)}</b>${p.sub?`<span class="mu" style="display:block">${esc(p.sub)}</span>`:''}<span class="mu" style="display:block">${stat(p)}${was(p)}</span><button class="bt vbig" style="margin-top:14px" onclick="woStart('${p.id}')"${a.ex.length?'':' disabled'}>Начать тренировку</button><button class="vtx" style="margin:4px 0 -8px" onclick="woPick('${p.id}')">Посмотреть упражнения</button></div>`+woPlanCard();
+    const p=pr.find(q=>q.id===nx)||pr[0],a=p;
+    h+=`<div class="cd gcard"><span class="lbl" style="color:var(--a);font-weight:700">Следующая</span><b class="nm">${esc(p.n)}</b>${p.sub?`<span class="mu" style="display:block">${esc(p.sub)}</span>`:''}<span class="mu" style="display:block">${stat(p)}${was(p)}</span><button class="bt vbig" style="margin-top:14px" onclick="woStart('${p.id}')"${a.ex.length?'':' disabled'}>Начать тренировку</button><button class="vtx" style="margin:4px 0 -8px" onclick="woPick('${p.id}')">Посмотреть упражнения</button></div>`;
     const ot=pr.filter(q=>q!==p);
     if(ot.length)h+=`<h3>Другие тренировки</h3>`+ot.map(q=>`<button class="rw" onclick="woPick('${q.id}')"><span style="min-width:0"><b>${esc(q.n)}</b><span class="mu">${stat(q)}${was(q)}</span></span>${chev()}</button>`).join('');
     h+=`<button class="ghost" data-gd="wn" onclick="woNewOpen()">+ Собрать свою</button>`;
   }
-  const pm=((peek(t).m||{}).workout)||{},rec=calcMetrics().workout.maxSet;
-  h+=`<h3>Без таймера</h3><div class="vlist"><button class="vl" data-gd="pu" onclick="puOpen()">${vi('push')}<span><b>Отжимания за день</b><span class="mu">${pm.pushups?`Сегодня ${pm.pushups}, рекорд за подход ${rec}`:'Каждые 50 дают +1, но не больше 4'}</span></span><span class="mu">${vi('next',20)}</span></button><button class="vl" onclick="woOwnOpen('')">${vi('pen')}<span><b>Уже позанимался</b><span class="mu">Записать, что сделал без таймера</span></span><span class="mu">${vi('next',20)}</span></button></div>`;
+  h+=`<h3>Без таймера</h3>`+puBox(peek(t),t)+`<div class="vlist">${vRow('pen','Уже позанимался','Записать, что сделал без таймера',"woOwnOpen('')")}</div>`;
   /* Пока в журнале пусто, обучение под рукой; потом оно в Настройках */
   if(!S.wo.log.length)h+=`<h3>Впервые здесь?</h3>`+gdWoRows();
   return h+woLogCard(S.wo.log);
@@ -1804,11 +1789,10 @@ function woLogCard(L){
 }
 /* ---- beta.22: первое открытие «Спорта» — предложение на весь экран: обучение или разобраться самому ---- */
 function woPrView(p0){
-  const p=woAdjP(p0),wn=woWeek();
-  let h=`<button class="bt n" style="min-width:110px" onclick="woPick('')">‹ Назад</button><div class="cd" style="margin-top:8px"><b style="font-size:18px">${esc(p.n)}</b><div class="mu">${esc(p.sub)}</div><div style="margin-top:6px">${p.ex.length} упражнений · ${woSets(p)} подходов · ≈ ${woMins(p)} мин по таймеру${p.dur?' <span class="mu">(по плану '+esc(p.dur)+')</span>':''}</div></div>`;
-  {const gone=p0.ex.filter(x=>!p.ex.some(y=>y.id===x.id));if(gone.length)h+=`<div class="mu" style="margin:0 2px 8px">На неделе ${wn} пропускается: ${gone.map(x=>esc(x.n)).join(', ')}.</div>`}
-  h+=woBlocks(p.ex).map((g,i)=>`<div class="cd">${g.length>1?'<div class="mu" style="margin-bottom:4px">Пара: упражнения чередуются</div>':''}${g.map(x=>`<div style="padding:4px 0"><b>${esc(x.n)}</b>${x.wa?' <span class="bdg a">⚙ неделя '+wn+'</span>':''}<div class="mu">${woExLine(x)}</div>${Object.keys(x.mu).length?`<div class="mu">💪 ${Object.keys(x.mu).map(k=>(x.mu[k]===2?'':'(')+WO_MU_N[k]+(x.mu[k]===2?'':')')).join(', ')}</div>`:''}<div class="mu">Отдых ${x.rest?woMMSS(x.rest):'нет'}${x.wk?' · работа '+woMMSS(x.wk):''}${x.ch?' · раунды идут сами':''}</div></div>`).join('')}</div>`).join('');
-  h+=`<button class="bt stk" style="width:100%;font-size:18px;min-height:56px" onclick="woStart('${p.id}')" ${p.ex.length?'':'disabled'}>▶ Начать тренировку</button><div class="mu" style="margin-top:6px">Неделя ${wn} плана${woLight(wn)?', лёгкая: подходов вдвое меньше':''}. ⚙ — подстроено под неделю.</div><button class="bt n" style="width:100%;margin-top:8px" onclick="woEdit('${p.id}')">✏️ Изменить программу</button><button class="bt n" style="width:100%;margin-top:8px" onclick="woOwnOpen('${p.id}')">✍️ Уже сделал её без таймера — записать</button>`;
+  const p=p0;
+  let h=`<button class="bt n" style="min-width:110px" onclick="woPick('')">‹ Назад</button><div class="cd" style="margin-top:8px"><b style="font-size:18px">${esc(p.n)}</b><div class="mu">${esc(p.sub)}</div><div style="margin-top:6px">${p.ex.length} упражнений · ${woSets(p)} подходов · ≈ ${woMins(p)} мин по таймеру${p.dur?' <span class="mu">(обычно '+esc(p.dur)+')</span>':''}</div></div>`;
+  h+=woBlocks(p.ex).map((g,i)=>`<div class="cd">${g.length>1?'<div class="mu" style="margin-bottom:4px">Пара: упражнения чередуются</div>':''}${g.map(x=>`<div style="padding:4px 0"><b>${esc(x.n)}</b><div class="mu">${woExLine(x)}</div>${Object.keys(x.mu).length?`<div class="mu">💪 ${Object.keys(x.mu).map(k=>(x.mu[k]===2?'':'(')+WO_MU_N[k]+(x.mu[k]===2?'':')')).join(', ')}</div>`:''}<div class="mu">Отдых ${x.rest?woMMSS(x.rest):'нет'}${x.wk?' · работа '+woMMSS(x.wk):''}${x.ch?' · раунды идут сами':''}</div></div>`).join('')}</div>`).join('');
+  h+=`<button class="bt stk" style="width:100%;font-size:18px;min-height:56px" onclick="woStart('${p.id}')" ${p.ex.length?'':'disabled'}>▶ Начать тренировку</button><button class="bt n" style="width:100%;margin-top:8px" onclick="woEdit('${p.id}')">✏️ Изменить программу</button><button class="bt n" style="width:100%;margin-top:8px" onclick="woOwnOpen('${p.id}')">✍️ Уже сделал её без таймера — записать</button>`;
   return h;
 }
 function woRun(c){
@@ -1832,7 +1816,7 @@ function woRun(c){
       top+=`<div class="row" style="gap:6px;margin-top:10px"><button class="bt" style="flex:1;min-height:60px;font-size:18px" onclick="woDone()">${x.wk?'▶ Старт: '+woMMSS(x.wk)+' работы':'✓ Сделал подход'}</button><button class="bt n" style="flex:0 0 64px;min-height:60px;font-size:20px" onclick="woPauseUI()" aria-label="Пауза">⏸</button></div>`;
     }
   }
-  let h=`<div class="cd woT" id="woTop">${top}</div>${c.wn?`<div class="mu" style="margin:-4px 2px 6px">Неделя ${c.wn} плана${c.lt?' · лёгкая':''}</div>`:''}`;
+  let h=`<div class="cd woT" id="woTop">${top}</div>`;
   const bl=woBlocks(c.ex);
   h+=`<h3 class="row"><span>Порядок<span class="mu" style="display:block">Нажми, чтобы сделать текущим или поправить</span></span><button class="bt ${woRunEd?'g':'n'} sm" onclick="woRunEd=!woRunEd;rd()">${woRunEd?'Готово':'✏️ Изменить'}</button></h3>`;
   if(woRunEd)h+=`<div class="mu" style="margin:-2px 4px 8px">Замени упражнение (например, если болит плечо), убери или добавь новое. Меняется только эта тренировка.</div>`;
@@ -1863,7 +1847,7 @@ function woRead(){
   woEd.ex=[...root.querySelectorAll('.woE')].map((el,i)=>{
     const old=woEd.ex.find(x=>x.id===el.dataset.id)||{};
     if(!(i&&f(el,'pp')))b++;
-    return woNormX({id:el.dataset.id,n:f(el,'n'),b,sets:f(el,'sets'),sd:f(el,'sd'),reps:f(el,'reps'),w:f(el,'w'),rest:f(el,'rest'),wk:f(el,'wk'),ch:f(el,'ch'),tip:f(el,'tip'),ad:old.ad||'',au:old.ad?(f(el,'au')?1:0):1,mu:Object.fromEntries([...el.querySelectorAll('.woMc')].filter(b=>+b.dataset.v).map(b=>[b.dataset.m,+b.dataset.v]))})||old;
+    return woNormX({id:el.dataset.id,n:f(el,'n'),b,sets:f(el,'sets'),sd:f(el,'sd'),reps:f(el,'reps'),w:f(el,'w'),rest:f(el,'rest'),wk:f(el,'wk'),ch:f(el,'ch'),tip:f(el,'tip'),ad:old.ad||'',au:old.au===0?0:1,mu:Object.fromEntries([...el.querySelectorAll('.woMc')].filter(b=>+b.dataset.v).map(b=>[b.dataset.m,+b.dataset.v]))})||old;
   });
 }
 function woEdOp(op,i){
@@ -1888,7 +1872,7 @@ function woEdReset(){const src=woEd&&woEd.src;if(!src)return;ask('Вернуть
 function woEdDel(){const id=woEd&&woEd.id;ask('Удалить программу «'+woEd.n+'»? Журнал прошлых тренировок останется.',()=>{S.wo.pr=S.wo.pr.filter(x=>x.id!==id);woEd=null;woSel='';save();rd()},()=>{cm();rd()})}
 function woEdView(){
   const p=woEd,v=s=>esc(s==null?'':s);
-  let h=`<div id="woEd"><div class="cd woEh"><div class="row"><b>✏️ Программа</b><button class="obSk" onclick="woRead();gdStart('we')">Как заполнить? ${gdMin('we')} мин</button></div><label class="mu" style="display:block;margin-top:6px">Название<input class="in" data-f="n" maxlength="60" value="${v(p.n)}"></label><label class="mu" style="display:block;margin-top:6px">Что тренирует<input class="in" data-f="sub" maxlength="120" value="${v(p.sub)}"></label><label class="mu" style="display:block;margin-top:6px">Длительность по плану<input class="in" data-f="dur" maxlength="30" value="${v(p.dur)}" placeholder="например 80–90 мин"></label></div>`;
+  let h=`<div id="woEd"><div class="cd woEh"><div class="row"><b>✏️ Программа</b><button class="obSk" onclick="woRead();gdStart('we')">Как заполнить? ${gdMin('we')} мин</button></div><label class="mu" style="display:block;margin-top:6px">Название<input class="in" data-f="n" maxlength="60" value="${v(p.n)}"></label><label class="mu" style="display:block;margin-top:6px">Что тренирует<input class="in" data-f="sub" maxlength="120" value="${v(p.sub)}"></label><label class="mu" style="display:block;margin-top:6px">Длительность<input class="in" data-f="dur" maxlength="30" value="${v(p.dur)}" placeholder="например 80–90 мин"></label></div>`;
   h+=`<div class="mu" style="margin:0 2px 8px">Галочка «в паре с предыдущим» ставит упражнения парой: они будут чередоваться подход за подходом.</div>`;
   h+=p.ex.map((x,i)=>`<div class="cd woE" data-id="${x.id}"><div class="row"><b>${i+1}.</b><span class="row" style="gap:4px"><button class="bt n sm" onclick="woEdOp('up',${i})" ${i?'':'disabled'}>↑</button><button class="bt n sm" onclick="woEdOp('dn',${i})" ${i<p.ex.length-1?'':'disabled'}>↓</button><button class="bt r sm" onclick="woEdOp('del',${i})">✕</button></span></div>
   ${i?`<label class="row" style="justify-content:flex-start;margin-top:6px"><input type="checkbox" data-f="pp" ${x.b===p.ex[i-1].b?'checked':''}> в паре с предыдущим</label>`:''}
@@ -1897,7 +1881,7 @@ function woEdView(){
   <div class="row" style="gap:6px;margin-top:6px"><label class="mu" style="flex:1">Повторы<input class="in" data-f="reps" maxlength="80" value="${v(x.reps)}" placeholder="10–15"></label><label class="mu" style="flex:1">Отдых, сек<input class="in" data-f="rest" type="number" inputmode="numeric" min="0" max="900" value="${x.rest}"></label></div>
   <label class="mu" style="display:block;margin-top:6px">Вес / снаряд<input class="in" data-f="w" maxlength="160" value="${v(x.w)}"></label>
   <div class="row" style="gap:6px;margin-top:6px"><label class="mu" style="flex:1">Таймер работы, сек (0 = нет)<input class="in" data-f="wk" type="number" inputmode="numeric" min="0" max="3600" value="${x.wk}"></label><label class="row" style="flex:1;justify-content:flex-start"><input type="checkbox" data-f="ch" ${x.ch?'checked':''}> раунды идут сами</label></div>
-  <label class="mu" style="display:block;margin-top:6px">Подсказка<textarea class="in" data-f="tip" rows="2" maxlength="800">${v(x.tip)}</textarea></label>${x.ad?`<label class="row" style="justify-content:flex-start;margin-top:6px"><input type="checkbox" data-f="au" ${x.au?'checked':''}> подстраивать под неделю плана</label>`:''}${woMuBox(x.mu,(p.md||{})[x.id]==='m'&&x.n==='Упражнение')}</div>`).join('');
+  <label class="mu" style="display:block;margin-top:6px">Подсказка<textarea class="in" data-f="tip" rows="2" maxlength="800">${v(x.tip)}</textarea></label>${woMuBox(x.mu,(p.md||{})[x.id]==='m'&&x.n==='Упражнение')}</div>`).join('');
   h+=`<button class="bt n" style="width:100%" onclick="woEdOp('add')">➕ Упражнение</button><div class="row stkr" style="gap:8px;margin-top:10px"><button class="bt n" style="flex:1" onclick="woEdCancel()">Отмена</button><button class="bt" style="flex:1" onclick="woEdSave()">Сохранить</button></div>`;
   if(p.src)h+=`<button class="bt n" style="width:100%;margin-top:8px" onclick="woEdReset()">↺ Вернуть как в плане</button>`;
   if(!p.nw)h+=`<button class="bt r" style="width:100%;margin-top:8px" onclick="woEdDel()">Удалить программу</button>`;
@@ -2176,7 +2160,7 @@ function azHome(){
   }).join('');
   if(!pick){const n=Object.values((d.az&&d.az.f)||{}).reduce((a,v)=>a+v,0);
     h+=`<button class="azc" onclick="azGo('free')"><span class="sti"><svg viewBox="0 0 24 24" aria-hidden="true">${EI_P.rep}</svg></span><span><b>Свободный зикр</b><span class="mu">${n?'За день '+nsp(n)+' '+plu(n,['раз','раза','раз']):'Без нормы и предела'}</span></span>${chev()}</button>`}
-  if(!pick)h+=`<div class="mu" style="margin:16px 4px">Обычные закрывают минимум (+${AZ_XP[1]}), обычные вместе с долгими — максимум (+${AZ_XP[2]}). Утро и вечер считаются отдельно.<br><br>Долгие можно растянуть на день: 50 раз утром и 50 вечером — это одна норма и один максимум. По 100 утром и вечером — два.<br><br>Свободный зикр награды не даёт, но идёт в статистику и ачивки.</div>`;
+  if(!pick)h+=`<div class="mu" style="margin:16px 4px">Обычные закрывают минимум (+${AZ_XP[1]}), обычные вместе с долгими — максимум (+${AZ_XP[2]}). Утро и вечер считаются отдельно.<br><br>Долгие можно растянуть на день: 50 раз утром и 50 вечером — это одна норма и один максимум. По 100 утром и вечером — два.<br><br>Свободный зикр награды не даёт, но идёт в статистику и достижения.</div>`;
   return h;
 }
 /* Свободный зикр: азкары с галочкой, счёт без предела */
@@ -2375,7 +2359,7 @@ function packBackup(state){
     }
     days[k]=row;
   }
-  const payload={v:4,d:dict,sk:s.sk,days,buys:s.buys,wishes:s.wishes,ex:s.ex,att:s.att,logs:s.logs,preds:s.preds,geoSummaries:s.geoSummaries,bk:s.bk,up:s.up,goal:s.goal,screen:s.screen,ach:s.ach,achLastOpened:s.achLastOpened||'',anti:s.anti,chal:s.chal,wo:woPack(s.wo),az:s.az,fz:s.fz||{},settings:s.settings};
+  const payload={v:4,d:dict,sk:s.sk,days,buys:s.buys,wishes:s.wishes,shop:s.shop||{},ex:s.ex,att:s.att,logs:s.logs,preds:s.preds,geoSummaries:s.geoSummaries,bk:s.bk,up:s.up,goal:s.goal,screen:s.screen,ach:s.ach,achLastOpened:s.achLastOpened||'',anti:s.anti,chal:s.chal,wo:woPack(s.wo),az:s.az,fz:s.fz||{},settings:s.settings};
   return 'DPV4:'+JSON.stringify(payload);
 }
 
@@ -2826,10 +2810,8 @@ function spOwn(){const k=sel;cm();if(S.wo.cur)return toast('Сначала за�
 /* Отжимания за день: быстрые кнопки по подходам и точные поля */
 function puOpen(k=ds()){
   if(!canEdit(k))return toast('Этот день только для просмотра');
-  const d=peek(k),m=(d.m&&d.m.workout)||{};
-  om(`<b>Отжимания ${k===ds()?'сегодня':'за '+fd(k)}: ${m.pushups||0}</b><p class="vp" style="margin:4px 0 0">Сделал подход? Нажми, сколько раз.</p><div class="vch">${[10,15,20,25,30].map(n=>`<button onclick="puAdd('${k}',${n})">+${n}</button>`).join('')}</div>${puBox(d,k)}<p class="mu" style="margin:8px 4px 12px">От ${WO_PU_MIN} за день — минимум для «Тренировки», от ${WO_PU_MID} — средне, записанная тренировка — максимум.</p><button class="bt vbig" onclick="cm()">Готово</button>`);
+  om(`${puBox(peek(k),k)}<button class="bt vbig" onclick="cm()">Готово</button>`);
 }
-function puAdd(k,n){const m=(peek(k).m||{}).workout||{};puSet(k,(m.pushups||0)+n,Math.max(m.maxSet||0,n));rd();puOpen(k)}
 function lvSet(i,l){if(roDay())return;const d=ens(sel);if(i==='workout'&&rvOf(d)>=2)return;d.r[i]=l;fxTile=l?i:'';markEdit(d);save();cm();rd()}
 function tgSn(v){
   if(roDay())return;
@@ -2856,16 +2838,19 @@ function tgTj(){
 }
 /* Отжимания под тренировкой: поля читаем из своего блока, без id */
 function puBox(d,k){
-  const m=(d.m&&d.m.workout)||{},rec=calcMetrics().workout.maxSet,px=puXp(d),pc=Math.min(100,rec/PU_GOAL*100);
-  return`<div class="pubox cd"${k?' data-k="'+k+'"':''}><div class="pubig"><label>За день<input data-f="pu" class="in" type="number" inputmode="numeric" min="0" placeholder="0" value="${m.pushups||''}" onchange="puSave(this)"></label><label>Лучший подход<input data-f="ms" class="in" type="number" inputmode="numeric" min="0" placeholder="0" value="${m.maxSet||''}" onchange="puSave(this)"></label></div><div class="row" style="margin-top:12px"><span style="font-size:15px;font-weight:600">Рекорд за подход</span><span style="color:var(--a);font-weight:600">${rec} из ${PU_GOAL}${rec>=PU_GOAL?' 🏆':''}</span></div><div class="bar"><i style="width:${pc}%"></i></div><div class="mu" style="margin-top:6px">${rec>=PU_GOAL?'Цель 100 за подход достигнута':'До цели '+(PU_GOAL-rec)}${px?' · сегодня +'+px+' к опыту и монетам':' · каждые 50 за день дают +1, но не больше 4'}</div></div>`;
+  const m=(d.m&&d.m.workout)||{},rec=calcMetrics().workout.maxSet,px=puXp(d),pc=Math.min(100,rec/PU_GOAL*100),t=!k||k===ds();
+  return`<div class="pubox cd" data-gd="pu"${k?' data-k="'+k+'"':''}><div class="row"><b style="font-size:17px">Отжимания${t?'':' за '+fd(k)}</b><button class="qm" aria-label="Как считаются отжимания" onclick="const p=this.closest('.pubox').querySelector('.puq');p.hidden=!p.hidden">?</button></div><p class="puq" hidden>От ${WO_PU_MIN} за день — это минимум для дела «Тренировка», от ${WO_PU_MID} — средне, записанная тренировка — максимум. Каждые ${PU_STEP} за день дают ещё +1 к опыту и монетам, но не больше ${PU_MAX}.</p><div class="pubig"><label>За день<input data-f="pu" class="in" type="number" inputmode="numeric" min="0" placeholder="0" value="${m.pushups||''}" onchange="puSave(this)"></label><label>Лучший подход<input data-f="ms" class="in" type="number" inputmode="numeric" min="0" placeholder="0" value="${m.maxSet||''}" onchange="puSave(this)"></label></div><div class="row" style="margin-top:12px"><span style="font-size:15px;font-weight:600">Рекорд за подход</span><span style="color:var(--a);font-weight:600">${rec} из ${PU_GOAL}${rec>=PU_GOAL?' 🏆':''}</span></div><div class="bar"><i style="width:${pc}%"></i></div>${px||rec<PU_GOAL?`<div class="mu" style="margin-top:6px">${rec>=PU_GOAL?'':'До цели '+(PU_GOAL-rec)}${px?(rec>=PU_GOAL?'':', ')+'за день +'+px+' к опыту и монетам':''}</div>`:''}</div>`;
 }
 function puSave(el){
   const box=el.closest('.pubox'),k=box.dataset.k||sel;
   if(!canEdit(k)){toast('Этот день только для просмотра');return}
   const v=f=>{const i=box.querySelector('input[data-f="'+f+'"]');return Math.max(0,Math.floor(+(i&&i.value)||0))};
   puSet(k,v('pu'),v('ms'));
-  rd();
-  const t=$('#mb>b');if(box.closest('#mb')&&t)t.textContent=t.textContent.replace(/\d+$/,v('pu'));
+  /* Поля не перерисовываем: иначе нажатие на второе поле пропало бы вместе со старым */
+  const n=document.createElement('div');n.innerHTML=puBox(peek(k),box.dataset.k);const old=[...box.children],nw=[...n.firstElementChild.children],q=old[1].hidden;
+  old.slice(3).forEach(e=>e.remove());nw.slice(3).forEach(e=>box.append(e));old[1].hidden=q;
+  if(tab!=='w'||woOwnD||woEd||woSel)return rd();
+  ev();const h=$('.vh');if(h)h.outerHTML=hd();
 }
 function puSet(k,pu,ms){
   const d=ens(k),o=Object.assign({},d.m.workout||{});
@@ -2880,7 +2865,7 @@ function puSet(k,pu,ms){
 function tk(i,l,n,sub,d,grid){
   if(i==='namaz'&&(d.nv||!l||canEdit(sel)))return nmRow(n,sub,d);
   const tag=dayMetricTag(d,i),x=skOf(i),base=(d.nb||[]).includes(i),got=l?LN[l]+', +'+nf(lvX(base?BX:EX,l,d)):'Не отмечено',on=i==='workout'&&rvOf(d)>=2?'spOpen()':`lvOpen('${i}')`;
-  if(grid)return`<button class="vit${l?' on':''}" data-k="${i}" onclick="${on}">${vi(skIc(x),26)}<span><b>${esc(n)}</b><span class="mu">${got}${tag?' · '+esc(tag):''}</span></span><span class="vck">${l?vi('ok',20):''}</span></button>`;
+  if(grid)return`<button class="tl${l?' on':''}" data-k="${i}" onclick="${on}">${vi(skIc(x),20)}<span><b>${esc(n)}</b>${tag?`<span class="mu">${esc(tag)}</span>`:''}</span><span class="lv">${segs(l)}<span>${l?LN[l]:'Отметить'}</span></span></button>`;
   return`<button class="vit s${l?' on':''}" data-k="${i}" onclick="${on}">${vi(skIc(x))}<span><b>${esc(n)}</b>${tag?`<span class="mu">${esc(tag)}</span>`:''}</span><span class="sr">${got}</span></button>`;
 }
 
@@ -3010,9 +2995,9 @@ const dmd=on=>`<svg viewBox="0 0 20 20" aria-hidden="true"><g style="fill:${on?'
 const segs=l=>`<span class="sg">${[1,2,3].map(x=>`<i class="${x<=l?'on':''}"></i>`).join('')}</span>`;
 function rkPc(g){const r=RK[g.ri],nx=RK[g.ri+1];return nx?Math.min(100,(g.xp-r[0])/(nx[0]-r[0])*100):100}
 /* ---- V3: общие кирпичики вида ---- */
-const VI={bed:'M3 19V6M3 15h18v4M21 15v-2a3 3 0 0 0-3-3h-8v5M6.5 11a1.5 1.5 0 1 0 0 .01',book:'M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5zM12 6.5v13',candy:'M8.5 8.5l7 7M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM8.5 8.5L4 7l3-3zM15.5 15.5L20 17l-3 3z',chart:'M4 4v16h16M8 15l4-5 3 3 5-7',cloud:'M7 18a4 4 0 0 1-.5-8 6 6 0 0 1 11.5 1.5A3.3 3.3 0 0 1 17.5 18z',code:'M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 6l-3 12',coin:'M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16zM12 8.5l3.5 3.5-3.5 3.5L8.5 12z',dish:'M12 6a6 6 0 1 0 0 12 6 6 0 0 0 0-12zM3 4v16M21 4v16',drop:'M12 3.5c3.5 4.3 6 7.2 6 10.5a6 6 0 0 1-12 0c0-3.3 2.5-6.2 6-10.5z',dumb:'M3 10v4M6 7v10M18 7v10M21 10v4M6 12h12',film:'M4 6h16v12H4zM8 6v12M16 6v12M4 12h4M16 12h4',gift:'M4 9h16v4H4zM6 13v7h12v-7M12 9v11M12 9C8 9 7 4 9.5 4S12 9 12 9zM12 9c4 0 5-5 2.5-5S12 9 12 9z',globe:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18',home:'M4 11l8-7 8 7v9H4zM10 20v-6h4v6',info:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 11v5M12 8h.01',keys:'M3 7h18v10H3zM7 10.5h.01M11 10.5h.01M15 10.5h.01M8 14h8',list:'M9 6h11M9 12h11M9 18h11M4 6h1M4 12h1M4 18h1',mihrab:'M5 21V11c0-4 3.5-5.5 7-8 3.5 2.5 7 4 7 8v10M3 21h18M9.5 21v-5a2.5 2.5 0 0 1 5 0v5',moon:'M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z',phone:'M7 3h10v18H7zM11 18h2',quran:'M12 5C10 3.7 7 3.3 4 3.8v9.7c3-.5 6-.1 8 1.2 2-1.3 5-1.7 8-1.2V3.8c-3-.5-6-.1-8 1.2zM12 5v9.7M7 21l10-5M17 21L7 16',scroll:'M7 4h11v13a3 3 0 0 1-3 3H6a3 3 0 0 0 3-3V6a2 2 0 0 0-4 0v2h4M12 9h3M12 13h3',sofa:'M5 12V8a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v4M3 12h3v3h12v-3h3v6H3z',star:'M12 1.5l3.1 3h4.4v4.4l3 3.1-3 3.1v4.4h-4.4l-3.1 3-3.1-3H4.5v-4.4L1.5 12l3-3.1V4.5h4.4z',study:'M2.5 9.5L12 5l9.5 4.5L12 14zM6.5 11.5V16c3 2.7 8 2.7 11 0v-4.5',sun:'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2',talk:'M4 5h16v11H11l-4 4v-4H4zM8 9h8M8 12h5',tea:'M5 9h12v5a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5zM17 10h2a2 2 0 0 1 0 5h-2M9 3v3M13 3v3',tree:'M12 3l5 7h-3l4 6H6l4-6H7zM12 16v5',umb:'M3 12a9 9 0 0 1 18 0zM12 12v7a2 2 0 0 0 4 0',walk:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM15.5 8.5l-2 5-5 2 2-5z',wrap:'M6 9l8-5 5 5-5 8-5 4-4-5zM8 12l6-4',sl:'M4 7h9M19 7h1M4 17h1M11 17h9M16 4.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM8 14.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z',ok:'M5 12.5l4.5 4.5L19 7.5',back:'M15 5l-7 7 7 7',next:'M9 5l7 7-7 7',td:'M4 12.5l5 5L20 6.5',lock:'M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3',cup:'M7 4h10v5a5 5 0 0 1-10 0zM7 6H4c0 3 1 4 3 4M17 6h3c0 3-1 4-3 4M12 14v4M8 20h8',flag:'M6 21V4M6 5h11l-2 4 2 4H6',pen:'M4 20l1-4L16 5l3 3L8 19zM14 7l3 3',push:'M3 17h18M6 17v-3l9-4 4 2M17 7a1.8 1.8 0 1 0 0 .01',fire:'M12 3c1 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-3-.5-5 1-8z',clock:'M12 3.5a8.500 8.500 0 1 0 0 17 8.500 8.500 0 0 0 0-17zM12 7.500V12l3 2',x:'M6 6l12 12M18 6L6 18'};
+const VI={bed:'M3 19V6M3 15h18v4M21 15v-2a3 3 0 0 0-3-3h-8v5M6.5 11a1.5 1.5 0 1 0 0 .01',book:'M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5zM12 6.5v13',candy:'M8.5 8.5l7 7M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM8.5 8.5L4 7l3-3zM15.5 15.5L20 17l-3 3z',chart:'M4 4v16h16M8 15l4-5 3 3 5-7',cloud:'M7 18a4 4 0 0 1-.5-8 6 6 0 0 1 11.5 1.5A3.3 3.3 0 0 1 17.5 18z',code:'M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 6l-3 12',coin:'M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16zM12 8.5l3.5 3.5-3.5 3.5L8.5 12z',dish:'M12 6a6 6 0 1 0 0 12 6 6 0 0 0 0-12zM3 4v16M21 4v16',drop:'M12 3.5c3.5 4.3 6 7.2 6 10.5a6 6 0 0 1-12 0c0-3.3 2.5-6.2 6-10.5z',dumb:'M3 10v4M6 7v10M18 7v10M21 10v4M6 12h12',film:'M4 6h16v12H4zM8 6v12M16 6v12M4 12h4M16 12h4',gift:'M4 9h16v4H4zM6 13v7h12v-7M12 9v11M12 9C8 9 7 4 9.5 4S12 9 12 9zM12 9c4 0 5-5 2.5-5S12 9 12 9z',globe:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18',home:'M4 11l8-7 8 7v9H4zM10 20v-6h4v6',info:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 11v5M12 8h.01',keys:'M3 7h18v10H3zM7 10.5h.01M11 10.5h.01M15 10.5h.01M8 14h8',list:'M9 6h11M9 12h11M9 18h11M4 6h1M4 12h1M4 18h1',mihrab:'M5 21V11c0-4 3.5-5.5 7-8 3.5 2.5 7 4 7 8v10M3 21h18M9.5 21v-5a2.5 2.5 0 0 1 5 0v5',moon:'M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z',phone:'M7 3h10v18H7zM11 18h2',quran:'M12 5C10 3.7 7 3.3 4 3.8v9.7c3-.5 6-.1 8 1.2 2-1.3 5-1.7 8-1.2V3.8c-3-.5-6-.1-8 1.2zM12 5v9.7M7 21l10-5M17 21L7 16',scroll:'M7 4h11v13a3 3 0 0 1-3 3H6a3 3 0 0 0 3-3V6a2 2 0 0 0-4 0v2h4M12 9h3M12 13h3',sofa:'M5 12V8a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v4M3 12h3v3h12v-3h3v6H3z',star:'M12 1.5l3.1 3h4.4v4.4l3 3.1-3 3.1v4.4h-4.4l-3.1 3-3.1-3H4.5v-4.4L1.5 12l3-3.1V4.5h4.4z',study:'M2.5 9.5L12 5l9.5 4.5L12 14zM6.5 11.5V16c3 2.7 8 2.7 11 0v-4.5',sun:'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2',talk:'M4 5h16v11H11l-4 4v-4H4zM8 9h8M8 12h5',tea:'M5 9h12v5a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5zM17 10h2a2 2 0 0 1 0 5h-2M9 3v3M13 3v3',tree:'M12 3l5 7h-3l4 6H6l4-6H7zM12 16v5',umb:'M3 12a9 9 0 0 1 18 0zM12 12v7a2 2 0 0 0 4 0',walk:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM15.5 8.5l-2 5-5 2 2-5z',wrap:'M6 9l8-5 5 5-5 8-5 4-4-5zM8 12l6-4',game:'M7.500 7h9A5.500 5.500 0 0 1 22 12.500V14a3.500 3.500 0 0 1-6.300 2h-7.400A3.500 3.500 0 0 1 2 14v-1.500A5.500 5.500 0 0 1 7.500 7zM7.500 10v4M5.500 12h4M15.500 11h.01M18 13h.01',music:'M9 18V5.500l11-2V16M6.500 15.500a2.500 2.500 0 1 0 0 5 2.500 2.500 0 0 0 0-5zM17.500 13.500a2.500 2.500 0 1 0 0 5 2.500 2.500 0 0 0 0-5z',bag:'M5 8h14l1 12H4zM8.500 10.500V7a3.500 3.500 0 0 1 7 0v3.500',plane:'M21 3L3 10l7 3 3 8zM21 3L10 13',car:'M3.500 17v-5l2-5.500h13l2 5.500v5zM3.500 12h17M7 14.500h.01M17 14.500h.01M6 17v2M18 17v2',heart:'M12 20C5.500 15.500 3 12 3 8.700a4.500 4.500 0 0 1 9-1.200 4.500 4.500 0 0 1 9 1.200c0 3.300-2.500 6.800-9 11.300z',cam:'M3 8h4l2-3h6l2 3h4v11H3zM12 10a3.500 3.500 0 1 0 0 7 3.500 3.500 0 0 0 0-7z',sl:'M4 7h9M19 7h1M4 17h1M11 17h9M16 4.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM8 14.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z',ok:'M5 12.5l4.5 4.5L19 7.5',back:'M15 5l-7 7 7 7',next:'M9 5l7 7-7 7',td:'M4 12.5l5 5L20 6.5',lock:'M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3',cup:'M7 4h10v5a5 5 0 0 1-10 0zM7 6H4c0 3 1 4 3 4M17 6h3c0 3-1 4-3 4M12 14v4M8 20h8',flag:'M6 21V4M6 5h11l-2 4 2 4H6',pen:'M4 20l1-4L16 5l3 3L8 19zM14 7l3 3',push:'M3 17h18M6 17v-3l9-4 4 2M17 7a1.8 1.8 0 1 0 0 .01',fire:'M12 3c1 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-3-.5-5 1-8z',clock:'M12 3.5a8.500 8.500 0 1 0 0 17 8.500 8.500 0 0 0 0-17zM12 7.500V12l3 2',x:'M6 6l12 12M18 6L6 18'};
 const SK_IC={namaz:'mihrab',quran:'quran',religion:'scroll',sira:'scroll',workout:'dumb',english:'talk',arabic:'talk',turkish:'talk',german:'talk',python:'code',typing:'keys',geopolitics:'globe'};
-/* Дела, которых нет в наборе приложения: на стартовом экране их выбирают готовыми, хранятся они как «свои». Иконка находится по названию */
+/* Дела, которых нет в наборе приложения, хранятся как «свои», иконка находится по названию. На выбор предлагаются только «Чтение» и «Сон» */
 const SK_OWN=[['Чтение','book'],['Учёба','study'],['Прогулка','tree'],['Сон','moon'],['Вода','drop'],['Порядок дома','home']];
 const vi=(k,sz=24)=>`<svg class="vi" width="${sz}" height="${sz}" viewBox="0 0 24 24" aria-hidden="true"><path d="${VI[k]}"/></svg>`;
 const skIc=x=>SK_IC[x.id]||(SK_OWN.find(q=>q[0]===x.n)||[])[1]||'star';
@@ -3022,10 +3007,27 @@ const LN=['','Минимум','Средне','Максимум'],LN_X=['','Хо�
 const vRow=(ic,n,x,on,r,c='')=>`<button class="vl${c}" onclick="${on}">${ic?vi(ic):'<span hidden></span>'}<span><b>${n}</b>${x?`<span class="mu">${x}</span>`:''}</span>${r===undefined?'<span class="mu">'+vi('next',20)+'</span>':r}</button>`;
 const vSeg=(L,cur,fn)=>`<div class="segc">${L.map(q=>`<button class="${cur===q[0]?'on':''}" aria-pressed="${cur===q[0]}" onclick="${fn}('${q[0]}')">${q[1]}</button>`).join('')}</div>`;
 /* Шапка вкладок: звезда с номером ранга (открывает ранги), заголовок, монеты (ведут в магазин), настройки */
+/* Шапка всех вкладок: слева звезда ранга и название, справа серия и монеты. На «Сегодня» звезды нет: под шапкой стоит большая карточка ранга */
 function hd(){
-  const g=G(),r=RK[g.ri],t=ds(),w=(g.coins<1000?WD[pd(sel).getDay()].toLowerCase():['вс','пн','вт','ср','чт','пт','сб'][pd(sel).getDay()])+', '+(+sel.slice(8))+' '+MN[+sel.slice(5,7)-1];
-  const T={t:[sel===t?'Сегодня':sel===ad(t,-1)?'Вчера':'Просмотр',w],w:['Спорт','тренировки'],p:['Прогресс','ранг и уровни'],r:['Награды','магазин, ачивки']}[tab];
-  return`<header class="vh"><button class="vhS" onclick="openLv()" aria-label="Ранг ${g.ri+1}, ${esc(r[1])}">${med(52,g.ri+1,1,44)}</button><div class="vhT"><h1>${T[0]}</h1><span>${T[1]}</span></div><button class="vhC pc" onclick="rGo('s')" aria-label="Монеты: ${nf(g.coins)}">${vi('coin',20)}<b class="pcn">${nf(g.coins)}</b></button><button class="vhG" onclick="tb('s')" aria-label="Настройки">${vi('sl')}${noteTab('s')?'<u></u>':''}</button></header>`;
+  const g=G(),r=RK[g.ri],t=ds(),w=WD[pd(sel).getDay()].toLowerCase()+', '+(+sel.slice(8))+' '+MN[+sel.slice(5,7)-1];
+  const T={t:[sel===t?'Сегодня':sel===ad(t,-1)?'Вчера':'Просмотр',w],w:['Спорт','тренировки'],p:['Прогресс','как ты растёшь'],r:['Награды','магазин, достижения'],s:['Настройки','дела, вид, бэкап']}[tab];
+  return`<header class="vh">${tab==='t'?'':`<button class="vhS" onclick="openLv()" aria-label="Ранг ${g.ri+1}, ${esc(r[1])}">${med(42,g.ri+1,1,44)}</button>`}<div class="vhT"><h1>${T[0]}</h1><span>${T[1]}</span></div><button class="vhC vhF f${fireLv(g.run)}" onclick="fireOpen()" aria-label="Дней подряд: ${g.run}">${fire(g.run)}<b>${g.run}</b></button><button class="vhC pc" onclick="rGo('s')" aria-label="Монеты: ${nf(g.coins)}">${vi('coin',18)}<b class="pcn">${nf(g.coins)}</b></button></header>`;
+}
+/* Огонь серии: чем длиннее серия, тем сильнее горит. Пороги в днях, только вид */
+const FIRE=[[0,'Искра','Огонь загорится на седьмой день'],[7,'Огонь','Неделя подряд'],[14,'Пламя','Две недели подряд'],[30,'Костёр','Месяц подряд'],[60,'Пожар','Два месяца подряд'],[100,'Вечный огонь','Сто дней подряд']];
+const fireLv=n=>{let l=0;FIRE.forEach((q,i)=>{if(n>=q[0])l=i});return l};
+function fire(n,sz=22){
+  const l=fireLv(n);
+  return`<svg class="fr fr${l}" width="${sz}" height="${sz}" viewBox="0 0 24 24" aria-hidden="true"><path class="o" d="M12 2.500c1 4.200 6.800 6.200 6.800 11.700a6.800 6.800 0 0 1-13.600 0c0-3.200 2.200-5.200 3.200-6.400 0 2.200 1 3.200 2.200 3.200 0-3.200-.4-5.300 1.400-8.500z"/>${l>1?'<path class="i" d="M12 20.500a3.300 3.300 0 0 1-3.300-3.300c0-2 1.800-2.800 2.700-4.900 1.900 1.100 3.900 2.700 3.900 4.900a3.300 3.300 0 0 1-3.300 3.300z"/>':''}${l>4?'<g class="s"><circle cx="4.500" cy="7" r="1"/><circle cx="19.500" cy="5.500" r="1.200"/><circle cx="17" cy="2" r=".8"/></g>':''}</svg>`;
+}
+function fireOpen(){
+  const g=G(),l=fireLv(g.run),nx=FIRE[l+1],D=n=>n+' '+plu(n,['день','дня','дней']);
+  om(`<div class="frH">${fire(g.run,64)}<b>${D(g.run)} подряд</b></div><p class="vp" style="margin:4px 0 12px;text-align:center">${nx?`До ступени «${nx[1]}» ещё ${D(nx[0]-g.run)}. `:''}Лучшая серия: ${D(g.best)}.</p>${FIRE.map((q,i)=>`<div class="lvo${i===l?' on':''}" style="min-height:52px"><b class="frR">${fire(q[0],26)}<span>${q[1]}<small>${q[2]}</small></span></b><span>${q[0]?'с '+q[0]:''}</span></div>`).join('')}<p class="mu" style="margin:10px 4px 0">Один пропуск серию не обрывает, два подряд обрывают.</p>`);
+}
+/* Большая карточка ранга вверху «Сегодня», как в рабочем трекере */
+function hero(g){
+  const r=RK[g.ri],nx=RK[g.ri+1],pc=rkPc(g),t=ds(),risk=g.run>0&&!st(S.days[t]).ok&&!st(S.days[ad(t,-1)]).ok;
+  return`<section class="hero"><button class="lvh" onclick="openLv()">${med(88,g.ri+1,1,40)}<span><b class="n"${r[1].length>13?' style="font-size:16px"':''}>${esc(r[1])}</b><span class="mu">${nf(g.xp)} опыта</span><span class="mu">${nx?`До «${esc(nx[1])}» ещё ${nf(r1(nx[0]-g.xp))}`:'Это самый высокий ранг'}</span></span></button><div class="s10" role="img" aria-label="Пройдено ${Math.floor(pc)}% ранга">${[...Array(10)].map((_,i)=>`<i style="--p:${Math.max(0,Math.min(100,(pc-i*10)*10))}%"></i>`).join('')}</div>${risk?'<div class="hrisk">Вчера пропущен. Закрой день сегодня, иначе серия прервётся.</div>':''}</section>`;
 }
 /* Шапка страницы настроек: назад и заголовок */
 const hdPg=(t,back)=>`<header class="vh pg"><button class="vhB" onclick="${back}" aria-label="Назад">${vi('back',26)}</button><h1>${t}</h1></header>`;
@@ -3044,12 +3046,20 @@ function nuLock(k){
   const T={p:['Здесь будет прогресс','Откроется после первой отметки.'],r:['Здесь будут награды','Откроется, когда заглянешь в «Прогресс».'],w:['Здесь будет спорт','Откроется, когда заглянешь в «Награды».']}[k];
   om(`<b>${T[0]}</b><p class="vp" style="margin:6px 0 16px">${T[1]}</p><button class="bt vbig" onclick="cm()">Понятно</button><button class="vtx" onclick="nuAll('${k}')">Открыть все вкладки сейчас</button>`);
 }
-const NU_G=[['Отметь первое дело','Сделал что-то из списка ниже? Нажми на него.'],['Посмотри, как растёт ранг','Первый опыт уже есть. Открылась вкладка «Прогресс».','Открыть «Прогресс»','p'],['Выбери, на что копить','Вместе с опытом пришли монеты. Открылась вкладка «Награды».','Открыть «Награды»','r'],['Загляни в «Спорт»','Там тренировки с таймером, отжимания и замеры.','Открыть «Спорт»','w'],['Открыт весь трекер','Подсказки можно вернуть в настройках, раздел «Обучение».','Понятно','']];
+const NU_G=[['Дальше всё по-настоящему','Сделаешь дело из списка ниже, нажми на него. Тогда откроется «Прогресс».'],['Посмотри, как растёт ранг','Первый опыт уже есть. Открылась вкладка «Прогресс».','Открыть «Прогресс»','p'],['Выбери, на что копить','Вместе с опытом пришли монеты. Открылась вкладка «Награды».','Открыть «Награды»','r'],['Загляни в «Спорт»','Там тренировки с таймером, отжимания и замеры.','Открыть «Спорт»','w'],['Открыт весь трекер','Подсказки можно вернуть в настройках, раздел «Обучение».','Понятно','']];
 function nuCard(){
   if(!nu())return'';
   const n=nuStep(),q=NU_G[n];
+  if(!n&&!nu().d)return nuTry();
   return`<section class="vtp" id="nuC"><div class="tl0"><span>${n<4?`Первые шаги, ${n+1} из 4`:'Первые шаги пройдены'}</span>${n<4?'<button onclick="nuAll()">Открыть всё сразу</button>':''}</div><div class="sm">${[0,1,2,3].map(i=>`<i class="${i<n?'on':''}"></i>`).join('')}</div><b class="t">${q[0]}</b><p style="margin-top:3px">${q[1]}</p>${q[2]?`<button class="bt" onclick="${q[3]?`tb('${q[3]}')`:'nuEnd()'}">${q[2]}</button>`:''}</section>`;
 }
+/* Пробная полоска: один раз на старте. Показывает, как отмечают дело, и ничего не записывает. nuT — выбранный на пробу уровень (в памяти), S.settings.nu.d=1 — уже попробовал */
+let nuT=0;
+function nuTry(){
+  return`<section class="vtp" id="nuC"><div class="tl0"><span>Попробуй, как это работает</span></div><div class="bgrid" style="margin:8px 0 0;grid-template-columns:1fr"><button class="tl${nuT?' on fxf':''}" style="min-height:84px" onclick="nuTryOpen()"><b>Твоё дело</b><span class="lv">${segs(nuT)}<span>${nuT?LN[nuT]+', +'+nf(lvSum(nuT)):'Нажми на меня'}</span></span></button></div><p>${nuT?'Вот и всё. За настоящее дело так же придут опыт и монеты. Сделал что-то из списка ниже, нажал и отметил.':'Это пример, в счёт он не идёт.'}</p>${nuT?'<button class="bt" onclick="nuTryEnd()">Понятно</button>':''}</section>`;
+}
+function nuTryOpen(){om(`<b>Твоё дело</b><p class="vp" style="margin:4px 0 12px">Сколько получилось? Любой ответ засчитается.</p>`+[1,2,3].map(k=>`<button class="lvo${k===nuT?' on':''}" onclick="nuT=${k};cm();rd()"><b>${LN[k]}<small>${LN_X[k]}</small></b><span>+${nf(lvSum(k))}</span></button>`).join(''))}
+function nuTryEnd(){const n=nu();if(n)n.d=1;nuT=0;save();rd()}
 function nuEnd(){delete S.settings.nu;save();rd()}
 const HI_T={p:['Здесь видно, как ты растёшь','Опыт поднимает ранг и не тратится. У каждого дела есть ещё и свой уровень.'],r:['Монеты тратятся здесь','Монет приходит столько же, сколько опыта. Выбери, на что копить. Ранг от покупок не падает.'],w:['Тренировка с подсказками','Приложение ведёт по подходам и само считает отдых. После тренировки дело на «Сегодня» отметится само.']};
 const hiCard=k=>S.settings.hi&&S.settings.hi[k]?`<section class="vtp hiC"><b class="t">${HI_T[k][0]}</b><p>${HI_T[k][1]}</p><button class="bt n" onclick="hiOk('${k}')">Понятно</button></section>`:'';
@@ -3057,30 +3067,24 @@ function hiOk(k){const h=S.settings.hi;if(h){delete h[k];if(!Object.keys(h).leng
 /* Показать знакомство снова (Настройки → Обучение) */
 function hiShow(k){S.settings.hi=Object.assign({},S.settings.hi,{[k]:1});save();if(k==='r')rT='s';tb(k)}
 /* «Пройти первые шаги заново»: отметки остаются, вкладки снова открываются по одной */
-function nuAgain(){S.settings.nu={};delete S.settings.hi;save();sel=ds();tb('t')}
+function nuAgain(){S.settings.nu={};nuT=0;delete S.settings.hi;save();sel=ds();tb('t')}
 
 function vT(){
   const t=ds(),y=ad(t,-1),locked=!canEdit(sel),d=locked?peek(sel):ens(sel),s=st(d),isT=sel===t,g=G();
   const main=(d.nb||[]).filter(i=>i!=='namaz'||!d.nv),two=!nu()||Object.keys(S.days).some(k=>k<t);
   const hasNz=(d.nb||[]).includes('namaz')||skOn('namaz');
-  let h=nuCard();
+  let h=(locked?'':hero(g))+nuCard();
   if(locked)h+=`<div class="dnav"><button class="sq" aria-label="Предыдущий день" onclick="go(-1)">${ico('l')}</button><b>${fd(sel)}</b><button class="sq" aria-label="Следующий день" onclick="go(1)">${ico('r')}</button></div><section class="vtp"><b class="t">Только просмотр</b><p>Отмечать и править можно сегодня и вчера.</p><button class="bt n" onclick="dayGo('${t}')">Вернуться в сегодня</button></section>`;
   else if(two)h+=vSeg([[y,'Вчера'],[t,'Сегодня']],sel,'dayGo');
   if(!locked&&scrDue())h+=`<button class="ban" onclick="openScrDue()">📱 Внеси экранное время за прошлую неделю<span>YouTube и Instagram, минуты из «Экранного времени» iPhone. Нажми, чтобы открыть.</span></button>`;
-  /* Карточка дня: что осталось, серия */
-  if(s.nb||d.rest){
-    const left=s.nb-s.bc,ok=s.bo||s.rz,risk=isT&&g.run>0&&!s.ok&&!st(S.days[y]).ok;
-    const T=d.rest===1?'Щадящий день':d.rest===2?'Полный день отдыха':s.bo?'День закрыт, +2 бонус':s.bc?'Осталось '+left+' '+plu(left,['дело','дела','дел']):`Закрой ${left} ${plu(left,['дело','дела','дел'])}`;
-    const X=d.rest===1?esc(restReason(d))+'. Серия не прервётся.':d.rest===2?'Серия не прервётся. Отдыхай.':(d.rest===3?'Выходной от дел по желанию. ':'')+(s.bo?(s.gr?(s.rz?'':'И три дела по желанию. Полный день!'):`Набрано ${nf(s.xp)} опыта`):risk?'Вчера пропущен. Закрой день сегодня, иначе серия прервётся.':'Хватит и минимума каждого.');
-    h+=`<section class="vsum${ok?' ok':''}"><div class="row"><span style="min-width:0"><b class="t">${T}</b><span class="x">${X}</span></span><span class="vfl"><b>${vi('fire',20)}${g.run}</b><span>${plu(g.run,['день','дня','дней'])} подряд</span></span></div>${s.nb?`<div class="sm">${main.map(i=>`<i class="${d.r[i]?'on':''}"></i>`).join('')}</div>`:''}</section>`;
-  }
   const bd=[];
+  if(d.rest)bd.push((d.rest===1?'Щадящий день: '+esc(restReason(d)):d.rest===2?'Полный день отдыха':'Выходной от дел по желанию')+(d.rest===3?'':'. Серия не прервётся'));
   if(d.cl)bd.push('День закрыт в '+esc(d.cl));
   if(d.ed)bd.push('Правка задним числом');
-  if(bd.length)h+=`<div class="mu" style="text-align:center;margin:-2px 0 6px">${bd.join(' · ')}</div>`;
+  if(bd.length)h+=`<div class="mu" style="text-align:center;margin:-2px 8px 6px">${bd.join('<br>')}</div>`;
   const fs=`<fieldset class="${locked?'ro':''}" style="border:0;min-width:0"${locked?' disabled':''}>`;
   h+=fs;
-  if(main.length)h+=`<h3>Главное</h3><div class="bgrid">${main.map(i=>{const x=skOf(i);return tk(i,d.r[i]||0,x.n,x.a,d,1)}).join('')}</div>`;
+  if(main.length)h+=`<h3 class="row"><span>Главное</span><span class="mu">${s.nb?`${s.bc} из ${s.nb}`:''}${s.b2?', бонус +2 ✓':''}</span></h3><div class="bgrid">${main.map(i=>{const x=skOf(i);return tk(i,d.r[i]||0,x.n,x.a,d,1)}).join('')}</div>`;
   else if(isT)h+=obEmpty();
   if((d.nb||[]).includes('namaz')&&d.nv){const x=skOf('namaz');h+=tk('namaz',0,x.n,'',d)}
   if(hasNz||azAny(d))h+=azRow(d);
@@ -3283,7 +3287,7 @@ function openLv(id){
 }
 
 /* beta.4: «Прогресс» из трёх частей, как в макетах «Прогресс звёздами» и «Обзор недели». Выбор части и недели только в памяти */
-let pTab='d',pw=mon(ds());
+let pTab='s',pw=mon(ds());
 function pTabSet(k){const prev=pTab;pTab=k;if(k==='w')pw=scrNeedWk()||geoNeedWk()||mon(ds());rd();if(k==='s'&&prev!==k&&motionOK())fxGraph()}
 function pwGo(n){const x=ad(pw,7*n);if(x<=mon(ds())){pw=x;rd()}}
 function dirLv(g,id){const xp=r1(g.sx[id]||0),li=TH.filter(v=>xp>=v).length-1,nx=TH[li+1];return{xp,li,nx,pc:nx?(xp-TH[li])/(nx-TH[li])*100:100}}
@@ -3339,16 +3343,41 @@ function vPw(){
   return h+`<button class="bt n" style="width:100%;margin-top:12px" onclick="sw=pw;openSundayReview()">Обзор недели</button>`;
 }
 function vP(){
-  const g=G(),r=RK[g.ri],nx=RK[g.ri+1],seg=`<div class="segc" style="margin-top:12px">${[['d','Дела'],['w','Неделя'],['s','Всё время']].map(q=>`<button class="${pTab===q[0]?'on':''}" aria-pressed="${pTab===q[0]}" onclick="pTabSet('${q[0]}')">${q[1]}${nDot('p.'+q[0])}</button>`).join('')}</div>`;
-  const top=hiCard('p')+`<button class="cd vrk" onclick="openLv()"><span class="row"><span class="n">${esc(r[1])}</span><span class="mu">${nf(g.xp)} опыта</span></span><span class="bar" style="display:block"><i style="width:${rkPc(g)}%"></i></span><span class="mu">${nx?`До ранга «${esc(nx[1])}» ещё ${nf(r1(nx[0]-g.xp))}`:'Это самый высокий ранг'}</span></button>`+seg;
-  return top+(pTab==='d'?vPd(g):pTab==='w'?vPw():vPs());
+  const g=G(),seg=`<div class="segc">${[['s','Обзор'],['w','Неделя'],['d','Дела']].map(q=>`<button class="${pTab===q[0]?'on':''}" aria-pressed="${pTab===q[0]}" onclick="pTabSet('${q[0]}')">${q[1]}${nDot('p.'+q[0])}</button>`).join('')}</div>`;
+  return hiCard('p')+seg+(pTab==='d'?vPd(g):pTab==='w'?vPw():vPs());
+}
+/* Первое, что видно в «Прогрессе»: опыт за 7 дней против прошлых 7 и столбики, по которым можно нажать */
+function pHook(){
+  const t=ds(),K=[...Array(14)].map((_,i)=>ad(t,i-13)),xs=K.map(k=>r1(st(S.days[k]).xp)),sum=L=>r1(L.reduce((a,b)=>a+b,0)),a=sum(xs.slice(0,7)),b=sum(xs.slice(7)),m=Math.max(10,...xs),top=xs.lastIndexOf(Math.max(...xs)),d=r1(b-a);
+  const cmp=!a?(b?'Первая неделя пошла':'Отметь дело, и здесь вырастет первый столбик'):d>0?`На ${nf(d)} больше, чем за 7 дней до этого`:d<0?`За 7 дней до этого было ${nf(a)}, сегодняшний день ещё идёт`:'Столько же, сколько за 7 дней до этого';
+  return`<div class="cd pHk"><span class="mu">Опыт за последние 7 дней</span><div class="pBig"><b>${nf(b)}</b><span class="${a&&d>0?'up':''}">${a&&d>0?'↑ ':''}${cmp}</span></div><div class="bars">${xs.map((v,i)=>`<button onclick="dayOpen('${K[i]}')" aria-label="${fd(K[i])}: ${nf(v)} опыта">${v&&(i===top||i===13)?`<span>${nf(v)}</span>`:''}<i class="${i<7?'p':''}${v?'':' z'}" style="height:${v?Math.max(5,v/m*100):0}%"></i></button>`).join('')}</div><div class="row pAx"><span>${sdt(K[0])}</span><span>последние 7 дней</span><span>сегодня</span></div></div>`;
+}
+/* Что интересного видно по отметкам. Показываем только то, для чего хватает дней */
+function pFacts(g){
+  const t=ds(),keys=Object.keys(S.days).filter(k=>k<=t&&st(S.days[k]).xp>0).sort(),first=keys[0];if(!first)return'';
+  const L=[],D=n=>n+' '+plu(n,['день','дня','дней']),since=Math.round((pd(t)-pd(first))/864e5)+1,nx=RK[g.ri+1];
+  const w=Math.min(14,since),rate=[...Array(w)].reduce((a,_,i)=>a+st(S.days[ad(t,-i)]).xp,0)/w;
+  if(nx&&rate>0&&since>2){const n=Math.ceil((nx[0]-g.xp)/rate);L.push(['star',`Ранг «${esc(nx[1])}» примерно через ${D(n)}`,`Если держать темп: ${nf(r1(rate))} опыта в день`,'openLv()'])}
+  if(since>20){
+    const A=[0,0,0,0,0,0,0],N=[0,0,0,0,0,0,0];
+    for(let i=1;i<=Math.min(56,since-1);i++){const k=ad(t,-i),j=pd(k).getDay();A[j]+=st(S.days[k]).xp;N[j]++}
+    const V=A.map((v,j)=>N[j]?v/N[j]:0),hi=V.indexOf(Math.max(...V)),lo=V.indexOf(Math.min(...V)),DN=['Воскресенье','Понедельник','Вторник','Среда','Четверг','Пятница','Суббота'],DV=['воскресенье','понедельник','вторник','среду','четверг','пятницу','субботу'];
+    if(V[hi]-V[lo]>=1)L.push(['chart',`${DN[hi]}: твой сильный день`,`В среднем ${nf(r1(V[hi]))} опыта, а слабее всего в ${DV[lo]}: ${nf(r1(V[lo]))}`,"pTabSet('w')"]);
+  }
+  const act=S.sk.filter(x=>x.on&&x.id!=='namaz'),n30=Math.min(30,since),cnt=x=>[...Array(n30)].filter((_,i)=>((S.days[ad(t,-i)]||{}).r||{})[x.id]).length;
+  const best=act.map(x=>[x,cnt(x)]).sort((a,b)=>b[1]-a[1])[0];
+  if(best&&best[1]>2)L.push([skIc(best[0]),`Чаще всего: ${esc(best[0].n)}`,`${best[1]} из ${n30} последних дней`,`dirOpen('${best[0].id}')`]);
+  const old=act.map(x=>{const k=keys.filter(q=>((S.days[q]||{}).r||{})[x.id]).pop();return[x,k?Math.round((pd(t)-pd(k))/864e5):0]}).sort((a,b)=>b[1]-a[1])[0];
+  if(old&&old[1]>6)L.push(['clock',`Давно не было: ${esc(old[0].n)}`,`Последний раз ${D(old[1])} назад`,`dirOpen('${old[0].id}')`]);
+  if(g.run>1)L.push(['fire',g.run>=g.best?`${D(g.run)} подряд: это твой рекорд`:`До рекорда серии ещё ${D(g.best-g.run+1)}`,g.run>=g.best?'Каждый новый день его продлевает':`Сейчас ${g.run}, лучшая ${g.best}`,'fireOpen()']);
+  return L.length?`<h3>Интересное</h3><div class="vlist">${L.map(q=>vRow(q[0],q[1],q[2],q[3])).join('')}</div>`:'';
 }
 function vPs(){
-  const g=G(),t=ds(),met=calcMetrics(t),days=[...Array(14)].map((_,i)=>ad(t,i-13)),xs=days.map(k=>st(S.days[k]).xp),sum=xs.reduce((a,b)=>a+b,0),m=Math.max(10,...xs),first=Object.keys(S.days).sort()[0]||t;
-  let h=`<div class="cd"><div class="row"><b style="font-size:17px">Опыт за 14 дней</b><span class="mu">всего ${nf(r1(sum))}, в среднем ${nf(r1(sum/14))}</span></div><div class="bars" style="margin-top:14px">${xs.map(v=>v?`<i style="height:${Math.max(4,v/m*100)}%"></i>`:`<i class="z"></i>`).join('')}</div><div class="row" style="margin-top:6px;font-size:14px"><span>${sdt(days[0])}</span><span>сегодня</span></div></div>`;
+  const g=G(),t=ds(),met=calcMetrics(t),first=Object.keys(S.days).sort()[0]||t;
+  let h=pHook()+pFacts(g);
   const m0=ad(mon(t),-49);let hm=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'].map(x=>`<span>${x}</span>`).join('');
   for(let i=0;i<56;i++){const k=ad(m0,i),off=k>t||k<first;hm+=`<button class="${k===t?'td':''}" onclick="dayOpen('${k}')" aria-label="${fd(k)}"${off?' disabled':''} style="background:${off?'transparent':dayC(k)}"></button>`}
-  h+=`<div class="cd"><b style="font-size:17px">Восемь недель</b><p class="mu" style="margin:2px 0 12px">Нажми на день, чтобы вспомнить его.</p><div class="hm">${hm}</div>${DAY_LG()}</div>`;
+  h+=`<h3>Все дни</h3><div class="cd"><b style="font-size:17px">Восемь недель</b><p class="mu" style="margin:2px 0 12px">Нажми на день, чтобы вспомнить его.</p><div class="hm">${hm}</div>${DAY_LG()}</div>`;
   const W=met.workout,row=(n,v,on)=>on?`<button class="vst" onclick="${on}"><span>${n}</span><b>${v}</b><span class="mu">${vi('next',20)}</span></button>`:`<div class="vst"><span>${n}</span><b>${v}</b></div>`,D=n=>n+' '+plu(n,['день','дня','дней']);
   h+=`<h3>Рекорды</h3><div class="cd" style="padding:4px 16px">${row('Лучшая серия',D(g.best))}${row('Самый сильный день',nf(g.mxd)+' опыта')}${row('Недель в плане (5 полных дней)',g.gwk)}${W.pushupsTotal?row('Отжиманий всего',nsp(W.pushupsTotal))+row('Отжиманий за месяц',nsp(W.pushupsMonth))+row('За один подход',W.maxSet+' из '+PU_GOAL):''}</div>`;
   if(skOn('namaz')||azStats().tot[2]||azStats().tj[2])h+=azStatRows();
@@ -3438,50 +3467,59 @@ function gb(g){
 }
 
 function gm(){
-  const g=S.goal,L=S.wishes.map(w=>[w.id,w.t,w.c]).concat(SHOP.map(s=>[s[0],s[2],s[3]]));
-  om(`<b>На что копить?</b><p class="vp" style="margin:4px 0 8px">Выбери из магазина или впиши своё.</p>${L.map(q=>`<button class="lvo${g&&g.title===q[1]&&g.cost===q[2]?' on':''}" style="min-height:56px" onclick="goalPick('${q[0]}')"><b>${esc(q[1])}</b><span>${q[2]}</span></button>`).join('')}
-  <h3>Своя цель</h3><input id="gt" class="in" placeholder="Например: поездка или вещь" value="${esc(g&&!L.some(q=>q[1]===g.title&&q[2]===g.cost)?g.title:'')}"><input id="gc" class="in" style="margin-top:8px" type="number" inputmode="numeric" placeholder="Цена в монетах (от 200)" value="${g&&!L.some(q=>q[1]===g.title&&q[2]===g.cost)?g.cost:''}"><button class="bt vbig" style="margin-top:12px" onclick="gs()">Закрепить</button>${g?'<button class="vtx" onclick="S.goal=null;save();cm();rd()">Убрать цель</button>':''}`);
+  const g=S.goal,L=shL(),on=s=>g&&g.title===s.n&&g.cost===s.c,own=g&&!L.some(on);
+  om(`<b>На что копить?</b><p class="vp" style="margin:4px 0 8px">Выбери из магазина или впиши своё.</p>${L.map(s=>`<button class="lvo${on(s)?' on':''}" style="min-height:52px" onclick="goalPick('${s.id}')"><b>${esc(s.n)}</b><span>${s.c}</span></button>`).join('')}
+  <h3>Своя цель</h3><input id="gt" class="in" placeholder="Например: поездка или вещь" value="${esc(own?g.title:'')}"><input id="gc" class="in" style="margin-top:8px" type="number" inputmode="numeric" placeholder="Цена в монетах (от 200)" value="${own?g.cost:''}"><button class="bt vbig" style="margin-top:12px" onclick="gs()">Закрепить</button>${g?'<button class="vtx" onclick="S.goal=null;save();cm();rd()">Убрать цель</button>':''}`);
 }
-function goalPick(id){const w=S.wishes.find(x=>x.id===id),s=SHOP.find(x=>x[0]===id);if(!w&&!s)return;S.goal={title:w?w.t:s[2],cost:w?w.c:s[3],pinnedAt:ds()};save();cm();rd()}
+function goalPick(id){const s=shIt(id);if(!s)return;S.goal={title:s.n,cost:s.c,pinnedAt:ds()};save();cm();rd()}
+/* ---- Свой магазин. Товары набора (SHOP) правятся через S.shop={id:{n,c,ic,real,off}}: хранится только изменённое, off — убран с витрины.
+   Добавленные владельцем товары лежат в S.wishes {id,t,c,real,ic}. shL() — витрина с правками, shIt(id) — один товар (и убранный) ---- */
+const shE=id=>(S.shop||{})[id]||{};
+const shL=all=>SHOP.map(s=>{const e=shE(s[0]);return{id:s[0],k:s[1],n:e.n||s[2],c:e.c||s[3],cat:s[4],real:e.real===undefined?!!s[6]:!!e.real,ic:e.ic||SHOP_IC[s[0]],off:!!e.off}}).filter(s=>all||!s.off).concat(S.wishes.map(w=>({id:w.id,k:'🌟',n:w.t,c:w.c,cat:'wish',real:!!w.real,ic:w.ic||'star',off:false,own:1})));
+const shIt=id=>shL(1).find(s=>s.id===id);
+const shIc=id=>(shIt(id)||{ic:'gift'}).ic;
+let shM=false;
+function shEd(id){
+  const s=id?shIt(id):{n:'',c:'',ic:'gift',real:false,own:1};if(!s)return;
+  om(`<div class="shF" data-ic="${s.ic}"><b style="font:600 20px/1.25 var(--hf)">${id?'Изменить товар':'Новый товар'}</b><label class="vfd">Название<input class="in" data-f="n" maxlength="60" placeholder="Например, Настольная игра" value="${esc(s.n)}"></label><label class="vfd">Цена в монетах<input class="in" data-f="c" type="number" inputmode="numeric" min="1" placeholder="Например, 120" value="${s.c}"></label><div class="vfd">Значок</div><div class="icg">${SHOP_PIC.map(k=>`<button type="button" class="${k===s.ic?'on':''}" aria-pressed="${k===s.ic}" aria-label="Значок ${SHOP_PIC.indexOf(k)+1}" onclick="shPic(this,'${k}')">${vi(k)}</button>`).join('')}</div><label class="row shR"><input type="checkbox" data-f="real"${s.real?' checked':''}><span>Стоит настоящих денег<span class="mu" style="display:block">Таких покупок не больше ${S.settings.realCap} в неделю</span></span></label>${id==='day'?'<p class="mu" style="margin:0 4px 10px">Этот товар делает день выходным, даже если его переименовать.</p>':''}<button class="bt vbig" onclick="shSave(this,'${id||''}')">${id?'Сохранить':'Добавить в магазин'}</button>${id?`<button class="vtx" onclick="shDel('${id}')">${s.own?'Удалить':'Убрать из магазина'}</button>`:''}</div>`);
+}
+function shPic(b,k){const f=b.closest('.shF');f.dataset.ic=k;f.querySelectorAll('.icg button').forEach(q=>{q.classList.toggle('on',q===b);q.setAttribute('aria-pressed',q===b)})}
+function shSave(b,id){
+  const f=b.closest('.shF'),v=k=>f.querySelector('[data-f="'+k+'"]'),n=v('n').value.trim(),c=Math.round(+v('c').value);
+  if(!n||!(c>=1&&c<=1e6))return toast('Нужны название и цена от 1 монеты');
+  shPut(id,{n,c,ic:f.dataset.ic,real:v('real').checked});save();cm();rd();toast(id?'Сохранено':'Товар добавлен');
+}
+/* Цель, выбранная из этого товара, меняется вместе с ним */
+function shPut(id,o){
+  const s=id&&shIt(id),g=S.goal;
+  if(!s){id='w'+Date.now().toString(36);S.wishes.push({id,t:o.n,c:o.c,real:o.real,ic:o.ic});return id}
+  if(g&&g.title===s.n&&g.cost===s.c){g.title=o.n;g.cost=o.c}
+  if(s.own){Object.assign(S.wishes.find(w=>w.id===id),{t:o.n,c:o.c,real:o.real,ic:o.ic});return id}
+  const d=SHOP.find(q=>q[0]===id),e={};
+  if(o.n!==d[2])e.n=o.n;if(o.c!==d[3])e.c=o.c;if(o.ic!==SHOP_IC[id])e.ic=o.ic;if(o.real!==!!d[6])e.real=o.real;if(s.off)e.off=1;
+  if(Object.keys(e).length)S.shop[id]=e;else delete S.shop[id];
+  return id;
+}
+function shDel(id,yes){
+  const s=shIt(id);if(!s)return;
+  if(s.own){if(!yes&&!TS)return ask('Удалить «'+s.n+'»?',()=>shDel(id,1),null,'Удалить','Купленное раньше останется.');S.wishes=S.wishes.filter(w=>w.id!==id)}
+  else S.shop[id]=Object.assign({},shE(id),{off:1});
+  save();cm();rd();if(!s.own)toast('Убрано. Вернуть можно внизу, пока открыто «Изменить»');
+}
+function shBack(id){const e=Object.assign({},shE(id));delete e.off;if(Object.keys(e).length)S.shop[id]=e;else delete S.shop[id];save();rd()}
 function gs(){
   const t=$('#gt').value.trim(),c=+$('#gc').value;
   if(!t||!(c>=200))return toast('Нужны название и цена от 200 🪙');
   S.goal={title:t,cost:c,pinnedAt:ds()};save();cm();rd();
 }
 
-function wm(){
-  om(`<b>Своё желание</b><p class="vp" style="margin:4px 0 12px">Награда, ради которой стоит стараться: поездка, вещь, что угодно.</p><input id="wt" class="in" placeholder="Название желания"><input id="wc" class="in" style="margin-top:8px" type="number" inputmode="numeric" placeholder="Цена в монетах (от 200)"><label class="row" style="margin:8px 0;justify-content:flex-start;gap:10px;min-height:44px"><input id="wr" type="checkbox" checked style="width:22px;height:22px"><span>Настоящая трата (учитывать в лимите недели)</span></label><button class="bt vbig" onclick="ws()">Добавить</button>`);
-}
-function ws(){
-  const t=$('#wt').value.trim(),c=+$('#wc').value,real=$('#wr').checked;
-  if(!t||!(c>=200))return toast('Укажи название и цену от 200 🪙');
-  const id='w'+Date.now().toString(36);
-  S.wishes.push({id,t,c,real});
-  if(!S.goal)S.goal={title:t,cost:c,pinnedAt:ds()};
-  save();cm();rd();toast('Желание добавлено');
-}
-function pinWish(id){
-  const w=S.wishes.find(x=>x.id===id);if(!w)return;
-  S.goal={title:w.t,cost:w.c,pinnedAt:ds()};save();cm();rd();toast('Цель: '+w.t);
-}
-function delWish(id,yes){
-  const w=S.wishes.find(x=>x.id===id);if(!w)return;
-  if(!yes&&!TS)return ask('Удалить желание «'+w.t+'»?',()=>delWish(id,1));
-  S.wishes=S.wishes.filter(x=>x.id!==id);save();rd();
-}
 
-function bq(id){
-  const s=SHOP.find(x=>x[0]===id);
-  if(s){pc({k:s[1],t:s[2],c:s[3],i:id,real:!!s[6],category:s[4]});return}
-  const w=S.wishes.find(x=>x.id===id);
-  if(w)pc({k:'🌟',t:w.t,c:w.c,i:w.id,real:!!w.real,category:'wish'});
-}
+function bq(id){const s=shIt(id);if(s)pc({k:s.k,t:s.n,c:s.c,i:id,real:s.real,category:s.cat})}
 function buyGoal(){
   const o=S.goal;if(!o)return;
   /* Цель из магазина покупается как обычный товар: «Полный день отдыха» остаётся днём отдыха */
-  const s=SHOP.find(x=>x[2]===o.title&&x[3]===o.cost);if(s)return bq(s[0]);
-  const w=S.wishes.find(x=>x.t===o.title&&x.c===o.cost);
-  pc({k:'🎯',t:o.title,c:o.cost,i:w?w.id:'goal',real:w?!!w.real:true,category:'wish'});
+  const s=shL().find(x=>x.n===o.title&&x.c===o.cost);if(s)return bq(s.id);
+  pc({k:'🎯',t:o.title,c:o.cost,i:'goal',real:true,category:'wish'});
 }
 function bs(k){
   const p=bp(k,tdb());if(!p)return;
@@ -3502,15 +3540,15 @@ function pc(o){
     if(!chk.ok)return toast(chk.msg);
   }
   pend2=o;
-  const a=avgInc(),gl=S.goal&&!isGoal(o)?S.goal:null,calc=priceInDays(o.c,g.coins,gl,a),w=S.wishes.find(x=>x.id===o.i);
-  om(`<b>${esc(o.t)}</b><p class="vp" style="margin:4px 0 16px">Цена ${o.c}. Это ${nf(calc.nDays)} ${plu(calc.nDays,['день','дня','дней'])} отметок, останется ${nf(r1(g.coins-o.c))}.${calc.mDays>0?' Цель «'+esc(gl.title)+'» отодвинется на '+calc.mDays+' '+plu(calc.mDays,['день','дня','дней'])+'.':''}</p><button class="bt vbig" onclick="cb()">Купить за ${o.c}</button><button class="vtx" onclick="cm()">Не сейчас</button>${w?wishAct(w):''}`);
+  const a=avgInc(),gl=S.goal&&!isGoal(o)?S.goal:null,calc=priceInDays(o.c,g.coins,gl,a);
+  om(`<b>${esc(o.t)}</b><p class="vp" style="margin:4px 0 16px">Цена ${o.c}. Это ${nf(calc.nDays)} ${plu(calc.nDays,['день','дня','дней'])} отметок, останется ${nf(r1(g.coins-o.c))}.${calc.mDays>0?' Цель «'+esc(gl.title)+'» отодвинется на '+calc.mDays+' '+plu(calc.mDays,['день','дня','дней'])+'.':''}</p><button class="bt vbig" onclick="cb()">Купить за ${o.c}</button>${shIt(o.i)?shAct(o.i,!isGoal(o)):'<button class="vtx" onclick="cm()">Не сейчас</button>'}`);
 }
-const wishAct=w=>`<button class="vtx a" onclick="pinWish('${w.id}')">Сделать целью</button><button class="vtx" onclick="delWish('${w.id}')">Удалить желание</button>`;
+const shAct=(id,goal)=>`<div class="row" style="gap:8px;margin-top:8px">${goal?`<button class="vtx a" style="margin:0" onclick="goalPick('${id}')">Сделать целью</button>`:''}<button class="vtx" style="margin:0" onclick="shEd('${id}')">Изменить товар</button></div>`;
 /* Ещё не хватает монет: сколько осталось, сделать целью */
 function farOpen(id){
-  const s=SHOP.find(x=>x[0]===id),w=S.wishes.find(x=>x.id===id);if(!s&&!w)return;
-  const n=w?w.t:s[2],c=w?w.c:s[3],g=G(),l=r1(c-g.coins),d=Math.max(1,Math.ceil(l/avgInc()));
-  om(`<b>${esc(n)}</b><p class="vp" style="margin:4px 0 16px">${l>0?`Не хватает ${nf(l)}. Это около ${d} ${plu(d,['дня','дней','дней'])} в нынешнем темпе.`:esc(canBuyReal().msg||'')}</p>${w?wishAct(w):`<button class="bt vbig" onclick="goalPick('${id}')">Сделать целью</button>`}`);
+  const s=shIt(id);if(!s)return;
+  const g=G(),l=r1(s.c-g.coins),d=Math.max(1,Math.ceil(l/avgInc()));
+  om(`<b>${esc(s.n)}</b><p class="vp" style="margin:4px 0 16px">${l>0?`Не хватает ${nf(l)}. Это около ${d} ${plu(d,['дня','дней','дней'])} в нынешнем темпе.`:esc(canBuyReal().msg||'')}</p><button class="bt vbig" onclick="goalPick('${id}')">Сделать целью</button>${shAct(id)}`);
 }
 
 function cb(){
@@ -3535,33 +3573,41 @@ function isRefundLocked(b){
 
 const SHOP_IC={dr:'tea',sw:'candy',msl:'bed',nap:'moon',wlk:'walk',shw:'wrap',din:'dish',mov:'film',eve:'sofa',day:'umb'};
 function vR(){
-  const g=G(),n=tdb(),rc=rcnt(),strictOff=isStrictLocked(),L=[];
+  const g=G(),n=tdb(),rc=rcnt(),strictOff=isStrictLocked(),L=[],add='<button class="ghost" data-gd="sh" onclick="shEd(\'\')">+ Добавить свой товар</button>';
+  if(shM){
+    const off=shL(1).filter(s=>s.off);
+    return`<h3 class="row"><span>Нажми на товар, чтобы изменить</span><button class="hlk" onclick="shM=false;rd()">Готово</button></h3><div class="vlist">${shL().map(s=>vRow(s.ic,esc(s.n),s.c+' '+plu(s.c,['монета','монеты','монет'])+(s.real?', настоящая трата':''),`shEd('${s.id}')`,`<span class="mu">${vi('pen',20)}</span>`)).join('')}</div>${add}${off.length?`<h3>Убранные</h3><div class="vlist">${off.map(s=>vRow(s.ic,esc(s.n),'Нажми, чтобы вернуть',`shBack('${s.id}')`,`<span class="vpm">${s.c}</span>`,' off')).join('')}</div>`:''}`;
+  }
   if(scrOn())[['video','15 минут YouTube'],['social','15 минут Instagram']].forEach(q=>{const p=bp(q[0],n);if(p)L.push({ic:'phone',n:q[1],x:`Сверх бесплатных. Сегодня куплено ${n} из 3, следующие дороже`,c:p,on:`bs('${q[0]}')`,far:"toast('Пока не хватает монет')"})});
-  SHOP.forEach(s=>L.push({ic:SHOP_IC[s[0]],n:s[2],x:s[6]?'Настоящая трата':'',c:s[3],on:`bq('${s[0]}')`,far:`farOpen('${s[0]}')`,real:s[6]}));
-  S.wishes.forEach(w=>L.push({ic:'star',n:w.t,x:'Твоё желание'+(w.real?', настоящая трата':''),c:w.c,on:`bq('${w.id}')`,far:`farOpen('${w.id}')`,real:w.real}));
+  shL().forEach(s=>L.push({ic:s.ic,n:s.n,x:s.real?'Настоящая трата':'',c:s.c,on:`bq('${s.id}')`,far:`farOpen('${s.id}')`,real:s.real}));
   const rcOff=strictOff||rc>=S.settings.realCap,off=q=>q.real&&rcOff;
-  const can=L.filter(q=>g.coins>=q.c&&!off(q)),not=L.filter(q=>!can.includes(q)).sort((a,b)=>a.c-b.c);
-  let h=gb(g);
-  if(can.length)h+=`<h3>Уже хватает</h3><div class="vlist">${can.map(q=>vRow(q.ic,esc(q.n),q.x,q.on,`<span class="vpr">${q.c}</span>`)).join('')}</div>`;
-  if(not.length)h+=`<h3>Ещё копить</h3><div class="vlist">${not.map(q=>vRow(q.ic,esc(q.n),q.x,q.far,`<span class="vpm">${g.coins<q.c?'ещё '+nf(r1(q.c-g.coins)):'лимит недели'}</span>`,' off')).join('')}</div>`;
-  h+=`<button class="ghost" onclick="wm()">+ Своё желание</button><p class="mu" style="margin:12px 4px 0">${strictOff?'🔒 Настоящие траты на этой неделе закрыты режимом строгости':`Настоящих трат за неделю: ${rc} из ${S.settings.realCap}`}${scrOn()&&!bp('video',n)?'. Блоки времени на сегодня кончились: '+n+' из 3':''}</p>`;
+  const can=L.filter(q=>g.coins>=q.c&&!off(q)),not=L.filter(q=>!can.includes(q)).sort((a,b)=>a.c-b.c),ed='<button class="hlk" onclick="shM=true;rd();window.scrollTo(0,0)">Изменить</button>';
+  let h=gb(g)+invRow();
+  if(can.length)h+=`<h3 class="row"><span>Уже хватает</span>${ed}</h3><div class="vlist">${can.map(q=>vRow(q.ic,esc(q.n),q.x,q.on,`<span class="vpr">${q.c}</span>`)).join('')}</div>`;
+  if(not.length)h+=`<h3 class="row"><span>Ещё копить</span>${can.length?'':ed}</h3><div class="vlist">${not.map(q=>vRow(q.ic,esc(q.n),q.x,q.far,`<span class="vpm">${g.coins<q.c?'ещё '+nf(r1(q.c-g.coins)):'лимит недели'}</span>`,' off')).join('')}</div>`;
+  h+=add+`<p class="mu" style="margin:12px 4px 0">${strictOff?'🔒 Настоящие траты на этой неделе закрыты режимом строгости':`Настоящих трат за неделю: ${rc} из ${S.settings.realCap}`}${scrOn()&&!bp('video',n)?'. Блоки времени на сегодня кончились: '+n+' из 3':''}</p>`;
+  if(invOld().length)h+='<button class="vtx" onclick="invAll(1)">Что уже использовано</button>';
   return h;
 }
-/* «Мои»: купленное ждёт здесь, пока не воспользуешься */
-function vI(){
-  const q=S.buys.map((b,i)=>[b,i]),inv=q.filter(r=>!r[0].u),old=q.filter(r=>r[0].u&&r[0].category!=='fee'&&r[0].category!=='screen').reverse().slice(0,10),ic=b=>SHOP_IC[b.i]||'star';
-  let h=inv.length?`<div class="vlist">${inv.map(([b,i])=>`<div class="vl">${vi(ic(b))}<span><b>${esc(b.t)}</b><span class="mu">Куплено ${sdt(b.d)}</span></span><button class="sq"${isRefundLocked(b)?' disabled title="Неделя покупки уже сверена"':''} aria-label="Вернуть монеты за «${esc(b.t)}»" onclick="rfAsk(${i})">↩</button><button class="bt n sm" onclick="useReward(${i})">Взять</button></div>`).join('')}</div>`:`<p class="vp">Здесь появятся награды, которые ты купишь. Потом просто нажмёшь «Взять», когда воспользуешься.</p>`;
-  if(old.length)h+=`<h3>Использованные</h3><div class="vlist">${old.map(([b])=>`<div class="vl off">${vi(ic(b))}<span><b>${esc(b.t)}</b><span class="mu">${sdt(b.u)}</span></span></div>`).join('')}</div>`;
-  return h;
+/* Купленное: одна строка карточек прямо в магазине. Сколько бы наград ни накопилось, высота не растёт: одинаковые складываются, остальные листаются вбок */
+const invL=()=>{const M=new Map();S.buys.forEach((b,i)=>{if(b.u)return;const k=b.i+'|'+b.t;if(!M.has(k))M.set(k,[]);M.get(k).push(i)});return[...M.values()].reverse()};
+const invOld=()=>S.buys.filter(b=>b.u&&b.category!=='fee'&&b.category!=='screen').reverse();
+function invRow(){
+  const L=invL(),n=L.reduce((a,q)=>a+q.length,0);if(!n)return'';
+  return`<h3 class="row"><span>Куплено: ${n}</span>${L.length>3?'<button class="hlk" onclick="invAll()">Показать все</button>':''}</h3><div class="inv">${L.map(q=>{const b=S.buys[q[0]];return`<button onclick="invOpen(${q[0]})">${vi(shIc(b.i),26)}<b>${esc(b.t)}</b>${q.length>1?`<u>×${q.length}</u>`:''}</button>`}).join('')}</div>`;
+}
+function invOpen(i){
+  const b=S.buys[i];if(!b)return;const lk=isRefundLocked(b);
+  om(`<b>${esc(b.t)}</b><p class="vp" style="margin:4px 0 16px">Куплено ${sdt(b.d)} за ${nf(b.c)}. Нажми «Взять», когда воспользуешься.</p><button class="bt vbig" onclick="cm();useReward(${i})">Взять</button><button class="vtx"${lk?' disabled style="opacity:.6"':''} onclick="cm();rfAsk(${i})">${lk?'Вернуть монеты уже нельзя: неделя покупки сверена':'Вернуть монеты'}</button>`);
+}
+function invAll(old){
+  om(old?`<b>Что уже использовано</b><div style="margin-top:8px">${invOld().slice(0,30).map(b=>`<div class="vst"><span>${esc(b.t)}</span><b style="font-size:15px">${sdt(b.u)}</b></div>`).join('')}</div>`:`<b>Куплено</b><div style="margin-top:8px">${invL().map(q=>{const b=S.buys[q[0]];return`<button class="lvo" style="min-height:52px" onclick="invOpen(${q[0]})"><b>${esc(b.t)}</b><span>${q.length>1?'×'+q.length:vi('next',20)}</span></button>`}).join('')}</div>`);
 }
 function rfAsk(i){const b=S.buys[i];if(!b)return;ask('Вернуть «'+b.t+'»?',()=>{const n=b.c;rf(S.buys.indexOf(b));toast('Монеты вернулись: +'+nf(n))},null,'Вернуть','Награда исчезнет, '+nf(b.c)+' монет вернутся.')}
-/* Вкладка «Награды»: Магазин, Мои, Ачивки */
+/* Вкладка «Награды»: Магазин (купленное внутри него) и Достижения */
 let rT='s';
 function rGo(k){if(tab!=='r'){rT=k;return tb('r')}rT=k;if(k==='a'){S.achLastOpened=ds();save()}rd();window.scrollTo(0,0);if(k==='s')fxShop()}
-function vN(){
-  const n=S.buys.filter(b=>!b.u).length;
-  return hiCard('r')+vSeg([['s','Магазин'],['m','Мои'+(n?' · '+n:'')],['a','Ачивки']],rT,'rGo')+(rT==='a'?vA():rT==='m'?vI():vR());
-}
+function vN(){return hiCard('r')+vSeg([['s','Магазин'],['a','Достижения']],rT,'rGo')+(rT==='a'?vA():vR())}
 
 /* Движок достижений (Этап 3.1: 13 общих линеек, 2 линейки по направлениям, 12 тайных ачивок, повторяемые ♻️) */
 function buildCountTriggers(l){
@@ -3711,7 +3757,7 @@ function AC(){
   /* Цель достигнута ♻️ */
   let goalDoneCnt=0;
   S.buys.forEach(b=>{
-    if(b.category!=='wish')return;
+    if(b.category!=='wish'||b.c<200)return; /* дешёвые свои товары (V3) целью не считаются */
     const dFrom=ad(b.d,-5);
     const hadScreen=S.buys.some(x=>x.category==='screen'&&x.d>=dFrom&&x.d<=b.d);
     if(!hadScreen)goalDoneCnt++;
@@ -4069,7 +4115,10 @@ function chalEval(ym,L){
 function chalPtsFor(ym){return Object.keys(S.chal||{}).some(k=>k<ym&&k.slice(5,7)===ym.slice(5,7))?CH_PTS[1]:CH_PTS[0]}
 function chalPts(){return Object.keys(S.chal||{}).reduce((a,ym)=>a+chalPtsFor(ym),0)}
 
+/* V3: испытание месяца скрыто по просьбе владельца. Не показывается и не засчитывается; пройденные раньше лежат в S.chal, их очки остаются. Вернуть: CH_ON=1 */
+let CH_ON=0;
 function chalEv(L,today){
+  if(!CH_ON)return false;
   if(!S.chal)S.chal={};
   let changed=false;
   const cur=today.slice(0,7);
@@ -4225,7 +4274,7 @@ function antiEv(today){
   if(!S.anti.since){S.anti.since=today;changed=true}
   const list=antiList();
   const seen=new Set(S.anti.seen);
-  list.forEach(x=>{if(!x.red&&!seen.has(x.key))toast('🟥 Анти-ачивка: '+ANTI[x.type].n+(x.extra?' ('+x.extra+')':''))});
+  list.forEach(x=>{if(!x.red&&!seen.has(x.key))toast('🟥 Антидостижение: '+ANTI[x.type].n+(x.extra?' ('+x.extra+')':''))});
   const keys=list.map(x=>x.key);
   if(keys.join('|')!==S.anti.seen.join('|')){S.anti.seen=keys;changed=true}
   Object.keys(ANTI).forEach(type=>{
@@ -4237,6 +4286,7 @@ function antiEv(today){
 }
 
 function renderChal(L){
+  if(!CH_ON)return'';
   const ym=ds().slice(0,7);
   if(ym<CH_START)return'';
   const e=chalEval(ym,L),rec=S.chal&&S.chal[ym],pts=chalPtsFor(ym);
@@ -4256,7 +4306,7 @@ function renderChal(L){
 function renderAnti(list){
   const open=list.filter(x=>!x.red),done=list.filter(x=>x.red),got=(S.anti&&S.anti.got)||{};
   if(!list.length)return'';
-  let h=`<h3 class="row"><span>Анти-ачивки</span><span class="mu">${open.length?'открыто '+open.length:'всё искуплено'}</span></h3>`;
+  let h=`<h3 class="row"><span>Антидостижения</span><span class="mu">${open.length?'открыто '+open.length:'всё искуплено'}</span></h3>`;
   h+=open.map(x=>{const a=ANTI[x.type];return`<div class="cd" style="border-color:var(--r)"><div class="row"><b>🟥 ${esc(a.n)}</b><span class="mu">${fdm(x.d)}</span></div><div class="mu" style="margin-top:4px">${esc(a.desc)}${x.extra?' · '+esc(x.extra):''}</div><div style="margin-top:6px">Искупление «${esc(a.r)}»: ${esc(a.rd)}${x.prog?' · сейчас '+esc(x.prog):''}</div>${got[x.type]?'':`<div class="mu" style="margin-top:4px">+${a.p} очков славы за первое искупление</div>`}</div>`}).join('');
   h+=done.slice(0,10).map(x=>{const a=ANTI[x.type];return`<div class="cd" style="border-color:var(--g)"><div class="row"><b>✅ ${esc(a.n)}: «${esc(a.r)}»</b><span class="mu">${fdm(x.red)}</span></div>${x.extra?`<div class="mu" style="margin-top:4px">${esc(x.extra)}</div>`:''}</div>`}).join('');
   return h;
@@ -4311,7 +4361,7 @@ function ev(){
 
 /* Описания за значком (i): о чём ачивка простыми словами. Условие и ступени берутся из самой линейки */
 const ABOUT={
-  streak:'Главная ачивка про постоянство. Считается твоя лучшая серия закрытых дней. Один пропуск серию не обрывает, два подряд обрывают. Засчитанный отдых серию держит.',
+  streak:'Главное достижение про постоянство. Считается твоя лучшая серия закрытых дней. Один пропуск серию не обрывает, два подряд обрывают. Засчитанный отдых серию держит.',
   wp:'Неделя с понедельника по воскресенье, в которой 5 или больше полных дней. Полный день: сделано всё главное и 3 дела по желанию (или засчитанный отдых). Даёт очки за каждую такую неделю.',
   mbase:'Целый календарный месяц, с 1-го по последнее число, в котором закрыт каждый день. Засчитанный отдых тоже подходит.',
   pd:'День на пределе: всё главное на Макс и ещё минимум 3 дела по желанию или свои задачи не ниже Сред.',
@@ -4366,7 +4416,7 @@ const CH_ABOUT=[
   'Хроника Сиры: дочитанная книга по Сире на 5 и выше и восстановленная хронология периода на 6 и выше.',
   'Финишный рывок года: 28 полных дней, серия ни разу не прервалась, и за месяц получена хотя бы одна 💎 ступень. Засчитается после конца месяца.'
 ];
-const PTS_ABOUT='Очки славы (ОС) — счёт за ачивки, их не тратят, как монеты. Ступени дают: 🥉 10 · 🥈 25 · 🥇 60 · 💎 150 · 👑 400. Ачивки со значком ♻️ дают очки за каждый повтор. Испытание месяца: +60 за первое прохождение, +25 за повтор в другой год. Анти-ачивки очков не отнимают, а за первое искупление каждого вида дают бонус.';
+const PTS_ABOUT='Очки славы (ОС) — счёт за достижения, их не тратят, как монеты. Ступени дают: 🥉 10 · 🥈 25 · 🥇 60 · 💎 150 · 👑 400. Достижения со значком ♻️ дают очки за каждый повтор. Антидостижения очков не отнимают, а за первое искупление каждого вида дают бонус.';
 function achAbout(l){
   if(ABOUT[l.id])return ABOUT[l.id];
   const m=/^(dc|dd)_/.exec(l.id);
@@ -4391,7 +4441,7 @@ const achSort=list=>list.map((l,i)=>[achRank(l),i,l]).sort((a,b)=>a[0]-b[0]||a[1
 function renderAchCard(l){
   const o=normAchEntry(S.ach[l.id]);
   if(l.secret&&o.s===0){
-    return`<div class="cd"><div class="row"><b>🔮 ${esc(l.n)}</b><span class="dm">${l.ti.map(()=>dmd(0)).join('')}</span></div><div class="mu" style="margin-top:4px;font-style:italic">💡 «${esc(l.hint)}»</div><div class="mu" style="margin-top:8px">Тайная ачивка: условие откроется, когда получишь её. Подсказка выше намекает, что нужно сделать.</div></div>`;
+    return`<div class="cd"><div class="row"><b>🔮 ${esc(l.n)}</b><span class="dm">${l.ti.map(()=>dmd(0)).join('')}</span></div><div class="mu" style="margin-top:4px;font-style:italic">💡 «${esc(l.hint)}»</div><div class="mu" style="margin-top:8px">Тайное достижение: условие откроется, когда получишь его. Подсказка выше намекает, что нужно сделать.</div></div>`;
   }
   const nx=l.st[o.s],pr=l.st[o.s-1]||0,p=nx?Math.min(100,Math.max(0,(l.v-pr)/(nx-pr)*100)):100;
   const repBadge=l.rep&&o.count>0?` <span class="bdg g">×${o.count}</span>`:'';
@@ -4410,7 +4460,7 @@ function achTg(k,b){
 function achRow(l){const o=normAchEntry(S.ach[l.id]);return`<button class="vl" onclick="achOpenS('${l.id}')"><span hidden></span><span>${l.secret?'🔮 ':''}${esc(l.n)}${l.rep&&o.count>0?` <span class="mu" style="display:inline">×${o.count}</span>`:''}</span><span class="dm">${l.ti.map((t,i)=>dmd(i<o.s)).join('')}</span></button>`}
 function achOpenS(id){const l=AC().find(x=>x.id===id);if(!l)return;om(`<b>${esc(l.n)}</b><div style="margin-top:12px">${renderAchCard(l)}</div>`)}
 function achPts(){om(`<b>Очки славы</b><p class="vp" style="margin:8px 0">${esc(PTS_ABOUT)}</p>`)}
-function antiOpen(){om(`<b>Анти-ачивки</b><p class="vp" style="margin:8px 0">Вешаются за срыв. Очки не отнимают, но висят красными, пока не выполнишь искупление. За первое искупление каждого вида даются очки славы. Намаз, Куран и Религиозное знание их не вызывают. Считаются с ${fdm(S.anti&&S.anti.since)}.</p>${Object.keys(ANTI).map(k=>{const a=ANTI[k];return`<div class="cd"><b>${esc(a.n)}</b><div class="mu" style="margin-top:4px">Когда: ${esc(a.desc)}</div><div class="mu">Искупление «${esc(a.r)}»: ${esc(a.rd)} · +${a.p}</div></div>`}).join('')}`)}
+function antiOpen(){om(`<b>Антидостижения</b><p class="vp" style="margin:8px 0">Вешаются за срыв. Очки не отнимают, но висят красными, пока не выполнишь искупление. За первое искупление каждого вида даются очки славы. Намаз, Куран и Религиозное знание их не вызывают. Считаются с ${fdm(S.anti&&S.anti.since)}.</p>${Object.keys(ANTI).map(k=>{const a=ANTI[k];return`<div class="cd"><b>${esc(a.n)}</b><div class="mu" style="margin-top:4px">Когда: ${esc(a.desc)}</div><div class="mu">Искупление «${esc(a.r)}»: ${esc(a.rd)} · +${a.p}</div></div>`}).join('')}`)}
 /* «Уже близко»: три ачивки, где до следующей ступени осталось меньше всего */
 const achNear=L=>L.filter(l=>!l.secret&&l.v>0).map(l=>{const nx=l.st[normAchEntry(S.ach[l.id]).s];return nx&&l.v<nx?[l.v/nx,l,nx]:null}).filter(Boolean).sort((a,b)=>b[0]-a[0]).slice(0,3);
 function vA(){
@@ -4421,15 +4471,15 @@ function vA(){
   const cat=k=>achSort(L.filter(x=>x.cat===k)),act=achSort(L.filter(l=>achRank(l)===0)),near=achNear(L),prof=cat('prof');
   const sec=(k,title,sub,A,inner)=>{const a=A.reduce((s,l)=>s+normAchEntry(S.ach[l.id]).s,0),b=A.reduce((s,l)=>s+l.st.length,0);return A.length?`<div class="vlist"><button class="vl${achOpen[k]?' op':''}" aria-expanded="${!!achOpen[k]}" onclick="achTg('${k}',this)"><span hidden></span><span><b>${title}</b><span class="mu">${sub}</span></span><span class="vpm">${a} из ${b}</span></button><div class="more${achOpen[k]?' o':''}">${inner||A.map(achRow).join('')}</div></div>`:''};
   const profIn=[...new Set(prof.map(x=>x.sk))].map(sk=>`<div class="mu" style="padding:14px 0 6px;font-weight:700;border-top:1px solid var(--ln)">${esc(sk)}</div>`+prof.filter(x=>x.sk===sk).map(achRow).join('')).join('');
-  let h=`<button class="cd hero" style="display:flex;align-items:center;gap:16px;width:100%;text-align:left" onclick="achPts()"><span class="vcup">${vi('cup',30)}</span><span>${pts||steps?`<b style="display:block;font:600 24px/1.2 var(--hf)">${nsp(pts)}</b><span class="mu">${plu(pts,['очко славы','очка славы','очков славы'])}, получено ${steps} ${plu(steps,['ступень','ступени','ступеней'])}</span>`:'<b style="display:block;font-size:17px">Здесь будут ачивки</b><span class="mu">Приходят сами: за серии, рекорды и упорство</span>'}</span></button>`;
+  let h=`<button class="cd hero" style="display:flex;align-items:center;gap:16px;width:100%;text-align:left" onclick="achPts()"><span class="vcup">${vi('cup',30)}</span><span>${pts||steps?`<b style="display:block;font:600 24px/1.2 var(--hf)">${nsp(pts)}</b><span class="mu">${plu(pts,['очко славы','очка славы','очков славы'])}, получено ${steps} ${plu(steps,['ступень','ступени','ступеней'])}</span>`:'<b style="display:block;font-size:17px">Здесь будут достижения</b><span class="mu">Приходят сами: за серии, рекорды и упорство</span>'}</span></button>`;
   h+=renderChal(L);
   if(antiL.length)h+=renderAnti(antiL);
   if(near.length)h+=`<h3>Уже близко</h3>${near.map(([r,l,nx])=>`<button class="cd" style="display:block;width:100%;text-align:left" onclick="achOpenS('${l.id}')"><span class="row"><b style="font-size:17px">${esc(l.n)}</b><span class="mu" style="white-space:nowrap">${nf(l.v)} из ${nx}</span></span><span class="bar" style="display:block"><i style="display:block;width:${r*100}%"></i></span></button>`).join('')}`;
-  h+=`<h3>Все ачивки</h3>`;
+  h+=`<h3>Все достижения</h3>`;
   if(act.length)h+=sec('act','Начатые и полученные','Где уже пошёл прогресс',act);
   h+=sec('gen','Общие','Серия, недели, опыт',cat('general'))+sec('dir','По делам','За каждое твоё дело',cat('dir').concat(prof),cat('dir').map(achRow).join('')+profIn);
   h+=sec('az','Азкары и тахаджуд','Утро, вечер и ночь',cat('az'))+sec('scr','Экранное время','Меньше лент и видео',cat('screen'))+sec('sec','Тайные','Условие узнаешь, когда получишь',cat('secret'));
-  return h+`<button class="vtx" onclick="antiOpen()">За что можно получить анти-ачивку</button>`;
+  return h+`<button class="vtx" onclick="antiOpen()">За что можно получить антидостижение</button>`;
 }
 
 /* Воскресный обзор и сверка Экранного времени */
@@ -4635,7 +4685,7 @@ function sv(k,n){
 
 /* Встроенная самопроверка */
 function stt(){
-  const keep=S,keepSw=sw,keepSel=sel,R=[],t=ds(),nb=['namaz','quran','english','religion','workout'];
+  const keep=S,keepSw=sw,keepSel=sel,keepDr=[woEd,woOwnD,ob],keepT=[nuT,shM],R=[],t=ds(),nb=['namaz','quran','english','religion','workout'];
   const T=(n,f)=>{try{R.push([n,!!f()])}catch(e){R.push([n+' ('+e.message+')',0])}};
   const mkd=ok=>({r:ok?{namaz:1,quran:1,english:1,religion:1,workout:1}:{},c:[{t:'',l:0}],n:'',rest:0,nb,pk:[],m:{},fj:0,cl:'',ed:0});
   /* Данные рабочего трекера и беты лежат рядом (тот же сайт): самопроверка не должна их менять */
@@ -4941,7 +4991,7 @@ function stt(){
     const p39=addPrediction({statement:'Прогноз',deadline:t,sources:'Источник'});
     closePrediction(p39.id,true);reopenPrediction(p39.id);const reopened=p39.status==='open'&&!p39.dateClosed;
     addPrediction({statement:'Прогноз 2',deadline:t,sources:'Источник'},p39.id);const edited=S.preds.length===1&&S.preds[0].statement==='Прогноз 2';
-    delManualLog('l39','arabic');delWish('w39');delPrediction(p39.id);
+    delManualLog('l39','arabic');shDel('w39');delPrediction(p39.id);
     T('37. Журнал, желания и прогнозы: правка, возврат в открытые и удаление',()=>reopened&&edited&&!S.logs.length&&!S.wishes.length&&!S.preds.length);
 
     /* 38. Проверка чисел в аттестациях и безопасные id */
@@ -5102,7 +5152,7 @@ function stt(){
       const L=AC(),noAb=L.filter(l=>l.cat!=='prof'&&!achAbout(l)).map(l=>l.id);
       const cards=L.every(l=>{const h=renderAchCard(l);return l.secret&&!normAchEntry(S.ach[l.id]).s?h.includes('Подсказка'):h.includes('Условие:')&&h.includes('Ступени (')});
       const page=vA();
-      T('53. Каждая ачивка открывается нажатием и рассказывает, за что она; у испытаний, анти-ачивок и очков славы тоже'+(noAb.length?' (нет: '+noAb.join(', ')+')':''),()=>!noAb.length&&cards&&CH_ABOUT.length===12&&CH_ABOUT.every(x=>x)&&L.every(l=>page.includes(`achOpenS('${l.id}')`))&&page.includes('achPts()')&&page.includes('antiOpen()')&&page.includes(CH_ABOUT[+t.slice(5,7)-1]));
+      T('53. Каждая ачивка открывается нажатием и рассказывает, за что она; у антидостижений и очков славы тоже'+(noAb.length?' (нет: '+noAb.join(', ')+')':''),()=>!noAb.length&&cards&&CH_ABOUT.length===12&&CH_ABOUT.every(x=>x)&&L.every(l=>page.includes(`achOpenS('${l.id}')`))&&page.includes('achPts()')&&page.includes('antiOpen()')&&!page.includes(CH_ABOUT[+t.slice(5,7)-1]));
       const gen=L.filter(l=>l.cat==='general'),last=gen[gen.length-1];
       S.ach[last.id]={s:1,d:t,dates:{0:t},count:0,repLog:[]};
       const sorted=achSort(AC().filter(l=>l.cat==='general'));
@@ -5172,18 +5222,10 @@ function stt(){
     {
       S=mk();
       const A=S.wo.pr.find(p=>p.src==='A'),B=S.wo.pr.find(p=>p.src==='B'),C=S.wo.pr.find(p=>p.src==='C');
-      const card=(p,wn,lt)=>woAdj(p.ex,wn,lt||0).find(x=>x.n==='Кардио-круги');
-      const g=(wn)=>woAdj(C.ex,wn,0).find(x=>/^Герман/.test(x.n));
-      const j=(wn)=>woAdj(C.ex,wn,0).some(x=>x.n==='Прыжки из приседа');
-      const c1=card(A,1),c3=card(A,3),c5=card(B,6),c7=card(A,8),c9a=card(A,9),c9b=card(B,9);
-      const wkOk=c1.sets===8&&c1.wk===30&&c1.rest===60&&c3.sets===10&&c3.wk===40&&c5.sets===3&&c5.wk===240&&c7.sets===1&&c9a.wk===1200&&c9b.sets===8&&c9b.wk===20&&c9b.rest===40;
-      const gOk=g(1).sets===4&&/50–60/.test(g(1).reps)&&g(3).sets===4&&/70–80/.test(g(3).reps)&&g(5).sets===5;
-      const jOk=!j(1)&&j(2);
-      const lt=woAdj(A.ex,3,1),ltOk=lt.find(x=>x.n==='Болгарские выпады').sets===2&&lt.find(x=>x.n==='Тяга рукой в упоре').sets===2&&lt.find(x=>x.n==='Кардио-круги').sets===10&&lt.find(x=>x.n==='Разминка').sets===1;
-      /* выключенная подстройка оставляет как в программе */
-      const off=woAdj([Object.assign({},A.ex.find(x=>x.ad),{au:0})],9,0)[0].wk===30;
-      /* неделя считается от даты начала */
-      S.wo.cfg.start=ad(t,-14);const wn3=woWeek(t)===3;S.wo.cfg.start=ad(t,3);const wn1=woWeek(t)===1;
+      /* V3: какая бы неделя ни стояла в старых данных, тренировка идёт ровно как записана */
+      S.wo.cfg.start=ad(t,-60);S.wo.cfg.light=[9];
+      const same=[A,B,C].every(p=>{woBegin(p.id);const c=S.wo.cur;S.wo.cur=null;return JSON.stringify(c.ex)===JSON.stringify(p.ex)&&!c.wn&&!c.lt});
+      woTab='t';const kSel=woSel;woSel='';const noWk=!/недел[яи] плана|лёгкая недел/i.test(vW()+woPrView(A));woSel=kSel;
       /* программы, сохранённые до v0.0.20 без поля ad, получают его по названию */
       const oldPr=JSON.parse(JSON.stringify(C));oldPr.ex.forEach(x=>delete x.ad);
       const inf=woNormPr(oldPr).ex.filter(x=>x.ad).map(x=>x.ad).sort().join()==='german,jumps';
@@ -5202,7 +5244,7 @@ function stt(){
       S.wo.cfg.light=[3];S.wo.cfg.meas='2027-02-01';
       const bk=unpackBackup(packBackup(S)).wo;
       const bkOk=bk.cfg.light.join()==='3'&&bk.cfg.meas==='2027-02-01'&&bk.cfg.start===t&&bk.log[1].x[0][3]==='15, 15, 15';
-      T('62. Неделя плана: кардио по таблице, Герман, прыжки со 2-й недели, лёгкая неделя; результат по умолчанию как в программе, правка во время тренировки и в журнале, прошлый раз',()=>wkOk&&gOk&&jOk&&ltOk&&off&&wn3&&wn1&&inf&&midOk&&resOk&&fixOk&&prevOk&&bkOk);
+      T('62. Недель плана нет: тренировка идёт как записана, старые настройки недель хранятся; результат по умолчанию как в программе, правка во время тренировки и в журнале, прошлый раз',()=>same&&noWk&&inf&&midOk&&resOk&&fixOk&&prevOk&&bkOk);
     }
     /* 63. Карта мышц: разметка А/Б/С, подсказка по названию, подсчёт подходов (основная 1, вспомогательная 0,5) по текущей разметке, уровни цвета */
     {
@@ -5290,15 +5332,15 @@ function stt(){
       for(let i=0;i<3;i++)S.days[ad(t,-i)]=mkd(1);
       ev();
       const L=AC(),act=L.filter(l=>achRank(l)===0),page=vA();
-      const iA=page.indexOf('Начатые и полученные'),iAn=page.indexOf('<span>Анти-ачивки'),iCh=page.indexOf('<span>Испытание месяца');
-      const order=iA>iCh&&(iAn<0||(iAn>iCh&&iAn<iA));
+      const iA=page.indexOf('Начатые и полученные'),iAn=page.indexOf('<span>Антидостижения'),iCh=page.indexOf('Испытание месяца');
+      const order=iA>0&&iCh<0&&iAn<iA;
       const twice=act.length>0&&act.every(l=>page.split(achRow(l)).length-1===2);
       const lockedOut=L.filter(l=>l.secret&&!normAchEntry(S.ach[l.id]).s).every(l=>achRank(l)===1);
-      S=mk();const empty=vA().includes('Здесь будут ачивки');
+      S=mk();const empty=vA().includes('Здесь будут достижения');
       S.days[t]=mkd(1);sel=t;
       const hh=hd(),tt=vT();
-      const look=hh.includes('Ранг 1,')&&hh.includes('class="vhC pc"')&&tt.includes('class="vsum')&&tt.includes('class="bgrid"')&&tt.includes('class="nzbox');
-      T('65. Вид: испытание месяца, анти-ачивки, потом «Начатые и полученные» (копии, а не перенос); в шапке ранг и монеты, на «Сегодня» карточка дня и главные дела',()=>order&&twice&&lockedOut&&empty&&look);
+      const look=hh.includes('class="vhC vhF f0"')&&hh.includes('class="vhC pc"')&&tt.includes('class="hero"')&&!/Осталось \d|Закрой \d/.test(tt)&&/class="tl[ "]/.test(tt)&&tt.includes('class="bgrid"')&&tt.includes('class="nzbox');
+      T('65. Вид: антидостижения, потом «Начатые и полученные» (копии, а не перенос), испытания месяца нет; в шапке серия и монеты, на «Сегодня» карточка ранга и главные дела квадратиками',()=>order&&twice&&lockedOut&&empty&&look);
       /* 66. Поправки вида: без лишних подписей наверху «Сегодня», метка теста внизу «Ещё», у каждого смайлика есть своя иконка */
       const h66=hd(),t66=vT();setPg='about';const s66=vS();setPg='';const src=[...document.scripts].map(x=>x.textContent).join('');
       const em66=[...new Set((src.match(/\p{Extended_Pictographic}/gu)||[]))].filter(e=>!EI_M[e]);
@@ -5312,7 +5354,7 @@ function stt(){
       lvOpen('turkish');const ex67=$('#mb').innerHTML.includes('+1,5<');cm();
       const raw67=JSON.stringify(S);pTab='d';const pd67=vP();pTab='s';const ps67=vP();pTab='w';pw=mon(t);const pw67=vP();pTab=kp;pw=kw;
       const stars=S.sk.filter(x=>x.on).every(x=>pd67.includes(`dirOpen('${x.id}')`))&&pd67.includes('class="sgrid"');
-      T('67. Улучшения beta.4: на плитках базы нет «после…», уровень выбирается в листе (база +1/+2/+3, допы +1,5/+3/+5), «Прогресс» делится на Дела, Неделю и Всё время, выбор части не сохраняется',()=>noAfter&&sheet&&xpA===2&&xpB===0&&ex67&&stars&&ps67.includes('Опыт за 14 дней')&&!ps67.includes('dirOpen(')&&pw67.includes('Эта неделя')&&pw67.includes(`dayOpen('${t}')`)&&pw67.includes('Экранное время')&&raw67===JSON.stringify(S)&&!raw67.includes('pTab'));
+      T('67. Улучшения beta.4: на плитках базы нет «после…», уровень выбирается в листе (база +1/+2/+3, допы +1,5/+3/+5), «Прогресс» делится на Обзор, Неделю и Дела, выбор части не сохраняется',()=>noAfter&&sheet&&xpA===2&&xpB===0&&ex67&&stars&&ps67.includes('Опыт за последние 7 дней')&&ps67.indexOf('class="bars"')<ps67.indexOf('Восемь недель')&&pw67.includes('Эта неделя')&&pw67.includes(`dayOpen('${t}')`)&&pw67.includes('Экранное время')&&raw67===JSON.stringify(S)&&!raw67.includes('pTab'));
     }
     /* 68. beta.5: замеры тела — запятая, форма читает своё окно, плохое число не пишется, одна запись на дату, дата следующих замеров, бэкап и старые бэкапы */
     {
@@ -5386,9 +5428,9 @@ function stt(){
       T('71. Анимация монет: 4 варианта в настройках, по умолчанию «Как опыт», выбор хранится и в бэкапе; при отметке летят монеты выбранного вида с суммой и старым/новым счётом, при покупке нет',()=>df71&&bk71&&ui71&&set71&&bad71&&calls.length===1&&calls[0][0]===4&&calls[0][2]===3&&calls[0][3]===0&&calls[0][4]===3);
       /* 72. beta.8: плавность и шапка — у полётов «+XP» и монет в каждом кадре и сдвиг, и прозрачность; в V3 одна и та же шапка на всех вкладках */
       const kf72=fxKf([10,300],[40,20]),kOk72=kf72.length===4&&kf72.every(k=>k.transform&&k.opacity!==undefined)&&kf72[2].offset===.85;
-      const keepTab72=tab,stk72=['t','w','p','r'].every(x=>{tab=x;const h=hd();return h.includes('class="vh"')&&h.includes("tb('s')")&&h.includes("rGo('s')")&&h.includes('openLv()')});tab=keepTab72;
+      const keepTab72=tab,stk72=['t','w','p','r','s'].every(x=>{tab=x;const h=hd();return h.includes('class="vh"')&&h.includes('fireOpen()')&&h.includes("rGo('s')")&&h.includes('openLv()')===(x!=='t')});tab=keepTab72;
       const src72=[...document.scripts].map(x=>x.textContent).join(''),noShadowBump=!/bump=\(\)=>[^;]*boxShadow/.test(src72);
-      T('72. Плавность и шапка: полёты опыта и монет без «пустых» кадров, звон счётчика без тени; шапка с рангом, монетами и входом в настройки на всех четырёх вкладках',()=>kOk72&&stk72&&noShadowBump);
+      T('72. Плавность и шапка: полёты опыта и монет без «пустых» кадров, звон счётчика без тени; шапка с серией и монетами на всех пяти вкладках',()=>kOk72&&stk72&&noShadowBump);
     }
     {
       /* 74. beta.13: тема — по умолчанию тёмная, мусор в norm даёт тёмную, выбор переживает бэкап, кнопки в «Ещё», в светлой другие цвета фона и текста */
@@ -5432,8 +5474,8 @@ function stt(){
       setPg='about';const ab=vS();setPg='data';const da=vS();setPg='priv';const pv=vS();setPg='rules';const ru=vS();setPg='dela';const tr=vS();setPg=kp;
       const pages=ab.includes("setGo('priv')")&&ab.includes('forceAppUpdate()')&&ab.includes(APP_VER)&&ab.includes('Max Vels')&&ab.includes('Claude')&&!da.includes('forceAppUpdate')&&da.includes('dl()')&&da.includes('rz()')&&pv.includes('class="fig"')&&pv.includes('data:image/webp')&&!ab.includes('Сделано вдвоём')&&ru.includes('Как устроен трекер')&&ru.includes('Щадящий день')&&tr.includes('tgSet(\'fajrTrack\')');
       tab='s';tb('t');tb('s');const reset=setPg==='';tab=kTab;
-      rd();const nv77=$('#nv').innerHTML,nav=TABN.s==='Настройки'&&['Сегодня','Спорт','Прогресс','Награды'].every(x=>nv77.includes(x))&&(nv77.match(/class="nb/g)||[]).length===4;
-      T('77. Магазин: Чай, Утренний сон перед Кайлюлей, Посмотреть фильм, без «Кофе вне дома» и «Карманного бонуса» (старые покупки читаются); внизу четыре вкладки, «Настройки» с разделами; Правила, О приложении (обновление версии) и внутри него Политика (фига)',()=>shop77&&oldOk&&secs&&pages&&reset&&nav);
+      rd();const nv77=$('#nv').innerHTML,nav=TABN.s==='Настройки'&&nv77.replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim()==='Сегодня Спорт Прогресс Награды Настройки';
+      T('77. Магазин: Чай, Утренний сон перед Кайлюлей, Посмотреть фильм, без «Кофе вне дома» и «Карманного бонуса» (старые покупки читаются); внизу пять вкладок, «Прогресс» посередине, «Настройки» с разделами; Правила, О приложении (обновление версии) и внутри него Политика (фига)',()=>shop77&&oldOk&&secs&&pages&&reset&&nav);
     }
     {
       /* 78. v4: отжимания из тренировок прибавляются к отжиманиям дня; правка записи — на разницу, удаление — вычитает; дни до v4 не трогаются */
@@ -5506,7 +5548,7 @@ function stt(){
       D();long('e',100);const c0=X()===0;usual('m');const c1=LV()==='20'&&X()===12;
       D();usual('m');S.settings.coinsForReligion=false;const rel=G().xp===3&&G().coins===0;
       D(4);const old=azAdd(t,'m','start',1)===false&&X()===0&&azRow(S.days[t])==='';
-      D();const v=vT(),iA=v.indexOf('azOpen()'),iB=v.indexOf('<h3>Главное</h3>'),iN=v.indexOf('class="nzbox'),iE=v.indexOf('По желанию'),ord=iB>0&&iB<iN&&iN<iA&&iA<iE;
+      D();const v=vT(),iA=v.indexOf('azOpen()'),iB=v.indexOf('<span>Главное</span>'),iN=v.indexOf('class="nzbox'),iE=v.indexOf('По желанию'),ord=iB>0&&iB<iN&&iN<iA&&iA<iE;
       T('81. Азкары: минимум +3, максимум +12 отдельно за утро и вечер; 50 + 50 долгих = один максимум, по 100 = два; лишнее не считается; база и допы не затронуты; на «Сегодня» главное, намаз, азкары, потом по желанию',()=>cnt&&a1&&a2&&over&&a3&&a4&&a5&&b0&&b1&&b2&&b3&&c0&&c1&&rel&&old&&ord);
 
       /* 82. Азкары: свои, правка, порядок, закрытое не открывается; norm и бэкап; старые данные получают исходные списки */
@@ -5643,7 +5685,7 @@ function stt(){
       S=mk();S.days[t]=mkd(0);S.days[t].rv=RV;const kt=tab,ks=sel;sel=t;
       const box=document.createElement('div');box.id='app';const real=$('#app');real.id='app0';document.body.appendChild(box);
       const kr=rT,V={t:()=>hd()+vT(),w:()=>hd()+vW(),p:()=>hd()+vP(),r:()=>{rT='s';return hd()+vN()},a:()=>{rT='a';return hd()+vN()},s:vS},kp=pTab,kpw=pw;let miss=[];
-      for(const c of 'twpras'){tab=c==='a'?'r':c;setPg='';for(const q of GD.filter(x=>x.c===c&&!x.k)){pTab=c==='p'&&q.q[0]==='.bars'?'s':c==='p'&&q.q[0]==='.wd7'?'w':'d';box.innerHTML=V[c]();if(!q.q.some(z=>box.querySelector(z)))miss.push(q.t);if(q.x().length<40)miss.push(q.t+' (текст)')}}
+      for(const c of 'twpras'){tab=c==='a'?'r':c;setPg='';for(const q of GD.filter(x=>x.c===c&&!x.k)){pTab=c==='p'&&q.q[0]==='.sgrid'?'d':c==='p'&&q.q[0]==='.wd7'?'w':'s';box.innerHTML=V[c]();if(!q.q.some(z=>box.querySelector(z)))miss.push(q.t);if(q.x().length<40)miss.push(q.t+' (текст)')}}
       box.remove();real.id='app';pTab=kp;pw=kpw;rT=kr;tab=kt;sel=ks;
       const all6=[...'twpras'].every(c=>gdList(c).length>=2&&gdList('').some(q=>q.c===c)),short=gdList('').length<=13;
       const full=gdList('t').length;S.sk.find(x=>x.id==='namaz').on=0;const less=gdList('t').length===full-2;
@@ -5689,7 +5731,7 @@ function stt(){
       const kt=tab,ks=sel;sel=t;
       S=obQuickS(Object.assign(obBlank(),{sk:{english:'b',namaz:'b'},own:[{n:'Чтение',t:'b'}]}));ens(t);
       const o=()=>['t','w','p','r','s'].filter(nuOpen).join(''),q=['english','namaz'].every(skOn)&&!skOn('workout')&&S.sk.some(x=>x.n==='Чтение'&&x.t==='b')&&!scrOn()&&!S.wo.pr.length;
-      const a0=o()==='ts'&&nuStep()===0&&vT().includes('Отметь первое дело');
+      const a0=o()==='ts'&&nuStep()===0&&vT().includes('nuTryOpen()')&&(S.settings.nu.d=1,!vT().includes('nuTryOpen()'))&&vT().includes('Первые шаги, 1 из 4');
       lvSet('english',1);const a1=o()==='tps'&&nuStep()===1;nuVisit('p');const a2=o()==='tprs'&&nuStep()===2&&vP().includes('Здесь видно, как ты растёшь');
       S=unpackBackup(packBackup(S));const kept=o()==='tprs'&&S.settings.hi.p===1;
       hiOk('p');nuVisit('r');nuVisit('w');const a3=o()==='twprs'&&nuStep()===4&&!vP().includes('Здесь видно, как ты растёшь');nuEnd();const done=!nu()&&!vT().includes('id="nuC"');
@@ -5703,21 +5745,56 @@ function stt(){
       S=mk();sel=t;S.days[ad(t,-1)]=mkd(1);S.days[t]=Object.assign(ens(t),{r:{workout:3}});S.settings.fajrTrack=true;S.wo.log=woNorm({log:[{id:'l1',p:'',n:'А',d:t,s:1,e:6e5,ok:1,x:[['Тяга',3,3,'8','']]}]}).log;S.ex={};
       const nk=nzO;nzO=true;tab='t';has('Сегодня',vT(),'dayGo(','lvOpen(','tgNz(0)','tgSn(1)','tgMs()','tgTj()','tgFajr()','azOpen()','csOpen(-1)','cnOpen()','ta()');nzO=nk;
       has('Уровень',mb(()=>lvOpen('turkish')),'openDirDetail(');has('Разовая',mb(()=>csOpen(-1)),"openDirDetail('custom')");
-      woTab='t';has('Спорт',vW(),'woStart(','woPick(','woNewOpen()','woCfgOpen()','puOpen()','woOwnOpen(','woLogOpen(');has('Собрать свою',mb(woNewOpen),"woEdit('')",'woCodeOpen()');
+      woTab='t';has('Спорт',vW(),'woStart(','woPick(','woNewOpen()','data-f="pu"','data-f="ms"','woOwnOpen(','woLogOpen(');has('Собрать свою',mb(woNewOpen),"woEdit('')",'woCodeOpen()');
       woTab='m';has('Мышцы',vW(),'woTab');woTab='z';has('Замеры',vW(),'woMs');
-      pTab='d';has('Прогресс',vP(),'openLv()','dirOpen(');has('Дело',mb(()=>dirOpen('geopolitics')),'exm(','openLv(','openPredModal()');has('Дело с показателями',mb(()=>dirOpen('python')),"openDirDetail('python')");
-      pTab='w';pw=mon(t);has('Неделя',vP(),'dayOpen(','openSundayReview()');pTab='s';has('Всё время',vP(),'dayOpen(','azStatOpen()','Вехи');
-      tab='r';rT='s';has('Магазин',vN(),'gm()','wm()',"'day'",'Настоящих трат');rT='m';S.buys=[mapBuy({i:'dr',k:'🥤',t:'Чай',c:1,d:t})];has('Мои',vN(),'useReward(0)','rfAsk(0)');rT='a';has('Ачивки',vN(),'Испытание месяца','Тайные','antiOpen()','achPts()');
+      pTab='d';tab='p';has('Прогресс',hd()+vP(),'openLv()','dirOpen(');has('Дело',mb(()=>dirOpen('geopolitics')),'exm(','openLv(','openPredModal()');has('Дело с показателями',mb(()=>dirOpen('python')),"openDirDetail('python')");
+      pTab='w';pw=mon(t);has('Неделя',vP(),'dayOpen(','openSundayReview()');pTab='s';has('Обзор',vP(),'dayOpen(','azStatOpen()','Вехи');
+      tab='r';rT='s';shM=false;has('Магазин',vN(),'gm()',"shEd('')","'day'",'Настоящих трат','shM=true');S.buys=[mapBuy({i:'dr',k:'🥤',t:'Чай',c:1,d:t})];has('Куплено',vN(),'invOpen(0)');has('Купленное',mb(()=>invOpen(0)),'useReward(0)','rfAsk(0)');rT='a';has('Достижения',vN(),'Тайные','antiOpen()','achPts()');
       const pg={dela:['skEdit(',"skNew('b')","skNew('e')",'coinsForReligion','fajrTrack','quranMem','Приукраситель'],rest:["rs(0,'"+t+"')","rs(0,'"+ad(t,-1)+"')"],scr:['scrTog()','obBase()','allowanceTarget',"'strict'",'realCap'],look:['cfxSet(4',"thSet('s')"],data:['dl()','openRestoreModal()','stt()','rz()','Память телефона','gh'],guide:["gdStart('')","gdStart('we')",'nuAgain()','obPreview()'],rules:['Версии правил'],about:['forceAppUpdate()',"setGo('priv')"]};
       tab='s';for(const k in pg){setPg=k;has(k,vS(),...pg[k])}
       tab=kt;sel=ks;rT=kr;pTab=kp;woTab=kw;setPg=kg;
       T('96. Карта функций: у каждой функции рабочего трекера есть вход в новом виде'+(no.length?' (нет: '+no.join('; ')+')':''),()=>!no.length);
     }
+    /* 97. Черновики (из beta.23): недописанное переживает закрытие, мусор не мешает, в бэкап не попадает */
+    {
+      S=mk();const kE=woEd,kO=woOwnD,kB=ob;
+      woOwnD=null;ob=null;woEd={id:'p95',src:'',n:'Моя',sub:'',dur:'',ex:[woX({b:1,n:'Жим ногами',sets:4,reps:'9'}),woX({b:1})],nw:1,md:{}};woEd.md[woEd.ex[0].id]='l';
+      const rt=()=>drParse(JSON.stringify({at:5,d:drOf()})),a=rt(),e1=a&&a.at===5&&JSON.stringify(a.ed.ex)===JSON.stringify(woEd.ex)&&a.ed.nw===1&&a.ed.md[woEd.ex[0].id]==='l';
+      const bk=!packBackup(S).includes('Моя')&&!JSON.stringify(S).includes('p95');
+      woEd=null;woOwnD={d:t,n:'Своя',p:'',m:30,sv:0,ex:[Object.assign(woOwnRow(),{n:'Планка',mu:{core:2}})]};const b=rt(),e2=b&&!b.ed&&b.own.ex[0].n==='Планка'&&b.own.m===30;
+      woOwnD=null;ob=Object.assign(obBlank(),{st:20,sk:{quran:'b'}});const c=rt(),e3=c&&c.ob.st===20&&c.ob.sk.quran==='b';
+      ob.pv=1;const e4=drOf()===null;ob=null;const e5=drOf()===null;
+      const bad=['','{','null','[]','{"d":1}','{"d":{}}','{"d":{"ob":{"st":77}}}','{"d":{"own":{"ex":[null]}}}'].every(q=>drParse(q)===null);
+      woEd=kE;woOwnD=kO;ob=kB;
+      T('97. Недописанная программа, своя тренировка и настройка первого запуска сохраняются до закрытия трекера; просмотр и мусор не сохраняются, в бэкап черновик не входит',()=>e1&&bk&&e2&&e3&&e4&&e5&&bad);
+    }
+    /* 98. V3: магазин правится целиком, правки переживают бэкап, особые товары остаются собой */
+    {
+      const kt=tab,kr=rT;S=mk();S.days[ad(t,-1)]=mkd(1);tab='r';rT='s';shM=false;
+      S.goal={title:'Чай',cost:10,pinnedAt:t};shPut('dr',{n:'Кофе',c:25,ic:'heart',real:false});const g1=S.goal.title==='Кофе'&&S.goal.cost===25;
+      const own=shPut('',{n:'Игра',c:40,ic:'game',real:true});shPut('day',{n:'Отдых',c:200,ic:'umb',real:false});shDel('sw');
+      S=unpackBackup(packBackup(S));const q=shIt('dr'),w=shIt(own),h=vR();
+      const keep98=q.n==='Кофе'&&q.c===25&&q.ic==='heart'&&w.n==='Игра'&&w.c===40&&w.ic==='game'&&w.real&&!shL().some(x=>x.id==='sw')&&h.includes('Кофе')&&!h.includes('Чай')&&!h.includes('Сладость');
+      shBack('sw');shPut('dr',{n:'Чай',c:10,ic:'tea',real:false});const back=shIt('sw').n==='Сладость'&&!S.shop.dr&&!S.shop.sw;
+      S.buys=[mapBuy({i:'day',t:'Отдых',c:200,d:t})];ens(t);us(0);const day=S.days[t].rest===2;
+      const junk=norm({version:4,shop:{dr:{n:5,c:-3,ic:'zz',real:'x'},zz:{n:'a'}},wishes:[{t:'А',c:7,ic:'zz'}]}),cl=!Object.keys(junk.shop).length&&junk.wishes[0].c===7&&junk.wishes[0].ic===undefined;
+      S.buys=[...Array(30)].map((_,i)=>mapBuy({i:i%2?'dr':'mov',t:i%2?'Чай':'Фильм',c:1,d:t}));const inv=(invRow().match(/invOpen\(/g)||[]).length===2&&invRow().includes('×15')&&invRow().includes('Куплено: 30');
+      tab=kt;rT=kr;
+      T('98. Магазин: готовые товары меняются (название, цена, значок), свои добавляются, убранные возвращаются; цель идёт за товаром; отдых остаётся отдыхом; всё в бэкапе; купленное складывается в одну строку',()=>g1&&keep98&&back&&day&&cl&&inv);
+    }
+    /* 99. V3: огонь серии, пробная полоска, испытание месяца скрыто */
+    {
+      const lv=[0,6,7,13,14,30,60,99,100,400].map(fireLv).join('')==='0011234455'&&fire(3).includes('fr0')&&fire(120).includes('class="s"');
+      S=mk();S.settings.nu={};ens(t);const a=JSON.stringify(S);nuT=0;const c0=nuCard().includes('Нажми на меня');nuT=2;const c1=nuCard().includes('nuTryEnd()')&&JSON.stringify(S)===a;nuTryEnd();
+      S=unpackBackup(packBackup(S));const tr=c0&&c1&&nu().d===1&&!nuCard().includes('nuTry');
+      S=mk();for(let i=0;i<31;i++)S.days[ad(t,-i)]=mkd(3);ev();const ch=!Object.keys(S.chal).length&&!vA().includes('Испытание')&&!setRules().includes('спытани')&&!PTS_ABOUT.includes('спытани');
+      T('99. Огонь растёт на 7, 14, 30, 60 и 100 дней; пробная полоска показывается один раз и ничего не записывает; испытания месяца нигде нет',()=>lv&&tr&&ch);
+    }
     T('73. Медальон: шаг за новое дело, без поворота при смене уровня, отмене, смене дня и открытой карточке',()=>
       fxWheelStep(45,true,true,1,2)===90&&fxWheelStep(45,true,true,2,2)===45&&
       fxWheelStep(45,true,true,2,1)===45&&fxWheelStep(45,true,false,1,2)===45&&
       fxWheelStep(45,false,true,1,2)===45);
-  }finally{S=keep;sw=keepSw;sel=keepSel;TS=0}
+  }finally{S=keep;sw=keepSw;sel=keepSel;[woEd,woOwnD,ob]=keepDr;[nuT,shM]=keepT;TS=0}
   rd();
   const ok=R.filter(r=>r[1]).length;
   om(`<b>Самопроверка: ${ok}/${R.length}</b><div style="margin-top:8px">${R.map(r=>`<div style="padding:3px 0">${r[1]?'✅':'❌'} ${esc(r[0])}</div>`).join('')}</div><button class="bt n" style="width:100%;margin-top:10px" onclick="cm()">Закрыть</button>`);
@@ -5758,8 +5835,6 @@ const SETP=[
 const setTitle=()=>{const p=SETP.find(q=>q[0]===setPg);return p?p[1]:TABN.s};
 /* Политика лежит внутри «О приложении», остальные разделы — сразу в списке */
 const setUp=()=>setPg==='priv'?'about':'';
-let setFrom='t';
-function setBack(){setPg='';tb(setFrom)}
 function setGo(p){setPg=SETP.some(q=>q[0]===p)?p:'';rd();window.scrollTo(0,0)}
 function vS(){
   if(!setPg){
@@ -5794,7 +5869,7 @@ function setDela(){
   return`<h3 style="margin-top:4px">Главное</h3><p class="vp" style="margin:0 4px 10px">То, что делаешь каждый день. Закрыл всё — день засчитан. Меняется со следующего дня.</p>${grp(L.filter(x=>x.on&&x.t==='b'))}<button class="ghost" style="margin-top:0" onclick="skNew('b')">+ Добавить главное</button>
   <h3>По желанию</h3><p class="vp" style="margin:0 4px 10px">Чему хочешь уделять время, но не обязательно каждый день.</p>${grp(L.filter(x=>x.on&&x.t==='e'))}<button class="ghost" style="margin-top:0" onclick="skNew('e')">+ Добавить по желанию</button>
   ${ar.length?`<button class="rw${skOpen?' op':''}" style="margin-top:22px" aria-expanded="${skOpen}" onclick="skOpen=!skOpen;rd()"><span><b>В архиве</b><span class="mu">${ar.length} ${plu(ar.length,['дело','дела','дел'])}. Опыт и история сохранены</span></span>${chev()}</button>${skOpen?grp(ar):''}`:''}
-  <h3>Дополнительно</h3><div class="cd" style="padding:4px 16px">${setTg('coinsForReligion','Монеты за религиозные дела')}${setTg('fajrTrack','Учёт Фаджра вовремя')}${setTg('quranMem','Режим заучивания Курана')}<div class="strow"><span class="mu">Анти-ачивка «Приукраситель»</span><span class="mu">не используется</span></div></div>`;
+  <h3>Дополнительно</h3><div class="cd" style="padding:4px 16px">${setTg('coinsForReligion','Монеты за религиозные дела')}${setTg('fajrTrack','Учёт Фаджра вовремя')}${setTg('quranMem','Режим заучивания Курана')}<div class="strow"><span class="mu">Антидостижение «Приукраситель»</span><span class="mu">не используется</span></div></div>`;
 }
 /* Лист одного дела: главное или по желанию, архив */
 function skEdit(id){
@@ -5806,7 +5881,7 @@ function skSet(id,t){const x=S.sk.find(q=>q.id===id);if(!x)return;if(t){x.t=t;x.
 function skRen(id,v){v=v.trim().slice(0,60);const x=S.sk.find(q=>q.id===id);if(!x||!v)return;x.n=v;save();rd()}
 /* Новое дело: из готовых (то, чего ещё нет) или своё название */
 function skNew(t){
-  const has=n=>S.sk.some(x=>x.on&&woSame(x.n,n)),A=S.sk.filter(x=>x.t!=='c'&&!x.on&&!(t==='e'&&x.id==='namaz')),O=SK_OWN.filter(q=>!has(q[0])&&!A.some(x=>woSame(x.n,q[0])));
+  const has=n=>S.sk.some(x=>x.on&&woSame(x.n,n)),A=S.sk.filter(x=>x.t!=='c'&&!x.on&&!(t==='e'&&x.id==='namaz')),O=SK_OWN.filter(q=>['Чтение','Сон'].includes(q[0])&&!has(q[0])&&!A.some(x=>woSame(x.n,q[0])));
   om(`<b>${t==='b'?'Новое главное дело':'Новое дело по желанию'}</b>${A.length+O.length?`<div class="vch">${A.map(x=>`<button onclick="skSet('${x.id}','${t}')">${esc(x.n)}</button>`).join('')}${O.map(q=>`<button onclick="skAdd('${t}','${q[0]}')">${q[0]}</button>`).join('')}</div>`:''}<label class="vfd">Своё дело<input class="in" data-f="nn" maxlength="60" placeholder="Например, Испанский"></label><button class="bt vbig" style="margin-top:12px" onclick="skAdd('${t}',this.closest('#mb').querySelector('[data-f=nn]').value)">Добавить</button>${t==='b'&&Object.keys(S.days).some(k=>k<ds()&&st(S.days[k]).xp>0)?'<p class="mu" style="margin:10px 4px 0">Новое главное дело появится со следующего дня.</p>':''}`);
 }
 function skAdd(t,v){
@@ -5855,16 +5930,18 @@ function obSk(id,t){obRead();if(t)ob.sk[id]=t;else delete ob.sk[id];rd()}
 function obAdd(t){obRead();const n=ob.nn.trim();if(!n)return toast('Впиши название');if(ob.own.some(q=>woSame(q.n,n)))return toast('Такое уже есть');ob.own.push({n:n.slice(0,60),t});$('.obx [data-ob="nn"]').value='';ob.nn='';rd()}
 function obDel(i){obRead();ob.own.splice(i,1);rd()}
 const obBtns=(b,n)=>{const p=OB_ST[OB_ST.indexOf(ob.st)-1]||0;return`<div class="row stkr obF"><button class="bt n" style="flex:1" onclick="obGo(${p})">${ob.ed&&ob.st===1?'Отмена':'Назад'}</button><button class="bt" style="flex:2" onclick="${b}">${n}</button></div>`};
+/* Знак трекера: «крыша дома», верх стрелки вверх */
+const LOGO='<path d="M38 72L60 47l22 25" fill="none" stroke="#14100A" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>';
 function obView(){
   const pv=ob.pv?`<div class="obPv"><span>Просмотр. Твои данные не изменятся</span><button class="bt n sm" onclick="obClose()">Закрыть</button></div>`:'';
   if(ob.st===0){
     const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)&&!navigator.standalone;
-    return pv+`<div class="obs"><div class="obM">${med(176,1,1,38)}</div><h1>Путь Дисциплины</h1><p>Выбери два-три важных дела и отмечай их каждый день. Остальное покажу по ходу.</p>${ios?'<div class="cd" style="text-align:left"><b>Сначала добавь на экран «Домой»</b><div class="mu" style="margin-top:4px">В Safari нажми «Поделиться» → «На экран „Домой“», открой трекер с иконки и начинай уже там. У Safari и у иконки данные раздельные.</div></div>':''}<button class="bt vbig" onclick="obGo(20)">Начать</button><button class="vtx" style="color:var(--tx);margin-top:0" onclick="${ob.pv?'obPvT()':'obRest()'}">У меня уже есть бэкап</button><button class="vtx" style="margin-top:-10px;font-size:15px" onclick="obMore()">Другие варианты</button></div>`;
+    return pv+`<div class="obs"><div class="obM">${med(176,LOGO)}</div><h1>Путь Дисциплины</h1><p>Выбери два-три важных дела и отмечай их каждый день. Остальное покажу по ходу.</p>${ios?'<div class="cd" style="text-align:left"><b>Сначала добавь на экран «Домой»</b><div class="mu" style="margin-top:4px">В Safari нажми «Поделиться» → «На экран „Домой“», открой трекер с иконки и начинай уже там. У Safari и у иконки данные раздельные.</div></div>':''}<button class="bt vbig" onclick="obGo(20)">Начать</button><button class="vtx" style="color:var(--tx);margin-top:0" onclick="${ob.pv?'obPvT()':'obRest()'}">У меня уже есть бэкап</button><button class="vtx" style="margin-top:-10px;font-size:15px" onclick="obMore()">Другие варианты</button></div>`;
   }
   if(ob.st===20)return pv+obPick();
   const L=ob.ed?[1,2,3]:OB_ST,at=L.indexOf(ob.st),intro=ob.st>=10;
   const hd=(t,p,id)=>pv+`<div class="obP" aria-hidden="true">${L.map((_,i)=>`<i class="${i<=at?'on':''}"></i>`).join('')}</div><div class="row"><span class="lbl">${intro?`Как это работает · ${ob.st-9} из 4`:`Настройка · шаг ${ob.st} из 3`}</span>${intro?'<button class="obSk" onclick="obGo(1)">Сразу к настройке</button>':''}</div><h2>${t}</h2><p${id?` id="${id}" aria-live="polite"`:''}>${p}</p>`;
-  if(ob.st===10)return hd('Что здесь есть','Четыре вкладки и настройки. Сначала коротко обо всех, потом покажу главное.')+`<div class="cd">${gdOv('')}</div>`+obBtns('obGo(11)','Дальше');
+  if(ob.st===10)return hd('Что здесь есть','Пять вкладок. Сначала коротко обо всех, потом покажу главное.')+`<div class="cd">${gdOv('')}</div>`+obBtns('obGo(11)','Дальше');
   if(ob.st===11)return hd('Отмечай, сколько сделал','У каждого дела три уровня. Что считать минимумом, а что максимумом, решаешь сам. Попробуй: нажми любой, это пример.','obN')+
     `<div class="obD"><div class="row obC2"><span class="pill"><b id="obXp">0</b> опыта</span><span class="pill"><svg viewBox="0 0 24 24" stroke="currentColor" aria-label="монеты">${IC.coin}</svg><b id="obCn">0</b></span></div><div class="tl" id="obT"><b>Чтение</b><span class="lv">${segs(0)}<span>${LB[0]}</span></span></div>${[1,2,3].map(k=>`<button class="lvo${k===2?' obHint':''}" data-l="${k}" onclick="obTry(${k},this)"><b>${['','Минимум','Средне','Максимум'][k]}<small>${['','10 минут','30 минут','час'][k]}</small></b><span>+${nf(lvSum(k))}</span></button>`).join('')}</div>`+obBtns('obGo(12)','Дальше');
   if(ob.st===12)return hd('Закрывай каждый день','<b>Главное</b> — несколько дел на каждый день. Сделал все хотя бы на минимум — день закрыт и серия растёт.')+
@@ -5994,7 +6071,7 @@ function obRest(){om(`<b>У меня уже есть бэкап</b><p class="vp"
 /* Остальные способы начать: подробная настройка с обучением, пустой трекер, набор Макса, данные до сброса */
 function obMore(){om(`<b>Другие варианты</b><button class="lvo" style="margin-top:12px" onclick="cm();obGo(10)"><b>Настроить подробно, с обучением<small>Дела, тренировки, экранное время. Около ${3+gdMin('')} минут</small></b></button><button class="lvo" onclick="cm();obSkip()"><b>Пустой трекер<small>Сразу открыты все вкладки, дела добавишь сам</small></b></button><button class="lvo" onclick="cm();obDev()"><b>Готовый трекер Макса<small>Его дела и тренировки, без прогресса</small></b></button>${ob&&!ob.pv&&hasPrev()?'<button class="lvo" onclick="undoRestore()"><b>Вернуть данные до сброса</b></button>':''}`)}
 /* Быстрый выбор дел. Известные дела лежат в ob.sk, остальные в ob.own, поэтому дальше работает тот же obMake */
-const OB_P1=['Чтение','workout','english','Учёба','Прогулка','Сон','Вода','Порядок дома','namaz','quran'],OB_P2=['religion','sira','arabic','turkish','german','python','typing','geopolitics'];
+const OB_P1=['Чтение','workout','english','Сон','namaz','quran','religion','python'],OB_P2=['sira','arabic','turkish','german','typing','geopolitics'];
 const obOwnIc=n=>(SK_OWN.find(q=>q[0]===n)||[0,'star'])[1];
 function obPick(){
   const D=mk().sk,on=k=>SK_IC[k]?!!ob.sk[k]:ob.own.some(q=>q.n===k),nm=k=>SK_IC[k]?OB_NM[k]||D.find(q=>q.id===k).n:k;
@@ -6030,8 +6107,8 @@ function obBaseSave(b){
    if когда показывать, pre что открыть перед показом. Новая подсказка = строка в GD.
    beta.21: k — отдельное обучение ('we' своя программа, 'wr' режим тренировки), dm — пример для показа (gdDemo), to — до какого места тянуть окошко, tap:1 — можно нажать прямо на подсвеченное */
 const GD=[
-  {c:'t',m:1,q:['.vh'],t:'Ранг, монеты и настройки',x:()=>'Число в звезде — твой ранг, нажми на неё, чтобы увидеть все. Справа монеты и вход в настройки. Эта строка есть на каждой вкладке.'},
-  {c:'t',q:['.vsum'],if:()=>!!st(S.days[ds()]).nb,t:'Карточка дня',x:()=>'Сколько главных дел осталось и сколько дней подряд ты держишься. Когда всё сделано, карточка станет золотой.'},
+  {c:'t',q:['.vh'],t:'Серия и монеты',x:()=>'Справа огонь: сколько дней подряд ты держишься. С седьмого дня он загорается и дальше горит всё сильнее. Рядом монеты. Эта строка есть на каждой вкладке.'},
+  {c:'t',m:1,q:['section.hero'],t:'Твой ранг',x:()=>'Число в звезде — ранг, шкала показывает, сколько опыта до следующего. Нажми, чтобы увидеть все ранги.'},
   {c:'t',q:['.segc'],t:'Вчерашний день',x:()=>'Отмечать дела можно за сегодня и за вчера. Более старые дни открываются из «Прогресса» и только для просмотра.'},
   {c:'t',m:1,q:['.azr'],if:()=>skOn('namaz'),t:'Азкары',x:()=>'Утренние и вечерние, со счётчиком и переводом. Награда за них отдельная, на закрытие дня они не влияют.'},
   {c:'t',m:1,q:['#obE','.bgrid'],t:'Главное',x:()=>st(S.days[ds()]).nb?'Главные дела на каждый день. Нажми на дело и выбери, сколько сделал. Когда отмечены все, день закрыт и серия растёт.':'Здесь появятся главные дела на каждый день. Когда отмечены все, день закрыт и серия растёт.'},
@@ -6042,15 +6119,15 @@ const GD=[
   {c:'w',m:1,q:['.gcard','.segc'],t:'Тренировки',x:()=>'Трекер ведёт по подходам и сам считает отдых. Свою программу можно собрать из списка упражнений. После тренировки дело на «Сегодня» отметится само.'},
   {c:'w',q:['[data-gd="pu"]'],t:'Отжимания',x:()=>`Впиши, сколько сделано за день: ${WO_PU_MIN} и больше — это минимум для строки «Тренировка», ${WO_PU_MID} и больше — средне.`},
   {c:'w',q:['.segc'],t:'Мышцы и замеры',x:()=>'«Мышцы» показывают, что нагружено, а что отстаёт. В «Замерах» хранятся объёмы тела и вес.'},
-  {c:'p',m:1,q:['.segc'],t:'Прогресс',x:()=>'Уровень каждого дела, графики и итоги недели. Сюда приятно заглядывать раз в несколько дней.'},
-  {c:'p',q:['.sgrid'],t:'Уровни дел',x:()=>'У каждого дела свой уровень, он растёт от отметок. Нажми на звезду, чтобы увидеть подробности.'},
-  {c:'p',q:['.bars'],up:'.cd',pre:()=>{pTab='s';rd()},t:'Всё время',x:()=>'Опыт за последние 14 дней. Ниже карта за 8 недель и рекорды: золотые клетки — полные дни.'},
+  {c:'p',m:1,q:['.bars'],up:'.cd',t:'Прогресс',x:()=>'Сколько опыта за неделю и лучше ли, чем раньше. На каждый столбик можно нажать и вспомнить тот день.'},
+  {c:'p',q:['.sgrid'],pre:()=>{pTab='d';rd()},t:'Уровни дел',x:()=>'У каждого дела свой уровень, он растёт от отметок. Нажми на звезду, чтобы увидеть подробности.'},
+  {c:'p',q:['.hm'],up:'.cd',t:'Все дни',x:()=>'Карта за восемь недель: золотые клетки — полные дни. Ниже рекорды и вехи.'},
   {c:'p',q:['.wd7'],up:'.cd',pre:()=>{pTab='w';pw=mon(ds());rd()},t:'Неделя',x:()=>'Как прошла неделя: сколько закрытых и полных дней, сколько опыта. Нажми на день, чтобы вспомнить его. Стрелками можно листать назад.'},
   {c:'r',m:1,q:['.segc + .cd'],t:'Магазин',x:()=>'Монеты тратятся на награды: чай, фильм, свободный вечер. Ранг и опыт от покупок не уменьшаются.'},
   {c:'r',q:['[onclick^="bs("]','.vlist'],if:()=>scrOn(),t:'Время в экране',x:()=>'Нужно больше YouTube или Instagram? Купи блок по 15 минут, не больше трёх в день. Каждый следующий дороже.'},
-  {c:'r',q:['[onclick="wm()"]'],t:'Своё желание',x:()=>'Добавь награду, ради которой стоит стараться, и назначь цену. Её можно закрепить как цель-копилку.'},
-  {c:'a',m:1,q:['.hero'],t:'Ачивки',x:()=>'Выдаются сами: за серии, рекорды и упорство. Нажми на любую, и увидишь, за что она.'},
-  {c:'a',q:['.hero + h3 + .cd'],t:'Испытание месяца',x:()=>'Каждый месяц новое. Условия и шкала видны на карточке, за прохождение дают очки славы.'},
+  {c:'r',q:['[data-gd="sh"]'],t:'Свои товары',x:()=>'Добавь награду, ради которой стоит стараться: название, цена, значок. Кнопкой «Изменить» правятся и готовые товары.'},
+  {c:'a',m:1,q:['.hero'],t:'Достижения',x:()=>'Выдаются сами: за серии, рекорды и упорство. Нажми на любое, и увидишь, за что оно.'},
+  {c:'a',q:['.vlist'],t:'Разделы',x:()=>'Нажми на раздел, и он раскроется. Справа видно, сколько ступеней получено. Тайные откроют условие, только когда их получишь.'},
   {c:'s',m:1,q:['[onclick="setGo(\'dela\')"]'],t:'Мои дела',x:()=>'Здесь дела добавляют, убирают и переставляют из главных в дела по желанию.'},
   {c:'s',q:['[onclick="setGo(\'rest\')"]'],t:'Щадящий день',x:()=>'Если болеешь или очень устал, отметь щадящий день и напиши причину: серия сохранится.'},
   {c:'s',q:['[onclick="setGo(\'scr\')"]'],t:'Экранное время',x:()=>'Учёт экранного времени включается и выключается здесь. '+(scrOn()?'По понедельникам тут вписывают минуты за прошлую неделю.':'Сейчас он выключен.')},
@@ -6124,12 +6201,12 @@ const gdWoRows=()=>`<div class="setl">${[['we','Как настроить сво
 
 /* beta.22: что вообще есть в разделе. Первая карточка каждого обучения (в первом запуске — шаг 10) */
 const GD_OV={
-  '':['Что умеет трекер',()=>[['Сегодня','главные дела и дела по желанию, '+(skOn('namaz')?'намаз, азкары, ':'')+'разовые задачи и итог дня'],['Спорт','свои программы, тренировка с таймером, журнал, карта мышц, замеры тела'],['Прогресс','уровни дел, итоги недели, графики'],['Награды','магазин за монеты, свои желания, ачивки и испытание месяца'],['Настройки','дела, щадящий день, тема, экранное время, бэкап, правила, обучение']]],
-  t:['Что есть на «Сегодня»',()=>[['Верхняя строка','ранг, монеты и настройки'],['Карточка дня','сколько осталось и сколько дней подряд'],['Дни','сегодня можно отмечать, вчера можно поправить'],...(skOn('namaz')?[['Намаз и азкары','пять намазов, суннаты, мечеть, тахаджуд, утренние и вечерние азкары']]:[]),['Главное','от этих дел зависит серия'],['По желанию','до трёх предложенных дел в день'],['Разовые задачи','платят по времени'],['Итог дня','короткая запись о дне']]],
-  w:['Что есть в «Спорте»',()=>[['Программы','собрать самому, вставить код, менять в любой день'],['Тренировка','подходы, таймер отдыха, пауза, замена упражнений'],['Журнал','что сделано, правка результата, продолжение незаконченной'],['Своя тренировка','записать сделанное без таймера'],['Отжимания','счёт за день'],['Мышцы','карта нагрузки за неделю и месяц'],['Замеры','вес и объёмы тела']]],
-  p:['Что есть в «Прогрессе»',()=>[['Уровни','у каждого дела свой уровень и подробности'],['Неделя','закрытые и полные дни, опыт, экранное время'],['Всё время','опыт по дням, карта за 8 недель, рекорды']]],
-  r:['Что есть в «Наградах»',()=>[['Награды','чай, фильм, утренний сон, день отдыха'],...(scrOn()?[['Время в экране','блоки по 15 минут']]:[]),['Желания','своя награда, её можно закрепить как цель'],['Мои','купленное ждёт здесь, монеты можно вернуть'],['Ачивки','за упорство, и испытание месяца']]],
-  a:['Что есть в «Ачивках»',()=>[['Испытание месяца','каждый месяц новое'],['Ачивки','за серии, рекорды и упорство, у многих несколько уровней'],['Анти-ачивки','висят, пока их не искупишь, очки не отнимают'],['Очки славы','общий счёт за всё полученное']]],
+  '':['Что умеет трекер',()=>[['Сегодня','главные дела и дела по желанию, '+(skOn('namaz')?'намаз, азкары, ':'')+'разовые задачи и итог дня'],['Спорт','свои программы, тренировка с таймером, журнал, карта мышц, замеры тела'],['Прогресс','графики, итоги недели, уровни дел'],['Награды','магазин за монеты, свои товары, достижения'],['Настройки','дела, щадящий день, тема, экранное время, бэкап, правила, обучение']]],
+  t:['Что есть на «Сегодня»',()=>[['Верхняя строка','дни подряд и монеты'],['Карточка ранга','сколько опыта до следующего'],['Дни','сегодня можно отмечать, вчера можно поправить'],...(skOn('namaz')?[['Намаз и азкары','пять намазов, суннаты, мечеть, тахаджуд, утренние и вечерние азкары']]:[]),['Главное','от этих дел зависит серия'],['По желанию','до трёх предложенных дел в день'],['Разовые задачи','платят по времени'],['Итог дня','короткая запись о дне']]],
+  w:['Что есть в «Спорте»',()=>[['Программы','собрать самому, вставить код, менять в любой день'],['Тренировка','подходы, таймер отдыха, пауза, замена упражнений'],['Журнал','что сделано, правка результата, продолжение незаконченной'],['Своя тренировка','записать сделанное без таймера'],['Отжимания','счёт за день и лучший подход'],['Мышцы','карта нагрузки за неделю и месяц'],['Замеры','вес и объёмы тела']]],
+  p:['Что есть в «Прогрессе»',()=>[['Обзор','опыт за неделю, интересное о тебе, карта дней, рекорды'],['Неделя','закрытые и полные дни, опыт, экранное время'],['Дела','у каждого дела свой уровень и подробности']]],
+  r:['Что есть в «Наградах»',()=>[['Награды','чай, фильм, утренний сон, день отдыха'],...(scrOn()?[['Время в экране','блоки по 15 минут']]:[]),['Свои товары','название, цена и значок, любой можно сделать целью'],['Куплено','ждёт здесь же, монеты можно вернуть'],['Достижения','за серии, рекорды и упорство']]],
+  a:['Что есть в «Достижениях»',()=>[['Достижения','за серии, рекорды и упорство, у многих несколько уровней'],['Антидостижения','висят, пока их не искупишь, очки не отнимают'],['Очки славы','общий счёт за всё полученное']]],
   s:['Что есть в «Настройках»',()=>[['Мои дела','добавить, убрать, поменять'],['Щадящий день','сохранит серию, если болеешь'],['Экранное время','учёт, строгость, настоящие траты'],['Вид','тема и анимация монет'],['Бэкап','сохранить, восстановить, GitHub, сброс'],['Обучение и правила','всё можно пройти и перечитать']]],
   we:['Что можно настроить',()=>[['Упражнения','из списка или свои, порядок любой'],['Подходы','сколько, повторы, вес, на каждую ногу или руку'],['Время','отдых после подхода, работа по таймеру, раунды без нажатий'],['Пары','два упражнения по очереди'],['Мышцы','какие работают, для карты мышц'],['Код от Claude','готовая программа одной вставкой']]],
   wr:['Что умеет режим тренировки',()=>[['Ведёт по подходам','сам считает отдых и подаёт сигнал'],['Пауза','останавливает всё'],['Порядок','любое упражнение можно сделать раньше'],['Замена','убрать, заменить, добавить на ходу'],['Правка','вписать, сколько вышло на самом деле'],['Продолжение','закончил досрочно — вернёшься позже']]]
@@ -6162,7 +6239,7 @@ function gdOff(){const e=document.getElementById('gd');if(e)e.remove();['app','n
 function gdEnd(skip){
   if(!gd)return;const g=gd;gdOff();
   if(g.ch){[tab,setPg,woSel,woTab,rT]=g.from}else{tab='t';setPg='';sel=ds()}
-  pTab='d';rd();window.scrollTo(0,0);
+  pTab='s';rd();window.scrollTo(0,0);
   if(skip&&!g.ch)toast('Обучение можно пройти в Настройках');
   if(g.end)g.end(skip);
 }
@@ -6170,7 +6247,7 @@ function gdGo(n){
   if(!gd)return;if(n>=gd.L.length)return gdEnd();if(n<0)return;
   gd.i=n;const q=gd.L[n],last=n===gd.L.length-1;
   /* Экран всегда рисуется заново: подсказка попадает в начало вкладки, что бы ни было открыто раньше */
-  const tb1=q.c==='a'?'r':q.c,ch=tab!==tb1||(tb1==='r'&&rT!==(q.c==='a'?'a':'s'));tab=tb1;if(tb1==='r')rT=q.c==='a'?'a':'s';setPg='';if(q.c==='t')sel=ds();if(q.c==='p'&&!q.pre)pTab='d';if(q.c==='w'){woTab='t';if(!S.wo.cur&&!woEd&&!woOwnD)woSel=''}
+  const tb1=q.c==='a'?'r':q.c,ch=tab!==tb1||(tb1==='r'&&rT!==(q.c==='a'?'a':'s'));tab=tb1;if(tb1==='r')rT=q.c==='a'?'a':'s';setPg='';if(q.c==='t')sel=ds();if(q.c==='p'&&!q.pre)pTab='s';if(q.c==='w'){woTab='t';if(!S.wo.cur&&!woEd&&!woOwnD)woSel=''}
   gd.dm=q.dm||'';gd.c=null;rd();if(q.pre)q.pre();
   if(ch&&motionOK())fxMove($('#app'),{opacity:[0,1]},260);
   const c=document.getElementById('gdc');
@@ -6210,7 +6287,7 @@ window.addEventListener('scroll',()=>{if(gd)gdPos()},{passive:true});
 document.addEventListener('keydown',e=>{if(!gd)return;if(e.key==='Escape')gdEnd(1);else if(e.key==='ArrowRight')gdGo(gd.i+1);else if(e.key==='ArrowLeft')gdGo(gd.i-1)});
 function setGuide(){
   const T=[['t','td'],['w','dumb'],['p','chart'],['r','gift'],['a','cup'],['s','sl']],chv=chev();
-  return`<p class="vp" style="margin-top:4px">Нажми на вкладку, и короткая подсказка снова появится на ней сверху.</p><div class="setl">${[['p','chart','Ранг, уровни дел, недели'],['r','gift','Магазин, цель, ачивки'],['w','dumb','Тренировки, мышцы, замеры']].map(q=>`<button class="setr" onclick="hiShow('${q[0]}')">${sIco(q[1])}<span><b>${TABN[q[0]]}</b><span class="mu">${q[2]}</span></span>${chv}</button>`).join('')}</div>
+  return`<p class="vp" style="margin-top:4px">Нажми на вкладку, и короткая подсказка снова появится на ней сверху.</p><div class="setl">${[['p','chart','Графики, недели, уровни дел'],['r','gift','Магазин, цель, достижения'],['w','dumb','Тренировки, мышцы, замеры']].map(q=>`<button class="setr" onclick="hiShow('${q[0]}')">${sIco(q[1])}<span><b>${TABN[q[0]]}</b><span class="mu">${q[2]}</span></span>${chv}</button>`).join('')}</div>
   <h3>Показ поверх трекера</h3><div class="setl"><button class="setr" onclick="gdStart('')">${sIco('star')}<span><b>Обучение целиком</b><span class="mu">Проход по всем вкладкам, ${gdDur('')}</span></span>${chv}</button>${T.map(([k,i])=>{const n=gdList(k).length;return`<button class="setr" onclick="gdStart('${k}')">${sIco(i)}<span><b>${gdTab(k)}: подробно</b><span class="mu">${n} ${plu(n,['подсказка','подсказки','подсказок'])}, ${gdDur(k)}</span></span>${chv}</button>`}).join('')}</div>
   <h3>Тренировки</h3>${gdWoRows()}
   <h3>Первый запуск</h3><p class="vp" style="margin:0 4px 10px">Четыре задания на «Сегодня», которые открывают вкладки по одной. Твои отметки останутся.</p><button class="bt n" style="width:100%" onclick="nuAgain()">Пройти первые шаги заново</button><button class="bt n" style="width:100%;margin-top:9px" onclick="obPreview()">Посмотреть стартовый экран</button>`;
@@ -6230,13 +6307,13 @@ function setRules(){
   h+=sec('Как устроен трекер',`<p>Каждый день ты отмечаешь, что сделал. Есть <b>главное</b> — то, что нужно делать каждый день, и дела <b>по желанию</b> (в день предлагаются 3). У каждого дела три уровня: Минимум, Средне, Максимум. Нажатие на дело открывает выбор уровня.</p><p>За отметки ты получаешь <b>опыт</b> и <b>монеты</b>. Опыт поднимает ранг и уровни дел, монеты тратятся в магазине. Отмечать и править можно только сегодня и вчера, старые дни только для просмотра.</p>`);
   h+=sec('Опыт и монеты',`<p>Уровни складываются: Средне = Минимум + Средне, Максимум = все три. Главное: ${BX[1]} / ${BX[1]+BX[2]} / ${BX[1]+BX[2]+BX[3]} опыта. По желанию: ${n(EX[1])} / ${n(EX[1]+EX[2])} / ${n(EX[1]+EX[2]+EX[3])} опыта. За закрытый день ещё +2.</p><p>Монет столько же, сколько опыта (в настройках можно не давать монеты за религиозные дела). Разовые задачи и фокус платят по времени: от ${n(CX[1])} за 15 минут до ${CX[7]} за 5 часов и больше. Отжимания: +1 за каждые ${PU_STEP} за день, не больше ${PU_MAX}.</p>`);
   h+=sec('Намаз',`<p>Пять кружков — это обязательное, поэтому за них ничего не даётся и они на закрытие дня не влияют (иша бывает поздно). Суннаты: минимум +${SN_XP[1]}, максимум +${SN_XP[2]}, мечеть +${MS_XP} за день.</p><p><b>Тахаджуд</b>: +${TJ_XP}, сделал или нет. Отмечай его в тот день, чьё утро наступает: встал в ночь на среду — отметка в среду. Серия тахаджуда строгая: пропущенная ночь её обрывает, рекорд остаётся.</p>`);
-  h+=sec('Азкары',`<p>Отдельная строка на «Сегодня». На закрытие дня, серию и полный день не влияет. Утренние и вечерние награждаются отдельно: обычные прочитаны — минимум +${AZ_XP[1]}, обычные и долгие — максимум +${AZ_XP[2]} (минимум уже внутри).</p><p>Долгие считаются общим счётом за день. Одна полная норма всех долгих даёт один максимум, даже если читал частями утром и вечером. Две нормы дают два.</p><p>Списки меняются карандашом на странице азкаров. Уже закрытое от правки списка не открывается.</p><p>Свободный зикр — счётчик без предела. Награды не даёт, но идёт в статистику (Прогресс, «Всё время») и в ачивки. В статистике считаются азкары с галочкой «Учитывать в статистике».</p>`);
+  h+=sec('Азкары',`<p>Отдельная строка на «Сегодня». На закрытие дня, серию и полный день не влияет. Утренние и вечерние награждаются отдельно: обычные прочитаны — минимум +${AZ_XP[1]}, обычные и долгие — максимум +${AZ_XP[2]} (минимум уже внутри).</p><p>Долгие считаются общим счётом за день. Одна полная норма всех долгих даёт один максимум, даже если читал частями утром и вечером. Две нормы дают два.</p><p>Списки меняются карандашом на странице азкаров. Уже закрытое от правки списка не открывается.</p><p>Свободный зикр — счётчик без предела. Награды не даёт, но идёт в статистику (Прогресс, «Обзор») и в достижения. В статистике считаются азкары с галочкой «Учитывать в статистике».</p>`);
   h+=sec('Серия и полный день',`<p>День закрыт, когда сделано всё главное, хватит и минимума. Серия — закрытые дни подряд. Один пропуск серию не обрывает, два подряд обрывают. Полный день — день закрыт и сделаны 3 дела по желанию (или засчитанный отдых).</p>`);
   h+=sec('Щадящий день и отдых',`<p><b>Щадящий день</b> (в настройках) сохраняет серию и неделю. С версии 4 его можно ставить сколько угодно раз, например если болеешь несколько дней подряд. Обязательно выбрать причину (${Object.values(RR).join(', ').toLowerCase()}) и коротко пояснить. Ограничение — твоя честность.</p><p><b>Полный день отдыха</b> покупается в магазине: день отмечается синим, отметки не трогаются. Оплаченный отдых не снимается случайным тапом.</p>`);
   h+=sec('Тренировки',`<p>Строка «Тренировка» на «Сегодня» отмечается сама из вкладки «Спорт»: ${WO_PU_MIN}+ отжиманий за день = Минимум, ${WO_PU_MID}+ = Средне, любая записанная тренировка (даже досрочно или «своя») = Максимум.</p><p>Упражнения со словом «отжимание» в названии сами прибавляют сделанные повторы к отжиманиям за день. Тренировку, законченную досрочно (⏸ в журнале), можно продолжить с того же подхода в тот же день или на следующий. Запись останется одна.</p><p>Программы, журнал и замеры ни на что больше не влияют и входят в бэкап.</p>`);
   h+=sec('Экранное время',`<p>Учёт по желанию: включается и выключается в настройках, «Экранное время». ${scrOn()?'Сейчас включён.':'Сейчас выключен, поэтому правила ниже не действуют.'}</p><p>Каждый понедельник вписываешь минуты YouTube и Instagram за прошлую неделю (из «Экранного времени» iPhone). В понедельник на «Сегодня» висит напоминание. Сверить можно только прошлую неделю: с понедельника до воскресенья.</p><p>Бесплатно по ${FREE_DAY} минут в день на каждое приложение (${FREE_WEEK} за неделю). Штраф только за то, что выше: 24 монеты за 15 минут Instagram и 15 за 15 минут YouTube, не больше 30% заработка недели и не в минус. Купленные в магазине блоки прибавляются к бесплатному.</p>`);
-  h+=sec('Магазин',`<p>Монеты тратятся на награды${scrOn()?' и время в экране':''}. Настоящие траты (то, что стоит денег) ограничены: не больше ${S.settings.realCap} в неделю. Купленное лежит в «Моих», пока не нажмёшь «Взять». Вернуть монеты можно, пока неделя покупки не сверена.</p>`);
-  h+=sec('Ачивки',`<p>Ачивки выдаются сами по отметкам, показателям и журналу. Полученное сегодня снимается, если отметку убрали в тот же день; после полуночи закрепляется навсегда. Есть испытание месяца (+60 очков славы за первое прохождение) и анти-ачивки: они не отнимают очки, а висят, пока их не искупишь.</p>`);
+  h+=sec('Магазин',`<p>Монеты тратятся на награды${scrOn()?' и время в экране':''}. Настоящие траты (то, что стоит денег) ограничены: не больше ${S.settings.realCap} в неделю. Купленное лежит в магазине сверху, пока не нажмёшь «Взять». Свои товары, цены и значки меняются кнопкой «Изменить». Вернуть монеты можно, пока неделя покупки не сверена.</p>`);
+  h+=sec('Достижения',`<p>Достижения выдаются сами по отметкам, показателям и журналу. Полученное сегодня снимается, если отметку убрали в тот же день; после полуночи закрепляется навсегда. Антидостижения не отнимают очки, а висят, пока их не искупишь.</p>`);
   h+=`<h3>Версии правил</h3><div class="cd rul">${RULES.slice().reverse().map(r=>`<p><b>${r.v}.</b> ${esc(r.t)} <span class="mu">· с ${fdm(r.d)}</span></p>`).join('')}</div>`;
   return h;
 }
@@ -6249,17 +6326,50 @@ function setAbout(){
   <button class="bt n" style="width:100%" onclick="forceAppUpdate()">Обновить версию</button><p class="mu" style="margin:8px 4px 14px">Загружает свежую версию. Данные не теряются.</p><div class="setl"><button class="setr" onclick="setGo('priv')">${sIco('lock')}<span><b>Политика конфиденциальности</b><span class="mu">Что мы делаем с твоими данными</span></span>${chev()}</button></div>`;
 }
 
+/* ---- Черновики (из beta.23): недописанное переживает закрытие трекера ----
+   Телефон может выгрузить страницу, пока человек отошёл. Недописанное (программа woEd, «Своя тренировка» woOwnD, настройка первого запуска ob)
+   лежит отдельно от данных, в LK+'_draft': в бэкап не входит, данные не меняет. Пишется при каждом вводе и перерисовке, удаляется после «Сохранить» или «Отмена» */
+const DR_KEY=LK+'_draft',DR_OPEN=12*36e5;
+let drRaw='';
+const drOf=()=>{const o={};if(woEd)o.ed=woEd;if(woOwnD)o.own=woOwnD;if(ob&&!ob.pv&&(ob.st||ob.ed))o.ob=ob;return Object.keys(o).length?o:null};
+function drSave(){
+  if(TS)return;
+  const o=drOf(),raw=o?JSON.stringify(o):'';if(raw===drRaw)return;
+  try{if(raw)localStorage.setItem(DR_KEY,JSON.stringify({at:Date.now(),d:o}));else localStorage.removeItem(DR_KEY);drRaw=raw}catch(e){}
+}
+/* Прочитать поля с экрана в черновик. Во время обучения на экране пример, его не читаем */
+function drRead(){if(TS||gd)return;if(obOn)obRead();else if(tab==='w'){if(woEd)woRead();else if(woOwnD)woOwnRead()}drSave()}
+/* Разбор сохранённого: null, если там не черновик */
+function drParse(raw){
+  let q;try{q=JSON.parse(raw)}catch(e){return null}
+  const d=q&&q.d,o={at:+(q&&q.at)||0},obj=v=>v&&typeof v==='object'&&!Array.isArray(v);if(!obj(d))return null;
+  if(obj(d.ed)){const p=woNormPr(d.ed);if(d.ed.nw)p.nw=1;p.md=obj(d.ed.md)?d.ed.md:{};o.ed=p}
+  if(obj(d.own)&&Array.isArray(d.own.ex)&&d.own.ex.length&&d.own.ex.every(obj))o.own=Object.assign({},d.own,{ex:d.own.ex.map(r=>Object.assign({},r,{mu:woMuNorm(r.mu)}))});
+  if(obj(d.ob)){const b=Object.assign(obBlank(),d.ob);if(obj(b.sk)&&Array.isArray(b.own)&&b.own.every(obj)&&(OB_ST.includes(b.st)||b.st===0||b.st===20))o.ob=b}
+  return o.ed||o.own||o.ob?o:null;
+}
+/* Один раз при открытии, до первой перерисовки. Свежий черновик программы открывается сразу, старый ждёт на вкладке «Спорт» */
+function drLoad(){
+  let raw=null;try{raw=localStorage.getItem(DR_KEY)}catch(e){}
+  if(!raw)return;drRaw='?';
+  const o=drParse(raw);if(!o)return;
+  if(o.ob&&(obOn||o.ob.ed)){ob=o.ob;obOn=true;return}
+  if(obOn||S.wo.cur)return;
+  if(o.ed)woEd=o.ed;else if(o.own)woOwnD=o.own;
+  if((woEd||woOwnD)&&Date.now()-o.at<DR_OPEN){tab='w';woTab='t';toast('Продолжаем с того места, где остановился')}
+}
+['input','change','click'].forEach(k=>document.addEventListener(k,drRead));
 function rd(){
   if(!TS)thApply();
-  if(!TS&&obOn)return obRender();
+  if(!TS&&obOn){obRender();return drSave()}
   ev();
   if(tab==='a'){tab='r';rT='a'}
   const v={t:vT,w:vW,p:vP,r:vN,s:vS}[tab];
   /* Во время тренировки, в программе и редакторе шапки нет: всё внимание на упражнение */
   const plain=tab==='w'&&(gd&&gd.dm||woEd||S.wo.cur||woSel||woOwnD);
-  $('#app').innerHTML=(plain?'':tab==='s'?hdPg(setTitle(),setPg?`setGo('${setUp()}')`:'setBack()'):hd())+v();
-  $('#nv').innerHTML=[['t','td','Сегодня'],['w','dumb','Спорт'],['p','chart','Прогресс'],['r','gift','Награды']].map(q=>{const open=nuOpen(q[0]),nw=nu()&&q[0]!=='t'&&open&&!nu()[q[0]];return`<button class="nb${tab===q[0]?' a':''}" onclick="tb('${q[0]}')"${open?'':` aria-label="${q[2]}, пока закрыто"`}>${vi(q[1],25)}${q[2]}${open?noteTab(q[0])||nw?'<u></u>':'':`<span class="lk">${vi('lock',14)}</span>`}</button>`}).join('');
-  if(!TS){fxRun();fxWheel();fxWorkout();if(gd)gdPos()}
+  $('#app').innerHTML=(plain?'':tab==='s'&&setPg?hdPg(setTitle(),`setGo('${setUp()}')`):hd())+v();
+  $('#nv').innerHTML=[['t','td','Сегодня'],['w','dumb','Спорт'],['p','chart','Прогресс'],['r','gift','Награды'],['s','sl','Настройки']].map(q=>{const open=nuOpen(q[0]),nw=nu()&&'wpr'.includes(q[0])&&open&&!nu()[q[0]];return`<button class="nb${tab===q[0]?' a':''}" onclick="tb('${q[0]}')"${open?'':` aria-label="${q[2]}, пока закрыто"`}>${vi(q[1],22)}${q[2]}${open?noteTab(q[0])||nw?'<u></u>':'':`<span class="lk">${vi('lock',14)}</span>`}</button>`}).join('');
+  if(!TS){fxRun();fxWheel();fxWorkout();if(gd)gdPos();drSave()}
 }
 /* beta.4: анимации (только вид). Сравнивается снимок до и после действия: ранг, монеты, XP и база выбранного дня. Ничего не сохраняется */
 let fxSnap=null,fxTile='',fxPt=null;
@@ -6270,6 +6380,8 @@ function fxTake(){const g=G(),s=st(S.days[sel]);return{ri:g.ri,coins:g.coins,nb:
 function fxKf(from,to){const a=[from[0],from[1]-30],k=.8,x=a[0]+(to[0]-a[0])*k,y=a[1]+(to[1]-a[1])*k,sc=1.15+(.35-1.15)*k;
   return[{transform:`translate(${from[0]}px,${from[1]}px) scale(.3)`,opacity:0},{transform:`translate(${a[0]}px,${a[1]}px) scale(1.15)`,opacity:1,offset:.25},{transform:`translate(${x.toFixed(1)}px,${y.toFixed(1)}px) scale(${sc.toFixed(3)})`,opacity:1,offset:.85},{transform:`translate(${to[0]}px,${to[1]}px) scale(.35)`,opacity:0}]}
 function fxFly(el,from,to,ms,kf){document.body.appendChild(el);if(!el.animate){el.remove();return}const a=el.animate(kf||fxKf(from,to),{duration:ms,easing:'cubic-bezier(.55,-0.2,.3,1)',fill:'both'});a.onfinish=()=>el.remove()}
+/* Звезда ранга на экране: на «Сегодня» она в большой карточке, на других вкладках в шапке */
+const fxMed=()=>document.querySelector('section.hero .med')||document.querySelector('.vh .med');
 function fxRun(){
   if(TS)return;
   const now=fxTake(),p=fxSnap,tile=fxTile;fxSnap=now;fxTile='';
@@ -6278,12 +6390,12 @@ function fxRun(){
   if(tab==='t'&&now.sel===p.sel){
     const el=tile&&document.querySelector(`[data-k="${tile}"]`);
     if(el)el.classList.add('fxf');
-    const dx=r1(now.xp-p.xp),hm=document.querySelector('.vh .med');
+    const dx=r1(now.xp-p.xp),hm=fxMed();
     if(dx>0&&hm){const r=el?el.getBoundingClientRect():null,from=r?[r.left+r.width/2-30,r.top+r.height/2-16]:fxPt?[fxPt[0]-30,fxPt[1]-16]:[innerWidth/2,innerHeight/2],h=hm.getBoundingClientRect();
       const pl=document.createElement('span');pl.className='fxp';pl.style.left='0';pl.style.top='0';pl.textContent='+'+nf(dx);fxFly(pl,from,[h.left+h.width/2-30,h.top+h.height/2-16],1250)}
     const dc=r1(now.coins-p.coins);
     if(dc>0&&now.nb===p.nb){const r=el?el.getBoundingClientRect():null;cfxPlay(S.settings.coinFx,r?[r.left+r.width/2,r.top+r.height/2]:fxPt?[fxPt[0],fxPt[1]]:[innerWidth/2,innerHeight/2],dc,p.coins,now.coins)}
-    if(now.bo&&!p.bo){const m=document.querySelector('.vh .med'),c=document.querySelector('.vsum');if(m){m.classList.add('fxspin');setTimeout(()=>m.classList.remove('fxspin'),1800)}if(c){const sh=document.createElement('div');sh.className='fxs';c.appendChild(sh);setTimeout(()=>sh.remove(),1800);fxMove(c,{transform:['scale(1)','scale(1.03)','scale(1)']},520)}}
+    if(now.bo&&!p.bo){const m=fxMed(),c=document.querySelector('.hero');if(m){m.classList.add('fxspin');setTimeout(()=>m.classList.remove('fxspin'),1800)}if(c){const sh=document.createElement('div');sh.className='fxs';c.appendChild(sh);setTimeout(()=>sh.remove(),1800);fxMove(c,{transform:['scale(1)','scale(1.03)','scale(1)']},520)}}
   }
   if(now.coins<p.coins&&now.nb>p.nb){const pil=cfxPill();if(pil){const r=pil.getBoundingClientRect();for(let k=0;k<8;k++){const c=document.createElement('span');c.className='fxc';c.style.left='0';c.style.top='0';const x=r.left+8+(k%3)*12;setTimeout(()=>fxFly(c,[x,r.top],[x-30,r.top+295],950,[{transform:`translate(${x}px,${r.top}px) rotateY(0)`,opacity:0},{transform:`translate(${x-3.6}px,${r.top+35.4}px) rotateY(86deg)`,opacity:1,offset:.12},{transform:`translate(${x-25.5}px,${r.top+250.8}px) rotateY(612deg)`,opacity:1,offset:.85},{transform:`translate(${x-30}px,${r.top+295}px) rotateY(720deg)`,opacity:0}]),k*90)}}}
 }
@@ -6296,7 +6408,7 @@ function cfxCoin(s,label){
   const face=label?`<text x="20" y="27" text-anchor="middle" font-family="Unbounded,Arial,sans-serif" font-size="${label.length>3?13:17}" font-weight="600" fill="#14100A">${esc(label)}</text>`:'<g fill="#B8903F"><rect x="12.5" y="12.5" width="15" height="15" rx="1.5"/><rect x="12.5" y="12.5" width="15" height="15" rx="1.5" transform="rotate(45 20 20)"/></g>';
   return`<svg width="${s}" height="${s}" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#B8903F"/><circle cx="20" cy="19" r="17.5" fill="#F0D088"/><circle cx="20" cy="19" r="14.5" fill="#E0B65C"/>${face}</svg>`;
 }
-function cfxPill(){return[...document.querySelectorAll('.vhC')].find(e=>{const r=e.getBoundingClientRect();return r.height&&r.bottom>0&&r.top<innerHeight})||null}
+function cfxPill(){return[...document.querySelectorAll('.vhC')].find(e=>{if(!e.classList.contains('pc'))return false;const r=e.getBoundingClientRect();return r.height&&r.bottom>0&&r.top<innerHeight})||null}
 function cfxEl(css,html){const e=document.createElement('div');e.className='fxk';if(css)e.style.cssText+=css;e.innerHTML=html||'';document.body.appendChild(e);return e}
 function cfxPlay(v,from,amt,c0,c1){
   if(!fxOK()||!document.body.animate)return;
@@ -6386,7 +6498,7 @@ function geoNeedWk(t=ds()){
   if(pd(t).getDay()===0&&e(mon(t)))return mon(t);
   const p=ad(mon(t),-7);return e(p)?p:'';
 }
-const TABN={w:'Спорт',p:'Прогресс',r:'Награды',a:'Ачивки',s:'Настройки'};
+const TABN={w:'Спорт',p:'Прогресс',r:'Награды',a:'Достижения',s:'Настройки'};
 /* Анимации интерфейса. Состояние эффектов живёт только до перезагрузки. */
 const motionOK=()=>fxOK()&&typeof document.body.animate==='function';
 function fxMove(el,frames,duration=360,delay=0){
@@ -6422,17 +6534,17 @@ function fxWheel(){
  step=fxWheelStep(old,tab==='t',dayKey===sel,lastCount,count);
  lastCount=count;dayKey=tab==='t'?sel:'';
  if(old===step||!motionOK())return;
- const gear=$('.vh .med > g');if(!gear)return;
+ const gear=$('section.hero .med > g');if(!gear)return;
  gear.style.transformOrigin='60px 60px';
  gear.animate([-45,-50,3,-2,0].map((a,i)=>({transform:'rotate('+a+'deg)',offset:[0,.15,.72,.86,1][i]})),{duration:670,easing:'ease-in-out'});
 }
 function fxShop(){
- const c=$('.vhC');if(c)fxMove(c,{transform:['scale(1)','scale(1.1)','scale(1)']},470,280);
+ const c=$('.vhC.pc');if(c)fxMove(c,{transform:['scale(1)','scale(1.1)','scale(1)']},470,280);
  const bar=$('#app .segc + .cd .bar i');if(bar){bar.style.transformOrigin='left';fxMove(bar,{transform:['scaleX(0)','scaleX(1)']},800,300)}
 }
 
 function fxGraph(){
- document.querySelectorAll('.bars i').forEach((el,i)=>{el.style.transformOrigin='bottom';fxMove(el,{transform:['scaleY(.03)','scaleY(1)']},450,26*i)});
+ document.querySelectorAll('.bars i:not(.z)').forEach((el,i)=>{el.style.transformOrigin='bottom';fxMove(el,{transform:['scaleY(.03)','scaleY(1)']},450,26*i)});
  document.querySelectorAll('.hm button').forEach((el,i)=>fxMove(el,{opacity:[.1,1],transform:['scale(.82)','none']},290,Math.floor(i/7)*52))
 }
 
@@ -6486,7 +6598,7 @@ function tb(t){
   if(!TS&&!nuOpen(t))return nuLock(t);
   if(!TS)nuVisit(t);
   const slide=TS?null:fxTabStart(t);
-  if(t==='s'){skOpen=false;setPg='';if(tab!=='s')setFrom=tab==='a'?'r':tab}
+  if(t==='s'){skOpen=false;setPg=''}
   tab=t;
   if(t==='r'&&rT==='a'){S.achLastOpened=ds();save()}
   if(t==='p'&&pTab==='w')pw=scrNeedWk()||geoNeedWk()||mon(ds());
@@ -7055,7 +7167,12 @@ try{S=initRaw?unpackBackup(initRaw):mk()}
 catch(e){broken=true;S=mk();try{localStorage.setItem(LK+'_broken',initRaw)}catch(x){}}
 sel=cur;
 
-function start(){sw=defWeek();ens(sel);rd()}
+function start(){
+  sw=defWeek();ens(sel);
+  /* Испорченный черновик не должен мешать открыть трекер */
+  const on=obOn;
+  try{drLoad();rd()}catch(e){woEd=woOwnD=ob=null;obOn=on;tab='t';rd()}
+}
 
 if(initRaw&&!broken){
   obOn=!!S.settings.obp;
@@ -7086,5 +7203,5 @@ setInterval(newDayCheck,30000);
 /* Офлайн-режим: только на сайте (http/https), из файла не работает */
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{});
 setTimeout(ghAuto,4000);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden){newDayCheck();woWake();azWake();setTimeout(ghAuto,1500);if(tab==='t'&&!azIsOpen()&&!$('#ov').classList.contains('o'))rd()}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)drRead();else{newDayCheck();woWake();azWake();setTimeout(ghAuto,1500);if(tab==='t'&&!azIsOpen()&&!$('#ov').classList.contains('o'))rd()}});
 </script></body></html>
