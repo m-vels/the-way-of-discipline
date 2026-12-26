@@ -8,6 +8,11 @@ const {chromium}=require('playwright');
   await p.goto('file://'+path.resolve(__dirname,'..',process.argv[2]||'index.html'));
   await p.waitForTimeout(1000);
   const text=await p.evaluate(()=>{stt();return document.querySelector('#mb').innerText});
+  /* Рабочий трекер узнаёт о новой версии из version.json: номер там и в APP_VER должен совпадать */
+  if(!process.argv[2]||process.argv[2]==='index.html'){
+    const ver=await p.evaluate(()=>verS(APP_VER)),file=JSON.parse(require('fs').readFileSync(path.resolve(__dirname,'..','version.json'),'utf8')).v;
+    if(ver!==file)errs.push('version.json ('+file+') не совпадает с APP_VER ('+ver+')');
+  }
   await b.close();
   const m=/Самопроверка:\s*(\d+)\/(\d+)/.exec(text);
   const bad=text.split('\n').filter(l=>l.includes('❌'));

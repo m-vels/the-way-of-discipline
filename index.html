@@ -343,7 +343,7 @@ body{overflow-x:clip}
 .azfm label{display:block;margin-top:12px}.azfm .in{margin-top:4px;color:var(--tx)}.azin{font:400 24px/1.8 'ScheherazadeNew','Geeza Pro',serif!important}
 </style></head><body><div id="app"></div><nav id="nv"></nav><div id="ov" onclick="if(event.target===this)cm()"><div id="mb"></div></div><div id="ts"></div><script>
 /* ПУТЬ ДИСЦИПЛИНЫ: автономная сборка (GitHub Pages / iOS PWA), схема данных v4, миграция v1/v2/v3, IndexedDB-зеркало, метрики направлений, журнал достижений, аттестации 0–7, прогнозы, сверка Экранного времени и движок ачивок Этапа 3.1. */
-let TS=0;const APP_VER='the-way-of-discipline_v0.0.37';
+let TS=0;const APP_VER='the-way-of-discipline_v0.0.38';
 /* Рабочая версия: ключи хранения pult_v3, pult_gh и база put_discipliny_db (не менять) */
 const IDB_NAME='put_discipliny_db';
 const LK='pult_v3',OLD_KEYS=['pult_v2','pult_v1','pult','put_discipliny_v2'],MAX_BK_BYTES=65536,LS_LIMIT_BYTES=5242880;
@@ -5584,6 +5584,17 @@ function stt(){
       const emp=woExText(ad(t,-3),ad(t,-2))==='',same=JSON.stringify(S.wo)===j,bt=vW().includes('woExOpen()');S.wo.log=[];const no=!vW().includes('woExOpen()')&&n({p:'all'})==='';woEx=kX;
       T('96. Журнал текстом: период и свои даты, порядок от старых к новым, подходы, повторы и вес, недоделанное видно; журнал не меняется',()=>per&&tx&&emp&&same&&bt&&no);
     }
+    /* 97. Обновление с бэкапом и «Что нового» (v0.0.38) */
+    {
+      const nw=verNew('x_v0.0.38','x_v0.0.37')&&verNew('v0.1.0','v0.0.99')&&!verNew('v0.0.37','v0.0.37')&&!verNew('v0.0.9','v0.0.10')&&!verNew('','v0.0.1')&&!verNew('<html>','v0.0.1');
+      const last=NEWS[0][0]===verS(APP_VER)&&NEWS.every((n,i)=>n[1].length&&(!i||verNew(NEWS[i-1][0],n[0])));
+      const who=newsFor(verS(APP_VER)).length===0&&newsFor('v0.0.1').length===Math.min(5,NEWS.length)&&newsFor('').length>0;
+      const h=newsHtml(NEWS,{bk:'cloud'}),txt=h.includes('бэкап в GitHub')&&!newsHtml(NEWS,null).includes('Перед обновлением сохран');
+      const keepU=copyRaw('_upd');S=mk();S.days[t]=mkd(1);const raw=JSON.stringify(S);
+      const cp=updCopy(raw)&&JSON.stringify(copyParse('_upd').days[t].r)===JSON.stringify(S.days[t].r),bad=!updCopy('мусор')&&copyRaw('_upd')===raw;
+      try{if(keepU)localStorage.setItem(LK+'_upd',keepU);else localStorage.removeItem(LK+'_upd')}catch(e){}
+      T('97. Обновление: сравнение версий, «Что нового» есть для этой версии и не повторяется, копия перед обновлением читается, а испорченная не затирает хорошую',()=>nw&&last&&who&&txt&&cp&&bad&&updBusy());
+    }
     T('73. Медальон: шаг за новое дело, без поворота при смене уровня, отмене, смене дня и открытой карточке',()=>
       fxWheelStep(45,true,true,1,2)===90&&fxWheelStep(45,true,true,2,2)===45&&
       fxWheelStep(45,true,true,2,1)===45&&fxWheelStep(45,true,false,1,2)===45&&
@@ -6773,7 +6784,7 @@ function undoRestore(){
   try{confirmRestore(unpackBackup(localStorage.getItem(LK+'_prev')))}catch(e){toast('Копия не читается')}
 }
 /* Служебные копии: до замены/сброса, повреждённая строка, копия зеркала */
-const COPY_KEYS=[['_prev','До замены или сброса'],['_broken','Повреждённые данные (как были)'],['_mirror','Копия резервной памяти']];
+const COPY_KEYS=[['_prev','До замены или сброса'],['_upd','Перед обновлением'],['_broken','Повреждённые данные (как были)'],['_mirror','Копия резервной памяти']];
 function copyKeys(){try{return COPY_KEYS.filter(c=>localStorage.getItem(LK+c[0]))}catch(e){return[]}}
 function copyRaw(sfx){try{return localStorage.getItem(LK+sfx)||''}catch(e){return''}}
 function copyParse(sfx){try{return unpackBackup(copyRaw(sfx))}catch(e){return null}}
@@ -6843,15 +6854,17 @@ async function ghRead(cfg){
   return{sha:j.sha,text};
 }
 let ghBusy=false;
-/* force: ручная кнопка (с вопросом, если в облаке больше дней); auto: тихо пропускает такие случаи */
+/* force: ручная кнопка (с вопросом, если в облаке больше дней); auto: тихо пропускает такие случаи;
+   upd: перед обновлением, без своих сообщений. Возвращает true, если бэкап сохранён, иначе причину текстом */
 async function ghBackup(mode){
-  const cfg=ghCfg();if(!cfg||ghBusy)return;
+  const cfg=ghCfg();if(!cfg||ghBusy)return'бэкап уже идёт';
   ghBusy=true;
   try{
     const cur=await ghRead(cfg);
     if(cur&&mode!=='force'){
       let cloudDays=0;try{cloudDays=Object.keys(unpackBackup(cur.text).days).length}catch(e){}
       if(cloudDays>Object.keys(S.days).length){
+        if(mode==='upd')return'в GitHub дней больше, чем на телефоне';
         if(mode==='auto'){toast('☁️ Автобэкап пропущен: в GitHub дней больше, чем на телефоне');return}
         ghBusy=false;
         ask('В GitHub бэкап больше ('+cloudDays+' дн.), чем данные на телефоне ('+Object.keys(S.days).length+' дн.). Всё равно заменить его?',()=>ghBackup('force'),null,'Заменить');
@@ -6864,8 +6877,10 @@ async function ghBackup(mode){
     const now=Date.now();
     S.bk=now;persist();
     ghSet(Object.assign(cfg,{at:now,day:ds()}));
+    if(mode==='upd')return true;
     if(!TS){rd();toast(mode==='auto'?'☁️ Автобэкап сохранён в GitHub':'☁️ Бэкап сохранён в GitHub')}
-  }catch(e){toast('☁️ Бэкап не сохранён: '+(e&&e.message||'нет связи'))}
+    return true;
+  }catch(e){if(mode==='upd')return e instanceof TypeError?'нет связи с GitHub':(e&&e.message||'нет связи');toast('☁️ Бэкап не сохранён: '+(e&&e.message||'нет связи'))}
   finally{ghBusy=false}
 }
 async function ghRestore(){
@@ -6912,6 +6927,119 @@ async function ghSave(btn){
   }catch(e){btn.disabled=false;btn.textContent='Проверить и сохранить';toast(e&&e.message||'Нет связи')}
 }
 
+/* ---- Обновление с бэкапом и «Что нового» (v0.0.38) ----
+   version.json рядом с index.html хранит номер выложенной версии: меняй его вместе с APP_VER (tests/selfcheck.js сверяет).
+   Открыли или развернули трекер, интернет есть: updCheck сверяет номер, скачивает новую страницу и убеждается, что она правда новая.
+   Дальше бэкап (в GitHub, если настроен, иначе копия LK+'_upd' в памяти трекера) и только после него перезагрузка.
+   Пока человек чем-то занят (updBusy), обновление ждёт. Служебная запись LK+'_app' = {ver, seen, upd}, не в S и не в бэкапе:
+   ver — какая версия запускалась последней, seen — до какой версии показано «Что нового», upd — чем закончилось обновление */
+const NEWS=[
+  ['v0.0.38',[
+    ['Обновляется сам','Когда есть интернет, трекер находит новую версию, делает бэкап и обновляется. Посреди тренировки, азкаров или ввода текста ждёт, пока закончишь.'],
+    ['Бэкап перед обновлением','В GitHub, если он настроен. Если нет, копия в памяти телефона: Настройки → Данные и бэкап.'],
+    ['Что нового','После обновления один раз покажется такое окно.']
+  ]],
+  ['v0.0.37',[
+    ['Журнал тренировок текстом','«Спорт» → под журналом кнопка «Скопировать тренировки»: 7 дней, 30 дней, всё или свои даты. Удобно отправить тренеру или в чат.']
+  ]]
+];
+const UPD_GAP=6e4,UPD_IDLE=4000,UPD_ASK=6*36e5,UPD_AGAIN=30*6e4;
+let updWant='',updRun=false,updLast=0,updAskAt=0,updTouch=0,updTm=0,updNews=null;
+const verN=v=>{const m=/v(\d+)\.(\d+)\.(\d+)$/.exec(String(v||''));return m?[+m[1],+m[2],+m[3]]:null};
+const verS=v=>{const n=verN(v);return n?'v'+n.join('.'):''};
+/* a новее b; непонятный номер никогда не новее */
+function verNew(a,b){const x=verN(a),y=verN(b);if(!x||!y)return false;for(let i=0;i<3;i++)if(x[i]!==y[i])return x[i]>y[i];return false}
+function appMeta(){try{const o=JSON.parse(localStorage.getItem(LK+'_app')||'null');return o&&typeof o==='object'?o:{}}catch(e){return{}}}
+function appPut(o){try{localStorage.setItem(LK+'_app',JSON.stringify(Object.assign(appMeta(),o)));return true}catch(e){return false}}
+/* Копия в памяти трекера. Проверяем, что она читается и что после неё остаётся место для самих данных */
+function updCopy(raw){
+  const k=LK+'_upd',old=copyRaw('_upd');
+  try{
+    localStorage.setItem(k,raw);
+    localStorage.setItem(LK+'_room','x'.repeat(100000));localStorage.removeItem(LK+'_room');
+    const p=copyParse('_upd');
+    if(p&&copyRaw('_upd')===raw)return true;
+  }catch(e){}
+  try{localStorage.removeItem(LK+'_room');if(old)localStorage.setItem(k,old);else localStorage.removeItem(k)}catch(e){}
+  return false;
+}
+/* Чем занят человек: любое из этого обновление не перебивает */
+function updBusy(){
+  if(TS||obOn||gd||S.wo.cur||woEd||woOwnD||azIsOpen()||ghBusy||mirrorHold||broken)return true;
+  if($('#ov').classList.contains('o'))return true;
+  const a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))return true;
+  return[...document.querySelectorAll('#app input,#app textarea')].some(e=>e.type!=='checkbox'&&e.type!=='radio'&&e.type!=='file'&&e.value!==e.defaultValue);
+}
+async function updGet(url,ms){
+  const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);
+  try{const r=await fetch(url,{cache:'reload',signal:c.signal});return r.ok?await r.text():''}catch(e){return''}finally{clearTimeout(t)}
+}
+const updOff=()=>TS||!/^https?:$/.test(location.protocol)||navigator.onLine===false||document.hidden;
+async function updCheck(){
+  if(updOff()||updRun||updWant||Date.now()-updLast<UPD_GAP)return;
+  updLast=Date.now();
+  let v='';try{v=JSON.parse(await updGet('version.json?_cb='+Date.now(),10000)).v}catch(e){}
+  if(!verNew(v,APP_VER))return;
+  /* Эту версию уже пробовали поставить, а открылась старая: не крутимся по кругу */
+  const u=appMeta().upd;if(u&&u.to===verS(v)&&Date.now()-u.at<UPD_AGAIN)return;
+  updWant=verS(v);updSoon();
+}
+/* Ждём свободной минуты: человек ничего не делает и не нажимал последние секунды */
+function updSoon(){
+  clearTimeout(updTm);if(!updWant)return;
+  updTm=setTimeout(()=>{if(updOff()||updBusy()||Date.now()-updTouch<UPD_IDLE||Date.now()-updAskAt<UPD_ASK)updSoon();else updGo()},1500);
+}
+/* how: '' обычный порядок, 'local' хватит копии на телефоне, 'none' человек согласился без копии */
+async function updGo(how){
+  if(updRun||!updWant)return;
+  updRun=true;updAskAt=0;
+  try{
+    /* Страница должна быть уже выложена: version.json и index.html доходят до телефона не одновременно */
+    const page=await updGet(location.pathname,60000),m=/const APP_VER='([^']+)'/.exec(page);
+    if(!m||!verNew(m[1],APP_VER)){updWant='';if(how)toast('Не удалось скачать новую версию. Попробую позже');return}
+    if(!how&&updBusy())return;
+    const to=verS(m[1]),cloud=!how&&ghCfg()&&ghLocalDays()>0;
+    toast('Вышла '+to+'. Обновляю…');
+    let bk='';
+    if(cloud){const r=await ghBackup('upd');if(r!==true)return updFail('cloud',r);bk='cloud'}
+    else if(how!=='none'){if(!updCopy(JSON.stringify(S)))return updFail('local');bk='local'}
+    /* Пока шёл бэкап, человек мог что-то открыть: тогда подождём ещё */
+    if(updBusy()||document.hidden)return;
+    persist();
+    if(!appPut({upd:{from:verS(APP_VER),to,at:Date.now(),bk}})&&how!=='none')return updFail('local');
+    const u=new URL(location.href);u.searchParams.delete('_cb');u.searchParams.set('v',String(Date.now()));
+    location.replace(u.toString());
+  }finally{updRun=false;updSoon()}
+}
+function updFail(k,why){
+  updAskAt=Date.now();if(updBusy()){toast('Бэкап не получился, обновление отложено');return}
+  const b=(f,t,c)=>`<button class="bt ${c||''}" style="width:100%;margin-top:8px" onclick="${f}">${t}</button>`;
+  om(`<b>Вышла новая версия ${esc(updWant)}</b><p class="mu" style="margin:6px 0">${k==='cloud'?'Бэкап в GitHub не получился: '+esc(why)+'. Поэтому трекер пока не обновился.':'На телефоне не хватает места для копии данных. Поэтому трекер пока не обновился.'} Твои данные на месте.</p>`
+  +(k==='cloud'?b('cm();updGo()','Попробовать ещё раз')+b("cm();updGo('local')",'Обновить с копией на телефоне','n'):b('dl()','Сохранить бэкап самому')+b("cm();updGo('none')",'Обновить без копии','n'))+b('cm()','Позже','n'));
+}
+/* При запуске: сменилась версия — откладываем данные ровно в том виде, в каком их оставила прошлая. Так копия есть и тогда,
+   когда свежая страница загрузилась сама при открытии. Новичку «Что нового» не показываем: для него всё новое */
+function updBoot(raw){
+  const m=appMeta(),now=verS(APP_VER);
+  if(raw&&!broken&&m.ver!==now)updCopy(raw);
+  const u=m.upd,done=u&&u.to===now&&u.from!==now?u:null;
+  appPut({ver:now,upd:done?undefined:u});
+  if(obOn||!raw||broken)return;
+  const list=newsFor(m.seen);
+  if(list.length||done)updNews={list,done};
+}
+const newsFor=seen=>NEWS.filter(n=>!seen||verNew(n[0],seen)).slice(0,5);
+const newsHtml=(list,done)=>`<b style="font:600 20px/1.25 var(--hf)">Что нового</b><p class="mu" style="margin:6px 0">Трекер обновлён до ${verS(APP_VER)}. ${done&&done.bk==='cloud'?'Перед обновлением сохранён бэкап в GitHub. ':done&&done.bk==='local'?'Перед обновлением сохранена копия на телефоне. ':''}Твой прогресс на месте.</p>`+list.map(n=>`${list.length>1?`<div class="mu" style="margin-top:12px">${n[0]}</div>`:''}<ul class="gdO">${n[1].map(q=>`<li><b>${esc(q[0])}</b>: ${esc(q[1])}</li>`).join('')}</ul>`).join('')+`<button class="bt" style="width:100%;margin-top:14px" onclick="cm()">Понятно</button>`;
+function newsTry(){
+  if(TS)return;
+  /* Первый запуск: запоминаем версию молча */
+  if(obOn&&appMeta().seen!==verS(APP_VER)){updNews=null;appPut({seen:verS(APP_VER)});return}
+  if(!updNews||updBusy()||document.hidden)return;
+  const {list,done}=updNews;updNews=null;appPut({seen:verS(APP_VER)});
+  if(list.length)om(newsHtml(list,done));
+  else toast('Обновлено до '+verS(APP_VER)+(done.bk?', бэкап сохранён':''));
+}
+
 function getRawLocal(){
   try{
     let raw=localStorage.getItem(LK);
@@ -6936,6 +7064,7 @@ function start(){sw=defWeek();ens(sel);rd()}
 
 if(initRaw&&!broken){
   obOn=!!S.settings.obp;
+  updBoot(initRaw);
   start();
   idbSet(JSON.stringify(S));
 }else{
@@ -6951,6 +7080,7 @@ if(initRaw&&!broken){
     mirrorHold=false;
     obOn=obNew({raw:initRaw,broken,mirror:raw,fail:idbFail,copies:copyKeys().length,gh:ghCfg(),up:S.up});
     if(copy&&S.settings.obp)obOn=true;
+    updBoot(copy?raw:null);
     start();
     if(copy){persist();toast('Данные восстановлены из резервной памяти')}
     else if(broken)toast('⚠️ Данные повреждены. Восстанови их из бэкапа');
@@ -6958,10 +7088,14 @@ if(initRaw&&!broken){
 }
 
 function newDayCheck(){if(ds()!==cur){if(sel===cur)sel=ds();cur=ds();sw=defWeek();rd()}}
-setInterval(()=>{tick();newDayCheck()},30000);
+setInterval(()=>{tick();newDayCheck();newsTry()},30000);
 /* iPhone замораживает таймеры в фоне: проверяем дату сразу при возвращении */
 /* Офлайн-режим: только на сайте (http/https), из файла не работает */
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{});
 setTimeout(ghAuto,4000);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden){newDayCheck();woWake();azWake();tick();setTimeout(ghAuto,1500);if(tab==='t'&&!azIsOpen()&&!$('#ov').classList.contains('o'))rd()}});
+/* Обновление: при открытии, при возвращении в трекер и когда появился интернет */
+setTimeout(newsTry,900);setTimeout(updCheck,2500);
+window.addEventListener('online',()=>setTimeout(updCheck,1500));
+['pointerdown','keydown','scroll'].forEach(e=>document.addEventListener(e,()=>{updTouch=Date.now()},{passive:true,capture:true}));
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){newDayCheck();woWake();azWake();tick();setTimeout(ghAuto,1500);setTimeout(newsTry,900);setTimeout(updCheck,1000);if(tab==='t'&&!azIsOpen()&&!$('#ov').classList.contains('o'))rd()}});
 </script></body></html>
