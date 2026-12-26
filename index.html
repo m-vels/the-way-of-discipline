@@ -343,7 +343,7 @@ body{overflow-x:clip}
 .azfm label{display:block;margin-top:12px}.azfm .in{margin-top:4px;color:var(--tx)}.azin{font:400 24px/1.8 'ScheherazadeNew','Geeza Pro',serif!important}
 </style></head><body><div id="app"></div><nav id="nv"></nav><div id="ov" onclick="if(event.target===this)cm()"><div id="mb"></div></div><div id="ts"></div><script>
 /* ПУТЬ ДИСЦИПЛИНЫ: автономная сборка (GitHub Pages / iOS PWA), схема данных v4, миграция v1/v2/v3, IndexedDB-зеркало, метрики направлений, журнал достижений, аттестации 0–7, прогнозы, сверка Экранного времени и движок ачивок Этапа 3.1. */
-let TS=0;const APP_VER='the-way-of-discipline_v0.0.35';
+let TS=0;const APP_VER='the-way-of-discipline_v0.0.37';
 /* Рабочая версия: ключи хранения pult_v3, pult_gh и база put_discipliny_db (не менять) */
 const IDB_NAME='put_discipliny_db';
 const LK='pult_v3',OLD_KEYS=['pult_v2','pult_v1','pult','put_discipliny_v2'],MAX_BK_BYTES=65536,LS_LIMIT_BYTES=5242880;
@@ -1708,6 +1708,7 @@ function vW(){
   if(!S.wo.log.length)h+=`<h3>Впервые здесь?</h3>`+gdWoRows();
   h+=woPuCard();
   h+=woLogCard(S.wo.log);
+  if(S.wo.log.length)h+=`<button class="ghost" style="margin-top:8px" onclick="woExOpen()">📋 Скопировать тренировки</button>`;
   h+=`<div class="mu" style="margin:10px 4px 0;font-size:12px">Тренировка (даже завершённая досрочно или записанная вручную) и отжимания отмечают строку «Тренировка» на главной. Упражнения со словом «отжимание» сами прибавляются к отжиманиям за день. Программы и журнал входят в бэкап.</div>`;
   return h;
 }
@@ -1717,6 +1718,45 @@ function woLogCard(L){
   if(!L.length)return'';
   return`<h3>Журнал</h3><div class="cd">`+L.slice(0,15).map(l=>{const [a,b]=l.x.reduce((s,r)=>[s[0]+r[1],s[1]+r[2]],[0,0]);return`<button class="row" data-l="${l.id}" style="width:100%;background:none;padding:7px 0;border-bottom:1px solid var(--ln);text-align:left" onclick="woLogOpen('${l.id}')"><span>${woMk(l)} ${esc(l.n)}<span class="mu"> · ${fd(l.d)}</span>${woCan(l)?'<span style="display:block;font-size:13px;font-weight:600;color:var(--a)">Можно продолжить</span>':''}</span><span class="mu">${a}/${b} · ${woDur(l)} мин</span></button>`}).join('')+`<div class="mu" style="margin-top:6px">Всего тренировок: ${L.length}. ✅ полностью, ⏸ досрочно, можно продолжить до конца следующего дня, ⏹ досрочно, ✍️ записана вручную.</div></div>`;
 }
+/* ---- beta.24: журнал текстом, например для Claude-тренера. Только читает S.wo.log ----
+   woEx = {p: '7' | '30' | 'all' | 'c' свои даты, a, b — свои даты}, только в памяти */
+let woEx=null;
+const WO_EXP=[['7','7 дней'],['30','30 дней'],['all','Всё'],['c','Даты']];
+const fdy=k=>fdm(k)+'.'+k.slice(0,4);
+/* Границы периода [с, по]; перепутанные свои даты меняются местами */
+function woExR(e,t=ds()){
+  if(e.p==='c'){const a=e.a||t,b=e.b||t;return a<=b?[a,b]:[b,a]}
+  const L=S.wo.log.map(l=>l.d).sort();
+  return e.p==='all'?[L[0]||t,L.length&&L[L.length-1]>t?L[L.length-1]:t]:[ad(t,1-e.p),t];
+}
+const woExL=(a,b)=>S.wo.log.filter(l=>l.d>=a&&l.d<=b).sort((x,y)=>x.d<y.d?-1:x.d>y.d?1:x.s-y.s);
+function woExText(a,b){
+  const L=woExL(a,b),c=v=>String(v||'').replace(/\s+/g,' ').trim(),pl=n=>plu(n,['подход','подхода','подходов']);
+  if(!L.length)return'';
+  const row=(r,i)=>`${i+1}. ${c(r[0])}: `+(r[1]?[r[1]===r[2]?r[1]+' '+pl(r[1]):r[1]<r[2]?`${r[1]} из ${r[2]} подходов`:`${r[1]} ${pl(r[1])} (по плану ${r[2]})`,c(r[3])&&'повторы: '+c(r[3]),c(r[4])&&'вес: '+c(r[4])].filter(Boolean).join('; '):'не сделано');
+  return`Журнал тренировок: ${fdy(a)} – ${fdy(b)}\nВсего тренировок: ${L.length}\nПовторы и вес взяты из программы, если я не исправил их после тренировки.\n\n`+
+    L.map(l=>`${fdy(l.d)}, ${WD[pd(l.d).getDay()].toLowerCase()}. ${c(l.n)}, ${woDur(l)} мин, ${l.own?'записана вручную':l.ok?'выполнена полностью':'завершена досрочно'}\n`+l.x.map(row).join('\n')).join('\n\n')+'\n';
+}
+function woExOpen(){woEx=woEx||{p:'30',a:ad(ds(),-29),b:ds()};woExShow()}
+function woExShow(){
+  const e=woEx,t=ds();
+  om(`<div class="woExp"><b>📋 Скопировать тренировки</b><div class="mu" style="margin:4px 0 10px">Сделанные тренировки текстом: даты, упражнения, подходы, повторы и вес. Можно отправить Claude-тренеру.</div>
+  <div class="segc">${WO_EXP.map(q=>`<button${q[0]===e.p?' class="on"':''} onclick="woExSet('${q[0]}')">${q[1]}</button>`).join('')}</div>
+  ${e.p==='c'?`<div class="row" style="gap:8px;margin-bottom:10px">${[['a','С'],['b','По']].map(q=>`<label class="mu" style="flex:1;min-width:0">${q[1]}<input class="in" type="date" data-f="${q[0]}" max="${t}" value="${e[q[0]]}" onchange="woExDate(this)"></label>`).join('')}</div>`:''}
+  <div class="woExB"></div>
+  <div class="row" style="gap:8px;margin-top:12px"><button class="bt n" style="flex:1" onclick="cm()">Закрыть</button><button class="bt" style="flex:1" data-f="go" onclick="woExCopy()">Скопировать</button></div></div>`);
+  woExDraw();
+}
+/* Счёт и текст обновляются отдельно, чтобы выбор даты на телефоне не закрывался */
+function woExDraw(){
+  const box=$('#mb .woExp');if(!box)return;
+  const [a,b]=woExR(woEx),n=woExL(a,b).length;
+  box.querySelector('.woExB').innerHTML=n?`<div style="font-weight:600">${n} ${plu(n,['тренировка','тренировки','тренировок'])} · ${fdy(a)} – ${fdy(b)}</div><textarea class="in" rows="9" style="margin-top:8px;font-size:12px" readonly aria-label="Текст тренировок">${esc(woExText(a,b))}</textarea>`:`<div class="mu">За ${fdy(a)} – ${fdy(b)} тренировок нет. Выбери другой период.</div>`;
+  box.querySelector('[data-f="go"]').disabled=!n;
+}
+function woExSet(p){woEx.p=p;woExShow()}
+function woExDate(i){woEx[i.dataset.f]=i.value;woExDraw()}
+function woExCopy(){const t=woExText(...woExR(woEx));if(t)woCopy(t,'Тренировки скопированы')}
 /* ---- beta.22: первое открытие «Спорта» — предложение на весь экран: обучение или разобраться самому ---- */
 let woAskD={};
 const woAsk=()=>!gd&&tab==='w'&&!S.settings.woHi&&!S.wo.log.length&&!S.wo.cur&&!woEd&&!woOwnD&&!woSel;
@@ -5532,6 +5572,17 @@ function stt(){
       const as=woAsk()&&woAskView().includes('Разобраться самому')&&woAskView().includes('Обучение, ');S.settings.woHi=1;const no=!woAsk()&&unpackBackup(packBackup(S)).settings.woHi===1&&mk().settings.woHi===undefined;
       delete S.settings.woHi;S.wo.log=[{id:'l',p:'',n:'А',d:t,s:0,e:0,ok:1,x:[]}];const lg=!woAsk();tab=kt;
       T('94. Обучение: в начале каждого краткий обзор, везде указано время; «Спорт» предлагает обучение один раз и только пока журнал пуст',()=>ov&&gd1&&as&&no&&lg);
+    }
+    /* 96. Журнал текстом (beta.24): период, порядок, недоделанное, журнал не меняется */
+    {
+      S=mk();const kX=woEx,L=(id,d,o)=>Object.assign({id,p:'',n:'Тренировка '+id,d,s:0,e:50*6e4,pz:0,ok:1,x:[['Жим',3,3,'12, 11,\n10','14 кг']]},o);
+      S.wo.log=[L('Г',t,{x:[['Жим',3,3,'12, 11,\n10','14 кг'],['Тяга',1,4,'10',''],['Планка',0,2,'30 сек',''],['Бег',5,3,'','']],ok:0}),L('В',ad(t,-6),{own:1}),L('Б',ad(t,-7)),L('А',ad(t,-40))];
+      const j=JSON.stringify(S.wo),n=e=>woExL(...woExR(e,t)).map(l=>l.id).join('');
+      const per=n({p:'7'})==='ВГ'&&n({p:'30'})==='БВГ'&&n({p:'all'})==='АБВГ'&&n({p:'c',a:ad(t,-6),b:ad(t,-40)})==='АБВ'&&n({p:'c',a:ad(t,-3),b:ad(t,-2)})==='';
+      const q=woExText(t,t),w=woExText(ad(t,-6),ad(t,-6));
+      const tx=q.includes('Всего тренировок: 1\n')&&q.includes('Тренировка Г, 50 мин, завершена досрочно')&&q.includes('1. Жим: 3 подхода; повторы: 12, 11, 10; вес: 14 кг\n')&&q.includes('2. Тяга: 1 из 4 подходов; повторы: 10\n')&&q.includes('3. Планка: не сделано\n')&&q.includes('4. Бег: 5 подходов (по плану 3)\n')&&w.includes('записана вручную')&&w.includes(fdy(ad(t,-6)));
+      const emp=woExText(ad(t,-3),ad(t,-2))==='',same=JSON.stringify(S.wo)===j,bt=vW().includes('woExOpen()');S.wo.log=[];const no=!vW().includes('woExOpen()')&&n({p:'all'})==='';woEx=kX;
+      T('96. Журнал текстом: период и свои даты, порядок от старых к новым, подходы, повторы и вес, недоделанное видно; журнал не меняется',()=>per&&tx&&emp&&same&&bt&&no);
     }
     T('73. Медальон: шаг за новое дело, без поворота при смене уровня, отмене, смене дня и открытой карточке',()=>
       fxWheelStep(45,true,true,1,2)===90&&fxWheelStep(45,true,true,2,2)===45&&
